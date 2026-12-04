@@ -1,80 +1,60 @@
-import '../widgets/authenticated_content.dart';
-import '../widgets/responsive_content.dart';
-
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
+import '../widgets/authenticated_content.dart';
+import '../widgets/campus_ui.dart';
 import '../models/school_info_model.dart';
 
 class SchoolInfoDetailScreen extends StatelessWidget {
   final SchoolInfoModel information;
-
   const SchoolInfoDetailScreen({super.key, required this.information});
-
   @override
-  Widget build(BuildContext context) =>
-      AuthenticatedContent(builder: _buildContent);
-
-  Widget _buildContent(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(information.title)),
-      body: ResponsiveContent(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(20),
+  Widget build(BuildContext context) => AuthenticatedContent(
+    builder: (context) {
+      final links = RegExp(r'https?://[^\s]+')
+          .allMatches(information.content)
+          .map((x) => x.group(0)!)
+          .toList();
+      return Scaffold(
+        appBar: AppBar(title: const Text('School information')),
+        body: CampusPage(
+          maxWidth: 720,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
-                width: 60,
-                height: 60,
-                decoration: BoxDecoration(
-                  color: Theme.of(context).colorScheme.primaryContainer,
-                  borderRadius: BorderRadius.circular(18),
-                ),
-                child: Icon(
-                  Icons.info_outline,
-                  size: 32,
-                  color: Theme.of(context).colorScheme.onPrimaryContainer,
-                ),
+              PageIntro(
+                eyebrow: information.category,
+                title: information.title,
+                description: '',
               ),
-
-              const SizedBox(height: 20),
-
-              Text(
-                information.title,
-                style: const TextStyle(
-                  fontSize: 28,
-                  fontWeight: FontWeight.bold,
-                ),
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 24),
+                child: Divider(),
               ),
-
-              const SizedBox(height: 8),
-
-              Text(
-                information.category,
-                style: TextStyle(
-                  color: Theme.of(context).colorScheme.primary,
-                  fontWeight: FontWeight.w600,
-                ),
+              SelectableText(
+                information.content,
+                style: Theme.of(context).textTheme.bodyLarge,
               ),
-
+              if (links.isNotEmpty) ...[
+                const SizedBox(height: 24),
+                OutlinedButton.icon(
+                  icon: const Icon(Icons.copy_outlined),
+                  label: const Text('Copy website link'),
+                  onPressed: () async {
+                    await Clipboard.setData(ClipboardData(text: links.first));
+                    if (context.mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('Website link copied.')),
+                      );
+                    }
+                  },
+                ),
+              ],
               const SizedBox(height: 24),
-
-              Card(
-                elevation: 0,
-                child: Padding(
-                  padding: const EdgeInsets.all(20),
-                  child: Text(
-                    information.content,
-                    style: const TextStyle(fontSize: 16, height: 1.6),
-                  ),
-                ),
-              ),
-
-              const SizedBox(height: 20),
             ],
           ),
         ),
-      ),
-    );
-  }
+      );
+    },
+  );
 }

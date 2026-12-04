@@ -2,59 +2,24 @@ import 'package:flutter/material.dart';
 
 class AppColors {
   AppColors._();
-
-  // ============================================================
-  // PRIMARY GREEN
-  // ============================================================
-
-  static const Color primary = Color(0xFF063B2B);
-  static const Color primaryLight = Color(0xFF0B513D);
-  static const Color primaryDark = Color(0xFF03261C);
-
-  // ============================================================
-  // ACCENT / MINT
-  // ============================================================
-
-  static const Color accent = Color(0xFF12B981);
-  static const Color accentDark = Color(0xFF0D9F70);
-  static const Color mint = Color(0xFFDDF7EC);
-  static const Color mintLight = Color(0xFFEEFDF6);
-
-  // ============================================================
-  // BACKGROUNDS
-  // ============================================================
-
-  static const Color background = Color(0xFFF5F6F4);
-  static const Color surface = Color(0xFFFFFFFF);
-  static const Color surfaceSoft = Color(0xFFF8F9F7);
-
-  // ============================================================
-  // TEXT
-  // ============================================================
-
-  static const Color textPrimary = Color(0xFF10201A);
-  static const Color textSecondary = Color(0xFF66736D);
-  static const Color textMuted = Color(0xFF8A938E);
-
-  // ============================================================
-  // BORDERS
-  // ============================================================
-
-  static const Color border = Color(0xFFE3E8E5);
-  static const Color borderLight = Color(0xFFEDF0EE);
-
-  // ============================================================
-  // STATUS COLORS
-  // ============================================================
-
-  static const Color success = Color(0xFF12B981);
-  static const Color warning = Color(0xFFE5A91A);
-  static const Color error = Color(0xFFD9534F);
-  static const Color info = Color(0xFF4385F5);
-
-  // ============================================================
-  // MAP
-  // ============================================================
-
-  static const Color mapBackground = Color(0xFFEFF3F0);
+  static const primary = Color(0xFF14543B);
+  static const primaryLight = Color(0xFF21674C);
+  static const primaryDark = Color(0xFF0B3828);
+  static const accent = Color(0xFF16865C);
+  static const accentDark = Color(0xFF116947);
+  static const mint = Color(0xFFEAF4EE);
+  static const mintLight = Color(0xFFF1F6F2);
+  static const background = Color(0xFFF6F8F6);
+  static const surface = Colors.white;
+  static const surfaceSoft = Color(0xFFF0F4F0);
+  static const textPrimary = Color(0xFF17251E);
+  static const textSecondary = Color(0xFF53675B);
+  static const textMuted = Color(0xFF63736A);
+  static const border = Color(0xFFDDE5DF);
+  static const borderLight = Color(0xFFE8EDE8);
+  static const success = Color(0xFF16865C);
+  static const warning = Color(0xFF775515);
+  static const error = Color(0xFFB3261E);
+  static const info = Color(0xFF24556F);
+  static const mapBackground = Color(0xFFEDF2ED);
 }

@@ -4,6 +4,9 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../widgets/campus_ui.dart';
+import '../theme/app_colors.dart';
+
 import '../services/backend_service.dart';
 import '../services/catalog_state.dart';
 import 'campus_screen.dart';
@@ -73,56 +76,20 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
     });
   }
 
-  void _openNavigator() {
-    setState(() {
-      _currentIndex = 1;
-    });
-  }
-
   @override
   Widget build(BuildContext context) =>
       AuthenticatedContent(builder: _buildContent);
 
-  Widget _buildContent(BuildContext context) {
-    return Scaffold(
-      extendBody: true,
-      appBar: AppBar(
-        toolbarHeight: 48,
-        title: const Text('CampusGuide', style: TextStyle(fontSize: 16)),
-        actions: [
-          IconButton(
-            tooltip: 'Personal notes',
-            icon: const Icon(Icons.edit_note),
-            onPressed: () => Navigator.push(
-              context,
-              MaterialPageRoute<void>(
-                builder: (_) => const PersonalNotesScreen(),
-              ),
-            ),
-          ),
-          IconButton(
-            tooltip: 'Student account',
-            icon: const Icon(Icons.account_circle_outlined),
-            onPressed: () async {
-              await Navigator.push(
-                context,
-                MaterialPageRoute<void>(builder: (_) => const AccountScreen()),
-              );
-              if (mounted) setState(() {});
-            },
-          ),
-        ],
-      ),
-      body: Column(
+  Widget _buildContent(BuildContext context) => LayoutBuilder(
+    builder: (context, c) {
+      final wide = c.maxWidth >= 900;
+      final content = Column(
         children: [
           if (CatalogState.unavailable.value)
-            Container(
-              width: double.infinity,
-              color: Theme.of(context).colorScheme.primary,
-              padding: const EdgeInsets.all(8),
-              child: const Text(
+            const Padding(
+              padding: EdgeInsets.all(12),
+              child: CampusNotice(
                 'Campus data is unavailable. Showing an offline copy; please try again later.',
-                style: TextStyle(color: Colors.white),
               ),
             ),
           Expanded(
@@ -133,201 +100,106 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
             ),
           ),
         ],
-      ),
-      bottomNavigationBar: _buildBottomNavigation(),
-    );
-  }
-
-  Widget _buildBottomNavigation() {
-    final colorScheme = Theme.of(context).colorScheme;
-
-    return SafeArea(
-      top: false,
-      child: Container(
-        height:
-            82 +
-            48 * (MediaQuery.textScalerOf(context).scale(1) - 1).clamp(0, 2),
-        margin: const EdgeInsets.fromLTRB(12, 0, 12, 10),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(28),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.08),
-              blurRadius: 24,
-              offset: const Offset(0, -5),
+      );
+      return Scaffold(
+        appBar: AppBar(
+          title: const CampusBrand(compact: true),
+          actions: [
+            IconButton(
+              tooltip: 'Personal notes',
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute<void>(
+                  builder: (_) => const PersonalNotesScreen(),
+                ),
+              ),
+              icon: const Icon(Icons.edit_note_outlined),
             ),
+            IconButton(
+              tooltip: 'Student account',
+              onPressed: () async {
+                await Navigator.push(
+                  context,
+                  MaterialPageRoute<void>(
+                    builder: (_) => const AccountScreen(),
+                  ),
+                );
+                if (mounted) setState(() {});
+              },
+              icon: const Icon(Icons.person_outline_rounded),
+            ),
+            const SizedBox(width: 8),
           ],
         ),
-        child: Stack(
-          clipBehavior: Clip.none,
-          alignment: Alignment.center,
+        body: Row(
           children: [
-            Row(
-              children: [
-                Expanded(
-                  child: _NavigationItem(
-                    icon: Icons.home_outlined,
-                    selectedIcon: Icons.home_rounded,
-                    label: 'Home',
-                    selected: _currentIndex == 0,
-                    onTap: () => _navigateTo(0),
+            if (wide) ...[
+              NavigationRail(
+                selectedIndex: _currentIndex,
+                onDestinationSelected: _navigateTo,
+                labelType: NavigationRailLabelType.all,
+                destinations: const [
+                  NavigationRailDestination(
+                    icon: Icon(Icons.home_outlined),
+                    selectedIcon: Icon(Icons.home_rounded),
+                    label: Text('Home'),
                   ),
-                ),
-                Expanded(
-                  child: _NavigationItem(
-                    icon: Icons.map_outlined,
-                    selectedIcon: Icons.map_rounded,
-                    label: 'Campus',
-                    selected: _currentIndex == 1,
-                    onTap: () => _navigateTo(1),
+                  NavigationRailDestination(
+                    icon: Icon(Icons.map_outlined),
+                    selectedIcon: Icon(Icons.map_rounded),
+                    label: Text('Campus'),
                   ),
-                ),
-                const SizedBox(width: 76),
-                Expanded(
-                  child: _NavigationItem(
-                    icon: Icons.chat_bubble_outline_rounded,
-                    selectedIcon: Icons.chat_bubble_rounded,
-                    label: 'Ask',
-                    selected: _currentIndex == 2,
-                    onTap: () => _navigateTo(2),
+                  NavigationRailDestination(
+                    icon: Icon(Icons.chat_bubble_outline_rounded),
+                    selectedIcon: Icon(Icons.chat_bubble_rounded),
+                    label: Text('Ask'),
                   ),
-                ),
-                Expanded(
-                  child: _NavigationItem(
-                    icon: Icons.info_outline_rounded,
-                    selectedIcon: Icons.info_rounded,
-                    label: 'Info',
-                    selected: _currentIndex == 3,
-                    onTap: () => _navigateTo(3),
+                  NavigationRailDestination(
+                    icon: Icon(Icons.auto_stories_outlined),
+                    selectedIcon: Icon(Icons.auto_stories),
+                    label: Text('Info'),
                   ),
-                ),
-              ],
-            ),
-            Positioned(
-              top: -25,
-              child: _NavigatorButton(
-                onTap: _openNavigator,
-                color: colorScheme.primary,
+                ],
               ),
-            ),
+              const VerticalDivider(width: 1),
+            ],
+            Expanded(key: const ValueKey('campus-content'), child: content),
           ],
         ),
-      ),
-    );
-  }
-}
-
-// ============================================================
-// NAVIGATION ITEM
-// ============================================================
-
-class _NavigationItem extends StatelessWidget {
-  final IconData icon;
-  final IconData selectedIcon;
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-
-  const _NavigationItem({
-    required this.icon,
-    required this.selectedIcon,
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-
-    final activeColor = colorScheme.primary;
-    final inactiveColor = Colors.grey.shade500;
-
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(20),
-      child: Padding(
-        padding: const EdgeInsets.only(top: 10, bottom: 5),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            AnimatedContainer(
-              duration: const Duration(milliseconds: 180),
-              curve: Curves.easeOut,
-              width: 48,
-              height: 30,
-              decoration: BoxDecoration(
-                color: selected
-                    ? colorScheme.primaryContainer
-                    : Colors.transparent,
-                borderRadius: BorderRadius.circular(20),
+        bottomNavigationBar: wide
+            ? null
+            : DecoratedBox(
+                decoration: const BoxDecoration(
+                  border: Border(top: BorderSide(color: AppColors.border)),
+                ),
+                child: NavigationBar(
+                  selectedIndex: _currentIndex,
+                  onDestinationSelected: _navigateTo,
+                  destinations: const [
+                    NavigationDestination(
+                      icon: Icon(Icons.home_outlined),
+                      selectedIcon: Icon(Icons.home_rounded),
+                      label: 'Home',
+                    ),
+                    NavigationDestination(
+                      icon: Icon(Icons.map_outlined),
+                      selectedIcon: Icon(Icons.map_rounded),
+                      label: 'Campus',
+                    ),
+                    NavigationDestination(
+                      icon: Icon(Icons.chat_bubble_outline_rounded),
+                      selectedIcon: Icon(Icons.chat_bubble_rounded),
+                      label: 'Ask',
+                    ),
+                    NavigationDestination(
+                      icon: Icon(Icons.auto_stories_outlined),
+                      selectedIcon: Icon(Icons.auto_stories),
+                      label: 'Info',
+                    ),
+                  ],
+                ),
               ),
-              child: Icon(
-                selected ? selectedIcon : icon,
-                size: 21,
-                color: selected ? activeColor : inactiveColor,
-              ),
-            ),
-            const SizedBox(height: 3),
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: 10,
-                fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                color: selected ? activeColor : inactiveColor,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-// ============================================================
-// CENTER NAVIGATOR BUTTON
-// ============================================================
-
-class _NavigatorButton extends StatelessWidget {
-  final VoidCallback onTap;
-  final Color color;
-
-  const _NavigatorButton({required this.onTap, required this.color});
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        width: 64,
-        height: 64,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [color.withValues(alpha: 0.75), color],
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: color.withValues(alpha: 0.35),
-              blurRadius: 18,
-              spreadRadius: 2,
-              offset: const Offset(0, 7),
-            ),
-          ],
-        ),
-        child: Container(
-          margin: const EdgeInsets.all(5),
-          decoration: BoxDecoration(shape: BoxShape.circle, color: color),
-          child: const Icon(
-            Icons.my_location_rounded,
-            color: Colors.white,
-            size: 30,
-          ),
-        ),
-      ),
-    );
-  }
+      );
+    },
+  );
 }

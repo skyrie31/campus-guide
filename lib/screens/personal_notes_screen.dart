@@ -1,5 +1,6 @@
 import '../widgets/authenticated_content.dart';
-import '../widgets/responsive_content.dart';
+import '../widgets/campus_ui.dart';
+import '../theme/app_colors.dart';
 
 import 'dart:async';
 
@@ -180,6 +181,7 @@ class _PersonalNotesScreenState extends State<PersonalNotesScreen>
                         .toList(),
                     onChanged: note == null ? (v) => contentId = v! : null,
                   ),
+                  const SizedBox(height: 20),
                   TextFormField(
                     controller: controller,
                     maxLength: 2000,
@@ -262,12 +264,19 @@ class _PersonalNotesScreenState extends State<PersonalNotesScreen>
         return AlertDialog(
           scrollable: true,
           title: const Text('Delete this note?'),
+          content: const Text(
+            'This note will be permanently removed. Your saved campus item will stay in Favorites.',
+          ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
               child: const Text('Cancel'),
             ),
-            TextButton(
+            FilledButton(
+              style: FilledButton.styleFrom(
+                backgroundColor: AppColors.error,
+                foregroundColor: Colors.white,
+              ),
               onPressed: () => Navigator.pop(context, true),
               child: const Text('Delete'),
             ),
@@ -284,87 +293,124 @@ class _PersonalNotesScreenState extends State<PersonalNotesScreen>
   }
 
   @override
-  Widget build(BuildContext context) =>
-      AuthenticatedContent(builder: _buildContent);
-
-  Widget _buildContent(BuildContext context) => Scaffold(
-    appBar: AppBar(
-      title: const Text('Personal notes'),
-      actions: [
-        if (_signedIn)
+  Widget build(BuildContext context) => AuthenticatedContent(
+    builder: (context) => Scaffold(
+      appBar: AppBar(
+        title: const Text('Personal notes'),
+        actions: [
           IconButton(
             tooltip: 'Refresh saved records',
             onPressed: _busy || _loading ? null : _load,
-            icon: const Icon(Icons.refresh),
+            icon: const Icon(Icons.refresh_rounded),
           ),
-      ],
-    ),
-    floatingActionButton: _signedIn && _saved.isNotEmpty
-        ? FloatingActionButton.extended(
-            onPressed: _busy ? null : _edit,
-            label: const Text('Add note'),
-            icon: const Icon(Icons.add),
-          )
-        : null,
-    body: _loading
-        ? const Center(child: CircularProgressIndicator())
-        : _error != null
-        ? Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(_error!),
-                TextButton(onPressed: _load, child: const Text('Retry')),
-              ],
-            ),
-          )
-        : RefreshIndicator(
-            onRefresh: _load,
-            child: ResponsiveContent(
-              child: ListView(
-                padding: const EdgeInsets.fromLTRB(20, 12, 20, 100),
-                physics: const AlwaysScrollableScrollPhysics(),
-                children: [
-                  if (_notes.isEmpty)
-                    Text(
-                      _saved.isEmpty
-                          ? 'Save a campus location or procedure first, then add your own notes.'
-                          : 'No notes yet. Add a reminder to one of your saved items.',
-                    ),
-                  for (final note in _notes)
-                    Card(
-                      child: Padding(
-                        padding: const EdgeInsets.all(16),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              _saved[note.contentId] ?? note.contentId,
-                              style: Theme.of(context).textTheme.titleMedium,
-                            ),
-                            const SizedBox(height: 8),
-                            Text(note.body),
-                            Wrap(
-                              children: [
-                                TextButton(
-                                  onPressed: _busy
-                                      ? null
-                                      : () => _edit(note: note),
-                                  child: const Text('Edit'),
+        ],
+      ),
+      body: RefreshIndicator(
+        onRefresh: _load,
+        child: CampusPage(
+          maxWidth: 840,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              PageIntro(
+                eyebrow: 'Private to your account',
+                title: 'A place to remember.',
+                description:
+                    'Keep a reminder alongside a saved place or procedure.',
+                action: _saved.isEmpty
+                    ? null
+                    : FilledButton.icon(
+                        onPressed: _busy ? null : _edit,
+                        icon: const Icon(Icons.add_rounded),
+                        label: const Text('Add note'),
+                      ),
+              ),
+              if (_loading)
+                const CampusLoading(label: 'Loading personal notes...')
+              else if (_error != null)
+                CampusStateView(
+                  icon: Icons.cloud_off_outlined,
+                  title: 'Unable to load notes',
+                  message: _error!,
+                  error: true,
+                  onAction: _load,
+                )
+              else if (_notes.isEmpty)
+                CampusStateView(
+                  icon: Icons.edit_note_outlined,
+                  title: 'Room for a reminder',
+                  message: _saved.isEmpty
+                      ? 'Save a campus location or procedure first, then add your own notes.'
+                      : 'No notes yet. Add a reminder to one of your saved items.',
+                )
+              else ...[
+                const SizedBox(height: 24),
+                for (final note in _notes)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 16),
+                    child: CampusSurface(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Icon(
+                                Icons.bookmark_outline_rounded,
+                                size: 18,
+                                color: AppColors.primary,
+                              ),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: Text(
+                                  _saved[note.contentId] ?? note.contentId,
+                                  style: Theme.of(context).textTheme.labelLarge
+                                      ?.copyWith(color: AppColors.primary),
                                 ),
-                                TextButton(
-                                  onPressed: _busy ? null : () => _delete(note),
-                                  child: const Text('Delete'),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 16),
+                          Text(
+                            note.body,
+                            style: Theme.of(context).textTheme.bodyLarge,
+                          ),
+                          const Padding(
+                            padding: EdgeInsets.only(top: 16, bottom: 4),
+                            child: Divider(),
+                          ),
+                          Wrap(
+                            spacing: 8,
+                            children: [
+                              TextButton.icon(
+                                onPressed: _busy
+                                    ? null
+                                    : () => _edit(note: note),
+                                icon: const Icon(Icons.edit_outlined, size: 18),
+                                label: const Text('Edit'),
+                              ),
+                              TextButton.icon(
+                                onPressed: _busy ? null : () => _delete(note),
+                                style: TextButton.styleFrom(
+                                  foregroundColor: AppColors.error,
                                 ),
-                              ],
-                            ),
-                          ],
-                        ),
+                                icon: const Icon(
+                                  Icons.delete_outline_rounded,
+                                  size: 18,
+                                ),
+                                label: const Text('Delete'),
+                              ),
+                            ],
+                          ),
+                        ],
                       ),
                     ),
-                ],
-              ),
-            ),
+                  ),
+              ],
+            ],
           ),
+        ),
+      ),
+    ),
   );
 }

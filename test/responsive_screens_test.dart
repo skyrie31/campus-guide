@@ -32,6 +32,7 @@ void main() {
     Size(768, 1024),
     Size(844, 390),
     Size(568, 320),
+    Size(1024, 768),
   ];
   void size(WidgetTester tester, Size value) {
     tester.view.physicalSize = value;
@@ -50,6 +51,74 @@ void main() {
     ),
     home: Scaffold(body: screen),
   );
+
+  testWidgets('navigation changes to a rail without losing the campus filter', (
+    tester,
+  ) async {
+    size(tester, const Size(390, 844));
+    await backend.signIn();
+    await tester.pumpWidget(app(const MainNavigationScreen()));
+    await tester.pumpAndSettle();
+    expect(find.byType(NavigationBar), findsOneWidget);
+    await tester.tap(find.text('Campus').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Academic'));
+    await tester.pumpAndSettle();
+    tester.view.physicalSize = const Size(1024, 768);
+    await tester.pumpAndSettle();
+    expect(find.byType(NavigationRail), findsOneWidget);
+    expect(find.byType(NavigationBar), findsNothing);
+    expect(
+      tester.widget<NavigationRail>(find.byType(NavigationRail)).selectedIndex,
+      1,
+    );
+    expect(
+      tester
+          .widget<ChoiceChip>(find.widgetWithText(ChoiceChip, 'Academic'))
+          .selected,
+      isTrue,
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+    'reduced-motion splash completes once without an artificial wait',
+    (tester) async {
+      var completions = 0;
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: MediaQuery(
+            data: const MediaQueryData(disableAnimations: true),
+            child: SplashScreen(onComplete: () => completions++),
+          ),
+        ),
+      );
+      await tester.pump();
+      expect(completions, 1);
+      await tester.pump(const Duration(seconds: 2));
+      expect(completions, 1);
+    },
+  );
+
+  testWidgets('selecting a FAQ reveals the answer heading below the app bar', (
+    tester,
+  ) async {
+    size(tester, const Size(390, 844));
+    await backend.signIn();
+    await tester.pumpWidget(app(const MainNavigationScreen()));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Ask').last);
+    await tester.pumpAndSettle();
+    final question = find.text(SampleDataService.faqs.first.question);
+    await tester.ensureVisible(question);
+    await tester.tap(question);
+    await tester.pumpAndSettle();
+    final heading = tester.getRect(find.text('Your answer'));
+    expect(heading.top, greaterThanOrEqualTo(64));
+    expect(heading.bottom, lessThan(844));
+    expect(tester.takeException(), isNull);
+  });
 
   for (final viewport in sizes) {
     testWidgets(

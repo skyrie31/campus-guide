@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../theme/app_colors.dart';
+
 Future<bool> confirmFavoriteRemoval(BuildContext context) async =>
     await showDialog<bool>(
       context: context,
@@ -14,7 +16,11 @@ Future<bool> confirmFavoriteRemoval(BuildContext context) async =>
             onPressed: () => Navigator.pop(context, false),
             child: const Text('Cancel'),
           ),
-          TextButton(
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: AppColors.error,
+              foregroundColor: Colors.white,
+            ),
             onPressed: () => Navigator.pop(context, true),
             child: const Text('Remove'),
           ),

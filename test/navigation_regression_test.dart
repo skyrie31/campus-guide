@@ -49,6 +49,12 @@ void main() {
       find.byType(InteractiveViewer),
     );
     final controller = viewer.transformationController!;
+    await tester.tap(find.byTooltip('Zoom in'));
+    await tester.pump();
+    expect(controller.value.getMaxScaleOnAxis(), greaterThan(1));
+    await tester.tap(find.byTooltip('Zoom out'));
+    await tester.pump();
+    expect(controller.value.getMaxScaleOnAxis(), closeTo(1, .001));
     controller.value = Matrix4.identity()..scaleByDouble(2, 2, 2, 1);
     await tester.pump();
     await tester.drag(find.byType(InteractiveViewer), const Offset(70, 20));
@@ -67,11 +73,11 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.byTooltip('Remove from favorites'), findsOneWidget);
-      await tester.tap(find.text('Academic'));
+      await tester.tap(find.widgetWithText(ChoiceChip, 'Academic'));
       await tester.pumpAndSettle();
       expect(find.byTooltip('Remove from favorites'), findsNothing);
       expect(find.byTooltip('Add to favorites'), findsOneWidget);
-      await tester.tap(find.text('All'));
+      await tester.tap(find.widgetWithText(ChoiceChip, 'All'));
       await tester.pumpAndSettle();
       expect(find.byTooltip('Remove from favorites'), findsOneWidget);
     },

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter/foundation.dart';
 
 import 'theme/app_theme.dart';
 import 'widgets/authentication_gate.dart';
@@ -6,6 +8,14 @@ export 'screens/main_navigation_screen.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  LicenseRegistry.addLicense(() async* {
+    yield LicenseEntryWithLineBreaks([
+      'DM Sans',
+    ], await rootBundle.loadString('assets/fonts/DMSans-OFL.txt'));
+    yield LicenseEntryWithLineBreaks([
+      'Source Serif 4',
+    ], await rootBundle.loadString('assets/fonts/SourceSerif4-OFL.txt'));
+  });
   runApp(const CampusGuideApp());
 }
 

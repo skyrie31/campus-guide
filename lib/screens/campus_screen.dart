@@ -1,5 +1,6 @@
 import '../widgets/authenticated_content.dart';
-import '../widgets/responsive_content.dart';
+import '../widgets/campus_ui.dart';
+import '../widgets/campus_map_panel.dart';
 import '../widgets/account_aware_state.dart';
 
 import 'package:flutter/material.dart';
@@ -11,7 +12,6 @@ import '../widgets/favorite_removal_dialog.dart';
 import '../models/location_model.dart';
 import '../services/favorites_service.dart';
 import '../services/sample_data_service.dart';
-import '../theme/app_colors.dart';
 import 'location_detail_screen.dart';
 import 'full_screen_map_screen.dart';
 
@@ -154,343 +154,92 @@ class _CampusScreenState extends State<CampusScreen> {
   }
 
   @override
-  Widget build(BuildContext context) =>
-      AuthenticatedContent(builder: _buildContent);
-
-  Widget _buildContent(BuildContext context) {
-    return SafeArea(
-      child: ResponsiveContent(
-        child: SingleChildScrollView(
-          physics: const BouncingScrollPhysics(),
-          padding: const EdgeInsets.fromLTRB(20, 18, 20, 30),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+  Widget build(BuildContext context) => AuthenticatedContent(
+    builder: (context) => CampusPage(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const PageIntro(
+            eyebrow: 'Find your way',
+            title: 'Explore Campus',
+            description: 'Find the right place, then make it familiar.',
+          ),
+          const SizedBox(height: 24),
+          CampusSearchField(
+            controller: _searchController,
+            label: 'Search campus locations',
+            hint: 'Building, office or room',
+            onClear: _searchController.text.isEmpty ? null : _clearSearch,
+          ),
+          const SizedBox(height: 16),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
             children: [
-              // ========================================================
-              // HEADER
-              // ========================================================
-
-              Row(
-                children: [
-                  Container(
-                    width: 46,
-                    height: 46,
-                    decoration: BoxDecoration(
-                      color: AppColors.primary,
-                      borderRadius: BorderRadius.circular(15),
-                    ),
-                    child: const Icon(
-                      Icons.map_rounded,
-                      color: Colors.white,
-                      size: 23,
-                    ),
-                  ),
-
-                  const SizedBox(width: 12),
-
-                  const Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Explore Campus',
-                          style: TextStyle(
-                            color: AppColors.textPrimary,
-                            fontSize: 21,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                        SizedBox(height: 2),
-                        Text(
-                          'Find places around campus',
-                          style: TextStyle(
-                            color: AppColors.textSecondary,
-                            fontSize: 13,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-
-              const SizedBox(height: 22),
-
-              // ========================================================
-              // SEARCH
-              // ========================================================
-              TextField(
-                controller: _searchController,
-                textInputAction: TextInputAction.search,
-                decoration: InputDecoration(
-                  hintText: 'Search a building, office, or room...',
-                  prefixIcon: const Icon(Icons.search_rounded),
-                  suffixIcon: _searchController.text.isNotEmpty
-                      ? IconButton(
-                          onPressed: _clearSearch,
-                          icon: const Icon(Icons.clear_rounded),
-                        )
-                      : null,
+              for (final filter in _filters)
+                ChoiceChip(
+                  label: Text(filter),
+                  selected: filter == _selectedFilter,
+                  onSelected: (_) => _selectFilter(filter),
                 ),
-              ),
-
-              const SizedBox(height: 14),
-
-              // ========================================================
-              // FILTER CHIPS
-              // ========================================================
-              SizedBox(
-                height:
-                    48 +
-                    20 *
-                        (MediaQuery.textScalerOf(context).scale(1) - 1).clamp(
-                          0,
-                          2,
-                        ),
-                child: ListView.separated(
-                  scrollDirection: Axis.horizontal,
-                  itemCount: _filters.length,
-                  separatorBuilder: (context, index) {
-                    return const SizedBox(width: 8);
-                  },
-                  itemBuilder: (context, index) {
-                    final filter = _filters[index];
-
-                    final selected = filter == _selectedFilter;
-
-                    return ChoiceChip(
-                      label: Text(filter),
-                      selected: selected,
-                      onSelected: (_) {
-                        _selectFilter(filter);
-                      },
-                      selectedColor: AppColors.primary,
-                      backgroundColor: Colors.white,
-                      side: BorderSide(
-                        color: selected ? AppColors.primary : AppColors.border,
-                      ),
-                      labelStyle: TextStyle(
-                        color: selected ? Colors.white : AppColors.textPrimary,
-                        fontWeight: selected
-                            ? FontWeight.w700
-                            : FontWeight.w500,
-                        fontSize: 12,
-                      ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(30),
-                      ),
-                    );
-                  },
-                ),
-              ),
-
-              const SizedBox(height: 24),
-
-              // ========================================================
-              // MAP HEADER
-              // ========================================================
-              Wrap(
-                alignment: WrapAlignment.spaceBetween,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: 12,
-                runSpacing: 8,
-                children: [
-                  const Text(
-                    'Campus Map',
-                    style: TextStyle(
-                      color: AppColors.textPrimary,
-                      fontSize: 20,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-
-                  Wrap(
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: [
-                      // ==================================================
-                      // PINCH TO ZOOM
-                      // ==================================================
-
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 6,
-                        ),
-                        decoration: BoxDecoration(
-                          color: AppColors.mint,
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: const Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              Icons.zoom_in_rounded,
-                              size: 15,
-                              color: AppColors.primary,
-                            ),
-                            SizedBox(width: 4),
-                            Text(
-                              'Pinch to zoom',
-                              style: TextStyle(
-                                color: AppColors.primary,
-                                fontSize: 11,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-
-                      const SizedBox(width: 8),
-
-                      // ==================================================
-                      // FULL SCREEN / EXPAND BUTTON
-                      // ==================================================
-                      Material(
-                        color: AppColors.primary,
-                        borderRadius: BorderRadius.circular(14),
-                        child: InkWell(
-                          onTap: _openFullScreenMap,
-                          borderRadius: BorderRadius.circular(14),
-                          child: const SizedBox(
-                            width: 42,
-                            height: 42,
-                            child: Icon(
-                              Icons.fullscreen_rounded,
-                              color: Colors.white,
-                              size: 24,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-
-              const SizedBox(height: 10),
-
-              // ========================================================
-              // DNSC CAMPUS MAP
-              // ========================================================
-              Container(
-                width: double.infinity,
-                height: 300,
-                decoration: BoxDecoration(
-                  color: AppColors.mapBackground,
-                  borderRadius: BorderRadius.circular(24),
-                  border: Border.all(color: AppColors.border),
-                ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(24),
-                  child: InteractiveViewer(
-                    minScale: 1,
-                    maxScale: 4,
-                    boundaryMargin: const EdgeInsets.all(50),
-                    panEnabled: true,
-                    scaleEnabled: true,
-                    child: Image.asset(
-                      'assets/images/DNSC_MAP.jpg',
-                      fit: BoxFit.contain,
-                      errorBuilder: (context, error, stackTrace) {
-                        return const Center(
-                          child: Padding(
-                            padding: EdgeInsets.all(20),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Icon(
-                                  Icons.broken_image_outlined,
-                                  size: 48,
-                                  color: AppColors.textMuted,
-                                ),
-                                SizedBox(height: 10),
-                                Text(
-                                  'Campus map could not be loaded.',
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(fontWeight: FontWeight.w700),
-                                ),
-                                SizedBox(height: 5),
-                                Text(
-                                  'Check the map asset.',
-                                  style: TextStyle(
-                                    color: AppColors.textSecondary,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-                ),
-              ),
-
-              const SizedBox(height: 26),
-
-              // ========================================================
-              // LOCATION HEADER
-              // ========================================================
-              Wrap(
-                alignment: WrapAlignment.spaceBetween,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: 16,
-                runSpacing: 8,
-                children: [
-                  const Text(
-                    'Locations',
-                    style: TextStyle(
-                      color: AppColors.textPrimary,
-                      fontSize: 20,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-
-                  Text(
-                    '${_filteredLocations.length} found',
-                    style: const TextStyle(
-                      color: AppColors.textMuted,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ],
-              ),
-
-              const SizedBox(height: 12),
-
-              // ========================================================
-              // LOCATION RESULTS
-              // ========================================================
-              if (_filteredLocations.isEmpty)
-                const _NoLocationFound()
-              else
-                ..._filteredLocations.map((location) {
-                  return Padding(
-                    padding: const EdgeInsets.only(bottom: 12),
-                    child: _LocationCard(
-                      key: ValueKey('${location.id}:$_favoriteRevision'),
-                      location: location,
-                      onTap: () {
-                        _openLocation(location);
-                      },
-                    ),
-                  );
-                }),
             ],
           ),
-        ),
+          const SizedBox(height: 24),
+          LayoutBuilder(
+            builder: (context, c) {
+              final results = Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SectionHeading(
+                    'Locations',
+                    action: Text(
+                      '${_filteredLocations.length} found',
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ),
+                  if (_filteredLocations.isEmpty)
+                    CampusStateView(
+                      icon: Icons.search_off_rounded,
+                      title: 'No locations found',
+                      message:
+                          'Try a different name or choose another category.',
+                      actionLabel: 'Clear search',
+                      onAction: _clearSearch,
+                    )
+                  else
+                    ResourceList(
+                      children: [
+                        for (final location in _filteredLocations)
+                          _LocationCard(
+                            key: ValueKey('${location.id}:$_favoriteRevision'),
+                            location: location,
+                            onTap: () => _openLocation(location),
+                          ),
+                      ],
+                    ),
+                ],
+              );
+              final map = CampusMapPanel(onExpand: _openFullScreenMap);
+              return c.maxWidth >= 760
+                  ? Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(flex: 5, child: map),
+                        const SizedBox(width: 24),
+                        Expanded(flex: 4, child: results),
+                      ],
+                    )
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [map, results],
+                    );
+            },
+          ),
+        ],
       ),
-    );
-  }
+    ),
+  );
 }
-
-// ============================================================
-// LOCATION CARD
-// ============================================================
 
 class _LocationCard extends StatefulWidget {
   final LocationModel location;
@@ -612,152 +361,16 @@ class _LocationCardState extends State<_LocationCard>
   }
 
   @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: Colors.white,
-      borderRadius: BorderRadius.circular(20),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(20),
-        onTap: widget.onTap,
-        child: Container(
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: AppColors.border),
-          ),
-          child: Row(
-            children: [
-              // ======================================================
-              // LOCATION ICON
-              // ======================================================
-
-              Container(
-                width: 48,
-                height: 48,
-                decoration: BoxDecoration(
-                  color: AppColors.mint,
-                  borderRadius: BorderRadius.circular(15),
-                ),
-                child: const Icon(
-                  Icons.location_on_outlined,
-                  color: AppColors.primary,
-                  size: 24,
-                ),
-              ),
-
-              const SizedBox(width: 12),
-
-              // ======================================================
-              // LOCATION INFORMATION
-              // ======================================================
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      widget.location.name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: AppColors.textPrimary,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-
-                    const SizedBox(height: 5),
-
-                    Text(
-                      '${widget.location.building} • ${widget.location.room}',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: AppColors.textSecondary,
-                        fontSize: 11,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
-              const SizedBox(width: 6),
-
-              // ======================================================
-              // FAVORITE
-              // ======================================================
-              if (!_isLoading)
-                IconButton(
-                  onPressed: _isLoading ? null : _toggleFavorite,
-                  tooltip: _isFavorite
-                      ? 'Remove from favorites'
-                      : 'Add to favorites',
-                  icon: Icon(
-                    _isFavorite
-                        ? Icons.star_rounded
-                        : Icons.star_border_rounded,
-                    color: _isFavorite ? AppColors.accent : AppColors.textMuted,
-                    size: 22,
-                  ),
-                ),
-
-              const Icon(
-                Icons.arrow_forward_ios_rounded,
-                color: AppColors.textMuted,
-                size: 13,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-// ============================================================
-// NO LOCATION FOUND
-// ============================================================
-
-class _NoLocationFound extends StatelessWidget {
-  const _NoLocationFound();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 30),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppColors.border),
-      ),
-      child: const Column(
-        children: [
-          Icon(
-            Icons.location_off_outlined,
-            size: 44,
-            color: AppColors.textMuted,
-          ),
-
-          SizedBox(height: 12),
-
-          Text(
-            'No location found',
-            style: TextStyle(
-              color: AppColors.textPrimary,
-              fontSize: 16,
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-
-          SizedBox(height: 5),
-
-          Text(
-            'Try another building, office, or room.',
-            textAlign: TextAlign.center,
-            style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
-          ),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => ResourceTile(
+    title: widget.location.name,
+    category: widget.location.category,
+    subtitle: '${widget.location.building} - ${widget.location.room}',
+    icon: Icons.location_on_outlined,
+    onTap: widget.onTap,
+    trailing: FavoriteButton(
+      selected: _isFavorite,
+      busy: _isLoading,
+      onPressed: _toggleFavorite,
+    ),
+  );
 }

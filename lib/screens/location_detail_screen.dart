@@ -1,5 +1,7 @@
 import '../widgets/authenticated_content.dart';
-import '../widgets/responsive_content.dart';
+import '../widgets/campus_ui.dart';
+import '../widgets/campus_map_panel.dart';
+import 'full_screen_map_screen.dart';
 import '../widgets/account_aware_state.dart';
 
 import 'package:flutter/material.dart';
@@ -116,154 +118,108 @@ class _LocationDetailScreenState extends State<LocationDetailScreen>
   }
 
   @override
-  Widget build(BuildContext context) =>
-      AuthenticatedContent(builder: _buildContent);
-
-  Widget _buildContent(BuildContext context) {
-    return Scaffold(
+  Widget build(BuildContext context) => AuthenticatedContent(
+    builder: (context) => Scaffold(
       appBar: AppBar(
-        title: Text(widget.location.name),
+        title: const Text('Location details'),
         actions: [
-          if (_isLoadingFavorite)
-            const Padding(
-              padding: EdgeInsets.all(16),
-              child: SizedBox(
-                width: 20,
-                height: 20,
-                child: CircularProgressIndicator(strokeWidth: 2),
-              ),
-            )
-          else
-            IconButton(
-              onPressed: _toggleFavorite,
-              tooltip: _isFavorite
-                  ? 'Remove from favorites'
-                  : 'Add to favorites',
-              icon: Icon(_isFavorite ? Icons.star : Icons.star_border),
-            ),
+          FavoriteButton(
+            selected: _isFavorite,
+            busy: _isLoadingFavorite,
+            onPressed: _toggleFavorite,
+          ),
         ],
       ),
-      body: ResponsiveContent(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                width: 64,
-                height: 64,
-                decoration: BoxDecoration(
-                  color: Theme.of(context).colorScheme.primaryContainer,
-                  borderRadius: BorderRadius.circular(18),
-                ),
-                child: Icon(
-                  Icons.location_on_outlined,
-                  size: 34,
-                  color: Theme.of(context).colorScheme.onPrimaryContainer,
-                ),
-              ),
-
-              const SizedBox(height: 20),
-
-              Text(
-                widget.location.name,
-                style: const TextStyle(
-                  fontSize: 28,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-
-              const SizedBox(height: 20),
-
-              _DetailCard(
-                icon: Icons.business_outlined,
-                title: 'Building',
-                value: widget.location.building,
-              ),
-
-              const SizedBox(height: 12),
-
-              _DetailCard(
-                icon: Icons.meeting_room_outlined,
-                title: 'Room',
-                value: widget.location.room,
-              ),
-
-              const SizedBox(height: 12),
-
-              _DetailCard(
-                icon: Icons.description_outlined,
-                title: 'Description',
-                value: widget.location.description,
-              ),
-
-              const SizedBox(height: 12),
-
-              _DetailCard(
-                icon: Icons.access_time_outlined,
-                title: 'Office Hours',
-                value: widget.location.officeHours,
-              ),
-
-              const SizedBox(height: 12),
-
-              _DetailCard(
-                icon: Icons.phone_outlined,
-                title: 'Contact',
-                value: widget.location.contact,
-              ),
-
-              const SizedBox(height: 30),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _DetailCard extends StatelessWidget {
-  final IconData icon;
-  final String title;
-  final String value;
-
-  const _DetailCard({
-    required this.icon,
-    required this.title,
-    required this.value,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      elevation: 0,
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Row(
+      body: CampusPage(
+        child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(icon, color: Theme.of(context).colorScheme.primary),
-
-            const SizedBox(width: 14),
-
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    style: const TextStyle(fontWeight: FontWeight.bold),
+            PageIntro(
+              eyebrow: widget.location.category,
+              title: widget.location.name,
+              description: widget.location.description,
+            ),
+            const SizedBox(height: 24),
+            LayoutBuilder(
+              builder: (context, c) {
+                final facts = CampusSurface(
+                  child: Column(
+                    children: [
+                      FactRow(
+                        'Building',
+                        widget.location.building,
+                        icon: Icons.business_outlined,
+                      ),
+                      const Divider(),
+                      FactRow(
+                        'Room',
+                        widget.location.room,
+                        icon: Icons.meeting_room_outlined,
+                      ),
+                      const Divider(),
+                      FactRow(
+                        'Office Hours',
+                        widget.location.officeHours,
+                        icon: Icons.schedule_outlined,
+                      ),
+                      const Divider(),
+                      FactRow(
+                        'Contact',
+                        widget.location.contact,
+                        icon: Icons.support_agent_outlined,
+                      ),
+                      if (widget.location.mapPosition.isNotEmpty) ...[
+                        const Divider(),
+                        FactRow(
+                          'Map reference',
+                          widget.location.mapPosition,
+                          icon: Icons.near_me_outlined,
+                        ),
+                      ],
+                    ],
                   ),
-
-                  const SizedBox(height: 5),
-
-                  Text(value, style: const TextStyle(height: 1.4)),
-                ],
-              ),
+                );
+                final map = Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    CampusMapPanel(
+                      onExpand: () => Navigator.push(
+                        context,
+                        MaterialPageRoute<void>(
+                          builder: (_) => const FullScreenMapScreen(),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    OutlinedButton.icon(
+                      onPressed: () => Navigator.push(
+                        context,
+                        MaterialPageRoute<void>(
+                          builder: (_) => const FullScreenMapScreen(),
+                        ),
+                      ),
+                      icon: const Icon(Icons.open_in_full_rounded),
+                      label: const Text('View on map'),
+                    ),
+                  ],
+                );
+                return c.maxWidth >= 760
+                    ? Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(child: facts),
+                          const SizedBox(width: 24),
+                          Expanded(child: map),
+                        ],
+                      )
+                    : Column(
+                        children: [facts, const SizedBox(height: 24), map],
+                      );
+              },
             ),
           ],
         ),
       ),
-    );
-  }
+    ),
+  );
 }
