@@ -1,0 +1,27 @@
+{
+  "result": "PARTIAL",
+  "source_commit": "3499ffa",
+  "screenshots": [
+    "account",
+    "campus",
+    "faq-answer",
+    "faq",
+    "favorites",
+    "full-map",
+    "home",
+    "information-detail",
+    "information",
+    "location",
+    "login",
+    "note-delete",
+    "note-editor",
+    "notes",
+    "procedure-detail",
+    "procedures",
+    "register"
+  ],
+  "completed_walkthrough": false,
+  "reason": "Baseline traversal stopped at the offscreen Home search affordance after the Account capture. Captures precede the redesign release build.",
+  "offline_font_fallback": "Installed Flutter SDK Roboto regular; emoji fallback unavailable.",
+  "auth_rest_requests": "Intercepted; synthetic account and fixtures only."
+}

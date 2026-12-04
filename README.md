@@ -179,3 +179,7 @@ Standard Next.js hosting needs no `vercel.json`. No Sites hosting project was re
 - Eight authentic task-prompt records are available here. Required lifecycle/tool coverage and evidence of ChatGPT plus Codex/Claude Code still need team verification. Approval/debugging follow-ups are retained with their original record rather than counted separately.
 
 Use `docs/PRESENTATION_CHECKLIST.md` for the required video/submission order, `docs/AI_ASSISTED_DEVELOPMENT.md` for genuine prompt evidence, and `docs/FINAL_PROJECT_AUDIT.md` for the compliance assessment and remaining actions.
+
+## December 5 complete Flutter redesign
+
+All seven modules now use a shared native Material 3 design system, bundled DM Sans/Source Serif 4 fonts, adaptive bottom navigation/rail, task-specific lists/articles/maps and redesigned auth/private-record forms. Mandatory Flutter authentication and the current email-confirmation setting remain intact. Next.js, shared RLS/schema, original catalog and logo/map were preserved. See [redesign report](docs/FLUTTER_UI_REDESIGN.md), [design system](docs/FLUTTER_DESIGN_SYSTEM.md) and [actual responsive results](docs/FLUTTER_RESPONSIVE_VERIFICATION.md). Configured web release and Android debug builds passed; native runtime and live authenticated cross-platform acceptance remain unverified. This phase is local only; new pushes, hosted configuration changes and deployment require approval.

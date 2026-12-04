@@ -45,6 +45,10 @@ Flutter/Dart remains the mobile application. Next.js App Router, TypeScript, Rea
 - Obtain explicit user approval before pushing, deploying, changing any hosted database/configuration, destructive operations, rewriting history, or major architecture/scope changes.
 - The user subsequently requested consistent Guest Mode and shared-record UX in both existing apps; local implementation and isolated guest/authenticated testing are authorized. The earlier bounded hosted A/B approval remains recorded in `docs/AUTHENTICATION_AUTHORIZATION_TESTING.md` (one favorite/note per account, AÃ¢â€ â€™LOC001 and BÃ¢â€ â€™LOC002, specific negative attempts; stop at an unexpected mutation). Guest Mode made no hosted changes. The later Flutter requests authorize local authentication/responsive work, correcting compile-time setup and removing Flutter guest access, isolated tests and appropriate build verification. They do not authorize new hosted accounts or changing shared RLS/Auth settings. Planned cleanup/account deletion, new hosted schema/configuration changes, release/distribution work, Vercel deployment and publication of new local commits still require separate approval. Keep confirmation and RLS enabled; use ordinary client credentials. Report live authenticated synchronization separately from simulated tests.
 
+## Flutter visual standards
+
+Use `docs/FLUTTER_DESIGN_SYSTEM.md` and the shared theme/UI/map components for future work. Preserve constrained scrolling, typography, original map aspect ratio, 48-pixel touch targets, mandatory authentication and phone/rail state. Verify changed screens at large text/keyboard/landscape sizes and inspect actual rendered output. Record simulated evidence separately from hosted/native acceptance. Native Flutter redesign was explicitly authorized without Impeccable; do not claim that skill was used.
+
 ## Testing requirements
 
 Run checks relevant to actual changes and record the commands, results and limits. Do not rerun the whole application suite for documentation-only or ignore-rule changes unless a new concern justifies it.
@@ -70,6 +74,6 @@ Run checks relevant to actual changes and record the commands, results and limit
 
 ## AI documentation and handoff
 
-Preserve actual prompts verbatim in `docs/ai-prompts/`; update `docs/AI_ASSISTED_DEVELOPMENT.md` with purpose, tool, actual results, evaluation and modifications. Do not split one prompt into several records or manufacture past prompts, outputs, screenshots, commits or tests. Eight genuine task records are now preserved; the team must still verify required lifecycle/tool coverage, including evidence of ChatGPT plus Codex/Claude Code. These Codex records alone do not establish ChatGPT use.
+Preserve actual prompts verbatim in `docs/ai-prompts/`; update `docs/AI_ASSISTED_DEVELOPMENT.md` with purpose, tool, actual results, evaluation and modifications. Do not split one prompt into several records or manufacture past prompts, outputs, screenshots, commits or tests. Nine genuine task records are now preserved; the team must still verify required lifecycle/tool coverage, including evidence of ChatGPT plus Codex/Claude Code. These Codex records alone do not establish ChatGPT use.
 
 Keep the roadmap and status evidence current. Present the final video in the required order: title; description; official modules; frontend/backend technologies; GitHub integration/history, then the actual live deployment.

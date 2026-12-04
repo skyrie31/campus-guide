@@ -1,0 +1,442 @@
+# CampusGuide — Complete Professional Flutter UI/UX Redesign
+
+Act as a senior Flutter developer, professional mobile UI/UX designer, and design system specialist.
+
+Impeccable is unavailable. Proceed with the redesign using your own professional UI/UX design capabilities and native Flutter widgets. Do not require any external design skill or plugin.
+
+## 1. Main objective
+
+Completely redesign the entire existing CampusGuide Flutter application into a modern, professional, visually appealing, and production-quality university mobile application.
+
+I want a noticeable visual transformation across every screen, not just minor changes to colors, padding, or border radii.
+
+Make the application look like a professionally developed mobile application rather than a basic academic prototype.
+
+## 2. Inspect all existing interfaces
+
+Recursively scan the entire lib/ directory before implementing changes.
+
+Review and redesign all existing screens, including:
+
+- account_screen.dart
+- campus_screen.dart
+- faq_screen.dart
+- favorites_screen.dart
+- full_screen_map_screen.dart
+- home_screen.dart
+- location_detail_screen.dart
+- main_navigation_screen.dart
+- personal_notes_screen.dart
+- procedures_screen.dart
+- school_info_detail_screen.dart
+- school_info_screen.dart
+- search_screen.dart
+- splash_screen.dart
+- Login screen
+- Register screen
+- All additional screens discovered during inspection.
+
+Also redesign all reusable widgets, dialogs, bottom sheets, navigation bars, forms, buttons, cards, loading indicators, empty states, and error messages.
+
+Do not leave any screen using the old inconsistent design.
+
+## 3. Professional visual direction
+
+Create a modern university application with the following characteristics:
+
+- Clean and minimalist.
+- Premium and professional.
+- Modern typography.
+- Strong visual hierarchy.
+- Balanced layouts.
+- Consistent spacing.
+- Refined icons.
+- Accessible colors.
+- Intuitive navigation.
+- Smooth and meaningful interactions.
+- Student-friendly interfaces.
+
+Preserve the existing CampusGuide logo and green-and-white branding.
+
+Use a refined color palette such as:
+
+- Primary green: #14543B
+- Dark green: #0B3828
+- Accent green: #16865C
+- Light green: #EAF4EE
+- Background: #F6F8F6
+- Surface: #FFFFFF
+- Primary text: #17251E
+- Secondary text: #63736A
+- Border: #DDE5DF
+
+Adjust these colors when necessary for visual consistency and accessibility.
+
+Avoid generic template designs, excessive gradients, oversized cards, excessive rounded corners, unnecessary shadows, decorative badges, and cluttered layouts.
+
+Give each screen a purposeful layout appropriate to its functionality while maintaining a consistent design identity.
+
+## 4. Establish a centralized design system
+
+Create or improve the existing Flutter theme using Material 3 where appropriate.
+
+Implement reusable:
+- ThemeData.
+- ColorScheme.
+- TextTheme.
+- Typography styles.
+- Spacing tokens.
+- Border radii.
+- Responsive breakpoints.
+- Button styles.
+- Input decorations.
+- Card styles.
+- Navigation styles.
+- Dialog styles.
+- Loading, empty, and error components.
+
+Avoid duplicated styling and inconsistent hardcoded values throughout the application.
+
+## 5. Redesign the authentication experience
+
+Redesign Splash, Login, and Register into polished, professional screens.
+
+Improve:
+- Logo placement.
+- Typography.
+- Form composition.
+- Input fields.
+- Password visibility controls.
+- Primary buttons.
+- Validation feedback.
+- Loading states.
+- Keyboard behavior.
+- Navigation between Login and Register.
+
+Preserve mandatory authentication.
+
+Required flow:
+
+Splash → Login or Register → Successful Authentication → Home.
+
+Returning authenticated users may proceed directly to Home.
+
+Logout must return users to Login.
+
+Do not reintroduce guest access.
+
+Preserve the requested registration behavior without mandatory email confirmation once the Supabase setting has been applied and verified.
+
+Do not navigate to Home unless a valid authenticated session exists.
+
+Preserve the working Supabase environment configuration and Flutter launch arguments.
+
+## 6. Redesign the Home screen
+
+Transform the Home screen into a professional student dashboard.
+
+Include:
+- Clean application header.
+- Welcoming introduction.
+- Prominent campus search.
+- Organized quick-access features.
+- Campus map shortcut.
+- Student procedures shortcut.
+- Ask Campus shortcut.
+- School information shortcut.
+- Favorites and personal notes access.
+
+Use adaptive layouts and appropriate visual hierarchy.
+
+Avoid making every feature an oversized, identical card.
+
+Make important student actions immediately discoverable.
+
+## 7. Redesign navigation
+
+Improve the entire navigation experience.
+
+Use:
+- Consistent icons.
+- Clear navigation labels.
+- Professional selected states.
+- Comfortable touch targets.
+- Appropriate transitions.
+- Consistent back navigation.
+
+Consider Material 3 NavigationBar for phones and NavigationRail for wider devices where appropriate.
+
+Preserve all existing navigation destinations.
+
+## 8. Redesign Campus Map and Location screens
+
+Improve the campus exploration experience.
+
+Redesign:
+- Location search.
+- Category filters.
+- Campus map container.
+- Map controls.
+- Full-screen map.
+- Location markers.
+- Location result cards.
+- Location details.
+- Walking directions.
+- Nearby landmarks.
+- Favorite actions.
+
+Make the map interface intuitive, spacious, and easy to use.
+
+Preserve the original campus map asset and verified campus location information.
+
+Prevent map cropping, distorted aspect ratios, and misaligned markers.
+
+## 9. Redesign Student Procedures
+
+Create a professional and readable student services interface.
+
+Improve:
+- Procedure lists.
+- Procedure cards.
+- Requirements sections.
+- Numbered instructions.
+- Responsible office information.
+- Related campus locations.
+- Favorite actions.
+
+Make procedures easy to scan and follow.
+
+Preserve all existing verified procedure information.
+
+## 10. Redesign Ask Campus and Search
+
+Create a modern, search-focused experience.
+
+Improve:
+- Search fields.
+- Search results.
+- Suggested questions where supported.
+- FAQ presentation.
+- Answer formatting.
+- Related locations and procedures.
+- Empty states.
+- No-result feedback.
+
+Preserve the existing rule-based SearchMatcher and meaningful keyword matching.
+
+Do not introduce an unnecessary AI chatbot.
+
+## 11. Redesign School Information
+
+Create an organized, professional institutional information interface.
+
+Improve the presentation of:
+- DNSC history.
+- Vision.
+- Mission.
+- Core values.
+- Institutes.
+- Campus overview.
+- Contact information.
+- Official website.
+
+Use readable article-style layouts, appropriate typography, and comfortable line spacing.
+
+Preserve verified school information.
+
+## 12. Redesign Favorites and Personal Notes
+
+Create a polished personal information management experience.
+
+Improve:
+- Saved locations.
+- Saved procedures.
+- Favorite cards.
+- Notes list.
+- Create note form.
+- Edit note form.
+- Delete confirmation.
+- Empty states.
+- Loading states.
+- Success and error feedback.
+
+Preserve all CRUD operations, Supabase synchronization, and ownership restrictions.
+
+## 13. Redesign the Account screen
+
+Create a professional account management interface.
+
+Improve:
+- Account information.
+- Profile presentation.
+- Authentication status.
+- Existing settings.
+- Logout action.
+
+Only display information and functionality that actually exist.
+
+Do not introduce fake settings or nonfunctional buttons.
+
+## 14. Make every screen responsive
+
+The entire Flutter application must adapt to:
+- Small phones.
+- Standard phones.
+- Large phones.
+- Tablets.
+- Portrait orientation.
+- Landscape orientation.
+- Keyboard-visible layouts.
+- Increased system text scaling.
+
+Use appropriate Flutter layout techniques:
+- LayoutBuilder.
+- MediaQuery.
+- SafeArea.
+- Flexible.
+- Expanded.
+- Wrap.
+- ConstrainedBox.
+- SingleChildScrollView.
+- Adaptive GridView layouts.
+
+Prevent:
+- RenderFlex overflow.
+- Clipped text.
+- Overlapping components.
+- Distorted images.
+- Excessive empty space.
+- Hidden buttons.
+- Content covered by the keyboard.
+- Unnecessary horizontal scrolling.
+
+Do not simply stretch mobile layouts to fill larger screens. Adapt the layout intelligently.
+
+## 15. Improve interaction quality
+
+Add subtle and purposeful interaction feedback where appropriate.
+
+Ensure:
+- Clear button states.
+- Accessible touch targets.
+- Smooth navigation.
+- Meaningful loading indicators.
+- Consistent confirmation dialogs.
+- Helpful error messages.
+- Clear success feedback.
+- Accessible color contrast.
+- Readable text.
+- Appropriate semantic labels.
+
+Avoid excessive animations that slow down the application.
+
+## 16. Preserve all existing functionality
+
+This is a complete UI/UX redesign, not a replacement of the application.
+
+Preserve all seven official CampusGuide modules:
+
+1. User Authentication.
+2. Home and Navigation.
+3. Campus Map and Location.
+4. Student Procedures.
+5. Ask Campus / FAQ.
+6. School Information.
+7. Favorites and Personal Notes.
+
+Also preserve:
+- Existing Supabase integration.
+- Mandatory student accounts.
+- Session persistence.
+- Existing database relationships.
+- Row Level Security.
+- Campus location expansion.
+- Walking directions.
+- Original campus information.
+- Favorites and notes CRUD.
+- Cross-platform synchronization.
+- Working Flutter environment configuration.
+
+Do not replace hosted data with mock data.
+
+Do not remove working features to simplify the redesign.
+
+Do not modify unrelated Next.js interfaces.
+
+## 17. Perform actual visual verification
+
+Do not stop after editing Dart files.
+
+Launch the actual Flutter application using the correct Supabase configuration.
+
+Inspect every redesigned screen.
+
+Capture before-and-after screenshots where possible.
+
+Review:
+- Visual hierarchy.
+- Typography.
+- Spacing.
+- Alignment.
+- Color consistency.
+- Component consistency.
+- Responsiveness.
+- Accessibility.
+- Functionality.
+
+Fix any remaining visual or layout issues discovered during testing.
+
+## 18. Testing
+
+Run:
+- dart format.
+- flutter analyze.
+- flutter test.
+- Appropriate Flutter build verification.
+- Actual application launch verification.
+
+Test representative screen sizes:
+- 320 × 568.
+- 360 × 640.
+- 390 × 844.
+- 412 × 915.
+- 600 × 960.
+- 768 × 1024.
+- Landscape layouts.
+
+Verify all seven official modules after the redesign.
+
+Ensure Login and Register remain functional and the missing Supabase configuration error does not return.
+
+Add responsive regression tests where appropriate.
+
+Do not claim successful testing unless it was actually performed.
+
+## 19. Documentation and final report
+
+Update the project documentation and genuine AI-assisted development records.
+
+Provide:
+- Initial UI audit findings.
+- New design system.
+- Screen-by-screen redesign status.
+- Files created or modified.
+- Before-and-after screenshots where available.
+- Responsive testing results.
+- Functionality testing results.
+- Remaining issues and blockers.
+- Meaningful local Git commits.
+
+Request approval before pushing commits or making additional hosted database changes.
+
+## Final instruction
+
+Do not only provide recommendations, design concepts, or sample code.
+
+Actually implement the complete redesign directly in my existing Flutter project.
+
+I want every existing screen and component to look noticeably more professional, modern, cohesive, responsive, and polished.
+
+Do not stop after redesigning Login, Register, or Home.
+
+Scan, redesign, implement, test, and refine the entire Flutter application.

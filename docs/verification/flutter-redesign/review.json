@@ -1,0 +1,479 @@
+{
+  "date": "2026-12-05",
+  "timezone": "Asia/Manila",
+  "scope": "Complete existing Flutter view-layer redesign; seven official modules; native Flutter, no Impeccable",
+  "baseline_commit": "3499ffa",
+  "flutter": {
+    "analysis": "PASS: no issues",
+    "tests_passed": 61,
+    "opt_in_tests_skipped": 2,
+    "dart_format": "PASS on changed Dart source/tests",
+    "web_release": "PASS: configured JavaScript build",
+    "wasm": "Dry run reported success; Wasm build/runtime not tested",
+    "android_debug_build": "PASS",
+    "native_runtime": "NOT VERIFIED: no Android target connected"
+  },
+  "layout": {
+    "logical_sizes": [
+      "320x568",
+      "360x640",
+      "390x844",
+      "412x915",
+      "600x960",
+      "768x1024",
+      "844x390",
+      "568x320",
+      "1024x768"
+    ],
+    "forms_and_modules_text_scale": 1.6,
+    "splash_text_scale": 2,
+    "keyboard_insets": "40% viewport height, auth forms and note editor",
+    "new_regressions": [
+      "900-pixel rail resize retains selected tab and Campus filter",
+      "Reduced motion completes splash exactly once",
+      "FAQ answer heading remains below app bar",
+      "Map zoom buttons plus existing pan/reset checks"
+    ]
+  },
+  "browser": {
+    "result": "PASS",
+    "stage": "after",
+    "screenshots": [
+      "splash",
+      "login",
+      "register",
+      "register-confirmation",
+      "home",
+      "campus",
+      "location",
+      "full-map",
+      "procedures",
+      "procedure-detail",
+      "faq",
+      "faq-answer",
+      "information",
+      "information-detail",
+      "favorites",
+      "notes",
+      "note-editor",
+      "note-delete",
+      "account",
+      "search",
+      "search-results",
+      "search-empty",
+      "notes-empty",
+      "records-error",
+      "favorites-empty",
+      "tablet-home",
+      "tablet-campus",
+      "tablet-information",
+      "tablet-login",
+      "tablet-register",
+      "login-320x568",
+      "login-360x640",
+      "login-412x915",
+      "login-600x960",
+      "login-768x1024",
+      "login-844x390"
+    ],
+    "requests_intercepted": 56,
+    "synthetic_writes": 5,
+    "hosted_requests": 0,
+    "page_errors": 0
+  },
+  "baseline": {
+    "result": "PARTIAL",
+    "screenshots": 17,
+    "completed_walkthrough": false,
+    "reason": "Baseline traversal stopped at the offscreen Home search affordance after the Account capture. Captures precede the redesign release build."
+  },
+  "apk": {
+    "path": "build/app/outputs/flutter-apk/app-debug.apk",
+    "bytes": 173866046,
+    "sha256": "3c527330d1fcceb59e9d45035a40ed942c4a729ee0ccdc974926e3f9c24424f3",
+    "installed": false,
+    "distribution_or_release_claimed": false
+  },
+  "preservation": {
+    "protected_files_unchanged": 75,
+    "ignore_checks_passed": 11,
+    "signed_original_preserved": true,
+    "populated_configuration_matches": 0,
+    "font_assets": [
+      {
+        "path": "assets/fonts/DMSans-OFL.txt",
+        "bytes": 4482,
+        "sha256": "9af36190332437f5ecd09974de43c1f7c77a310a996cdd8ceb25628b458840e1"
+      },
+      {
+        "path": "assets/fonts/DMSans.ttf",
+        "bytes": 240164,
+        "sha256": "8cd08d97e89c24d0aa92edd2f0f4c8ee6195eee9b7c9f154865a58b02f0c1c0d"
+      },
+      {
+        "path": "assets/fonts/SourceSerif4-OFL.txt",
+        "bytes": 4400,
+        "sha256": "5f94c3fd3a23131a417ab5a0c8452de57e70c3cfb9f604d88241f7065ebf9fd9"
+      },
+      {
+        "path": "assets/fonts/SourceSerif4.ttf",
+        "bytes": 1209508,
+        "sha256": "97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b"
+      }
+    ]
+  },
+  "hosted": {
+    "read_only_auth_settings_checked": true,
+    "email_confirmation_required": true,
+    "schema_config_mutations": 0,
+    "accounts_created": 0,
+    "personal_record_mutations": 0,
+    "live_authenticated_acceptance": "NOT VERIFIED"
+  },
+  "screenshots": [
+    {
+      "path": "docs/verification/flutter-redesign/before/account.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "093a3638625ec61f8230cd3420cd5d7abbc4875b9381d09e06791e8fb9addbac"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/before/campus.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "596c705172c64bc51c6b888bba30a65877b480a7fb31fbc61e0bab127bee5d1f"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/before/faq-answer.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "2189221b24960e53a6886d6fadee1213ebdbf6a19e1858897c06307bdc67718b"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/before/faq.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "cb1a7c5de41ee1685477a7e41d5fa52cb16a7f3222039fcbe48ddc7e91b01c7d"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/before/favorites.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "a4c6782478f3f604b28c6db7bd0690aceea668ff87cc9b802dc4c3774888bf6c"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/before/full-map.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "1cbeb3ea6050b4db94ed44a608ca637f3fa402ae612e57aad6ba33daf326fa20"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/before/home.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "4dfbcbf5693655e19e66b0223335fb57664a1277833b5db82967360be2c60f25"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/before/information-detail.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "7d429eda6af6c4bc8baa7f0c95710277e659e4537ff4c84ae4fad196baeef1ac"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/before/information.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "298b59cb92d4472517929e5be89873ba00a61156497f84f8cd44338fd96d9c59"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/before/location.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "b69f54beca82df18c029e862d3ad4b42f2ae96ef0ff97d51c99d2dc489ca5105"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/before/login.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "6d80f3cc09b715b9ea3dad5afc29046e94876489e8954b12239dbfc08a86ea3e"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/before/note-delete.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "53519c537ac326c0bd148e06f429ee85435b40d0157cc3100a7a19e08932fe07"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/before/note-editor.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "9363262446fd7fecb661adcdeedc25f7b56676b8fc1a435629ee4ed9edf8dd18"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/before/notes.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "56f30b738a73f84af749d001a834b8ed04980acf8af76e5b57aa985f88141c7b"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/before/procedure-detail.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "0fdd154774a0b90476471f1e26577de665ac9e3b71ad60bca27749a7607c41f6"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/before/procedures.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "b45aa127b30d7c1f1fb4e10d2fcca41b236acea56eab02faeaa5119750c9e6a9"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/before/register.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "6b0c84541929500d87fe2efae3a00c18334d535d15262c67954bc5db590b7154"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/after/account.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "ae9cd42527db31eecf48b9c102d3fb891ab1cf0568bb39bb7003c4d27afe78f4"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/after/campus.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "4e1823e8b34fa51e53cb61014877ac8ad0dcb18c10b3ea0bbe3048ec2aa4ebca"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/after/faq-answer.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "3774e03dfbe7c71b0e5ec1e49649924340395067c62d8ed824fcc3bc00db067f"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/after/faq.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "91f9a53e236fffd358c4433f8db600b2d4176a4a6624e2557e21920867ba8c3c"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/after/favorites-empty.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "82b5d6af56063d3e113dd261f200db8e751c0430f7bb69038ad09873a37f101d"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/after/favorites.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "8860b5cae921b48aba959c10c0da4242b0f84613eb8bd89eda182b1e945a476c"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/after/full-map.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "23afa96cbfeef3d8f2973669b689531bb1ceb6de478db052a420d8f6d32e0bed"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/after/home.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "8def02207a0bea39852db7327809174aaa614910f9cc591d6ef519167e49d24b"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/after/information-detail.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "773f1852c619c91282883798bea55d27a3c3351de219fcbc6dd897a52bb9df92"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/after/information.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "94fbc3229170e5bb1a13fac683af5c77f812c4cfcc3aafdeb21df8640003f295"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/after/location.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "8850d6941b8c7aa7d18160373173c8b6ac3a66c03be9be05ea57c9fbefda12d3"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/after/login-320x568.png",
+      "width": 320,
+      "height": 568,
+      "sha256": "350219ad3760cafa8757155c528e1609251fa8ef86676089cab12f9157c47eda"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/after/login-360x640.png",
+      "width": 360,
+      "height": 640,
+      "sha256": "2452ff58493f65c9f0d4ac29374473dad17900f8d92c8f244eaeed0c8aa0cadf"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/after/login-412x915.png",
+      "width": 412,
+      "height": 915,
+      "sha256": "87b2109298909c8a52f55dee79b734adbc9f56ca19c4d67f959c1c1e1e1b44c5"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/after/login-600x960.png",
+      "width": 600,
+      "height": 960,
+      "sha256": "f732335c1fa6c9271970d12be80421f3f38805c236726e43d92f55aa0b4b8c94"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/after/login-768x1024.png",
+      "width": 768,
+      "height": 1024,
+      "sha256": "26b466c03e7ce777ce8b248003964cab25d3913ebb011d1ced826f67434cb7e6"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/after/login-844x390.png",
+      "width": 844,
+      "height": 390,
+      "sha256": "1a4ed7032db98bd8780f038fc9d1afd6a1ee0820387adc407e2e4a01629719a9"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/after/login.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "9dd1b990de08295b2f78225f4b8291c1dd02dfff13a3f1e5bba8bf3f83cbced0"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/after/note-delete.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "dd8a3c947c55950d8a6123276f0f1784748719d21742f2393d2581fe8fd08980"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/after/note-editor.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "15f478bf0b9e4d326dd92cc161054c5ba2c32a045ca505e0257ec45849e6313d"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/after/notes-empty.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "c90ddaaaba74e15f7f4185a9cfc82ab0d31c60e7ae60830b71c4d00bd0f44155"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/after/notes.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "6807b0ce9db95b5c05153150c3bbd3395819998040c45184fe106040d5dda50b"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/after/procedure-detail.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "4bec5cc51057e7d040fb6bc79bcf16cacbe71150694ccbdaeb34c35bfa192bdc"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/after/procedures.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "20fe14ea2093402d25e1cdb870b5471d20f25ff921eaea2e222b99a72f16503d"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/after/records-error.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "f424dfc1cec8777f0f9e6bccc0c022ef3558bd46ba4eb03d7d4a6672baaf9f2f"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/after/register-confirmation.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "62896add32d3e3ee0466a50af08c44dfa766b9263fd963ce5abdb4174f2d45b6"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/after/register.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "c8e5e5050684e4bf5654c033e42655f9d993080163079fad1f362fb0e6d08d68"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/after/search-empty.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "4018128b578e84ccbe94acc89c29aeb4954d405b7a1b1c3258400fb63ed6bef2"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/after/search-results.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "b9b745d7c3e9203b663614909d1cf695e6cc2c2845cdac44a03a338a4b081202"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/after/search.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "b77e8a3dfec4dabb5e17d187ba0fcd4052b855866de0d748479397274c339d89"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/after/splash.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "53bee04a6d34a21bce6e818ddb93647e567bc4e965822c51fd5bfc01956978cf"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/after/tablet-campus.png",
+      "width": 1024,
+      "height": 900,
+      "sha256": "c5e3514f833ed8e03a491902b8b1ecc06d3e5e1e5524a7622dbd48d3c07fde09"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/after/tablet-home.png",
+      "width": 1024,
+      "height": 900,
+      "sha256": "9bf268e23da1abd45719862e85196f0c9bcd047ea4667cbcf603bb1e67f57907"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/after/tablet-information.png",
+      "width": 1024,
+      "height": 900,
+      "sha256": "b6361d6e6e5e9eb9736e2a65eb5e4a55bfc22fafc15055bef1e6c9bc78aa02f3"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/after/tablet-login.png",
+      "width": 1024,
+      "height": 900,
+      "sha256": "68f01e126c1bd2c8e6d3f6bf4b40400171ce20cd079734b35f5fc84e41c975fd"
+    },
+    {
+      "path": "docs/verification/flutter-redesign/after/tablet-register.png",
+      "width": 1024,
+      "height": 900,
+      "sha256": "9569753164cd4f42cca086eba91ff7473024e06ce330b5a584dd97d15f415363"
+    }
+  ],
+  "security": {
+    "all_candidate_files_scanned": 366,
+    "credential_pattern_findings": 0,
+    "source_staged_blobs_scanned": 29,
+    "source_staged_findings": 0,
+    "application_source_whitespace": "PASS",
+    "upstream_license_whitespace": "Two original OFL files retain one upstream trailing space on line 21; content and original SHA-256 preserved. Full diff check reports only these two license lines.",
+    "populated_config_excluded": true,
+    "private_signed_original_excluded": true,
+    "screenshots": "Synthetic .invalid identity and reminders only; no real student data",
+    "documentation_staged_blobs_scanned": 66,
+    "documentation_staged_findings": 0,
+    "documentation_whitespace": "PASS"
+  },
+  "publication": "Local commits only; no push/deployment",
+  "remaining": [
+    "Native Android runtime, keyboard/touch/back/TalkBack/process restart",
+    "Live hosted registration/login/confirmation and shared Flutter/Next.js records",
+    "Conditional no-confirmation flow requires approved and verified setting/review",
+    "School-provided walking routes/landmark/coordinate data not present",
+    "Release signing/distribution, team design approval and publication approval"
+  ],
+  "source_commit": {
+    "hash": "6328e50dbcfbe69abab84931e70c275fb70fec4d",
+    "subject": "feat(flutter): redesign campus modules with an adaptive design system"
+  }
+}

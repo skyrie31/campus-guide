@@ -94,7 +94,7 @@ Fix verified defects incrementally within the seven-module scope, commit each co
 
 **Status: PARTIALLY IMPLEMENTED.**
 
-Eight genuine task-prompt records are now documented, including the mandatory Flutter authentication/configuration request; authorization and debugging follow-ups remain attached to their original record. The count threshold is met. The team must still review phase/lifecycle coverage, explanations/evaluation and evidence of ChatGPT plus Codex or Claude Code; these Codex records alone do not establish ChatGPT use. Never invent missing conversations or split a prompt into multiple records.
+Nine genuine task-prompt records are now documented, including the mandatory Flutter authentication/configuration request; authorization and debugging follow-ups remain attached to their original record. The count threshold is met. The team must still review phase/lifecycle coverage, explanations/evaluation and evidence of ChatGPT plus Codex or Claude Code; these Codex records alone do not establish ChatGPT use. Never invent missing conversations or split a prompt into multiple records.
 
 **Exit evidence:** six or more authentic records with required tool/phase coverage, evaluated and understood by the team.
 
@@ -105,3 +105,7 @@ Eight genuine task-prompt records are now documented, including the mandatory Fl
 Use `PRESENTATION_CHECKLIST.md`. Record the actual live application in the required order: title; problem/users/description; official modules; frontend/backend technologies; real GitHub history/integration, then live deployment. Demonstrate Auth, map/search/procedures/FAQ/information, web CRUD/refresh, cross-platform records and access control. Verify repository/deployment links on presentation day, complete scope submission and six-record AI documentation, and confirm the instructor's actual due dates/bonus amount.
 
 **Exit evidence:** real pre-recorded video, accessible verified URLs, final audit/checklists and submission receipts. No fabricated presentation or deployment evidence.
+
+## December 5 complete Flutter redesign
+
+All seven modules now use a shared native Material 3 design system, bundled DM Sans/Source Serif 4 fonts, adaptive bottom navigation/rail, task-specific lists/articles/maps and redesigned auth/private-record forms. Mandatory Flutter authentication and the current email-confirmation setting remain intact. Next.js, shared RLS/schema, original catalog and logo/map were preserved. See [redesign report](FLUTTER_UI_REDESIGN.md), [design system](FLUTTER_DESIGN_SYSTEM.md) and [actual responsive results](FLUTTER_RESPONSIVE_VERIFICATION.md). Analysis, 61 tests and configured web release/Android debug builds passed; 36 actual after screenshots and isolated browser CRUD/navigation passed. Native runtime and live authenticated cross-platform acceptance remain unverified. This phase is local only; new pushes, hosted configuration changes and deployment require approval.
