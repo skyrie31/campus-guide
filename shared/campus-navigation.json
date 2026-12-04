@@ -1,0 +1,1142 @@
+{
+  "id": "dnsc-original-v1",
+  "version": "2026-12-05.1",
+  "map": {
+    "asset": "assets/images/DNSC_MAP.jpg",
+    "publicAsset": "/images/DNSC_MAP.jpg",
+    "width": 1024,
+    "height": 589,
+    "sha256": "170f1f51fc0f7ab0b02a614bc8fa32a6517e02c81bdabf297a055bc9c9981126",
+    "north": "up"
+  },
+  "defaultStart": "REF",
+  "guidanceLabel": "Map-based guidance — physical verification pending.",
+  "endpointNote": "Routes end at mapped path references beside buildings. Entrances, current access and accessibility are not verified. Follow campus signs; do not enter closed or restricted paths.",
+  "nodes": [
+    {
+      "id": "REF",
+      "x": 0.419921875,
+      "y": 0.565365025466893,
+      "landmark": "printed YOU ARE HERE reference",
+      "enabled": true
+    },
+    {
+      "id": "SCJ",
+      "x": 0.4384765625,
+      "y": 0.6112054329371817,
+      "landmark": "junction beside Student Center",
+      "enabled": true
+    },
+    {
+      "id": "SC",
+      "x": 0.4384765625,
+      "y": 0.5585738539898133,
+      "landmark": "path beside Student Center",
+      "enabled": true
+    },
+    {
+      "id": "DORM",
+      "x": 0.4384765625,
+      "y": 0.5263157894736842,
+      "landmark": "path below Dormitory",
+      "enabled": true
+    },
+    {
+      "id": "SC_E",
+      "x": 0.458984375,
+      "y": 0.6112054329371817,
+      "landmark": "Student Center south junction",
+      "enabled": true
+    },
+    {
+      "id": "BEND",
+      "x": 0.478515625,
+      "y": 0.5891341256366723,
+      "landmark": "bend toward Laboratory Complex",
+      "enabled": true
+    },
+    {
+      "id": "SPINE",
+      "x": 0.5322265625,
+      "y": 0.5585738539898133,
+      "landmark": "junction west of Navigational Building",
+      "enabled": true
+    },
+    {
+      "id": "IAAS_OFFICE",
+      "x": 0.5322265625,
+      "y": 0.47538200339558573,
+      "landmark": "path beside IAAS Office",
+      "enabled": true
+    },
+    {
+      "id": "LAB",
+      "x": 0.5322265625,
+      "y": 0.44142614601018676,
+      "landmark": "path beside Laboratory Complex",
+      "enabled": true
+    },
+    {
+      "id": "NW",
+      "x": 0.5322265625,
+      "y": 0.3548387096774194,
+      "landmark": "north campus path junction",
+      "enabled": true
+    },
+    {
+      "id": "ITED_N",
+      "x": 0.5859375,
+      "y": 0.3548387096774194,
+      "landmark": "path below the northern ITED building",
+      "enabled": true
+    },
+    {
+      "id": "NC",
+      "x": 0.625,
+      "y": 0.3548387096774194,
+      "landmark": "north junction beside Clinic",
+      "enabled": true
+    },
+    {
+      "id": "CLINIC",
+      "x": 0.625,
+      "y": 0.3837011884550085,
+      "landmark": "path beside Clinic",
+      "enabled": true
+    },
+    {
+      "id": "ACADEMIC",
+      "x": 0.68359375,
+      "y": 0.3548387096774194,
+      "landmark": "path below Academic Building",
+      "enabled": true
+    },
+    {
+      "id": "NE",
+      "x": 0.6982421875,
+      "y": 0.3548387096774194,
+      "landmark": "northeast path junction",
+      "enabled": true
+    },
+    {
+      "id": "IAAS",
+      "x": 0.6982421875,
+      "y": 0.44142614601018676,
+      "landmark": "path beside IAAS Building",
+      "enabled": true
+    },
+    {
+      "id": "ITEDEJ",
+      "x": 0.6982421875,
+      "y": 0.4617996604414261,
+      "landmark": "junction toward eastern ITED building",
+      "enabled": true
+    },
+    {
+      "id": "ITED_E",
+      "x": 0.7568359375,
+      "y": 0.4617996604414261,
+      "landmark": "path beside eastern ITED Building 1",
+      "enabled": true
+    },
+    {
+      "id": "EC",
+      "x": 0.6982421875,
+      "y": 0.5093378607809848,
+      "landmark": "eastern campus path",
+      "enabled": true
+    },
+    {
+      "id": "EN",
+      "x": 0.6982421875,
+      "y": 0.5959252971137521,
+      "landmark": "junction east of LIRC",
+      "enabled": true
+    },
+    {
+      "id": "ILEGG1",
+      "x": 0.6982421875,
+      "y": 0.6791171477079796,
+      "landmark": "path beside ILEGG Building 1",
+      "enabled": true
+    },
+    {
+      "id": "ES",
+      "x": 0.6982421875,
+      "y": 0.7792869269949066,
+      "landmark": "southeast paved reference",
+      "enabled": true
+    },
+    {
+      "id": "ILEGG2J",
+      "x": 0.7568359375,
+      "y": 0.8047538200339559,
+      "landmark": "south path by ILEGG buildings",
+      "enabled": true
+    },
+    {
+      "id": "ILEGG2",
+      "x": 0.7568359375,
+      "y": 0.7894736842105263,
+      "landmark": "path below ILEGG Building 2",
+      "enabled": true
+    },
+    {
+      "id": "SP_S",
+      "x": 0.5322265625,
+      "y": 0.5959252971137521,
+      "landmark": "junction north of Gymnasium",
+      "enabled": true
+    },
+    {
+      "id": "NAV",
+      "x": 0.5859375,
+      "y": 0.5959252971137521,
+      "landmark": "path below Navigational Building",
+      "enabled": true
+    },
+    {
+      "id": "LIRC",
+      "x": 0.634765625,
+      "y": 0.5959252971137521,
+      "landmark": "path beside LIRC north side",
+      "enabled": true
+    },
+    {
+      "id": "IC",
+      "x": 0.654296875,
+      "y": 0.5959252971137521,
+      "landmark": "path below IC Building",
+      "enabled": true
+    },
+    {
+      "id": "COURT",
+      "x": 0.5322265625,
+      "y": 0.6638370118845501,
+      "landmark": "path beside Covered Court",
+      "enabled": true
+    },
+    {
+      "id": "HRMO",
+      "x": 0.5322265625,
+      "y": 0.7436332767402377,
+      "landmark": "path beside HRMO Building",
+      "enabled": true
+    },
+    {
+      "id": "MAIN",
+      "x": 0.5322265625,
+      "y": 0.7860780984719864,
+      "landmark": "central south junction",
+      "enabled": true
+    },
+    {
+      "id": "GYM",
+      "x": 0.56640625,
+      "y": 0.7860780984719864,
+      "landmark": "path below Gymnasium",
+      "enabled": true
+    },
+    {
+      "id": "ADM",
+      "x": 0.609375,
+      "y": 0.7792869269949066,
+      "landmark": "path beside Administration Building",
+      "enabled": true
+    },
+    {
+      "id": "CAFE_J",
+      "x": 0.509765625,
+      "y": 0.7809847198641766,
+      "landmark": "junction southeast of Cafeteria",
+      "enabled": true
+    },
+    {
+      "id": "CAFE",
+      "x": 0.48046875,
+      "y": 0.735144312393888,
+      "landmark": "path beside Cafeteria southeast side",
+      "enabled": true
+    },
+    {
+      "id": "RDE",
+      "x": 0.4853515625,
+      "y": 0.3548387096774194,
+      "landmark": "north path below RDE Building",
+      "enabled": true
+    },
+    {
+      "id": "MRF",
+      "x": 0.3828125,
+      "y": 0.3548387096774194,
+      "landmark": "north path below Materials Recovery Facility",
+      "enabled": true
+    },
+    {
+      "id": "NWJ",
+      "x": 0.3330078125,
+      "y": 0.3548387096774194,
+      "landmark": "northwest campus path junction",
+      "enabled": true
+    },
+    {
+      "id": "GUARD2",
+      "x": 0.326171875,
+      "y": 0.32767402376910015,
+      "landmark": "path near Guard Post 2",
+      "enabled": true
+    }
+  ],
+  "edges": [
+    {
+      "id": "REF--SCJ",
+      "from": "REF",
+      "to": "SCJ",
+      "enabled": true,
+      "status": "map-reviewed",
+      "bidirectional": true,
+      "sourceId": "map",
+      "reviewedOn": "2026-12-05",
+      "restriction": null
+    },
+    {
+      "id": "SCJ--SC_E",
+      "from": "SCJ",
+      "to": "SC_E",
+      "enabled": true,
+      "status": "map-reviewed",
+      "bidirectional": true,
+      "sourceId": "map",
+      "reviewedOn": "2026-12-05",
+      "restriction": null
+    },
+    {
+      "id": "SC_E--BEND",
+      "from": "SC_E",
+      "to": "BEND",
+      "enabled": true,
+      "status": "map-reviewed",
+      "bidirectional": true,
+      "sourceId": "map",
+      "reviewedOn": "2026-12-05",
+      "restriction": null
+    },
+    {
+      "id": "BEND--SPINE",
+      "from": "BEND",
+      "to": "SPINE",
+      "enabled": true,
+      "status": "map-reviewed",
+      "bidirectional": true,
+      "sourceId": "map",
+      "reviewedOn": "2026-12-05",
+      "restriction": null
+    },
+    {
+      "id": "SPINE--IAAS_OFFICE",
+      "from": "SPINE",
+      "to": "IAAS_OFFICE",
+      "enabled": true,
+      "status": "map-reviewed",
+      "bidirectional": true,
+      "sourceId": "map",
+      "reviewedOn": "2026-12-05",
+      "restriction": null
+    },
+    {
+      "id": "IAAS_OFFICE--LAB",
+      "from": "IAAS_OFFICE",
+      "to": "LAB",
+      "enabled": true,
+      "status": "map-reviewed",
+      "bidirectional": true,
+      "sourceId": "map",
+      "reviewedOn": "2026-12-05",
+      "restriction": null
+    },
+    {
+      "id": "LAB--NW",
+      "from": "LAB",
+      "to": "NW",
+      "enabled": true,
+      "status": "map-reviewed",
+      "bidirectional": true,
+      "sourceId": "map",
+      "reviewedOn": "2026-12-05",
+      "restriction": null
+    },
+    {
+      "id": "NW--ITED_N",
+      "from": "NW",
+      "to": "ITED_N",
+      "enabled": true,
+      "status": "map-reviewed",
+      "bidirectional": true,
+      "sourceId": "map",
+      "reviewedOn": "2026-12-05",
+      "restriction": null
+    },
+    {
+      "id": "ITED_N--NC",
+      "from": "ITED_N",
+      "to": "NC",
+      "enabled": true,
+      "status": "map-reviewed",
+      "bidirectional": true,
+      "sourceId": "map",
+      "reviewedOn": "2026-12-05",
+      "restriction": null
+    },
+    {
+      "id": "NC--ACADEMIC",
+      "from": "NC",
+      "to": "ACADEMIC",
+      "enabled": true,
+      "status": "map-reviewed",
+      "bidirectional": true,
+      "sourceId": "map",
+      "reviewedOn": "2026-12-05",
+      "restriction": null
+    },
+    {
+      "id": "ACADEMIC--NE",
+      "from": "ACADEMIC",
+      "to": "NE",
+      "enabled": true,
+      "status": "map-reviewed",
+      "bidirectional": true,
+      "sourceId": "map",
+      "reviewedOn": "2026-12-05",
+      "restriction": null
+    },
+    {
+      "id": "NE--IAAS",
+      "from": "NE",
+      "to": "IAAS",
+      "enabled": true,
+      "status": "map-reviewed",
+      "bidirectional": true,
+      "sourceId": "map",
+      "reviewedOn": "2026-12-05",
+      "restriction": null
+    },
+    {
+      "id": "IAAS--ITEDEJ",
+      "from": "IAAS",
+      "to": "ITEDEJ",
+      "enabled": true,
+      "status": "map-reviewed",
+      "bidirectional": true,
+      "sourceId": "map",
+      "reviewedOn": "2026-12-05",
+      "restriction": null
+    },
+    {
+      "id": "ITEDEJ--EC",
+      "from": "ITEDEJ",
+      "to": "EC",
+      "enabled": true,
+      "status": "map-reviewed",
+      "bidirectional": true,
+      "sourceId": "map",
+      "reviewedOn": "2026-12-05",
+      "restriction": null
+    },
+    {
+      "id": "EC--EN",
+      "from": "EC",
+      "to": "EN",
+      "enabled": true,
+      "status": "map-reviewed",
+      "bidirectional": true,
+      "sourceId": "map",
+      "reviewedOn": "2026-12-05",
+      "restriction": null
+    },
+    {
+      "id": "EN--ILEGG1",
+      "from": "EN",
+      "to": "ILEGG1",
+      "enabled": true,
+      "status": "map-reviewed",
+      "bidirectional": true,
+      "sourceId": "map",
+      "reviewedOn": "2026-12-05",
+      "restriction": null
+    },
+    {
+      "id": "ILEGG1--ES",
+      "from": "ILEGG1",
+      "to": "ES",
+      "enabled": true,
+      "status": "map-reviewed",
+      "bidirectional": true,
+      "sourceId": "map",
+      "reviewedOn": "2026-12-05",
+      "restriction": null
+    },
+    {
+      "id": "ES--ILEGG2J",
+      "from": "ES",
+      "to": "ILEGG2J",
+      "enabled": true,
+      "status": "map-reviewed",
+      "bidirectional": true,
+      "sourceId": "map",
+      "reviewedOn": "2026-12-05",
+      "restriction": null
+    },
+    {
+      "id": "ILEGG2J--ILEGG2",
+      "from": "ILEGG2J",
+      "to": "ILEGG2",
+      "enabled": true,
+      "status": "map-reviewed",
+      "bidirectional": true,
+      "sourceId": "map",
+      "reviewedOn": "2026-12-05",
+      "restriction": null
+    },
+    {
+      "id": "SCJ--SC",
+      "from": "SCJ",
+      "to": "SC",
+      "enabled": true,
+      "status": "map-reviewed",
+      "bidirectional": true,
+      "sourceId": "map",
+      "reviewedOn": "2026-12-05",
+      "restriction": null
+    },
+    {
+      "id": "SC--DORM",
+      "from": "SC",
+      "to": "DORM",
+      "enabled": true,
+      "status": "map-reviewed",
+      "bidirectional": true,
+      "sourceId": "map",
+      "reviewedOn": "2026-12-05",
+      "restriction": null
+    },
+    {
+      "id": "NC--CLINIC",
+      "from": "NC",
+      "to": "CLINIC",
+      "enabled": true,
+      "status": "map-reviewed",
+      "bidirectional": true,
+      "sourceId": "map",
+      "reviewedOn": "2026-12-05",
+      "restriction": null
+    },
+    {
+      "id": "ITEDEJ--ITED_E",
+      "from": "ITEDEJ",
+      "to": "ITED_E",
+      "enabled": true,
+      "status": "map-reviewed",
+      "bidirectional": true,
+      "sourceId": "map",
+      "reviewedOn": "2026-12-05",
+      "restriction": null
+    },
+    {
+      "id": "SPINE--SP_S",
+      "from": "SPINE",
+      "to": "SP_S",
+      "enabled": true,
+      "status": "map-reviewed",
+      "bidirectional": true,
+      "sourceId": "map",
+      "reviewedOn": "2026-12-05",
+      "restriction": null
+    },
+    {
+      "id": "SP_S--NAV",
+      "from": "SP_S",
+      "to": "NAV",
+      "enabled": true,
+      "status": "map-reviewed",
+      "bidirectional": true,
+      "sourceId": "map",
+      "reviewedOn": "2026-12-05",
+      "restriction": null
+    },
+    {
+      "id": "NAV--LIRC",
+      "from": "NAV",
+      "to": "LIRC",
+      "enabled": true,
+      "status": "map-reviewed",
+      "bidirectional": true,
+      "sourceId": "map",
+      "reviewedOn": "2026-12-05",
+      "restriction": null
+    },
+    {
+      "id": "LIRC--IC",
+      "from": "LIRC",
+      "to": "IC",
+      "enabled": true,
+      "status": "map-reviewed",
+      "bidirectional": true,
+      "sourceId": "map",
+      "reviewedOn": "2026-12-05",
+      "restriction": null
+    },
+    {
+      "id": "IC--EN",
+      "from": "IC",
+      "to": "EN",
+      "enabled": true,
+      "status": "map-reviewed",
+      "bidirectional": true,
+      "sourceId": "map",
+      "reviewedOn": "2026-12-05",
+      "restriction": null
+    },
+    {
+      "id": "SP_S--COURT",
+      "from": "SP_S",
+      "to": "COURT",
+      "enabled": true,
+      "status": "map-reviewed",
+      "bidirectional": true,
+      "sourceId": "map",
+      "reviewedOn": "2026-12-05",
+      "restriction": null
+    },
+    {
+      "id": "COURT--HRMO",
+      "from": "COURT",
+      "to": "HRMO",
+      "enabled": true,
+      "status": "map-reviewed",
+      "bidirectional": true,
+      "sourceId": "map",
+      "reviewedOn": "2026-12-05",
+      "restriction": null
+    },
+    {
+      "id": "HRMO--MAIN",
+      "from": "HRMO",
+      "to": "MAIN",
+      "enabled": true,
+      "status": "map-reviewed",
+      "bidirectional": true,
+      "sourceId": "map",
+      "reviewedOn": "2026-12-05",
+      "restriction": null
+    },
+    {
+      "id": "MAIN--GYM",
+      "from": "MAIN",
+      "to": "GYM",
+      "enabled": true,
+      "status": "map-reviewed",
+      "bidirectional": true,
+      "sourceId": "map",
+      "reviewedOn": "2026-12-05",
+      "restriction": null
+    },
+    {
+      "id": "GYM--ADM",
+      "from": "GYM",
+      "to": "ADM",
+      "enabled": true,
+      "status": "map-reviewed",
+      "bidirectional": true,
+      "sourceId": "map",
+      "reviewedOn": "2026-12-05",
+      "restriction": null
+    },
+    {
+      "id": "ADM--ES",
+      "from": "ADM",
+      "to": "ES",
+      "enabled": true,
+      "status": "map-reviewed",
+      "bidirectional": true,
+      "sourceId": "map",
+      "reviewedOn": "2026-12-05",
+      "restriction": null
+    },
+    {
+      "id": "MAIN--CAFE_J",
+      "from": "MAIN",
+      "to": "CAFE_J",
+      "enabled": true,
+      "status": "map-reviewed",
+      "bidirectional": true,
+      "sourceId": "map",
+      "reviewedOn": "2026-12-05",
+      "restriction": null
+    },
+    {
+      "id": "CAFE_J--CAFE",
+      "from": "CAFE_J",
+      "to": "CAFE",
+      "enabled": true,
+      "status": "map-reviewed",
+      "bidirectional": true,
+      "sourceId": "map",
+      "reviewedOn": "2026-12-05",
+      "restriction": null
+    },
+    {
+      "id": "NW--RDE",
+      "from": "NW",
+      "to": "RDE",
+      "enabled": true,
+      "status": "map-reviewed",
+      "bidirectional": true,
+      "sourceId": "map",
+      "reviewedOn": "2026-12-05",
+      "restriction": null
+    },
+    {
+      "id": "RDE--MRF",
+      "from": "RDE",
+      "to": "MRF",
+      "enabled": true,
+      "status": "map-reviewed",
+      "bidirectional": true,
+      "sourceId": "map",
+      "reviewedOn": "2026-12-05",
+      "restriction": null
+    },
+    {
+      "id": "MRF--NWJ",
+      "from": "MRF",
+      "to": "NWJ",
+      "enabled": true,
+      "status": "map-reviewed",
+      "bidirectional": true,
+      "sourceId": "map",
+      "reviewedOn": "2026-12-05",
+      "restriction": null
+    },
+    {
+      "id": "NWJ--GUARD2",
+      "from": "NWJ",
+      "to": "GUARD2",
+      "enabled": true,
+      "status": "map-reviewed",
+      "bidirectional": true,
+      "sourceId": "map",
+      "reviewedOn": "2026-12-05",
+      "restriction": null
+    }
+  ],
+  "destinations": {
+    "LOC001": "ADM",
+    "LOC002": "LIRC",
+    "LOC003": "ADM",
+    "LOC004": "SC",
+    "LOC005": "ADM",
+    "LOC006": "CLINIC",
+    "LOC007": "CAFE",
+    "LOC008": "GYM",
+    "LOC009": "SC",
+    "LOC010": "LAB",
+    "LOC011": "IAAS",
+    "LOC012": "IAAS_OFFICE",
+    "LOC014": "DORM",
+    "LOC039": "COURT",
+    "LOC040": "HRMO",
+    "LOC041": "NAV",
+    "LOC042": "IC",
+    "LOC043": "ITED_E",
+    "LOC044": "ITED_N",
+    "LOC045": "ACADEMIC",
+    "LOC046": "RDE",
+    "LOC047": "MRF",
+    "LOC051": "ILEGG1",
+    "LOC052": "ILEGG2",
+    "LOC063": "GUARD2"
+  },
+  "markers": {
+    "LOC001": {
+      "x": 0.623046875,
+      "y": 0.8675721561969439
+    },
+    "LOC002": {
+      "x": 0.6396484375,
+      "y": 0.6876061120543294
+    },
+    "LOC003": {
+      "x": 0.623046875,
+      "y": 0.8675721561969439
+    },
+    "LOC004": {
+      "x": 0.46875,
+      "y": 0.5585738539898133
+    },
+    "LOC005": {
+      "x": 0.623046875,
+      "y": 0.8675721561969439
+    },
+    "LOC006": {
+      "x": 0.64453125,
+      "y": 0.3837011884550085
+    },
+    "LOC007": {
+      "x": 0.4501953125,
+      "y": 0.6825127334465195
+    },
+    "LOC008": {
+      "x": 0.56640625,
+      "y": 0.6791171477079796
+    },
+    "LOC009": {
+      "x": 0.46875,
+      "y": 0.5585738539898133
+    },
+    "LOC010": {
+      "x": 0.5810546875,
+      "y": 0.432937181663837
+    },
+    "LOC011": {
+      "x": 0.6591796875,
+      "y": 0.4295415959252971
+    },
+    "LOC012": {
+      "x": 0.4892578125,
+      "y": 0.47538200339558573
+    },
+    "LOC013": {
+      "x": 0.4384765625,
+      "y": 0.398981324278438
+    },
+    "LOC014": {
+      "x": 0.4228515625,
+      "y": 0.4770797962648557
+    },
+    "LOC015": {
+      "x": 0.3271484375,
+      "y": 0.5398981324278438
+    },
+    "LOC016": {
+      "x": 0.2880859375,
+      "y": 0.40407470288624786
+    },
+    "LOC017": {
+      "x": 0.2607421875,
+      "y": 0.47198641765704585
+    },
+    "LOC018": {
+      "x": 0.25390625,
+      "y": 0.534804753820034
+    },
+    "LOC019": {
+      "x": 0.27734375,
+      "y": 0.597623089983022
+    },
+    "LOC020": {
+      "x": 0.2109375,
+      "y": 0.5942275042444821
+    },
+    "LOC021": {
+      "x": 0.173828125,
+      "y": 0.9151103565365025
+    },
+    "LOC022": {
+      "x": 0.263671875,
+      "y": 0.9168081494057725
+    },
+    "LOC023": {
+      "x": 0.384765625,
+      "y": 0.9066213921901528
+    },
+    "LOC024": {
+      "x": 0.2412109375,
+      "y": 0.8132427843803056
+    },
+    "LOC025": {
+      "x": 0.3662109375,
+      "y": 0.769100169779287
+    },
+    "LOC026": {
+      "x": 0.2568359375,
+      "y": 0.6859083191850595
+    },
+    "LOC027": {
+      "x": 0.2978515625,
+      "y": 0.7487266553480475
+    },
+    "LOC028": {
+      "x": 0.068359375,
+      "y": 0.6757215619694398
+    },
+    "LOC029": {
+      "x": 0.1015625,
+      "y": 0.8438030560271647
+    },
+    "LOC030": {
+      "x": 0.1884765625,
+      "y": 0.797962648556876
+    },
+    "LOC031": {
+      "x": 0.162109375,
+      "y": 0.7521222410865874
+    },
+    "LOC032": {
+      "x": 0.130859375,
+      "y": 0.66723259762309
+    },
+    "LOC033": {
+      "x": 0.1279296875,
+      "y": 0.5874363327674024
+    },
+    "LOC034": {
+      "x": 0.1357421875,
+      "y": 0.4940577249575552
+    },
+    "LOC035": {
+      "x": 0.1318359375,
+      "y": 0.398981324278438
+    },
+    "LOC036": {
+      "x": 0.068359375,
+      "y": 0.398981324278438
+    },
+    "LOC037": {
+      "x": 0.0712890625,
+      "y": 0.4940577249575552
+    },
+    "LOC038": {
+      "x": 0.0712890625,
+      "y": 0.5874363327674024
+    },
+    "LOC039": {
+      "x": 0.509765625,
+      "y": 0.6604414261460102
+    },
+    "LOC040": {
+      "x": 0.5107421875,
+      "y": 0.7419354838709677
+    },
+    "LOC041": {
+      "x": 0.599609375,
+      "y": 0.5449915110356537
+    },
+    "LOC042": {
+      "x": 0.6533203125,
+      "y": 0.5534804753820034
+    },
+    "LOC043": {
+      "x": 0.7685546875,
+      "y": 0.47877758913412566
+    },
+    "LOC044": {
+      "x": 0.580078125,
+      "y": 0.298811544991511
+    },
+    "LOC045": {
+      "x": 0.6845703125,
+      "y": 0.29541595925297115
+    },
+    "LOC046": {
+      "x": 0.4873046875,
+      "y": 0.29711375212224106
+    },
+    "LOC047": {
+      "x": 0.3828125,
+      "y": 0.29711375212224106
+    },
+    "LOC048": {
+      "x": 0.5068359375,
+      "y": 0.37521222410865873
+    },
+    "LOC049": {
+      "x": 0.7119140625,
+      "y": 0.13582342954159593
+    },
+    "LOC050": {
+      "x": 0.767578125,
+      "y": 0.34804753820033957
+    },
+    "LOC051": {
+      "x": 0.7265625,
+      "y": 0.6587436332767402
+    },
+    "LOC052": {
+      "x": 0.759765625,
+      "y": 0.7300509337860781
+    },
+    "LOC053": {
+      "x": 0.814453125,
+      "y": 0.629881154499151
+    },
+    "LOC054": {
+      "x": 0.8232421875,
+      "y": 0.4906621392190153
+    },
+    "LOC055": {
+      "x": 0.880859375,
+      "y": 0.5144312393887945
+    },
+    "LOC056": {
+      "x": 0.9453125,
+      "y": 0.4091680814940577
+    },
+    "LOC057": {
+      "x": 0.9462890625,
+      "y": 0.5093378607809848
+    },
+    "LOC058": {
+      "x": 0.947265625,
+      "y": 0.599320882852292
+    },
+    "LOC059": {
+      "x": 0.2197265625,
+      "y": 0.42105263157894735
+    },
+    "LOC060": {
+      "x": 0.4951171875,
+      "y": 0.933786078098472
+    },
+    "LOC061": {
+      "x": 0.6396484375,
+      "y": 0.9388794567062818
+    },
+    "LOC062": {
+      "x": 0.763671875,
+      "y": 0.9117147707979627
+    },
+    "LOC063": {
+      "x": 0.3203125,
+      "y": 0.30390492359932086
+    },
+    "LOC064": {
+      "x": 0.8037109375,
+      "y": 0.3633276740237691
+    },
+    "LOC065": {
+      "x": 0.5380859375,
+      "y": 0.9422750424448217
+    }
+  },
+  "noRouteAreas": [
+    {
+      "label": "Administration Building",
+      "points": [
+        {
+          "x": 0.5615234375,
+          "y": 0.831918505942275
+        },
+        {
+          "x": 0.6396484375,
+          "y": 0.831918505942275
+        },
+        {
+          "x": 0.6396484375,
+          "y": 0.7843803056027164
+        },
+        {
+          "x": 0.677734375,
+          "y": 0.7843803056027164
+        },
+        {
+          "x": 0.677734375,
+          "y": 0.8879456706281834
+        },
+        {
+          "x": 0.638671875,
+          "y": 0.8879456706281834
+        },
+        {
+          "x": 0.638671875,
+          "y": 0.9134125636672326
+        },
+        {
+          "x": 0.5654296875,
+          "y": 0.9134125636672326
+        },
+        {
+          "x": 0.5595703125,
+          "y": 0.8879456706281834
+        },
+        {
+          "x": 0.5546875,
+          "y": 0.8879456706281834
+        },
+        {
+          "x": 0.5546875,
+          "y": 0.8539898132427843
+        },
+        {
+          "x": 0.5615234375,
+          "y": 0.8539898132427843
+        }
+      ]
+    },
+    {
+      "label": "Gymnasium",
+      "points": [
+        {
+          "x": 0.541015625,
+          "y": 0.6078098471986417
+        },
+        {
+          "x": 0.5966796875,
+          "y": 0.6078098471986417
+        },
+        {
+          "x": 0.5966796875,
+          "y": 0.7640067911714771
+        },
+        {
+          "x": 0.546875,
+          "y": 0.7640067911714771
+        },
+        {
+          "x": 0.546875,
+          "y": 0.7487266553480475
+        },
+        {
+          "x": 0.541015625,
+          "y": 0.7487266553480475
+        }
+      ]
+    },
+    {
+      "label": "LIRC",
+      "points": [
+        {
+          "x": 0.6025390625,
+          "y": 0.6078098471986417
+        },
+        {
+          "x": 0.6796875,
+          "y": 0.6078098471986417
+        },
+        {
+          "x": 0.6796875,
+          "y": 0.7640067911714771
+        },
+        {
+          "x": 0.634765625,
+          "y": 0.7640067911714771
+        },
+        {
+          "x": 0.634765625,
+          "y": 0.7283531409168081
+        },
+        {
+          "x": 0.623046875,
+          "y": 0.7283531409168081
+        },
+        {
+          "x": 0.623046875,
+          "y": 0.7555178268251274
+        },
+        {
+          "x": 0.6025390625,
+          "y": 0.7555178268251274
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3516 @@
+{
+  "version": "2026-12-05.1",
+  "sources": {
+    "map": {
+      "title": "Supplied DNSC campus map",
+      "path": "assets/images/DNSC_MAP.jpg",
+      "url": "https://dnsc.edu.ph/dnsc-map/",
+      "verification": "map-reviewed",
+      "checked": "2026-12-05",
+      "sha256": "170f1f51fc0f7ab0b02a614bc8fa32a6517e02c81bdabf297a055bc9c9981126"
+    },
+    "official-map": {
+      "title": "DNSC Engineering and Infrastructure map",
+      "url": "https://dnsc.edu.ph/wp-content/uploads/2025/04/dnsc-map.jpg",
+      "checked": "2026-12-05",
+      "verification": "official-reference",
+      "note": "2302 x 1352; labels/layout differ from supplied 1024 x 589 image. Do not reuse coordinates across images."
+    },
+    "admissions": {
+      "title": "DNSC Admission Requirements",
+      "url": "https://dnsc.edu.ph/admission-requirements/",
+      "checked": "2026-12-05",
+      "verification": "official-web"
+    },
+    "programs": {
+      "title": "DNSC Program Offerings",
+      "url": "https://dnsc.edu.ph/program-offerings/",
+      "checked": "2026-12-05",
+      "verification": "official-web"
+    },
+    "website": {
+      "title": "DNSC official website",
+      "url": "https://dnsc.edu.ph/",
+      "checked": "2026-12-05",
+      "verification": "official-web"
+    },
+    "project": {
+      "title": "Preserved CampusGuide catalog",
+      "path": "next-app/src/data/catalog.json",
+      "checked": "2026-12-05",
+      "verification": "project-reference",
+      "note": "Original guide retained. Current office hours, room assignments and transaction specifics require campus confirmation."
+    },
+    "application": {
+      "title": "Implemented CampusGuide features",
+      "path": "lib/ and next-app/src/",
+      "checked": "2026-12-05",
+      "verification": "application-source"
+    }
+  },
+  "enrichments": {
+    "LOC001": {
+      "sourceIds": [
+        "project"
+      ],
+      "verifiedOn": "2026-12-05",
+      "verification": "project-reference",
+      "aliases": [
+        "registrar",
+        "registrar office"
+      ],
+      "position": {
+        "x": 0.623046875,
+        "y": 0.8675721561969439
+      },
+      "navigationNode": "ADM",
+      "mapSource": "map",
+      "reviewNote": "Office details and hours are retained from the original project; confirm current arrangements with campus staff.",
+      "nearbyLandmarks": [
+        "Motorcycle Parking",
+        "Guard Posts 1 (south reference)"
+      ]
+    },
+    "LOC002": {
+      "sourceIds": [
+        "project"
+      ],
+      "verifiedOn": "2026-12-05",
+      "verification": "project-reference",
+      "aliases": [
+        "library",
+        "lirc",
+        "learning resource center",
+        "learning and information resource center"
+      ],
+      "position": {
+        "x": 0.6396484375,
+        "y": 0.6876061120543294
+      },
+      "navigationNode": "LIRC",
+      "mapSource": "map",
+      "reviewNote": "Office details and hours are retained from the original project; confirm current arrangements with campus staff.",
+      "nearbyLandmarks": [
+        "Gymnasium",
+        "ILEGG Building 1"
+      ]
+    },
+    "LOC003": {
+      "sourceIds": [
+        "project"
+      ],
+      "verifiedOn": "2026-12-05",
+      "verification": "project-reference",
+      "aliases": [
+        "accounting",
+        "accounting office"
+      ],
+      "position": {
+        "x": 0.623046875,
+        "y": 0.8675721561969439
+      },
+      "navigationNode": "ADM",
+      "mapSource": "map",
+      "reviewNote": "Office details and hours are retained from the original project; confirm current arrangements with campus staff.",
+      "nearbyLandmarks": [
+        "Motorcycle Parking",
+        "Guard Posts 1 (south reference)"
+      ]
+    },
+    "LOC004": {
+      "sourceIds": [
+        "project"
+      ],
+      "verifiedOn": "2026-12-05",
+      "verification": "project-reference",
+      "aliases": [
+        "student affairs",
+        "student affairs office"
+      ],
+      "position": {
+        "x": 0.46875,
+        "y": 0.5585738539898133
+      },
+      "navigationNode": "SC",
+      "mapSource": "map",
+      "reviewNote": "Office details and hours are retained from the original project; confirm current arrangements with campus staff.",
+      "nearbyLandmarks": [
+        "IAAS Office",
+        "Dormitory"
+      ]
+    }
+  },
+  "records": [
+    {
+      "id": "LOC005",
+      "kind": "location",
+      "title": "Administration Building",
+      "category": "Administration",
+      "body": "The supplied DNSC campus map identifies Administration Building. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "administration",
+          "admin building"
+        ],
+        "position": {
+          "x": 0.623046875,
+          "y": 0.8675721561969439
+        },
+        "navigationNode": "ADM",
+        "mapPosition": "Administration Building",
+        "nearbyLandmarks": [
+          "Motorcycle Parking",
+          "Guard Posts 1 (south reference)"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC006",
+      "kind": "location",
+      "title": "Clinic",
+      "category": "Health and wellness",
+      "body": "The supplied DNSC campus map identifies Clinic. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "campus clinic",
+          "medical clinic"
+        ],
+        "position": {
+          "x": 0.64453125,
+          "y": 0.3837011884550085
+        },
+        "navigationNode": "CLINIC",
+        "mapPosition": "Clinic",
+        "nearbyLandmarks": [
+          "IAAS Building",
+          "Laboratory Complex Building"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC007",
+      "kind": "location",
+      "title": "Cafeteria",
+      "category": "Food and dining",
+      "body": "The supplied DNSC campus map identifies Cafeteria. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "canteen",
+          "food area"
+        ],
+        "position": {
+          "x": 0.4501953125,
+          "y": 0.6825127334465195
+        },
+        "navigationNode": "CAFE",
+        "mapPosition": "Cafeteria",
+        "nearbyLandmarks": [
+          "Covered Court",
+          "HRMO Building"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC008",
+      "kind": "location",
+      "title": "Gymnasium",
+      "category": "Sports",
+      "body": "The supplied DNSC campus map identifies Gymnasium. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "gym"
+        ],
+        "position": {
+          "x": 0.56640625,
+          "y": 0.6791171477079796
+        },
+        "navigationNode": "GYM",
+        "mapPosition": "Gymnasium",
+        "nearbyLandmarks": [
+          "Covered Court",
+          "Library / LIRC"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC009",
+      "kind": "location",
+      "title": "Student Center",
+      "category": "Student services",
+      "body": "The supplied DNSC campus map identifies Student Center. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "student centre"
+        ],
+        "position": {
+          "x": 0.46875,
+          "y": 0.5585738539898133
+        },
+        "navigationNode": "SC",
+        "mapPosition": "Student Center",
+        "nearbyLandmarks": [
+          "IAAS Office",
+          "Dormitory"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC010",
+      "kind": "location",
+      "title": "Laboratory Complex Building",
+      "category": "Laboratories",
+      "body": "The supplied DNSC campus map identifies Laboratory Complex Building. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "laboratory complex",
+          "lab complex"
+        ],
+        "position": {
+          "x": 0.5810546875,
+          "y": 0.432937181663837
+        },
+        "navigationNode": "LAB",
+        "mapPosition": "Laboratory Complex Building",
+        "nearbyLandmarks": [
+          "IAAS Building",
+          "Clinic"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC011",
+      "kind": "location",
+      "title": "IAAS Building",
+      "category": "Academic",
+      "body": "The supplied DNSC campus map identifies IAAS Building. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "iaas main building"
+        ],
+        "position": {
+          "x": 0.6591796875,
+          "y": 0.4295415959252971
+        },
+        "navigationNode": "IAAS",
+        "mapPosition": "IAAS Building",
+        "nearbyLandmarks": [
+          "Clinic",
+          "Laboratory Complex Building"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC012",
+      "kind": "location",
+      "title": "IAAS Office",
+      "category": "Administration",
+      "body": "The supplied DNSC campus map identifies IAAS Office. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "iaas office"
+        ],
+        "position": {
+          "x": 0.4892578125,
+          "y": 0.47538200339558573
+        },
+        "navigationNode": "IAAS_OFFICE",
+        "mapPosition": "IAAS Office",
+        "nearbyLandmarks": [
+          "Dormitory",
+          "Student Affairs Office"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC013",
+      "kind": "location",
+      "title": "BUGSAI TBI Office",
+      "category": "Campus support",
+      "body": "The supplied DNSC campus map identifies BUGSAI TBI Office. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "bugsai",
+          "tbi office"
+        ],
+        "position": {
+          "x": 0.4384765625,
+          "y": 0.398981324278438
+        },
+        "navigationNode": null,
+        "mapPosition": "BUGSAI TBI Office",
+        "nearbyLandmarks": [
+          "Powerhouse",
+          "Dormitory"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC014",
+      "kind": "location",
+      "title": "Dormitory",
+      "category": "Residential",
+      "body": "The supplied DNSC campus map identifies Dormitory. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "dorm"
+        ],
+        "position": {
+          "x": 0.4228515625,
+          "y": 0.4770797962648557
+        },
+        "navigationNode": "DORM",
+        "mapPosition": "Dormitory",
+        "nearbyLandmarks": [
+          "IAAS Office",
+          "BUGSAI TBI Office"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC015",
+      "kind": "location",
+      "title": "IAAS Building 2",
+      "category": "Academic",
+      "body": "The supplied DNSC campus map identifies IAAS Building 2. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "iaas 2"
+        ],
+        "position": {
+          "x": 0.3271484375,
+          "y": 0.5398981324278438
+        },
+        "navigationNode": null,
+        "mapPosition": "IAAS Building 2",
+        "nearbyLandmarks": [
+          "Food Technology Laboratory Building",
+          "Food Innovation Center"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC016",
+      "kind": "location",
+      "title": "IAAS Building 3",
+      "category": "Academic",
+      "body": "The supplied DNSC campus map identifies IAAS Building 3. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "iaas 3"
+        ],
+        "position": {
+          "x": 0.2880859375,
+          "y": 0.40407470288624786
+        },
+        "navigationNode": null,
+        "mapPosition": "IAAS Building 3",
+        "nearbyLandmarks": [
+          "Bus Parking Area",
+          "IAAS Building 4"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC017",
+      "kind": "location",
+      "title": "IAAS Building 4",
+      "category": "Academic",
+      "body": "The supplied DNSC campus map identifies IAAS Building 4. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "iaas 4"
+        ],
+        "position": {
+          "x": 0.2607421875,
+          "y": 0.47198641765704585
+        },
+        "navigationNode": null,
+        "mapPosition": "IAAS Building 4",
+        "nearbyLandmarks": [
+          "Food Technology Laboratory Building",
+          "Bus Parking Area"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC018",
+      "kind": "location",
+      "title": "Food Technology Laboratory Building",
+      "category": "Laboratories",
+      "body": "The supplied DNSC campus map identifies Food Technology Laboratory Building. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "food technology lab",
+          "food tech lab"
+        ],
+        "position": {
+          "x": 0.25390625,
+          "y": 0.534804753820034
+        },
+        "navigationNode": null,
+        "mapPosition": "Food Technology Laboratory Building",
+        "nearbyLandmarks": [
+          "IAAS Building 4",
+          "Food Innovation Center"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC019",
+      "kind": "location",
+      "title": "Food Innovation Center",
+      "category": "Campus support",
+      "body": "The supplied DNSC campus map identifies Food Innovation Center. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "food innovation centre"
+        ],
+        "position": {
+          "x": 0.27734375,
+          "y": 0.597623089983022
+        },
+        "navigationNode": null,
+        "mapPosition": "Food Innovation Center",
+        "nearbyLandmarks": [
+          "Chapel",
+          "Food Technology Laboratory Building"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC020",
+      "kind": "location",
+      "title": "Chapel",
+      "category": "Campus support",
+      "body": "The supplied DNSC campus map identifies Chapel. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "campus chapel"
+        ],
+        "position": {
+          "x": 0.2109375,
+          "y": 0.5942275042444821
+        },
+        "navigationNode": null,
+        "mapPosition": "Chapel",
+        "nearbyLandmarks": [
+          "Food Innovation Center",
+          "Food Technology Laboratory Building"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC021",
+      "kind": "location",
+      "title": "Multimedia Resource Center",
+      "category": "Learning facilities",
+      "body": "The supplied DNSC campus map identifies Multimedia Resource Center. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "multimedia centre"
+        ],
+        "position": {
+          "x": 0.173828125,
+          "y": 0.9151103565365025
+        },
+        "navigationNode": null,
+        "mapPosition": "Multimedia Resource Center",
+        "nearbyLandmarks": [
+          "GAD Health and Wellness Complex",
+          "Cottage 1"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC022",
+      "kind": "location",
+      "title": "GAD Health and Wellness Complex",
+      "category": "Health and wellness",
+      "body": "The supplied DNSC campus map identifies GAD Health and Wellness Complex. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "gad complex",
+          "wellness complex"
+        ],
+        "position": {
+          "x": 0.263671875,
+          "y": 0.9168081494057725
+        },
+        "navigationNode": null,
+        "mapPosition": "GAD Health and Wellness Complex",
+        "nearbyLandmarks": [
+          "Multimedia Resource Center",
+          "DRM Building"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC023",
+      "kind": "location",
+      "title": "College Hostel",
+      "category": "Residential",
+      "body": "The supplied DNSC campus map identifies College Hostel. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "hostel"
+        ],
+        "position": {
+          "x": 0.384765625,
+          "y": 0.9066213921901528
+        },
+        "navigationNode": null,
+        "mapPosition": "College Hostel",
+        "nearbyLandmarks": [
+          "Motorpool",
+          "GAD Health and Wellness Complex"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC024",
+      "kind": "location",
+      "title": "DRM Building",
+      "category": "Academic",
+      "body": "The supplied DNSC campus map identifies DRM Building. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "drm"
+        ],
+        "position": {
+          "x": 0.2412109375,
+          "y": 0.8132427843803056
+        },
+        "navigationNode": null,
+        "mapPosition": "DRM Building",
+        "nearbyLandmarks": [
+          "Cottage 2",
+          "Clustered Apartment B"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC025",
+      "kind": "location",
+      "title": "Executive House",
+      "category": "Residential",
+      "body": "The supplied DNSC campus map identifies Executive House. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "executive house"
+        ],
+        "position": {
+          "x": 0.3662109375,
+          "y": 0.769100169779287
+        },
+        "navigationNode": null,
+        "mapPosition": "Executive House",
+        "nearbyLandmarks": [
+          "Clustered Apartment B",
+          "Cafeteria"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC026",
+      "kind": "location",
+      "title": "Clustered Apartment A",
+      "category": "Residential",
+      "body": "The supplied DNSC campus map identifies Clustered Apartment A. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "apartment a"
+        ],
+        "position": {
+          "x": 0.2568359375,
+          "y": 0.6859083191850595
+        },
+        "navigationNode": null,
+        "mapPosition": "Clustered Apartment A",
+        "nearbyLandmarks": [
+          "Clustered Apartment B",
+          "Food Innovation Center"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC027",
+      "kind": "location",
+      "title": "Clustered Apartment B",
+      "category": "Residential",
+      "body": "The supplied DNSC campus map identifies Clustered Apartment B. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "apartment b"
+        ],
+        "position": {
+          "x": 0.2978515625,
+          "y": 0.7487266553480475
+        },
+        "navigationNode": null,
+        "mapPosition": "Clustered Apartment B",
+        "nearbyLandmarks": [
+          "Executive House",
+          "Clustered Apartment A"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC028",
+      "kind": "location",
+      "title": "NSTP Building",
+      "category": "Academic",
+      "body": "The supplied DNSC campus map identifies NSTP Building. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "nstp"
+        ],
+        "position": {
+          "x": 0.068359375,
+          "y": 0.6757215619694398
+        },
+        "navigationNode": null,
+        "mapPosition": "NSTP Building",
+        "nearbyLandmarks": [
+          "Cottage 4",
+          "Cottage 10"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC029",
+      "kind": "location",
+      "title": "Cottage 1",
+      "category": "Residential",
+      "body": "The supplied DNSC campus map identifies Cottage 1. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "cottage 1"
+        ],
+        "position": {
+          "x": 0.1015625,
+          "y": 0.8438030560271647
+        },
+        "navigationNode": null,
+        "mapPosition": "Cottage 1",
+        "nearbyLandmarks": [
+          "Cottage 2",
+          "Multimedia Resource Center"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC030",
+      "kind": "location",
+      "title": "Cottage 2",
+      "category": "Residential",
+      "body": "The supplied DNSC campus map identifies Cottage 2. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "cottage 2"
+        ],
+        "position": {
+          "x": 0.1884765625,
+          "y": 0.797962648556876
+        },
+        "navigationNode": null,
+        "mapPosition": "Cottage 2",
+        "nearbyLandmarks": [
+          "Cottage 3",
+          "DRM Building"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC031",
+      "kind": "location",
+      "title": "Cottage 3",
+      "category": "Residential",
+      "body": "The supplied DNSC campus map identifies Cottage 3. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "cottage 3"
+        ],
+        "position": {
+          "x": 0.162109375,
+          "y": 0.7521222410865874
+        },
+        "navigationNode": null,
+        "mapPosition": "Cottage 3",
+        "nearbyLandmarks": [
+          "Cottage 2",
+          "Cottage 4"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC032",
+      "kind": "location",
+      "title": "Cottage 4",
+      "category": "Residential",
+      "body": "The supplied DNSC campus map identifies Cottage 4. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "cottage 4"
+        ],
+        "position": {
+          "x": 0.130859375,
+          "y": 0.66723259762309
+        },
+        "navigationNode": null,
+        "mapPosition": "Cottage 4",
+        "nearbyLandmarks": [
+          "NSTP Building",
+          "Cottage 5"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC033",
+      "kind": "location",
+      "title": "Cottage 5",
+      "category": "Residential",
+      "body": "The supplied DNSC campus map identifies Cottage 5. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "cottage 5"
+        ],
+        "position": {
+          "x": 0.1279296875,
+          "y": 0.5874363327674024
+        },
+        "navigationNode": null,
+        "mapPosition": "Cottage 5",
+        "nearbyLandmarks": [
+          "Cottage 10",
+          "Cottage 4"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC034",
+      "kind": "location",
+      "title": "Cottage 6",
+      "category": "Residential",
+      "body": "The supplied DNSC campus map identifies Cottage 6. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "cottage 6"
+        ],
+        "position": {
+          "x": 0.1357421875,
+          "y": 0.4940577249575552
+        },
+        "navigationNode": null,
+        "mapPosition": "Cottage 6",
+        "nearbyLandmarks": [
+          "Cottage 9",
+          "Cottage 5"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC035",
+      "kind": "location",
+      "title": "Cottage 7",
+      "category": "Residential",
+      "body": "The supplied DNSC campus map identifies Cottage 7. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "cottage 7"
+        ],
+        "position": {
+          "x": 0.1318359375,
+          "y": 0.398981324278438
+        },
+        "navigationNode": null,
+        "mapPosition": "Cottage 7",
+        "nearbyLandmarks": [
+          "Cottage 8",
+          "Bus Parking Area"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC036",
+      "kind": "location",
+      "title": "Cottage 8",
+      "category": "Residential",
+      "body": "The supplied DNSC campus map identifies Cottage 8. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "cottage 8"
+        ],
+        "position": {
+          "x": 0.068359375,
+          "y": 0.398981324278438
+        },
+        "navigationNode": null,
+        "mapPosition": "Cottage 8",
+        "nearbyLandmarks": [
+          "Cottage 7",
+          "Cottage 9"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC037",
+      "kind": "location",
+      "title": "Cottage 9",
+      "category": "Residential",
+      "body": "The supplied DNSC campus map identifies Cottage 9. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "cottage 9"
+        ],
+        "position": {
+          "x": 0.0712890625,
+          "y": 0.4940577249575552
+        },
+        "navigationNode": null,
+        "mapPosition": "Cottage 9",
+        "nearbyLandmarks": [
+          "Cottage 6",
+          "Cottage 10"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC038",
+      "kind": "location",
+      "title": "Cottage 10",
+      "category": "Residential",
+      "body": "The supplied DNSC campus map identifies Cottage 10. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "cottage 10"
+        ],
+        "position": {
+          "x": 0.0712890625,
+          "y": 0.5874363327674024
+        },
+        "navigationNode": null,
+        "mapPosition": "Cottage 10",
+        "nearbyLandmarks": [
+          "Cottage 5",
+          "NSTP Building"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC039",
+      "kind": "location",
+      "title": "Covered Court",
+      "category": "Sports",
+      "body": "The supplied DNSC campus map identifies Covered Court. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "covered court"
+        ],
+        "position": {
+          "x": 0.509765625,
+          "y": 0.6604414261460102
+        },
+        "navigationNode": "COURT",
+        "mapPosition": "Covered Court",
+        "nearbyLandmarks": [
+          "Gymnasium",
+          "Cafeteria"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC040",
+      "kind": "location",
+      "title": "HRMO Building",
+      "category": "Administration",
+      "body": "The supplied DNSC campus map identifies HRMO Building. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "hrmo"
+        ],
+        "position": {
+          "x": 0.5107421875,
+          "y": 0.7419354838709677
+        },
+        "navigationNode": "HRMO",
+        "mapPosition": "HRMO Building",
+        "nearbyLandmarks": [
+          "Covered Court",
+          "Gymnasium"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC041",
+      "kind": "location",
+      "title": "Navigational Building",
+      "category": "Academic",
+      "body": "The supplied DNSC campus map identifies Navigational Building. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "navigation building"
+        ],
+        "position": {
+          "x": 0.599609375,
+          "y": 0.5449915110356537
+        },
+        "navigationNode": "NAV",
+        "mapPosition": "Navigational Building",
+        "nearbyLandmarks": [
+          "IC Building",
+          "Laboratory Complex Building"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC042",
+      "kind": "location",
+      "title": "IC Building",
+      "category": "Academic",
+      "body": "The supplied DNSC campus map identifies IC Building. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "institute of computing building",
+          "computing building"
+        ],
+        "position": {
+          "x": 0.6533203125,
+          "y": 0.5534804753820034
+        },
+        "navigationNode": "IC",
+        "mapPosition": "IC Building",
+        "nearbyLandmarks": [
+          "Navigational Building",
+          "IAAS Building"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC043",
+      "kind": "location",
+      "title": "ITED Building 1 (east)",
+      "category": "Academic",
+      "body": "The supplied DNSC campus map identifies ITED Building 1 (east). Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "ited east",
+          "ited building 1"
+        ],
+        "position": {
+          "x": 0.7685546875,
+          "y": 0.47877758913412566
+        },
+        "navigationNode": "ITED_E",
+        "mapPosition": "ITED Building 1 (east)",
+        "nearbyLandmarks": [
+          "Grandstand",
+          "Track and Field Oval"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC044",
+      "kind": "location",
+      "title": "ITED Building (north)",
+      "category": "Academic",
+      "body": "The supplied DNSC campus map identifies ITED Building (north). Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "label-review",
+        "aliases": [
+          "ited north"
+        ],
+        "position": {
+          "x": 0.580078125,
+          "y": 0.298811544991511
+        },
+        "navigationNode": "ITED_N",
+        "mapPosition": "ITED Building (north)",
+        "nearbyLandmarks": [
+          "RDE Building",
+          "Academic Building"
+        ],
+        "reviewNote": "Supplied map says ITED Building 1 here; official 2025 map says ITED Building 2. Number withheld pending campus confirmation."
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC045",
+      "kind": "location",
+      "title": "Academic Building",
+      "category": "Academic",
+      "body": "The supplied DNSC campus map identifies Academic Building. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "academic building"
+        ],
+        "position": {
+          "x": 0.6845703125,
+          "y": 0.29541595925297115
+        },
+        "navigationNode": "ACADEMIC",
+        "mapPosition": "Academic Building",
+        "nearbyLandmarks": [
+          "Clinic",
+          "TLE Building"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC046",
+      "kind": "location",
+      "title": "RDE Building",
+      "category": "Campus support",
+      "body": "The supplied DNSC campus map identifies RDE Building. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "rde"
+        ],
+        "position": {
+          "x": 0.4873046875,
+          "y": 0.29711375212224106
+        },
+        "navigationNode": "RDE",
+        "mapPosition": "RDE Building",
+        "nearbyLandmarks": [
+          "Powerhouse",
+          "ITED Building (north)"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC047",
+      "kind": "location",
+      "title": "Materials Recovery Facility",
+      "category": "Campus support",
+      "body": "The supplied DNSC campus map identifies Materials Recovery Facility. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "materials recovery",
+          "mrf"
+        ],
+        "position": {
+          "x": 0.3828125,
+          "y": 0.29711375212224106
+        },
+        "navigationNode": "MRF",
+        "mapPosition": "Materials Recovery Facility",
+        "nearbyLandmarks": [
+          "Guard Post 2",
+          "RDE Building"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC048",
+      "kind": "location",
+      "title": "Powerhouse",
+      "category": "Campus support",
+      "body": "The supplied DNSC campus map identifies Powerhouse. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "power house"
+        ],
+        "position": {
+          "x": 0.5068359375,
+          "y": 0.37521222410865873
+        },
+        "navigationNode": null,
+        "mapPosition": "Powerhouse",
+        "nearbyLandmarks": [
+          "BUGSAI TBI Office",
+          "RDE Building"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC049",
+      "kind": "location",
+      "title": "Freshwater Hatchery",
+      "category": "Campus support",
+      "body": "The supplied DNSC campus map identifies Freshwater Hatchery. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "hatchery"
+        ],
+        "position": {
+          "x": 0.7119140625,
+          "y": 0.13582342954159593
+        },
+        "navigationNode": null,
+        "mapPosition": "Freshwater Hatchery",
+        "nearbyLandmarks": [
+          "Academic Building",
+          "ITED Building (north)"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC050",
+      "kind": "location",
+      "title": "TLE Building",
+      "category": "Academic",
+      "body": "The supplied DNSC campus map identifies TLE Building. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "tle"
+        ],
+        "position": {
+          "x": 0.767578125,
+          "y": 0.34804753820033957
+        },
+        "navigationNode": null,
+        "mapPosition": "TLE Building",
+        "nearbyLandmarks": [
+          "Guard Post 3",
+          "Academic Building"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC051",
+      "kind": "location",
+      "title": "ILEGG Building 1",
+      "category": "Academic",
+      "body": "The supplied DNSC campus map identifies ILEGG Building 1. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "ilegg 1"
+        ],
+        "position": {
+          "x": 0.7265625,
+          "y": 0.6587436332767402
+        },
+        "navigationNode": "ILEGG1",
+        "mapPosition": "ILEGG Building 1",
+        "nearbyLandmarks": [
+          "ILEGG Building 2",
+          "Library / LIRC"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC052",
+      "kind": "location",
+      "title": "ILEGG Building 2",
+      "category": "Academic",
+      "body": "The supplied DNSC campus map identifies ILEGG Building 2. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "ilegg 2"
+        ],
+        "position": {
+          "x": 0.759765625,
+          "y": 0.7300509337860781
+        },
+        "navigationNode": "ILEGG2",
+        "mapPosition": "ILEGG Building 2",
+        "nearbyLandmarks": [
+          "ILEGG Building 1",
+          "OSDS Building"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC053",
+      "kind": "location",
+      "title": "OSDS Building",
+      "category": "Student services",
+      "body": "The supplied DNSC campus map identifies OSDS Building. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "osds"
+        ],
+        "position": {
+          "x": 0.814453125,
+          "y": 0.629881154499151
+        },
+        "navigationNode": null,
+        "mapPosition": "OSDS Building",
+        "nearbyLandmarks": [
+          "ILEGG Building 1",
+          "ILEGG Building 2"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC054",
+      "kind": "location",
+      "title": "Grandstand",
+      "category": "Sports",
+      "body": "The supplied DNSC campus map identifies Grandstand. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "grandstand"
+        ],
+        "position": {
+          "x": 0.8232421875,
+          "y": 0.4906621392190153
+        },
+        "navigationNode": null,
+        "mapPosition": "Grandstand",
+        "nearbyLandmarks": [
+          "ITED Building 1 (east)",
+          "Track and Field Oval"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC055",
+      "kind": "location",
+      "title": "Track and Field Oval",
+      "category": "Sports",
+      "body": "The supplied DNSC campus map identifies Track and Field Oval. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "track",
+          "oval",
+          "track n field oval"
+        ],
+        "position": {
+          "x": 0.880859375,
+          "y": 0.5144312393887945
+        },
+        "navigationNode": null,
+        "mapPosition": "Track and Field Oval",
+        "nearbyLandmarks": [
+          "Grandstand",
+          "Sepak Takraw Court"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC056",
+      "kind": "location",
+      "title": "Tennis Court",
+      "category": "Sports",
+      "body": "The supplied DNSC campus map identifies Tennis Court. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "tennis"
+        ],
+        "position": {
+          "x": 0.9453125,
+          "y": 0.4091680814940577
+        },
+        "navigationNode": null,
+        "mapPosition": "Tennis Court",
+        "nearbyLandmarks": [
+          "Sepak Takraw Court",
+          "Track and Field Oval"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC057",
+      "kind": "location",
+      "title": "Sepak Takraw Court",
+      "category": "Sports",
+      "body": "The supplied DNSC campus map identifies Sepak Takraw Court. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "sepak takraw"
+        ],
+        "position": {
+          "x": 0.9462890625,
+          "y": 0.5093378607809848
+        },
+        "navigationNode": null,
+        "mapPosition": "Sepak Takraw Court",
+        "nearbyLandmarks": [
+          "Track and Field Oval",
+          "Volleyball Court"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC058",
+      "kind": "location",
+      "title": "Volleyball Court",
+      "category": "Sports",
+      "body": "The supplied DNSC campus map identifies Volleyball Court. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "volleyball"
+        ],
+        "position": {
+          "x": 0.947265625,
+          "y": 0.599320882852292
+        },
+        "navigationNode": null,
+        "mapPosition": "Volleyball Court",
+        "nearbyLandmarks": [
+          "Sepak Takraw Court",
+          "Track and Field Oval"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC059",
+      "kind": "location",
+      "title": "Bus Parking Area",
+      "category": "Parking",
+      "body": "The supplied DNSC campus map identifies Bus Parking Area. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "bus parking"
+        ],
+        "position": {
+          "x": 0.2197265625,
+          "y": 0.42105263157894735
+        },
+        "navigationNode": null,
+        "mapPosition": "Bus Parking Area",
+        "nearbyLandmarks": [
+          "IAAS Building 4",
+          "IAAS Building 3"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC060",
+      "kind": "location",
+      "title": "Motorpool",
+      "category": "Campus support",
+      "body": "The supplied DNSC campus map identifies Motorpool. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "motor pool"
+        ],
+        "position": {
+          "x": 0.4951171875,
+          "y": 0.933786078098472
+        },
+        "navigationNode": null,
+        "mapPosition": "Motorpool",
+        "nearbyLandmarks": [
+          "Guard Posts 1 (south reference)",
+          "College Hostel"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC061",
+      "kind": "location",
+      "title": "Motorcycle Parking",
+      "category": "Parking",
+      "body": "The supplied DNSC campus map identifies Motorcycle Parking. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "motorcycle parking"
+        ],
+        "position": {
+          "x": 0.6396484375,
+          "y": 0.9388794567062818
+        },
+        "navigationNode": null,
+        "mapPosition": "Motorcycle Parking",
+        "nearbyLandmarks": [
+          "Registrar’s Office",
+          "Accounting Office"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC062",
+      "kind": "location",
+      "title": "Guardhouse (original map)",
+      "category": "Security",
+      "body": "The supplied DNSC campus map identifies Guardhouse (original map). Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "label-review",
+        "aliases": [
+          "guardhouse"
+        ],
+        "position": {
+          "x": 0.763671875,
+          "y": 0.9117147707979627
+        },
+        "navigationNode": null,
+        "mapPosition": "Guardhouse (original map)",
+        "nearbyLandmarks": [
+          "Motorcycle Parking",
+          "Registrar’s Office"
+        ],
+        "reviewNote": "The newer official map labels the upright southeast structure IAAS Building 1. Original guardhouse reference retained pending campus confirmation."
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC063",
+      "kind": "location",
+      "title": "Guard Post 2",
+      "category": "Security",
+      "body": "The supplied DNSC campus map identifies Guard Post 2. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "guard post 2"
+        ],
+        "position": {
+          "x": 0.3203125,
+          "y": 0.30390492359932086
+        },
+        "navigationNode": "GUARD2",
+        "mapPosition": "Guard Post 2",
+        "nearbyLandmarks": [
+          "Materials Recovery Facility",
+          "IAAS Building 3"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC064",
+      "kind": "location",
+      "title": "Guard Post 3",
+      "category": "Security",
+      "body": "The supplied DNSC campus map identifies Guard Post 3. Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "guard post 3"
+        ],
+        "position": {
+          "x": 0.8037109375,
+          "y": 0.3633276740237691
+        },
+        "navigationNode": null,
+        "mapPosition": "Guard Post 3",
+        "nearbyLandmarks": [
+          "TLE Building",
+          "ITED Building 1 (east)"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "LOC065",
+      "kind": "location",
+      "title": "Guard Posts 1 (south reference)",
+      "category": "Security",
+      "body": "The supplied DNSC campus map identifies Guard Posts 1 (south reference). Its map position is an orientation reference; current access and specific services should be confirmed on campus.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "aliases": [
+          "guard posts 1",
+          "south guard posts"
+        ],
+        "position": {
+          "x": 0.5380859375,
+          "y": 0.9422750424448217
+        },
+        "navigationNode": null,
+        "mapPosition": "Guard Posts 1 (south reference)",
+        "nearbyLandmarks": [
+          "Motorpool",
+          "Motorcycle Parking"
+        ]
+      },
+      "location_id": null
+    },
+    {
+      "id": "PROC005",
+      "kind": "procedure",
+      "title": "Freshman admission preparation",
+      "category": "Admissions",
+      "body": "Prepare the undergraduate admission documents; confirm current requirements with DNSC.",
+      "location_id": "LOC001",
+      "details": {
+        "sourceIds": [
+          "admissions"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "official-web",
+        "requirements": [
+          "School report card",
+          "Birth record, good-moral certificate and applicable marriage record",
+          "Photograph, envelopes and required medical documents",
+          "Official self-certification form"
+        ],
+        "steps": [
+          "Check the official DNSC admission checklist.",
+          "Prepare originals and copies as instructed.",
+          "Follow the official application instructions."
+        ],
+        "office": "DNSC Admissions / Registrar guidance",
+        "purpose": "Preparation for undergraduate admission",
+        "eligibility": "Freshman applicants",
+        "aliases": [
+          "freshman admission",
+          "freshmen requirements"
+        ],
+        "reviewNote": "This preparation checklist does not establish admission eligibility, fees, deadlines or processing time."
+      }
+    },
+    {
+      "id": "PROC006",
+      "kind": "procedure",
+      "title": "Transferee admission preparation",
+      "category": "Admissions",
+      "body": "Prepare the undergraduate admission documents; confirm current requirements with DNSC.",
+      "location_id": "LOC001",
+      "details": {
+        "sourceIds": [
+          "admissions"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "official-web",
+        "requirements": [
+          "Honorable dismissal and transcript",
+          "Birth record and applicable marriage record",
+          "Photograph, envelopes and required medical documents",
+          "Official self-certification form"
+        ],
+        "steps": [
+          "Check the official DNSC admission checklist.",
+          "Prepare originals and copies as instructed.",
+          "Follow the official application instructions."
+        ],
+        "office": "DNSC Admissions / Registrar guidance",
+        "purpose": "Preparation for undergraduate admission",
+        "eligibility": "Transferee applicants",
+        "aliases": [
+          "transferee admission",
+          "transfer requirements"
+        ],
+        "reviewNote": "This preparation checklist does not establish admission eligibility, fees, deadlines or processing time."
+      }
+    },
+    {
+      "id": "INFO013",
+      "kind": "information",
+      "title": "Official student resources",
+      "category": "Student resources",
+      "body": "Use the official DNSC website for admission updates, forms and announcements. Follow its links to the learning-management system and online application. CampusGuide is a student project, not an official DNSC transaction portal.",
+      "details": {
+        "sourceIds": [
+          "website"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "official-web"
+      },
+      "location_id": null
+    },
+    {
+      "id": "INFO014",
+      "kind": "information",
+      "title": "Reading the campus map",
+      "category": "Campus",
+      "body": "Map symbols distinguish academic, student-service and residential facilities. The printed YOU ARE HERE point is a fixed reference, not your live GPS position. Routes stop at mapped path references; entrances, accessibility and present-day access are not established.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed"
+      },
+      "location_id": null
+    },
+    {
+      "id": "INFO015",
+      "kind": "information",
+      "title": "Current academic-program reference",
+      "category": "Academic institutes",
+      "body": "The official program page lists Computing, Aquatic and Applied Sciences, Business and Public Affairs, and Teacher Education. It includes Information Systems and Information Technology in Computing. The original ILEGG map label is retained; do not infer that every older building label reflects the current institute name.",
+      "details": {
+        "sourceIds": [
+          "programs"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "official-web"
+      },
+      "location_id": null
+    },
+    {
+      "id": "INFO016",
+      "kind": "information",
+      "title": "Map-source differences",
+      "category": "Campus",
+      "body": "The project map and the newer official map differ in some labels: the northern ITED number and the southeast guardhouse/IAAS label require campus confirmation. CampusGuide preserves the supplied map and flags these records rather than guessing corrections.",
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed"
+      },
+      "location_id": null
+    },
+    {
+      "id": "FAQ006",
+      "kind": "faq",
+      "title": "Where is the Administration Building?",
+      "category": "Campus navigation",
+      "body": "Administration Building is labeled on the supplied DNSC map. Nearby map landmarks include Motorcycle Parking, Guard Posts 1 (south reference). Open its map reference; current entrances and access need campus confirmation.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "keywords": [
+          "Administration Building",
+          "administration",
+          "admin building"
+        ],
+        "alternatives": [
+          "How do I find the Administration Building?"
+        ],
+        "relatedLocationId": "LOC005",
+        "relatedProcedureId": null,
+        "relatedInformationId": null
+      }
+    },
+    {
+      "id": "FAQ007",
+      "kind": "faq",
+      "title": "Where is the Clinic?",
+      "category": "Campus navigation",
+      "body": "Clinic is labeled on the supplied DNSC map. Nearby map landmarks include IAAS Building, Laboratory Complex Building. Open its map reference; current entrances and access need campus confirmation.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "keywords": [
+          "Clinic",
+          "campus clinic",
+          "medical clinic"
+        ],
+        "alternatives": [
+          "How do I find the Clinic?"
+        ],
+        "relatedLocationId": "LOC006",
+        "relatedProcedureId": null,
+        "relatedInformationId": null
+      }
+    },
+    {
+      "id": "FAQ008",
+      "kind": "faq",
+      "title": "Where is the Cafeteria?",
+      "category": "Campus navigation",
+      "body": "Cafeteria is labeled on the supplied DNSC map. Nearby map landmarks include Covered Court, HRMO Building. Open its map reference; current entrances and access need campus confirmation.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "keywords": [
+          "Cafeteria",
+          "canteen",
+          "food area"
+        ],
+        "alternatives": [
+          "How do I find the Cafeteria?"
+        ],
+        "relatedLocationId": "LOC007",
+        "relatedProcedureId": null,
+        "relatedInformationId": null
+      }
+    },
+    {
+      "id": "FAQ009",
+      "kind": "faq",
+      "title": "Where is the Gymnasium?",
+      "category": "Campus navigation",
+      "body": "Gymnasium is labeled on the supplied DNSC map. Nearby map landmarks include Covered Court, Library / LIRC. Open its map reference; current entrances and access need campus confirmation.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "keywords": [
+          "Gymnasium",
+          "gym"
+        ],
+        "alternatives": [
+          "How do I find the Gymnasium?"
+        ],
+        "relatedLocationId": "LOC008",
+        "relatedProcedureId": null,
+        "relatedInformationId": null
+      }
+    },
+    {
+      "id": "FAQ010",
+      "kind": "faq",
+      "title": "Where is the Student Center?",
+      "category": "Campus navigation",
+      "body": "Student Center is labeled on the supplied DNSC map. Nearby map landmarks include IAAS Office, Dormitory. Open its map reference; current entrances and access need campus confirmation.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "keywords": [
+          "Student Center",
+          "student centre"
+        ],
+        "alternatives": [
+          "How do I find the Student Center?"
+        ],
+        "relatedLocationId": "LOC009",
+        "relatedProcedureId": null,
+        "relatedInformationId": null
+      }
+    },
+    {
+      "id": "FAQ011",
+      "kind": "faq",
+      "title": "Where is the Laboratory Complex Building?",
+      "category": "Campus navigation",
+      "body": "Laboratory Complex Building is labeled on the supplied DNSC map. Nearby map landmarks include IAAS Building, Clinic. Open its map reference; current entrances and access need campus confirmation.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "keywords": [
+          "Laboratory Complex Building",
+          "laboratory complex",
+          "lab complex"
+        ],
+        "alternatives": [
+          "How do I find the Laboratory Complex Building?"
+        ],
+        "relatedLocationId": "LOC010",
+        "relatedProcedureId": null,
+        "relatedInformationId": null
+      }
+    },
+    {
+      "id": "FAQ012",
+      "kind": "faq",
+      "title": "Where is the IAAS Office?",
+      "category": "Campus navigation",
+      "body": "IAAS Office is labeled on the supplied DNSC map. Nearby map landmarks include Dormitory, Student Affairs Office. Open its map reference; current entrances and access need campus confirmation.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "keywords": [
+          "IAAS Office",
+          "iaas office"
+        ],
+        "alternatives": [
+          "How do I find the IAAS Office?"
+        ],
+        "relatedLocationId": "LOC012",
+        "relatedProcedureId": null,
+        "relatedInformationId": null
+      }
+    },
+    {
+      "id": "FAQ013",
+      "kind": "faq",
+      "title": "Where is the Food Technology Laboratory Building?",
+      "category": "Campus navigation",
+      "body": "Food Technology Laboratory Building is labeled on the supplied DNSC map. Nearby map landmarks include IAAS Building 4, Food Innovation Center. Open its map reference; current entrances and access need campus confirmation.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "keywords": [
+          "Food Technology Laboratory Building",
+          "food technology lab",
+          "food tech lab"
+        ],
+        "alternatives": [
+          "How do I find the Food Technology Laboratory Building?"
+        ],
+        "relatedLocationId": "LOC018",
+        "relatedProcedureId": null,
+        "relatedInformationId": null
+      }
+    },
+    {
+      "id": "FAQ014",
+      "kind": "faq",
+      "title": "Where is the Food Innovation Center?",
+      "category": "Campus navigation",
+      "body": "Food Innovation Center is labeled on the supplied DNSC map. Nearby map landmarks include Chapel, Food Technology Laboratory Building. Open its map reference; current entrances and access need campus confirmation.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "keywords": [
+          "Food Innovation Center",
+          "food innovation centre"
+        ],
+        "alternatives": [
+          "How do I find the Food Innovation Center?"
+        ],
+        "relatedLocationId": "LOC019",
+        "relatedProcedureId": null,
+        "relatedInformationId": null
+      }
+    },
+    {
+      "id": "FAQ015",
+      "kind": "faq",
+      "title": "Where is the Chapel?",
+      "category": "Campus navigation",
+      "body": "Chapel is labeled on the supplied DNSC map. Nearby map landmarks include Food Innovation Center, Food Technology Laboratory Building. Open its map reference; current entrances and access need campus confirmation.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "keywords": [
+          "Chapel",
+          "campus chapel"
+        ],
+        "alternatives": [
+          "How do I find the Chapel?"
+        ],
+        "relatedLocationId": "LOC020",
+        "relatedProcedureId": null,
+        "relatedInformationId": null
+      }
+    },
+    {
+      "id": "FAQ016",
+      "kind": "faq",
+      "title": "Where is the Multimedia Resource Center?",
+      "category": "Campus navigation",
+      "body": "Multimedia Resource Center is labeled on the supplied DNSC map. Nearby map landmarks include GAD Health and Wellness Complex, Cottage 1. Open its map reference; current entrances and access need campus confirmation.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "keywords": [
+          "Multimedia Resource Center",
+          "multimedia centre"
+        ],
+        "alternatives": [
+          "How do I find the Multimedia Resource Center?"
+        ],
+        "relatedLocationId": "LOC021",
+        "relatedProcedureId": null,
+        "relatedInformationId": null
+      }
+    },
+    {
+      "id": "FAQ017",
+      "kind": "faq",
+      "title": "Where is the GAD Health and Wellness Complex?",
+      "category": "Campus navigation",
+      "body": "GAD Health and Wellness Complex is labeled on the supplied DNSC map. Nearby map landmarks include Multimedia Resource Center, DRM Building. Open its map reference; current entrances and access need campus confirmation.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "keywords": [
+          "GAD Health and Wellness Complex",
+          "gad complex",
+          "wellness complex"
+        ],
+        "alternatives": [
+          "How do I find the GAD Health and Wellness Complex?"
+        ],
+        "relatedLocationId": "LOC022",
+        "relatedProcedureId": null,
+        "relatedInformationId": null
+      }
+    },
+    {
+      "id": "FAQ018",
+      "kind": "faq",
+      "title": "Where is the College Hostel?",
+      "category": "Campus navigation",
+      "body": "College Hostel is labeled on the supplied DNSC map. Nearby map landmarks include Motorpool, GAD Health and Wellness Complex. Open its map reference; current entrances and access need campus confirmation.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "keywords": [
+          "College Hostel",
+          "hostel"
+        ],
+        "alternatives": [
+          "How do I find the College Hostel?"
+        ],
+        "relatedLocationId": "LOC023",
+        "relatedProcedureId": null,
+        "relatedInformationId": null
+      }
+    },
+    {
+      "id": "FAQ019",
+      "kind": "faq",
+      "title": "Where is the Covered Court?",
+      "category": "Campus navigation",
+      "body": "Covered Court is labeled on the supplied DNSC map. Nearby map landmarks include Gymnasium, Cafeteria. Open its map reference; current entrances and access need campus confirmation.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "keywords": [
+          "Covered Court",
+          "covered court"
+        ],
+        "alternatives": [
+          "How do I find the Covered Court?"
+        ],
+        "relatedLocationId": "LOC039",
+        "relatedProcedureId": null,
+        "relatedInformationId": null
+      }
+    },
+    {
+      "id": "FAQ020",
+      "kind": "faq",
+      "title": "Where is the HRMO Building?",
+      "category": "Campus navigation",
+      "body": "HRMO Building is labeled on the supplied DNSC map. Nearby map landmarks include Covered Court, Gymnasium. Open its map reference; current entrances and access need campus confirmation.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "keywords": [
+          "HRMO Building",
+          "hrmo"
+        ],
+        "alternatives": [
+          "How do I find the HRMO Building?"
+        ],
+        "relatedLocationId": "LOC040",
+        "relatedProcedureId": null,
+        "relatedInformationId": null
+      }
+    },
+    {
+      "id": "FAQ021",
+      "kind": "faq",
+      "title": "Where is the Navigational Building?",
+      "category": "Campus navigation",
+      "body": "Navigational Building is labeled on the supplied DNSC map. Nearby map landmarks include IC Building, Laboratory Complex Building. Open its map reference; current entrances and access need campus confirmation.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "keywords": [
+          "Navigational Building",
+          "navigation building"
+        ],
+        "alternatives": [
+          "How do I find the Navigational Building?"
+        ],
+        "relatedLocationId": "LOC041",
+        "relatedProcedureId": null,
+        "relatedInformationId": null
+      }
+    },
+    {
+      "id": "FAQ022",
+      "kind": "faq",
+      "title": "Where is the IC Building?",
+      "category": "Campus navigation",
+      "body": "IC Building is labeled on the supplied DNSC map. Nearby map landmarks include Navigational Building, IAAS Building. Open its map reference; current entrances and access need campus confirmation.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "keywords": [
+          "IC Building",
+          "institute of computing building",
+          "computing building"
+        ],
+        "alternatives": [
+          "How do I find the IC Building?"
+        ],
+        "relatedLocationId": "LOC042",
+        "relatedProcedureId": null,
+        "relatedInformationId": null
+      }
+    },
+    {
+      "id": "FAQ023",
+      "kind": "faq",
+      "title": "Where is the Academic Building?",
+      "category": "Campus navigation",
+      "body": "Academic Building is labeled on the supplied DNSC map. Nearby map landmarks include Clinic, TLE Building. Open its map reference; current entrances and access need campus confirmation.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "keywords": [
+          "Academic Building",
+          "academic building"
+        ],
+        "alternatives": [
+          "How do I find the Academic Building?"
+        ],
+        "relatedLocationId": "LOC045",
+        "relatedProcedureId": null,
+        "relatedInformationId": null
+      }
+    },
+    {
+      "id": "FAQ024",
+      "kind": "faq",
+      "title": "Where is the RDE Building?",
+      "category": "Campus navigation",
+      "body": "RDE Building is labeled on the supplied DNSC map. Nearby map landmarks include Powerhouse, ITED Building (north). Open its map reference; current entrances and access need campus confirmation.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "keywords": [
+          "RDE Building",
+          "rde"
+        ],
+        "alternatives": [
+          "How do I find the RDE Building?"
+        ],
+        "relatedLocationId": "LOC046",
+        "relatedProcedureId": null,
+        "relatedInformationId": null
+      }
+    },
+    {
+      "id": "FAQ025",
+      "kind": "faq",
+      "title": "Where is the Materials Recovery Facility?",
+      "category": "Campus navigation",
+      "body": "Materials Recovery Facility is labeled on the supplied DNSC map. Nearby map landmarks include Guard Post 2, RDE Building. Open its map reference; current entrances and access need campus confirmation.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "keywords": [
+          "Materials Recovery Facility",
+          "materials recovery",
+          "mrf"
+        ],
+        "alternatives": [
+          "How do I find the Materials Recovery Facility?"
+        ],
+        "relatedLocationId": "LOC047",
+        "relatedProcedureId": null,
+        "relatedInformationId": null
+      }
+    },
+    {
+      "id": "FAQ026",
+      "kind": "faq",
+      "title": "Where is the Freshwater Hatchery?",
+      "category": "Campus navigation",
+      "body": "Freshwater Hatchery is labeled on the supplied DNSC map. Nearby map landmarks include Academic Building, ITED Building (north). Open its map reference; current entrances and access need campus confirmation.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "keywords": [
+          "Freshwater Hatchery",
+          "hatchery"
+        ],
+        "alternatives": [
+          "How do I find the Freshwater Hatchery?"
+        ],
+        "relatedLocationId": "LOC049",
+        "relatedProcedureId": null,
+        "relatedInformationId": null
+      }
+    },
+    {
+      "id": "FAQ027",
+      "kind": "faq",
+      "title": "Where is the OSDS Building?",
+      "category": "Campus navigation",
+      "body": "OSDS Building is labeled on the supplied DNSC map. Nearby map landmarks include ILEGG Building 1, ILEGG Building 2. Open its map reference; current entrances and access need campus confirmation.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "keywords": [
+          "OSDS Building",
+          "osds"
+        ],
+        "alternatives": [
+          "How do I find the OSDS Building?"
+        ],
+        "relatedLocationId": "LOC053",
+        "relatedProcedureId": null,
+        "relatedInformationId": null
+      }
+    },
+    {
+      "id": "FAQ028",
+      "kind": "faq",
+      "title": "Where is the Track and Field Oval?",
+      "category": "Campus navigation",
+      "body": "Track and Field Oval is labeled on the supplied DNSC map. Nearby map landmarks include Grandstand, Sepak Takraw Court. Open its map reference; current entrances and access need campus confirmation.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "keywords": [
+          "Track and Field Oval",
+          "track",
+          "oval",
+          "track n field oval"
+        ],
+        "alternatives": [
+          "How do I find the Track and Field Oval?"
+        ],
+        "relatedLocationId": "LOC055",
+        "relatedProcedureId": null,
+        "relatedInformationId": null
+      }
+    },
+    {
+      "id": "FAQ029",
+      "kind": "faq",
+      "title": "Where is the Motorcycle Parking?",
+      "category": "Campus navigation",
+      "body": "Motorcycle Parking is labeled on the supplied DNSC map. Nearby map landmarks include Registrar’s Office, Accounting Office. Open its map reference; current entrances and access need campus confirmation.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "keywords": [
+          "Motorcycle Parking",
+          "motorcycle parking"
+        ],
+        "alternatives": [
+          "How do I find the Motorcycle Parking?"
+        ],
+        "relatedLocationId": "LOC061",
+        "relatedProcedureId": null,
+        "relatedInformationId": null
+      }
+    },
+    {
+      "id": "FAQ030",
+      "kind": "faq",
+      "title": "Where is the Bus Parking Area?",
+      "category": "Campus navigation",
+      "body": "Bus Parking Area is labeled on the supplied DNSC map. Nearby map landmarks include IAAS Building 4, IAAS Building 3. Open its map reference; current entrances and access need campus confirmation.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "keywords": [
+          "Bus Parking Area",
+          "bus parking"
+        ],
+        "alternatives": [
+          "How do I find the Bus Parking Area?"
+        ],
+        "relatedLocationId": "LOC059",
+        "relatedProcedureId": null,
+        "relatedInformationId": null
+      }
+    },
+    {
+      "id": "FAQ031",
+      "kind": "faq",
+      "title": "What is DNSC?",
+      "category": "School information",
+      "body": "Davao del Norte State College is the college described in the School Information module. Read the school overview for the preserved background.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "project"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "project-reference",
+        "keywords": [
+          "dnsc",
+          "college",
+          "school overview"
+        ],
+        "alternatives": [],
+        "relatedLocationId": null,
+        "relatedProcedureId": null,
+        "relatedInformationId": "INFO001"
+      }
+    },
+    {
+      "id": "FAQ032",
+      "kind": "faq",
+      "title": "Where is the DNSC main campus?",
+      "category": "School information",
+      "body": "The preserved guide places the main campus in New Visayas, Panabo City, Davao del Norte. See the school address and official website.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "project"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "project-reference",
+        "keywords": [
+          "address",
+          "main campus",
+          "panabo",
+          "new visayas"
+        ],
+        "alternatives": [],
+        "relatedLocationId": null,
+        "relatedProcedureId": null,
+        "relatedInformationId": "INFO012"
+      }
+    },
+    {
+      "id": "FAQ033",
+      "kind": "faq",
+      "title": "What is the vision of DNSC?",
+      "category": "School information",
+      "body": "Read the Vision entry in School Information. It is retained from the supplied project reference; check the linked institutional source for updates.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "project"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "project-reference",
+        "keywords": [
+          "vision"
+        ],
+        "alternatives": [],
+        "relatedLocationId": null,
+        "relatedProcedureId": null,
+        "relatedInformationId": "INFO003"
+      }
+    },
+    {
+      "id": "FAQ034",
+      "kind": "faq",
+      "title": "What is the mission of DNSC?",
+      "category": "School information",
+      "body": "Read the Mission entry in School Information, alongside the current institutional reference.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "project"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "project-reference",
+        "keywords": [
+          "mission"
+        ],
+        "alternatives": [],
+        "relatedLocationId": null,
+        "relatedProcedureId": null,
+        "relatedInformationId": "INFO004"
+      }
+    },
+    {
+      "id": "FAQ035",
+      "kind": "faq",
+      "title": "What are the core values of DNSC?",
+      "category": "School information",
+      "body": "Read Core Values in School Information and confirm current wording with the institutional reference.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "project"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "project-reference",
+        "keywords": [
+          "core values",
+          "values"
+        ],
+        "alternatives": [],
+        "relatedLocationId": null,
+        "relatedProcedureId": null,
+        "relatedInformationId": "INFO005"
+      }
+    },
+    {
+      "id": "FAQ036",
+      "kind": "faq",
+      "title": "Which academic institutes can I read about?",
+      "category": "School information",
+      "body": "Open the current academic-program reference and the original institute entries. Current program naming and older map labels are distinguished.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "programs"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "official-web",
+        "keywords": [
+          "institute",
+          "institutes",
+          "programs",
+          "courses"
+        ],
+        "alternatives": [],
+        "relatedLocationId": null,
+        "relatedProcedureId": null,
+        "relatedInformationId": "INFO015"
+      }
+    },
+    {
+      "id": "FAQ037",
+      "kind": "faq",
+      "title": "What is the official DNSC website?",
+      "category": "School information",
+      "body": "The official college website is https://dnsc.edu.ph/. CampusGuide is a separate student project.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "website"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "official-web",
+        "keywords": [
+          "official website",
+          "website"
+        ],
+        "alternatives": [],
+        "relatedLocationId": null,
+        "relatedProcedureId": null,
+        "relatedInformationId": "INFO011"
+      }
+    },
+    {
+      "id": "FAQ038",
+      "kind": "faq",
+      "title": "Where do I ask about school documents?",
+      "category": "Documents and clearance",
+      "body": "The preserved Document Request guide directs students to the Registrar’s Office in the Administration Building. Confirm the particular document’s current requirements with that office.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "project"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "project-reference",
+        "keywords": [
+          "documents",
+          "academic records",
+          "transcript",
+          "certificate"
+        ],
+        "alternatives": [],
+        "relatedLocationId": "LOC001",
+        "relatedProcedureId": "PROC003",
+        "relatedInformationId": null
+      }
+    },
+    {
+      "id": "FAQ039",
+      "kind": "faq",
+      "title": "What should I prepare for a document request?",
+      "category": "Documents and clearance",
+      "body": "The original guide lists identification, a request form and student verification information. Open the full procedure and confirm document-specific requirements.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "project"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "project-reference",
+        "keywords": [
+          "document requirements",
+          "request requirements"
+        ],
+        "alternatives": [],
+        "relatedLocationId": null,
+        "relatedProcedureId": "PROC003",
+        "relatedInformationId": null
+      }
+    },
+    {
+      "id": "FAQ040",
+      "kind": "faq",
+      "title": "How do I process student clearance?",
+      "category": "Documents and clearance",
+      "body": "Follow the original Clearance guide: obtain the form, visit the listed offices, secure the required confirmations and submit the completed form as instructed.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "project"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "project-reference",
+        "keywords": [
+          "clearance",
+          "clearance steps"
+        ],
+        "alternatives": [],
+        "relatedLocationId": null,
+        "relatedProcedureId": "PROC004",
+        "relatedInformationId": null
+      }
+    },
+    {
+      "id": "FAQ041",
+      "kind": "faq",
+      "title": "Which office handles student ID guidance?",
+      "category": "Student ID",
+      "body": "The preserved ID guide points to Student Affairs at the Student Center. Confirm current ID arrangements with staff.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "project"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "project-reference",
+        "keywords": [
+          "student id office",
+          "id office"
+        ],
+        "alternatives": [],
+        "relatedLocationId": "LOC004",
+        "relatedProcedureId": "PROC002",
+        "relatedInformationId": null
+      }
+    },
+    {
+      "id": "FAQ042",
+      "kind": "faq",
+      "title": "What are the student ID requirements?",
+      "category": "Student ID",
+      "body": "The original guide lists enrollment confirmation, identification and an ID form. Confirm the current list with Student Affairs.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "project"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "project-reference",
+        "keywords": [
+          "id requirements",
+          "identification requirements"
+        ],
+        "alternatives": [],
+        "relatedLocationId": null,
+        "relatedProcedureId": "PROC002",
+        "relatedInformationId": null
+      }
+    },
+    {
+      "id": "FAQ043",
+      "kind": "faq",
+      "title": "What should I do about a lost student ID?",
+      "category": "Student ID",
+      "body": "A verified replacement procedure is not available in this guide. Ask Student Affairs for the current replacement process; do not assume the first-application steps or a fee.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "project"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "project-reference",
+        "keywords": [
+          "lost id",
+          "replace id",
+          "replacement id"
+        ],
+        "alternatives": [],
+        "relatedLocationId": "LOC004",
+        "relatedProcedureId": null,
+        "relatedInformationId": null
+      }
+    },
+    {
+      "id": "FAQ044",
+      "kind": "faq",
+      "title": "What should a freshman prepare for admission?",
+      "category": "Enrollment",
+      "body": "Open the freshman preparation checklist and the official admission page. Confirm its current requirements before applying.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "admissions"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "official-web",
+        "keywords": [
+          "freshman",
+          "freshmen",
+          "admission requirements"
+        ],
+        "alternatives": [],
+        "relatedLocationId": null,
+        "relatedProcedureId": "PROC005",
+        "relatedInformationId": null
+      }
+    },
+    {
+      "id": "FAQ045",
+      "kind": "faq",
+      "title": "What should a transferee prepare for admission?",
+      "category": "Enrollment",
+      "body": "Open the transferee preparation checklist and the official admission page before applying.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "admissions"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "official-web",
+        "keywords": [
+          "transferee",
+          "transfer",
+          "admission requirements"
+        ],
+        "alternatives": [],
+        "relatedLocationId": null,
+        "relatedProcedureId": "PROC006",
+        "relatedInformationId": null
+      }
+    },
+    {
+      "id": "FAQ046",
+      "kind": "faq",
+      "title": "Where can I ask for student assistance?",
+      "category": "Student services",
+      "body": "The original guide identifies Student Affairs at the Student Center for student-support guidance. Ask staff to direct concerns that require another office.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "project"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "project-reference",
+        "keywords": [
+          "student assistance",
+          "student support",
+          "help"
+        ],
+        "alternatives": [],
+        "relatedLocationId": "LOC004",
+        "relatedProcedureId": null,
+        "relatedInformationId": null
+      }
+    },
+    {
+      "id": "FAQ047",
+      "kind": "faq",
+      "title": "Where can I inquire about scholarships?",
+      "category": "Student services",
+      "body": "No current scholarship eligibility or application process is verified here. Ask Student Affairs for the appropriate office and current official announcement.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "project"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "project-reference",
+        "keywords": [
+          "scholarship",
+          "scholarships"
+        ],
+        "alternatives": [],
+        "relatedLocationId": "LOC004",
+        "relatedProcedureId": null,
+        "relatedInformationId": null
+      }
+    },
+    {
+      "id": "FAQ048",
+      "kind": "faq",
+      "title": "Where can I report lost belongings?",
+      "category": "Student services",
+      "body": "A current lost-property procedure is not verified in this guide. Ask Student Affairs or campus staff for the responsible desk.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "project"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "project-reference",
+        "keywords": [
+          "lost belongings",
+          "lost property",
+          "lost and found"
+        ],
+        "alternatives": [],
+        "relatedLocationId": "LOC004",
+        "relatedProcedureId": null,
+        "relatedInformationId": null
+      }
+    },
+    {
+      "id": "FAQ049",
+      "kind": "faq",
+      "title": "Are clinic hours or emergency services verified?",
+      "category": "Student services",
+      "body": "The map identifies a Clinic, but its current hours, emergency arrangements and service eligibility are not verified. Confirm directly with campus staff.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "keywords": [
+          "clinic hours",
+          "medical assistance",
+          "health services"
+        ],
+        "alternatives": [],
+        "relatedLocationId": "LOC006",
+        "relatedProcedureId": null,
+        "relatedInformationId": null
+      }
+    },
+    {
+      "id": "FAQ050",
+      "kind": "faq",
+      "title": "Does the map show my live position?",
+      "category": "Campus navigation",
+      "body": "No. The printed YOU ARE HERE symbol is a fixed map reference. Select a known starting reference for directions. CampusGuide does not use GPS.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "keywords": [
+          "gps",
+          "live location",
+          "you are here"
+        ],
+        "alternatives": [],
+        "relatedLocationId": null,
+        "relatedProcedureId": null,
+        "relatedInformationId": null
+      }
+    },
+    {
+      "id": "FAQ051",
+      "kind": "faq",
+      "title": "Are walking routes physically verified?",
+      "category": "Campus navigation",
+      "body": "Map-based guidance — physical verification pending. Follow campus signs, check current access and do not use a route if it is closed or restricted. No walking time, measured distance or accessibility certification is claimed.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "keywords": [
+          "walking routes",
+          "verified route",
+          "accessible route"
+        ],
+        "alternatives": [],
+        "relatedLocationId": null,
+        "relatedProcedureId": null,
+        "relatedInformationId": null
+      }
+    },
+    {
+      "id": "FAQ052",
+      "kind": "faq",
+      "title": "Why are walking directions unavailable for some places?",
+      "category": "Campus navigation",
+      "body": "A route is offered only along identifiable mapped pathways. If a connected path is not established, use the building’s map position and ask campus staff.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "map"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "map-reviewed",
+        "keywords": [
+          "unavailable route",
+          "disconnected",
+          "directions unavailable"
+        ],
+        "alternatives": [],
+        "relatedLocationId": null,
+        "relatedProcedureId": null,
+        "relatedInformationId": null
+      }
+    },
+    {
+      "id": "FAQ053",
+      "kind": "faq",
+      "title": "How do I create a CampusGuide account?",
+      "category": "CampusGuide application",
+      "body": "Open Sign In and choose Create an Account. Submit a valid email and matching password, then follow the confirmation email and return to sign in.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "application"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "application-source",
+        "keywords": [
+          "account",
+          "register",
+          "sign up",
+          "signup"
+        ],
+        "alternatives": [],
+        "relatedLocationId": null,
+        "relatedProcedureId": null,
+        "relatedInformationId": null
+      }
+    },
+    {
+      "id": "FAQ054",
+      "kind": "faq",
+      "title": "How do I log in to CampusGuide?",
+      "category": "CampusGuide application",
+      "body": "Open Sign In and use your confirmed CampusGuide email and password. The same account is used on mobile and web.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "application"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "application-source",
+        "keywords": [
+          "login",
+          "log in",
+          "sign in"
+        ],
+        "alternatives": [],
+        "relatedLocationId": null,
+        "relatedProcedureId": null,
+        "relatedInformationId": null
+      }
+    },
+    {
+      "id": "FAQ055",
+      "kind": "faq",
+      "title": "How do I save a campus location or procedure?",
+      "category": "CampusGuide application",
+      "body": "Open a location or procedure and select Save to favorites while signed in. Newly reviewed entries can be saved after shared catalog publication.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "application"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "application-source",
+        "keywords": [
+          "save",
+          "favorite",
+          "favourites"
+        ],
+        "alternatives": [],
+        "relatedLocationId": null,
+        "relatedProcedureId": null,
+        "relatedInformationId": null
+      }
+    },
+    {
+      "id": "FAQ056",
+      "kind": "faq",
+      "title": "How do I create a personal note?",
+      "category": "CampusGuide application",
+      "body": "Sign in, open Favorites & personal notes, then add a note under one of your saved locations or procedures.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "application"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "application-source",
+        "keywords": [
+          "create note",
+          "add note",
+          "personal note"
+        ],
+        "alternatives": [],
+        "relatedLocationId": null,
+        "relatedProcedureId": null,
+        "relatedInformationId": null
+      }
+    },
+    {
+      "id": "FAQ057",
+      "kind": "faq",
+      "title": "How do I edit or delete a personal note?",
+      "category": "CampusGuide application",
+      "body": "Open your saved records, edit the note and save changes, or choose Delete note and confirm. Removing a favorite also removes its linked notes after confirmation.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "application"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "application-source",
+        "keywords": [
+          "edit note",
+          "delete note",
+          "remove note"
+        ],
+        "alternatives": [],
+        "relatedLocationId": null,
+        "relatedProcedureId": null,
+        "relatedInformationId": null
+      }
+    },
+    {
+      "id": "FAQ058",
+      "kind": "faq",
+      "title": "Can I use the same account on mobile and web?",
+      "category": "CampusGuide application",
+      "body": "Yes. Both apps use the same Supabase project and account-owned saved records. Refresh saved records to retrieve changes; this is not realtime synchronization.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "application"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "application-source",
+        "keywords": [
+          "same account",
+          "mobile web",
+          "synchronization",
+          "sync"
+        ],
+        "alternatives": [],
+        "relatedLocationId": null,
+        "relatedProcedureId": null,
+        "relatedInformationId": null
+      }
+    },
+    {
+      "id": "FAQ059",
+      "kind": "faq",
+      "title": "How do I download the Android application?",
+      "category": "CampusGuide application",
+      "body": "Open Download App for the actual available build and installation instructions. Public APK publication requires signing and release approval; iPhone users can use the web app.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "application"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "application-source",
+        "keywords": [
+          "download",
+          "apk",
+          "android",
+          "iphone"
+        ],
+        "alternatives": [],
+        "relatedLocationId": null,
+        "relatedProcedureId": null,
+        "relatedInformationId": null
+      }
+    },
+    {
+      "id": "FAQ060",
+      "kind": "faq",
+      "title": "How do I use the campus map?",
+      "category": "CampusGuide application",
+      "body": "Open Campus Guide, search for a place, select a start and destination, then request directions. Zoom, pan, expand or reset the map. Some locations have map positions without a verified path connection.",
+      "location_id": null,
+      "details": {
+        "sourceIds": [
+          "application"
+        ],
+        "verifiedOn": "2026-12-05",
+        "verification": "application-source",
+        "keywords": [
+          "map controls",
+          "zoom",
+          "pan",
+          "reset"
+        ],
+        "alternatives": [],
+        "relatedLocationId": null,
+        "relatedProcedureId": null,
+        "relatedInformationId": null
+      }
+    }
+  ],
+  "matching": {
+    "phraseAliases": {
+      "asa dapit": "where",
+      "asa ang": "where",
+      "unsaon pag adto": "directions",
+      "unsaon pagadto": "directions",
+      "paano pumunta": "directions",
+      "saan ang": "where",
+      "paano kumuha": "apply",
+      "unsaon pagkuha": "apply",
+      "kinahanglan": "requirements",
+      "kailangan": "requirements",
+      "enrolment": "enrollment",
+      "enrol": "enroll",
+      "lirc": "library",
+      "registrars": "registrar",
+      "libary": "library",
+      "cafeteria": "cafeteria",
+      "canteen": "cafeteria"
+    },
+    "queryFillers": [
+      "a",
+      "an",
+      "the",
+      "is",
+      "are",
+      "was",
+      "were",
+      "be",
+      "been",
+      "being",
+      "of",
+      "in",
+      "on",
+      "at",
+      "to",
+      "for",
+      "and",
+      "or",
+      "but",
+      "with",
+      "this",
+      "that",
+      "these",
+      "those",
+      "it",
+      "its",
+      "as",
+      "by",
+      "from",
+      "i",
+      "you",
+      "he",
+      "she",
+      "we",
+      "they",
+      "do",
+      "does",
+      "did",
+      "can",
+      "could",
+      "will",
+      "would",
+      "should",
+      "my",
+      "your",
+      "his",
+      "her",
+      "our",
+      "their",
+      "what",
+      "where",
+      "when",
+      "who",
+      "how",
+      "which",
+      "why",
+      "me",
+      "about",
+      "have",
+      "has",
+      "had",
+      "so",
+      "if",
+      "not",
+      "please",
+      "show",
+      "tell",
+      "way",
+      "get",
+      "go",
+      "reach",
+      "find",
+      "locate",
+      "directions",
+      "towards",
+      "near",
+      "beside",
+      "ang",
+      "sa",
+      "ko",
+      "nako",
+      "akoa",
+      "unsaon",
+      "pag",
+      "adto",
+      "mga",
+      "nga",
+      "ba",
+      "po",
+      "ako",
+      "saan",
+      "paano",
+      "dapit",
+      "find",
+      "show",
+      "campus",
+      "college",
+      "building",
+      "facility",
+      "place",
+      "there",
+      "along",
+      "please",
+      "find",
+      "show",
+      "information",
+      "directions",
+      "located",
+      "much"
+    ],
+    "unsupportedTopics": [
+      "weather",
+      "bitcoin",
+      "cryptocurrency",
+      "astronomy",
+      "galaxies",
+      "horoscope",
+      "lottery",
+      "exam answers"
+    ],
+    "followups": [
+      "what are the requirements",
+      "and the requirements",
+      "what are the steps",
+      "and the steps",
+      "how do i get there"
+    ]
+  },
+  "reviewIssues": [
+    {
+      "id": "north-ited-number",
+      "recordId": "LOC044",
+      "issue": "Original northern ITED label 1 differs from official map label 2; no renumbering applied."
+    },
+    {
+      "id": "southeast-guardhouse",
+      "recordId": "LOC062",
+      "issue": "Newer official map labels the upright southeast structure IAAS Building 1; verify before correcting original."
+    },
+    {
+      "id": "institute-names",
+      "issue": "Original ILEGG label differs from current Program Offerings IBPA heading; physical renaming not inferred."
+    },
+    {
+      "id": "office-hours",
+      "issue": "Original office hours/rooms/procedure specifics have no new independent confirmation."
+    }
+  ]
+}
