@@ -1,0 +1,558 @@
+{
+  "review_date_local": "2026-12-05",
+  "timezone": "Asia/Manila",
+  "status": "PASS within recorded local, isolated and read-only scopes; hosted additions/native/public release NOT VERIFIED",
+  "initial_state": {
+    "branch": "main",
+    "commit": "ab43846393895c58a49c21e8cd762948f84be657",
+    "tracked_files": 370,
+    "commits": 19,
+    "working_tree": "clean"
+  },
+  "implementation_commits": [
+    {
+      "hash": "f5aa962477397270e4c9a9c35afd62e5cc91b3d0",
+      "subject": "feat: redesign web portal and integrate shared campus directions"
+    },
+    {
+      "hash": "56eaa850ffb245be3b35c7dedf57ce0ba4471cfd",
+      "subject": "feat(data): add sourced campus references and reviewed walking graph"
+    }
+  ],
+  "documentation_commit": "Read the following actual documentation commit from git log; no self-referential hash is fabricated.",
+  "content_counts": {
+    "original": 25,
+    "additions_prepared": 122,
+    "local_total": 147,
+    "local_locations": 65,
+    "local_procedures": 6,
+    "local_faqs": 60,
+    "local_information": 16,
+    "hosted_original_records_verified": 25,
+    "hosted_additions_applied": false
+  },
+  "navigation": {
+    "nodes": 39,
+    "edges": 40,
+    "positions": 65,
+    "connected_references": 25,
+    "cross_platform_cases_compared": 625,
+    "statuses_paths_and_instruction_texts_match": true,
+    "physical_verification": "pending",
+    "guidance_label": "Map-based guidance — physical verification pending."
+  },
+  "checks": [
+    {
+      "command": "flutter analyze --no-pub",
+      "result": "PASS, no issues"
+    },
+    {
+      "command": "flutter test --no-pub --reporter expanded",
+      "result": "PASS",
+      "passed": 66,
+      "skipped": 2,
+      "scope": "isolated local regressions; ordinary hosted opt-ins skipped"
+    },
+    {
+      "command": "flutter test --no-pub test/backend_initialization_test.dart test/hosted_connectivity_test.dart --dart-define-from-file=.env.flutter.json --dart-define=RUN_SUPABASE_INITIALIZATION=true --dart-define=RUN_HOSTED_CONNECTIVITY=true --reporter expanded",
+      "result": "PASS",
+      "passed": 3,
+      "skipped": 1,
+      "scope": "actual SDK initialization and GET-only exact original-25 comparison; incompatible missing-defines case intentionally skipped"
+    },
+    {
+      "command": "npm.cmd run check:hosted",
+      "cwd": "next-app",
+      "result": "PASS",
+      "scope": "matching ignored public configuration; 25 exact original rows; anonymous favorites/notes reads denied; no hosted writes"
+    },
+    {
+      "command": "npm.cmd run lint; npm.cmd run typecheck",
+      "cwd": "next-app",
+      "result": "PASS, no errors or warnings"
+    },
+    {
+      "command": "npm.cmd test",
+      "cwd": "next-app",
+      "result": "PASS",
+      "passed": 14,
+      "scope": "word/intent/context/route tests plus isolated PostgreSQL original/new migrations, original preservation, idempotent additions/conflict rollback and anon/authenticated INSERT/UPDATE/DELETE denial"
+    },
+    {
+      "command": "npm.cmd run build",
+      "cwd": "next-app",
+      "result": "PASS, production webpack compilation"
+    },
+    {
+      "command": "npm.cmd run test:e2e",
+      "cwd": "next-app",
+      "result": "PASS",
+      "passed": 46,
+      "skipped": 2,
+      "environment": {
+        "PLAYWRIGHT_BASE_URL": "http://127.0.0.1:3010",
+        "RUN_AUTH_SIMULATION": "true",
+        "RUN_HOSTED_AUTH_GUEST_TESTS": "true"
+      },
+      "scope": "production server with loopback Auth/REST fixture; desktop/tablet/phone, public links, guest/validation/session simulation, private CRUD/search, route controls/closure refresh and complete real APK checksum; before final caption-only spacing adjustment"
+    },
+    {
+      "command": "npm.cmd run test:e2e -- e2e/redesign.spec.ts --project=desktop --grep \"all seven\"",
+      "cwd": "next-app",
+      "result": "PASS",
+      "passed": 1,
+      "widths": [
+        320,
+        375,
+        390,
+        768,
+        1024,
+        1440,
+        1920
+      ],
+      "scope": "after final caption-only CSS adjustment; loaded images, no page overflow, explicit no caption/phone overlap, map-overlay alignment, mobile menus and screenshots"
+    },
+    {
+      "command": "flutter build web --release --no-pub --dart-define-from-file=.env.flutter.json",
+      "result": "PASS"
+    },
+    {
+      "command": "flutter build apk --release --no-pub --dart-define-from-file=.env.flutter.json",
+      "result": "PASS; existing debug signer"
+    },
+    {
+      "command": "CAMPUSGUIDE_SCREENSHOT_DIR=tmp/web-expansion/flutter-final-ui CAMPUSGUIDE_ROUTE_REVIEW=true node scripts/check_flutter_redesign_ui.cjs after",
+      "result": "PASS",
+      "screenshots": 38,
+      "intercepted_requests": 53,
+      "synthetic_writes": 5,
+      "hosted_requests": 0,
+      "page_errors": 0,
+      "scope": "actual Flutter web release UI; native Android runtime not tested"
+    },
+    {
+      "command": "dart tmp/web-expansion/export_routes.dart; next-app/node_modules/.bin/tsx.cmd tmp/web-expansion/compare_routes.ts",
+      "result": "PASS, all 625 statuses/paths/instruction texts match; temporary audit scripts retained locally"
+    },
+    {
+      "command": "python tmp/web-expansion/check_references.py",
+      "result": "PASS, all content/source/related IDs and 65 markers/25 route references resolve"
+    },
+    {
+      "command": "python scripts/prepare_android_download.py",
+      "result": "PASS, aapt metadata and apksigner verification with Android Studio Java"
+    },
+    {
+      "command": "python scripts/export_shared_data.py",
+      "result": "PASS, deterministic prepared SQL only; no database contacted"
+    }
+  ],
+  "apk": {
+    "version": "1.1.0+2",
+    "bytes": 55531672,
+    "sha256": "d428c74f75021d4bbc747a594c6afc727192289e3faa9f70b3f0705c5de85b2c",
+    "builtOn": "2026-12-05",
+    "minSdk": 24,
+    "signing": "debug-signed local evaluation candidate",
+    "signatureVerified": true,
+    "published": false
+  },
+  "security": {
+    "credential_scan": "No matches across all current unignored files and staged blobs; final scan/count checked at commit",
+    "preserved_originals": "original source catalog, initial migration/seed, original map/logo and authentication gate compared byte-for-byte",
+    "ignored_requirements_checked": [
+      "populated Flutter/Next/Auth-test env",
+      "private records",
+      "signed proposal PDF",
+      "Android local/key properties",
+      "keystores",
+      "APK/build outputs",
+      "node_modules",
+      ".next",
+      "tmp reports"
+    ],
+    "manual_review": "candidate paths/types/UTF-8/JSON, meaningful diffs, public source provenance and real rendered synthetic-data screenshots reviewed",
+    "rls": "Existing owner RLS preserved; three prepared navigation tables allow public SELECT and deny anon/authenticated writes in isolated PostgreSQL",
+    "limits": "Pattern scans are limited checks. Live hosted A/B session/CRUD/synchronization, native device use and physical pathways remain unverified.",
+    "all_unignored_files_scanned": 444,
+    "credential_matches": 0
+  },
+  "browser_cases": [
+    {
+      "title": "guest personal records show choices without revealing private data",
+      "project": "desktop",
+      "status": "passed"
+    },
+    {
+      "title": "guest personal records show choices without revealing private data",
+      "project": "tablet",
+      "status": "passed"
+    },
+    {
+      "title": "guest personal records show choices without revealing private data",
+      "project": "mobile",
+      "status": "passed"
+    },
+    {
+      "title": "guest save prompt keeps browsing and opens the selected account mode",
+      "project": "desktop",
+      "status": "passed"
+    },
+    {
+      "title": "guest save prompt keeps browsing and opens the selected account mode",
+      "project": "tablet",
+      "status": "passed"
+    },
+    {
+      "title": "guest save prompt keeps browsing and opens the selected account mode",
+      "project": "mobile",
+      "status": "passed"
+    },
+    {
+      "title": "account mode links retain an unrestricted route back to public information",
+      "project": "desktop",
+      "status": "passed"
+    },
+    {
+      "title": "account mode links retain an unrestricted route back to public information",
+      "project": "tablet",
+      "status": "passed"
+    },
+    {
+      "title": "account mode links retain an unrestricted route back to public information",
+      "project": "mobile",
+      "status": "passed"
+    },
+    {
+      "title": "missing or invalid confirmation codes produce a safe error",
+      "project": "desktop",
+      "status": "passed"
+    },
+    {
+      "title": "missing or invalid confirmation codes produce a safe error",
+      "project": "tablet",
+      "status": "passed"
+    },
+    {
+      "title": "missing or invalid confirmation codes produce a safe error",
+      "project": "mobile",
+      "status": "passed"
+    },
+    {
+      "title": "invalid registration inputs make no signup request",
+      "project": "desktop",
+      "status": "passed"
+    },
+    {
+      "title": "invalid registration inputs make no signup request",
+      "project": "tablet",
+      "status": "passed"
+    },
+    {
+      "title": "invalid registration inputs make no signup request",
+      "project": "mobile",
+      "status": "passed"
+    },
+    {
+      "title": "mocked login rejection releases the loading state",
+      "project": "desktop",
+      "status": "passed"
+    },
+    {
+      "title": "mocked login rejection releases the loading state",
+      "project": "tablet",
+      "status": "passed"
+    },
+    {
+      "title": "mocked login rejection releases the loading state",
+      "project": "mobile",
+      "status": "passed"
+    },
+    {
+      "title": "signed-in students save directly and see their own personal records",
+      "project": "desktop",
+      "status": "passed"
+    },
+    {
+      "title": "signed-in students save directly and see their own personal records",
+      "project": "tablet",
+      "status": "passed"
+    },
+    {
+      "title": "signed-in students save directly and see their own personal records",
+      "project": "mobile",
+      "status": "passed"
+    },
+    {
+      "title": "refresh replaces saved records changed by another client",
+      "project": "desktop",
+      "status": "passed"
+    },
+    {
+      "title": "refresh replaces saved records changed by another client",
+      "project": "tablet",
+      "status": "passed"
+    },
+    {
+      "title": "refresh replaces saved records changed by another client",
+      "project": "mobile",
+      "status": "passed"
+    },
+    {
+      "title": "switching accounts and signing out clears the prior personal UI",
+      "project": "desktop",
+      "status": "passed"
+    },
+    {
+      "title": "switching accounts and signing out clears the prior personal UI",
+      "project": "tablet",
+      "status": "passed"
+    },
+    {
+      "title": "switching accounts and signing out clears the prior personal UI",
+      "project": "mobile",
+      "status": "passed"
+    },
+    {
+      "title": "synthetic notes CRUD, cascading favorite removal and private global search",
+      "project": "desktop",
+      "status": "passed"
+    },
+    {
+      "title": "synthetic notes CRUD, cascading favorite removal and private global search",
+      "project": "tablet",
+      "status": "passed"
+    },
+    {
+      "title": "synthetic notes CRUD, cascading favorite removal and private global search",
+      "project": "mobile",
+      "status": "passed"
+    },
+    {
+      "title": "public routes, all catalog detail links, assets, responsive layout and errors",
+      "project": "desktop",
+      "status": "passed"
+    },
+    {
+      "title": "public routes, all catalog detail links, assets, responsive layout and errors",
+      "project": "tablet",
+      "status": "passed"
+    },
+    {
+      "title": "public routes, all catalog detail links, assets, responsive layout and errors",
+      "project": "mobile",
+      "status": "passed"
+    },
+    {
+      "title": "location search, categories, route geometry, zoom, pan, reset and fullscreen",
+      "project": "desktop",
+      "status": "passed"
+    },
+    {
+      "title": "location search, categories, route geometry, zoom, pan, reset and fullscreen",
+      "project": "tablet",
+      "status": "passed"
+    },
+    {
+      "title": "location search, categories, route geometry, zoom, pan, reset and fullscreen",
+      "project": "mobile",
+      "status": "passed"
+    },
+    {
+      "title": "conversational questions, context, ID, ambiguity and unknown resources",
+      "project": "desktop",
+      "status": "passed"
+    },
+    {
+      "title": "conversational questions, context, ID, ambiguity and unknown resources",
+      "project": "tablet",
+      "status": "passed"
+    },
+    {
+      "title": "conversational questions, context, ID, ambiguity and unknown resources",
+      "project": "mobile",
+      "status": "passed"
+    },
+    {
+      "title": "refreshing map data honors a newly published synthetic path closure",
+      "project": "desktop",
+      "status": "passed"
+    },
+    {
+      "title": "refreshing map data honors a newly published synthetic path closure",
+      "project": "tablet",
+      "status": "passed"
+    },
+    {
+      "title": "refreshing map data honors a newly published synthetic path closure",
+      "project": "mobile",
+      "status": "passed"
+    },
+    {
+      "title": "all seven required web widths have loaded media, aligned routes and usable navigation",
+      "project": "desktop",
+      "status": "passed"
+    },
+    {
+      "title": "all seven required web widths have loaded media, aligned routes and usable navigation",
+      "project": "tablet",
+      "status": "skipped"
+    },
+    {
+      "title": "all seven required web widths have loaded media, aligned routes and usable navigation",
+      "project": "mobile",
+      "status": "skipped"
+    },
+    {
+      "title": "real local APK responds to HEAD, ranges and a complete verified download",
+      "project": "desktop",
+      "status": "passed"
+    },
+    {
+      "title": "real local APK responds to HEAD, ranges and a complete verified download",
+      "project": "tablet",
+      "status": "passed"
+    },
+    {
+      "title": "real local APK responds to HEAD, ranges and a complete verified download",
+      "project": "mobile",
+      "status": "passed"
+    }
+  ],
+  "changed_files": [
+    "AGENTS.md",
+    "README.md",
+    "docs/AI_ASSISTED_DEVELOPMENT.md",
+    "docs/CAMPUS_DATA_INVENTORY.md",
+    "docs/CAMPUS_DATA_VERIFICATION.md",
+    "docs/CAMPUS_DIRECTION_VERIFICATION.md",
+    "docs/CAMPUS_NAVIGATION_GRAPH.md",
+    "docs/CAMPUS_ROUTE_TESTING.md",
+    "docs/COMPLETION_ROADMAP.md",
+    "docs/FAQ_KNOWLEDGE_BASE.md",
+    "docs/MANUAL_TEST_PLAN.md",
+    "docs/MODULE_PARITY_AUDIT.md",
+    "docs/SEARCH_MATCHER_VERIFICATION.md",
+    "docs/WEB_UI_REDESIGN.md",
+    "docs/ai-prompts/2026-12-05-navigation-constraints.txt",
+    "docs/ai-prompts/2026-12-05-walking-directions-addendum.txt",
+    "docs/ai-prompts/2026-12-05-web-data-assistant-request.txt",
+    "docs/verification/web-expansion/ask-1440.png",
+    "docs/verification/web-expansion/ask-390.png",
+    "docs/verification/web-expansion/auth-1440.png",
+    "docs/verification/web-expansion/auth-390.png",
+    "docs/verification/web-expansion/campus-1440.png",
+    "docs/verification/web-expansion/campus-390.png",
+    "docs/verification/web-expansion/dashboard-1440.png",
+    "docs/verification/web-expansion/download-1440.png",
+    "docs/verification/web-expansion/download-390.png",
+    "docs/verification/web-expansion/flutter-directions-390.png",
+    "docs/verification/web-expansion/flutter-directions-fullscreen-390.png",
+    "docs/verification/web-expansion/flutter-rendered.json",
+    "docs/verification/web-expansion/home-1440.png",
+    "docs/verification/web-expansion/home-390.png",
+    "docs/verification/web-expansion/results.json",
+    "lib/main.dart",
+    "lib/screens/campus_screen.dart",
+    "lib/screens/directions_screen.dart",
+    "lib/screens/faq_screen.dart",
+    "lib/screens/full_screen_map_screen.dart",
+    "lib/screens/location_detail_screen.dart",
+    "lib/screens/procedures_screen.dart",
+    "lib/screens/school_info_detail_screen.dart",
+    "lib/services/campus_assistant.dart",
+    "lib/services/campus_navigation.dart",
+    "lib/services/catalog_state.dart",
+    "lib/services/favorites_service.dart",
+    "lib/services/sample_data_service.dart",
+    "lib/services/search_service.dart",
+    "lib/services/shared_campus_assets.dart",
+    "lib/services/shared_campus_data.dart",
+    "lib/utils/search_matcher.dart",
+    "lib/widgets/campus_source_note.dart",
+    "lib/widgets/campus_ui.dart",
+    "lib/widgets/navigation_map.dart",
+    "next-app/e2e/auth-guest.spec.ts",
+    "next-app/e2e/auth-signed-in.spec.ts",
+    "next-app/e2e/public-pages.spec.ts",
+    "next-app/e2e/redesign.spec.ts",
+    "next-app/e2e/support/mock-auth.mjs",
+    "next-app/next.config.ts",
+    "next-app/playwright.config.ts",
+    "next-app/public/licenses/DMSans-OFL.txt",
+    "next-app/public/licenses/SourceSerif4-OFL.txt",
+    "next-app/public/previews/flutter-campus.png",
+    "next-app/public/previews/flutter-faq.png",
+    "next-app/public/previews/flutter-favorites.png",
+    "next-app/public/previews/flutter-home.png",
+    "next-app/public/previews/flutter-notes.png",
+    "next-app/public/previews/flutter-procedures.png",
+    "next-app/src/app/about/page.tsx",
+    "next-app/src/app/api/download/android/route.ts",
+    "next-app/src/app/ask/page.tsx",
+    "next-app/src/app/auth/page.tsx",
+    "next-app/src/app/campus/page.tsx",
+    "next-app/src/app/content/[id]/page.tsx",
+    "next-app/src/app/dashboard/page.tsx",
+    "next-app/src/app/download/page.tsx",
+    "next-app/src/app/globals.css",
+    "next-app/src/app/information/page.tsx",
+    "next-app/src/app/layout.tsx",
+    "next-app/src/app/page.tsx",
+    "next-app/src/app/procedures/page.tsx",
+    "next-app/src/app/search/page.tsx",
+    "next-app/src/components/ask-campus.tsx",
+    "next-app/src/components/auth-form.tsx",
+    "next-app/src/components/campus-explorer.tsx",
+    "next-app/src/components/campus-map.tsx",
+    "next-app/src/components/catalog-explorer.tsx",
+    "next-app/src/components/favorites-manager.tsx",
+    "next-app/src/components/global-search.tsx",
+    "next-app/src/components/icon.tsx",
+    "next-app/src/components/page-heading.tsx",
+    "next-app/src/components/resource-list.tsx",
+    "next-app/src/components/save-button.tsx",
+    "next-app/src/components/site-shell.tsx",
+    "next-app/src/components/source-info.tsx",
+    "next-app/src/data/flutter-previews.json",
+    "next-app/src/lib/android-download.ts",
+    "next-app/src/lib/assistant.ts",
+    "next-app/src/lib/catalog.ts",
+    "next-app/src/lib/knowledge.ts",
+    "next-app/src/lib/navigation.ts",
+    "next-app/src/lib/previews.ts",
+    "next-app/src/lib/search.ts",
+    "next-app/src/lib/types.ts",
+    "next-app/tests/assistant.test.ts",
+    "next-app/tests/data-migrations.test.ts",
+    "next-app/tests/navigation.test.ts",
+    "pubspec.yaml",
+    "scripts/check_flutter_redesign_ui.cjs",
+    "scripts/export_shared_data.py",
+    "scripts/prepare_android_download.py",
+    "scripts/update_flutter_previews.py",
+    "shared/campus-knowledge.json",
+    "shared/campus-navigation.json",
+    "supabase/migrations/202612050001_reviewed_campus_additions.sql",
+    "supabase/migrations/202612050002_campus_navigation.sql",
+    "test/authentication_access_test.dart",
+    "test/directions_screen_test.dart",
+    "test/shared_navigation_test.dart"
+  ],
+  "publication": {
+    "github_push": false,
+    "github_release": false,
+    "hosted_mutation": false,
+    "new_hosted_accounts": false,
+    "vercel_deployment": false
+  },
+  "remaining_actions": [
+    "Separate approval for normal GitHub push",
+    "Read-only hosted conflict review and explicit approval before additions/graph migrations",
+    "Controlled real A/B and same-account cross-platform acceptance",
+    "Campus physical pathway/closure/accessibility and conflicting label/process review",
+    "Dedicated release signing/application ID review and native Android installation tests",
+    "Separate public APK release and Vercel approval",
+    "Team evaluation and authentic required ChatGPT/presentation/submission evidence"
+  ]
+}

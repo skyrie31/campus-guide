@@ -1,0 +1,320 @@
+# Additional Feature — Campus Walking Directions and Landmark-Based Navigation
+
+Implement a complete campus walking directions feature in both the Next.js web application and the Flutter mobile application.
+
+## 1. Analyze the actual campus map
+
+Thoroughly inspect the original, highest-resolution DNSC campus map available in the project assets.
+
+Identify:
+
+- All readable campus buildings.
+- Pedestrian pathways.
+- Pathway intersections.
+- Campus entrances and exits.
+- Building positions.
+- Recognizable landmarks.
+- Adjacent buildings.
+- The existing "YOU ARE HERE" reference point, if present.
+
+Use the actual map as the primary reference for campus navigation.
+
+Do not invent pathways, buildings, shortcuts, entrances, or directions.
+
+## 2. Provide step-by-step walking directions
+
+Every campus location with a verifiable route should include detailed walking instructions.
+
+Instructions should be simple, natural, and easy for new students to follow.
+
+Use directional phrases such as:
+
+- Walk straight ahead.
+- Turn right at the intersection.
+- Turn left after passing the building.
+- Continue along the main pathway.
+- Walk past the nearby facility.
+- Look for the building on your right.
+- The destination is beside the identified landmark.
+- You have reached your destination.
+
+Include actual verified campus building names and landmarks in the instructions.
+
+Avoid vague instructions such as "Go to the library" without explaining how to reach it.
+
+Ensure left and right directions are based on the direction the student is facing while following the route, not simply the left and right sides of the map.
+
+## 3. Establish a default starting point
+
+Use the verified "YOU ARE HERE" marker on the existing campus map as the default starting point, if available.
+
+Clearly display the starting location before showing directions.
+
+Do not represent the reference point as the student's live GPS location.
+
+Establish the initial facing direction using a verified landmark or pathway so that left and right instructions are understandable.
+
+## 4. Allow students to select their starting location
+
+Add a Get Directions feature that allows students to select:
+
+- Starting location.
+- Destination.
+
+The starting location may be any verified campus location connected to the mapped pedestrian network.
+
+Provide searchable dropdowns or location selectors.
+
+Examples:
+
+- Campus entrance to Library.
+- Library to Administration Building.
+- Administration Building to Clinic.
+
+These are example route requests. Verify that the corresponding locations and pathways exist before implementing their directions.
+
+## 5. Implement a campus pathway network
+
+Create a structured navigation graph based on the actual campus map.
+
+Represent:
+
+- Buildings as destination nodes.
+- Pathway intersections as navigation nodes.
+- Walkable pathways as edges.
+- Recognizable landmarks as route references.
+
+Use normalized map coordinates so that routes remain aligned at different screen sizes and zoom levels.
+
+Use an appropriate graph-routing algorithm, such as Dijkstra's algorithm or A*, to calculate routes between connected campus locations.
+
+If actual distances are unavailable, use relative map-coordinate lengths for route selection only.
+
+Do not present these relative lengths as real-world walking distances.
+
+Do not draw routes through buildings, walls, or areas without verified pedestrian access.
+
+## 6. Generate readable route instructions
+
+Convert the verified route into numbered walking instructions.
+
+Each step should contain:
+
+- Step number.
+- Direction or movement.
+- Relevant landmark.
+- Short instruction.
+- Associated route segment.
+
+Use the geometry of consecutive pathway segments to determine whether the student should turn left, turn right, or continue straight.
+
+Combine unnecessary intermediate points into clear instructions.
+
+Where possible, provide recognizable landmarks before and after turns.
+
+Only provide instructions that can be supported by the verified map and pathway network.
+
+## 7. Display the route on the campus map
+
+When a student requests directions:
+
+- Highlight the starting location.
+- Highlight the destination.
+- Draw a visible route along verified pathways.
+- Display directional arrows where appropriate.
+- Number important route steps.
+- Automatically fit the route within the visible map.
+- Preserve zooming and panning.
+- Provide a reset route button.
+- Support full-screen viewing.
+
+Ensure route lines and location markers remain correctly aligned while zooming and resizing.
+
+For Flutter, preserve InteractiveViewer and use an appropriate route overlay.
+
+For Next.js, use an appropriate responsive SVG or equivalent map overlay.
+
+## 8. Create a professional directions interface
+
+Design a clean, minimalist navigation interface consistent with CampusGuide branding.
+
+Include:
+
+- Starting location selector.
+- Destination selector.
+- Swap locations button.
+- Get Directions button.
+- Interactive campus map.
+- Highlighted walking route.
+- Numbered directions.
+- Nearby landmarks.
+- Destination information.
+- Clear Route button.
+- Save Destination button.
+
+Use appropriate direction icons for:
+
+- Walk straight.
+- Turn left.
+- Turn right.
+- Destination reached.
+
+On desktop, display the map and directions side by side.
+
+On mobile, display the map above a scrollable directions panel or use an appropriate bottom sheet.
+
+## 9. Integrate directions into location details
+
+Every verified campus location detail page should include:
+
+- Location name.
+- Description.
+- Category.
+- Nearby landmarks.
+- View on Map.
+- Get Directions.
+- Save to Favorites.
+
+Provide a short walking directions preview from the default campus reference point.
+
+Allow students to select a different starting location when needed.
+
+## 10. Integrate directions into Ask Campus
+
+Improve the existing rule-based Ask Campus assistant to recognize navigation-related questions.
+
+Support natural-language questions such as:
+
+- Where is the library?
+- How do I get to the library?
+- How can I find the Administration Building?
+- How do I get from the library to the clinic?
+- Which way should I go to the gymnasium?
+- What building is beside the library?
+- Asa dapit ang library?
+- Unsaon pag-adto sa library?
+- Paano pumunta sa library?
+
+Resolve location names and aliases using the verified campus knowledge base.
+
+For questions asking how to reach a location, return:
+
+- Direct answer.
+- Starting point.
+- Destination.
+- Numbered walking directions.
+- Recognizable landmarks.
+- View Route on Map button.
+- Destination details.
+
+If the student specifies both a starting point and destination, use those locations instead of the default starting point.
+
+If the starting location or destination is ambiguous, ask the student to clarify.
+
+Do not use an external AI API to generate unverified routes.
+
+## 11. Add predefined navigation questions
+
+Add useful clickable navigation questions to Ask Campus.
+
+Examples:
+
+- How do I get to the library?
+- Where is the Registrar's Office?
+- How do I get to the clinic?
+- Where is the Administration Building?
+- How do I find my institute building?
+- Where can I process my student ID?
+- How do I get to the enrollment office?
+
+Only display questions with verified locations and supported answers.
+
+## 12. Share navigation data through Supabase
+
+Both Flutter and Next.js must use the same verified navigation data.
+
+Inspect the existing database architecture before adding new tables.
+
+Where appropriate, prepare additive migrations for:
+
+- Campus navigation nodes.
+- Campus pathway connections.
+- Location-to-navigation-node relationships.
+- Verified landmark references.
+
+Preserve existing location IDs, favorites, personal notes, and database relationships.
+
+Maintain Row Level Security.
+
+Official navigation information must not be editable by ordinary student accounts.
+
+Request approval before applying hosted database migrations.
+
+## 13. Handle uncertain routes safely
+
+If a location exists but its walking route cannot be verified, display:
+
+"Walking directions are not yet available for this location. You can view its position on the campus map."
+
+If the requested locations are not connected through verified pathways, do not generate a guessed route.
+
+Do not invent walking distances, estimated travel times, accessible routes, or building entrances.
+
+Clearly label map-based walking guidance as approximate and recommend following campus signs when necessary.
+
+## 14. Test the navigation system
+
+Test:
+
+- Default starting point to verified destinations.
+- Building-to-building routes.
+- Left and right turn accuracy.
+- Landmark references.
+- Starting location selection.
+- Destination selection.
+- Swap locations.
+- Route highlighting.
+- Route alignment during zooming and panning.
+- Full-screen map.
+- Responsive layouts.
+- Ask Campus navigation questions.
+- English, Filipino, and Cebuano question variations.
+- Ambiguous location names.
+- Unavailable routes.
+- Disconnected locations.
+- Flutter and Next.js consistency.
+
+Manually review generated directions against the actual campus map.
+
+Where possible, request physical campus walkthrough verification before marking routes as fully verified.
+
+## 15. Documentation
+
+Create or update:
+
+- docs/CAMPUS_NAVIGATION_GRAPH.md
+- docs/CAMPUS_DIRECTION_VERIFICATION.md
+- docs/CAMPUS_ROUTE_TESTING.md
+
+Document:
+
+- Map source.
+- Verified locations.
+- Navigation nodes.
+- Pathway connections.
+- Route-generation algorithm.
+- Direction-generation logic.
+- Verified routes.
+- Unverified routes.
+- Actual testing results.
+- Remaining limitations.
+
+## Final instruction
+
+Make CampusGuide a practical campus navigation assistant, not merely a directory of buildings.
+
+Students should be able to select where they are starting, choose where they want to go, view the walking route on the campus map, and follow simple step-by-step instructions using left turns, right turns, straight pathways, and recognizable campus landmarks.
+
+Implement this feature in both Flutter and Next.js while preserving all seven official CampusGuide modules.
+
+Use only verified campus map information and do not fabricate directions.

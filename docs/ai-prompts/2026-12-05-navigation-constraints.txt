@@ -1,0 +1,18 @@
+﻿Actual user answers to the navigation/signing clarification, December 5, 2026.
+
+Question: Do you already have an Android release-signing keystore stored locally? Reply with its file path or “none”; do not send passwords, key contents or tokens. The existing project currently signs release builds with its debug key.
+Answer: none
+
+Question: Are there any campus-confirmed closed/restricted walkways or corrections to the supplied map that I should account for? If none are available, I’ll label routes as map-based guidance with physical verification still pending.
+Answer:
+None available at this time. I do not have any campus-confirmed walkway closures, restricted pathways, or corrections to the supplied campus map.
+Proceed using the existing DNSC campus map as the primary navigation reference.
+- Generate step-by-step walking directions using identifiable pathways and landmarks.
+- Ensure left and right turns are based on the student's direction of travel.
+- Avoid routes through buildings, walls, or unidentified areas.
+- Label all routes as "Map-based guidance — physical verification pending."
+- Do not assume that every visible pathway is currently open or accessible.
+- Allow future pathway corrections, closures, and restrictions without requiring major code changes.
+- Maintain consistent navigation data across Flutter and Next.js.
+If a pathway cannot be reliably identified, do not generate speculative directions. Display the destination's map position instead.
+Proceed with the implementation.

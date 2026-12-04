@@ -1,0 +1,947 @@
+# CampusGuide — Complete Web Redesign, Campus Data Expansion, and Intelligent Student Assistance
+
+Act as a senior full-stack developer, Next.js architect, professional UI/UX designer, Supabase database engineer, and software quality assurance engineer.
+
+Transform the existing CampusGuide Next.js web application into a professional, visually stunning, minimalist, responsive, and information-rich university campus assistant for Davao del Norte State College (DNSC).
+
+I want significant improvements in both visual appearance and actual functionality.
+
+Do not simply redesign the interface. Complete the system, expand useful campus information, correct existing issues, and make the application genuinely helpful to freshmen, transferees, and new students.
+
+## 1. Inspect the entire existing system
+
+Before making changes, thoroughly inspect:
+
+- next-app/ directory.
+- Existing Next.js pages, layouts, and components.
+- Flutter application inside lib/.
+- Existing Flutter design system and latest UI redesign.
+- CampusGuide logo and assets.
+- Original DNSC campus map.
+- Supabase database structure.
+- Existing campus records.
+- Student procedures.
+- Existing FAQ questions and answers.
+- SearchMatcher implementation.
+- Authentication.
+- Favorites and personal notes.
+- AGENTS.md.
+- FINAL_TERM_PROJECTPROPOSAL.pdf.
+- IT415-Final Project Guidelines.pdf.
+- Existing documentation.
+- GitHub commit history.
+
+Identify missing features, incomplete information, incorrect data, duplicated records, broken functionality, inconsistent designs, and security issues.
+
+Do not rebuild either application from scratch.
+
+Preserve existing working features and genuine development history.
+
+## 2. Completely redesign the Next.js frontend
+
+Create a premium visual experience that looks like an official university product website.
+
+Design characteristics:
+
+- Astonishing but minimalist.
+- Professional university branding.
+- Modern editorial typography.
+- Generous whitespace.
+- Clean layouts.
+- Strong visual hierarchy.
+- Refined green-and-white color palette.
+- Elegant navigation.
+- High-quality product presentation.
+- Subtle and meaningful animations.
+- Consistent components.
+- Accessible interfaces.
+
+Use the latest Flutter application as the visual branding reference.
+
+Avoid:
+
+- Generic admin dashboard templates.
+- Excessive gradients.
+- Glassmorphism.
+- Oversized cards.
+- Excessive rounded corners.
+- Unnecessary badges.
+- Heavy shadows.
+- Repetitive card layouts.
+- Excessive decorative elements.
+- Generic stock images.
+- Fake statistics or testimonials.
+- Nonfunctional buttons.
+
+Use Next.js App Router, React, TypeScript, and Tailwind CSS.
+
+Create a centralized design system with reusable components and consistent design tokens.
+
+## 3. Create a premium public landing page
+
+The public website should introduce CampusGuide and encourage students to explore the system or download the Android application.
+
+### Navigation header
+
+Include:
+
+- Actual CampusGuide logo.
+- CampusGuide brand name.
+- Home.
+- Features.
+- Campus Guide.
+- About.
+- Sign In.
+- Download App button.
+
+Create a responsive mobile navigation menu.
+
+### Hero section
+
+Suggested headline:
+
+Navigate your campus.
+Start with confidence.
+
+Supporting description:
+
+Your essential guide to Davao del Norte State College. Discover campus facilities, understand student procedures, find answers to common questions, and keep important information organized.
+
+Include:
+
+- Download Android App button.
+- Explore Web App button.
+- Actual Flutter application screenshots inside a professional smartphone mockup.
+- Subtle visual animations where appropriate.
+
+Use actual CampusGuide screenshots, not fabricated mobile application designs.
+
+### Features section
+
+Showcase:
+
+- Interactive campus navigation.
+- Campus location search.
+- Student procedures.
+- Ask Campus.
+- School information.
+- Favorites.
+- Personal notes.
+
+Use varied layouts rather than identical feature cards.
+
+### New student section
+
+Create a useful section for freshmen and transferees.
+
+Provide quick access to verified information about:
+
+- Getting started at DNSC.
+- Enrollment.
+- Student ID application.
+- Important campus offices.
+- Finding classrooms and facilities.
+- Student services.
+- Frequently asked questions.
+
+Link each item to its actual system module.
+
+### Mobile application showcase
+
+Show actual screenshots of:
+
+- Flutter Home screen.
+- Campus map.
+- Student procedures.
+- Ask Campus.
+- Favorites and personal notes.
+
+Explain how the mobile and web applications work together.
+
+### Download section
+
+Create a professional Android application download section.
+
+Include:
+
+- CampusGuide application icon.
+- Actual Flutter application preview.
+- Download Android App button.
+- Actual APK version.
+- Actual APK file size.
+- Android installation instructions.
+- Web application alternative for iPhone users.
+
+Do not display fake ratings, download counts, or Google Play Store availability.
+
+### Footer
+
+Include verified information only:
+
+- CampusGuide logo.
+- Project description.
+- Navigation links.
+- Official DNSC website.
+- Verified school contact information.
+- Android APK download link.
+
+## 4. Implement a functional APK download
+
+Inspect the existing Flutter release APK.
+
+If necessary, build the latest release APK using the verified Supabase configuration.
+
+Use the appropriate existing build command, such as:
+
+flutter build apk --release --dart-define-from-file=.env.flutter.json
+
+Verify the actual configuration before building.
+
+The APK must contain:
+
+- Latest Flutter UI redesign.
+- Working authentication.
+- Mandatory student accounts.
+- No guest access.
+- Correct hosted Supabase configuration.
+- Existing campus modules.
+
+Prefer GitHub Releases for hosting the production APK.
+
+Do not commit large APK binaries into normal Git history.
+
+When users click Download App, the actual APK must be available for download.
+
+Optionally display a professional download dialog containing:
+
+- Application name.
+- Android version information, if verified.
+- APK version.
+- File size.
+- Download button.
+- Installation instructions.
+
+Request approval before publishing a GitHub Release.
+
+If an APK is unavailable, clearly report the blocker instead of creating a fake download link.
+
+## 5. Redesign the authenticated student portal
+
+Create a professional student dashboard after authentication.
+
+Include:
+
+- Responsive sidebar navigation.
+- Mobile navigation.
+- Clean page headers.
+- Prominent campus search.
+- Welcome section.
+- Quick access to important student services.
+- Frequently asked questions.
+- Recently saved information, when available.
+- Campus map shortcut.
+- Account controls.
+
+Preserve all existing functionality.
+
+Make the dashboard useful, organized, and easy to understand.
+
+Do not overcrowd it with unnecessary statistics or decorative widgets.
+
+## 6. Complete and expand campus location information
+
+Inspect the original high-resolution DNSC campus map and existing campus location database.
+
+Add every readable and identifiable location shown on the official campus map that is not already included.
+
+Organize locations into appropriate categories, such as:
+
+- Academic buildings.
+- Administrative offices.
+- Student services.
+- Libraries and learning facilities.
+- Laboratories.
+- Health and wellness facilities.
+- Sports facilities.
+- Food and dining facilities.
+- Residential facilities.
+- Parking areas.
+- Security facilities.
+- Campus support facilities.
+
+For each verified location, include:
+
+- Stable unique ID.
+- Official location name.
+- Verified abbreviations.
+- Searchable aliases.
+- Category.
+- Useful description.
+- Nearby landmarks.
+- Map position, where reliable.
+- Short walking directions, where supported.
+- Related procedures.
+- Related FAQs.
+- Favorite functionality.
+- Information source.
+- Verification status.
+
+Preserve all existing location IDs and relationships.
+
+Avoid duplicate records.
+
+Do not invent building names, office locations, services, or walking directions.
+
+Clearly identify unreadable or uncertain map labels.
+
+## 7. Improve campus navigation and walking directions
+
+When a student searches for a campus location, provide:
+
+- Matching location.
+- Short description.
+- Category.
+- Nearby landmarks.
+- Short walking directions.
+- View on Map button.
+- Save to Favorites button.
+- Related information.
+
+Use the campus map reference point as the starting point where appropriate.
+
+Do not represent it as the student's live GPS location.
+
+Walking directions must follow identifiable campus pathways.
+
+Do not invent exact distances, travel times, entrances, or shortcuts.
+
+If reliable directions are unavailable, provide the verified map location and nearby landmarks instead.
+
+Ensure the map supports:
+
+- Zooming.
+- Panning.
+- Full-screen viewing.
+- Reset controls.
+- Location markers.
+- Search.
+- Category filters.
+- Location selection.
+
+Prevent map cropping, distortion, and marker misalignment.
+
+## 8. Expand Student Procedures
+
+Preserve and complete the four official procedures:
+
+- Enrollment.
+- Student ID Application.
+- Document Request.
+- Clearance.
+
+Review whether additional verified procedures would be useful, such as:
+
+- Requesting a certificate of enrollment.
+- Requesting academic records.
+- Replacing a lost student ID.
+- Accessing library services.
+- Seeking student assistance.
+- Contacting the appropriate academic institute.
+- Accessing campus health services.
+- Finding scholarship assistance.
+- Reporting lost belongings.
+
+These are candidate topics, not confirmed DNSC procedures.
+
+Only publish additional procedures when supported by reliable official information.
+
+For every verified procedure, include:
+
+- Procedure title.
+- Purpose.
+- Who may request it.
+- Requirements.
+- Numbered steps.
+- Responsible office.
+- Related campus location.
+- Relevant official links.
+- Important reminders.
+- Related FAQs.
+- Favorite functionality.
+
+Only include fees, schedules, processing times, and eligibility requirements when verified.
+
+Never invent official school policies.
+
+## 9. Expand school information
+
+Review and complete the existing School Information module.
+
+Include verified information about:
+
+- DNSC history.
+- Vision.
+- Mission.
+- Core values.
+- Academic institutes.
+- Academic programs, where officially documented.
+- Campus overview.
+- Student services.
+- Important offices.
+- Official website.
+- Official contact information.
+- Campus facilities.
+- Useful resources for new students.
+
+Use the existing official project references and reliable DNSC sources.
+
+Prefer official DNSC publications, student handbooks, institutional websites, and official announcements.
+
+Record the source and verification date for newly added information.
+
+If information is outdated or cannot be verified, flag it for review.
+
+Do not silently replace previously verified information with unsupported content.
+
+## 10. Expand the FAQ knowledge base
+
+Create a comprehensive, categorized FAQ knowledge base that answers common student questions.
+
+Aim for 50–100 useful, non-duplicative FAQ entries if enough verified information is available.
+
+Accuracy is more important than reaching a specific number.
+
+Organize questions into categories:
+
+### Campus navigation
+
+- Where is the library?
+- Where is the Administration Building?
+- Where is the clinic?
+- Where is the cafeteria?
+- Where is the gymnasium?
+- Where is the Student Center?
+- Where can I find my institute building?
+- How do I get to a particular campus facility?
+
+### Enrollment
+
+- How do I enroll?
+- What are the enrollment requirements?
+- Where should I go for enrollment?
+- What should a freshman prepare?
+- What should a transferee prepare?
+- Which office handles enrollment concerns?
+
+### Student ID
+
+- How do I apply for a student ID?
+- What are the student ID requirements?
+- Where do I process my student ID?
+- What should I do if I lose my student ID?
+
+### Documents and clearance
+
+- How do I request school documents?
+- Where can I request academic records?
+- How do I process clearance?
+- Which office handles document requests?
+
+### Student services
+
+- Where can I seek medical assistance?
+- Where can I ask for student assistance?
+- Where can I inquire about scholarships?
+- Where can I report lost belongings?
+- Where can I access library services?
+
+### School information
+
+- What is DNSC?
+- What is the vision of DNSC?
+- What is the mission of DNSC?
+- What are the core values?
+- What academic institutes are available?
+- What is the official DNSC website?
+
+### CampusGuide application
+
+- How do I create an account?
+- How do I log in?
+- How do I save a campus location?
+- How do I create a personal note?
+- How do I edit or delete a note?
+- Can I use my account on mobile and web?
+- How do I download the Android application?
+- How do I use the campus map?
+
+These questions are candidate entries. Verify the answers before publishing them.
+
+For each FAQ record, include:
+
+- Stable ID.
+- Primary question.
+- Verified answer.
+- Category.
+- Keywords.
+- Alternative question phrasings.
+- Related location ID, when applicable.
+- Related procedure ID, when applicable.
+- Related school information.
+- Source.
+- Verification date.
+
+Do not generate unsupported answers just to increase the number of FAQs.
+
+## 11. Transform Ask Campus into a useful question-answering assistant
+
+Improve the existing Ask Campus module into a professional, conversational campus assistance interface.
+
+Students should be able to type natural-language questions instead of needing to know exact keywords.
+
+The interface should include:
+
+- Clean conversation-style layout.
+- Welcome message.
+- Suggested questions.
+- Predefined question categories.
+- Searchable question input.
+- Send button.
+- Readable answer presentation.
+- Related questions.
+- Related campus locations.
+- Related procedures.
+- View on Map actions.
+- Favorite actions where appropriate.
+- Clear conversation action.
+- Helpful no-result state.
+
+Suggested welcome message:
+
+Hello! I'm your CampusGuide assistant. Ask me about campus locations, enrollment, student services, school information, or common procedures.
+
+Preserve the existing rule-based architecture.
+
+Do not introduce an external paid AI service or an LLM chatbot without separate approval.
+
+## 12. Implement intelligent rule-based question matching
+
+Improve the existing SearchMatcher and FAQ matching logic.
+
+Support:
+
+- Case-insensitive matching.
+- Whitespace normalization.
+- Punctuation normalization.
+- Meaningful word matching.
+- Verified synonyms.
+- Common abbreviations.
+- Alternative question phrasing.
+- Intent recognition.
+- Multi-word phrase matching.
+- Relevance scoring.
+- Conservative typo tolerance.
+- Category-aware matching.
+- Context-aware follow-up questions where reliable.
+- Relevance thresholds.
+- Prevention of false-positive results.
+
+Recognize question intents such as:
+
+- Finding a location.
+- Asking for walking directions.
+- Requesting procedure requirements.
+- Asking for procedure steps.
+- Finding the responsible office.
+- Asking about school information.
+- Asking how to use CampusGuide.
+
+Examples:
+
+Where is the library?
+How do I get to the LIRC?
+Can you show me where the library is?
+
+These should resolve to the same verified campus location when LIRC is confirmed as the appropriate library alias.
+
+Examples:
+
+How do I get a student ID?
+What are the requirements for an ID?
+Where do I apply for my student ID?
+
+These should resolve to the Student ID Application procedure and return the relevant part of the verified information.
+
+Support common English, Filipino, and Cebuano question variations where their meanings can be reliably mapped to existing verified records.
+
+Do not claim unrestricted multilingual understanding.
+
+If multiple locations or procedures are plausible, ask a short clarification instead of guessing.
+
+## 13. Provide useful and structured answers
+
+Do not simply return an FAQ title or a list of search results.
+
+When a matching record exists, display an actual helpful answer based on stored verified information.
+
+For location questions, return:
+
+- Direct answer.
+- Location name.
+- Nearby landmarks.
+- Walking directions when available.
+- View on Map action.
+
+For procedure questions, return:
+
+- Direct answer.
+- Requirements when requested.
+- Numbered steps when requested.
+- Responsible office.
+- Related campus location.
+- View Full Procedure action.
+
+For school information questions, return:
+
+- Concise verified answer.
+- Related information.
+- Official source link where available.
+
+For application-related questions, return:
+
+- Short instructions based on actual implemented functionality.
+
+Answers must be concise, understandable, and relevant to the student's question.
+
+Never invent an answer.
+
+If the system cannot find a sufficiently relevant verified answer, display:
+
+"No matching information found."
+
+Then offer relevant question categories or suggestions.
+
+If only partial information is available, explain what is known and what remains unverified.
+
+Do not present guessed information as official DNSC guidance.
+
+## 14. Add predefined questions
+
+Display useful clickable predefined questions on the Ask Campus page and student dashboard.
+
+Suggested questions:
+
+- How do I enroll?
+- Where is the library?
+- How do I apply for a student ID?
+- Where is the clinic?
+- How do I request school documents?
+- How do I process clearance?
+- Where can I ask for student assistance?
+- How do I download CampusGuide?
+
+Clicking a predefined question must immediately retrieve its verified answer.
+
+Group additional questions by category.
+
+Provide a View All FAQs option.
+
+Only display predefined questions with supported answers.
+
+## 15. Improve global search
+
+Create a unified campus search experience.
+
+Allow students to search across:
+
+- Campus locations.
+- Student procedures.
+- FAQs.
+- School information.
+- Their own saved records when authenticated.
+
+Display categorized results with:
+
+- Title.
+- Category.
+- Short preview.
+- Relevant action.
+- Clear matching information.
+
+Prioritize exact matches and meaningful keywords.
+
+Avoid false-positive results caused by matching unrelated substrings.
+
+Ensure private notes are never exposed to another student or included in public search results.
+
+## 16. Complete all seven official system modules
+
+Verify and improve:
+
+1. User Authentication.
+2. Home and Navigation.
+3. Campus Map and Location.
+4. Student Procedures.
+5. Ask Campus / FAQ.
+6. School Information.
+7. Favorites and Personal Notes.
+
+Ensure every module is accessible, functional, responsive, and consistent with the new design system.
+
+Preserve the approved authentication configuration.
+
+Only grant access to protected personal records when Supabase provides a valid authenticated session.
+
+## 17. Improve Favorites and Personal Notes
+
+Ensure students can:
+
+- Save campus locations.
+- Save student procedures.
+- View saved records.
+- Remove favorites.
+- Create notes.
+- Read notes.
+- Edit notes.
+- Delete notes.
+- Associate notes with saved locations or procedures.
+
+Provide:
+
+- Loading states.
+- Empty states.
+- Success feedback.
+- Error feedback.
+- Delete confirmation.
+- Duplicate favorite prevention.
+
+Ensure students can access their own saved information across Flutter and Next.js using the same account.
+
+Do not claim real-time synchronization unless it is actually implemented and tested.
+
+## 18. Expand the shared Supabase database safely
+
+Use the existing hosted CampusGuide Supabase project.
+
+Inspect the existing tables, including:
+
+- campus_content
+- favorites
+- personal_notes
+
+Use the existing database architecture where appropriate.
+
+Prepare additive, versioned data migrations for new campus locations, procedures, FAQs, and school information.
+
+Ensure:
+
+- Existing verified records are preserved.
+- Existing IDs remain stable.
+- Existing favorites and notes remain valid.
+- No duplicate records are introduced.
+- Foreign key relationships remain correct.
+- RLS remains enabled.
+- Students can access only their own personal records.
+- Ordinary users cannot modify official campus information.
+
+Do not modify already-applied migrations in a way that creates migration history inconsistencies.
+
+Do not automatically overwrite or delete existing campus records.
+
+Prepare a data review report showing proposed additions, corrections, duplicates, sources, and verification status.
+
+Request explicit approval before applying hosted database changes.
+
+## 19. Maintain Flutter and Next.js consistency
+
+Both applications must use the same shared campus knowledge base.
+
+When verified information is added to Supabase, both platforms should be able to retrieve it.
+
+Inspect Flutter compatibility with any new data fields or expanded FAQ records.
+
+Make necessary compatibility changes to shared data models and SearchMatcher behavior where required.
+
+Do not unnecessarily redesign Flutter again.
+
+Keep the same:
+
+- CampusGuide branding.
+- Campus locations.
+- Student procedures.
+- FAQ answers.
+- School information.
+- Student accounts.
+- Favorites.
+- Personal notes.
+
+Avoid maintaining conflicting copies of official campus information.
+
+## 20. Make the entire website responsive
+
+Test the website at:
+
+- 320px.
+- 375px.
+- 390px.
+- 768px.
+- 1024px.
+- 1440px.
+- 1920px.
+
+Ensure:
+
+- No horizontal overflow.
+- No overlapping components.
+- No clipped text.
+- No distorted images.
+- Responsive navigation.
+- Accessible touch targets.
+- Readable typography.
+- Proper map scaling.
+- Comfortable forms.
+- Usable conversation interfaces.
+
+Respect reduced-motion preferences.
+
+## 21. Correct all identified issues
+
+Perform a comprehensive system audit.
+
+Identify and fix:
+
+- Broken links.
+- Nonfunctional buttons.
+- Navigation problems.
+- Search false positives.
+- Missing FAQ answers.
+- Incorrect campus information.
+- Duplicate records.
+- Inconsistent terminology.
+- Authentication issues.
+- Supabase integration errors.
+- Responsive layout problems.
+- Accessibility issues.
+- CRUD problems.
+- Loading and error state problems.
+- Cross-platform inconsistencies.
+
+Do not silently guess corrections to official information.
+
+Document uncertain information for manual verification.
+
+## 22. Test the actual applications
+
+For Next.js, run:
+
+- ESLint.
+- TypeScript type checking.
+- Unit tests.
+- Integration tests.
+- Production build.
+- Browser tests.
+- Responsive layout tests.
+
+Add regression tests for:
+
+- FAQ matching.
+- Natural-language question variations.
+- Location questions.
+- Procedure questions.
+- Predefined questions.
+- Ambiguous questions.
+- Unsupported questions.
+- False-positive prevention.
+- Global search.
+- Authentication.
+- Favorites.
+- Personal notes CRUD.
+- APK download functionality.
+
+Verify Flutter compatibility using appropriate analysis and tests when shared data changes are introduced.
+
+Test actual running interfaces, not only source code.
+
+Capture screenshots of the completed website.
+
+Do not create additional hosted test accounts or modify private test records without approval.
+
+## 23. Documentation and GitHub
+
+Update:
+
+- README.md.
+- AGENTS.md, if necessary.
+- docs/COMPLETION_ROADMAP.md.
+- docs/MANUAL_TEST_PLAN.md.
+- AI-assisted development documentation.
+
+Create:
+
+- docs/WEB_UI_REDESIGN.md
+- docs/CAMPUS_DATA_INVENTORY.md
+- docs/CAMPUS_DATA_VERIFICATION.md
+- docs/FAQ_KNOWLEDGE_BASE.md
+- docs/SEARCH_MATCHER_VERIFICATION.md
+- docs/MODULE_PARITY_AUDIT.md
+
+Document:
+
+- New data added.
+- Existing data corrected.
+- Data sources.
+- Unverified information.
+- FAQ categories.
+- Supported question variations.
+- Matching logic.
+- Actual test results.
+- Remaining limitations.
+
+Record this genuine AI prompt, its purpose, tool, evaluation, and actual modifications.
+
+Create meaningful local Git commits for completed development milestones.
+
+Do not fabricate development history.
+
+Request approval before pushing commits, publishing APK releases, applying hosted database changes, or deploying to Vercel.
+
+## 24. Final report
+
+Provide:
+
+1. Initial system audit.
+2. New professional web design.
+3. Pages redesigned.
+4. Screenshots of actual implemented interfaces.
+5. Original and updated campus record counts.
+6. Newly added campus locations.
+7. Newly added verified procedures.
+8. Total FAQ entries and categories.
+9. School information additions and corrections.
+10. Natural-language question-answering capabilities.
+11. Supported question examples and actual test results.
+12. Search improvements.
+13. APK build and download status.
+14. Seven-module completion matrix.
+15. Flutter and Next.js compatibility status.
+16. Supabase changes prepared.
+17. Security verification.
+18. Files created or modified.
+19. Actual test results.
+20. Meaningful Git commits.
+21. Remaining blockers.
+22. Updated completion roadmap.
+
+## Final instruction
+
+Do not merely provide recommendations or sample code.
+
+Actually implement the complete redesign and safe local system improvements.
+
+I want CampusGuide to become a professional, minimalist, visually impressive, information-rich campus assistant that students can genuinely use.
+
+Make the website visually outstanding, but prioritize useful verified information, accurate answers, working features, responsive design, and secure functionality.
+
+Begin with a complete audit, then implement the redesign, expand verified campus data, improve Ask Campus, test the actual applications, and report the results.
+
+Pause for approval whenever hosted database changes, public publication, or additional hosted testing require authorization.

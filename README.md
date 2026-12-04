@@ -2,7 +2,41 @@
 
 CampusGuide helps freshmen, transferees and new DNSC students find campus offices, understand procedures and access school information. The original Flutter app is retained alongside a new Next.js web frontend and shared Supabase integration.
 
-## Latest Flutter verification and publication checkpoint
+## Current local web, shared data and walking-directions phase
+
+December 5, 2026: the local implementation now includes the redesigned public website/student dashboard, structured Ask Campus, owner-only private search and shared map-based walking directions. The reviewed local catalog contains **147 records: 65 locations, 6 procedures, 60 FAQs and 16 information entries**. All 25 original IDs/bodies are preserved. The 122 additions and three related read-only navigation tables are **prepared migrations, not hosted changes**. New entries cannot be saved until their shared IDs are published. Routes state **“Map-based guidance — physical verification pending.”** Unreliable pathway connections show map positions without speculative directions.
+
+See [web completion report](docs/WEB_UI_REDESIGN.md), [data inventory](docs/CAMPUS_DATA_INVENTORY.md), [source review](docs/CAMPUS_DATA_VERIFICATION.md), [shared navigation](docs/CAMPUS_NAVIGATION_GRAPH.md), [module parity](docs/MODULE_PARITY_AUDIT.md) and the [actual verification receipt](docs/verification/web-expansion/results.json). This phase's local commits require separate push approval. Hosted migrations, APK publication and Vercel deployment have not been authorized or performed.
+
+Flutter remains mandatory-login; Next.js public browsing remains available to guests. Both use the existing shared Supabase account/backend. Private synchronization remains refresh/resume based. Actual hosted A/B synchronization and native Android runtime acceptance are still outstanding.
+
+Actual checks passed: Flutter analysis, 66 tests (two opt-ins skipped), configured web/APK builds, fourteen web unit/database tests, ESLint, TypeScript and production compilation. The production browser suite passed 46 tests (two duplicate matrix runs skipped); a separate final seven-width/caption check also passed. All 625 Dart/TypeScript route statuses, paths and instruction texts matched. A 38-capture Flutter rendered walkthrough used only intercepted synthetic fixtures. GET-only SDK checks still matched all 25 hosted originals and denied anonymous private reads. See the receipt for command scopes and limitations.
+
+### Run the updated applications locally
+
+```powershell
+# From the repository root, using the existing ignored public client config:
+flutter run -d edge --dart-define-from-file=.env.flutter.json
+# Or, with a connected Android device:
+flutter run --dart-define-from-file=.env.flutter.json
+
+cd next-app
+npm.cmd ci
+npm.cmd run dev
+```
+
+Open `http://127.0.0.1:3000`. Explore the map without web login; try **Get Directions**, Ask Campus, Search and `/download`. Sign in only for private saved records. Existing ignored `next-app/.env.local` remains required for the shared hosted service. Never place secret/service-role keys in either client configuration.
+
+The locally compiled Android **1.1.0+2** evaluation APK uses the existing debug signer, verified minimum Android API 24 (Android 7.0). No release keystore exists. To regenerate the real local download metadata after a successful configured build:
+
+```powershell
+flutter build apk --release --dart-define-from-file=.env.flutter.json
+python scripts/prepare_android_download.py
+```
+
+`/download` offers a working local evaluation download only when this exact verified file/ignored metadata are present. A fresh checkout shows an honest unavailable notice. Proper release signing, application ID review, device installation tests and approval are required before a public GitHub Release. No APK binary or populated configuration is committed.
+
+## Previous Flutter verification and publication checkpoint
 
 December 5, 2026: the existing redesign passed fresh analysis, 61 local tests, configured web/debug Android builds and the 36-capture isolated browser walkthrough. A separate GET-only Flutter SDK test matched all 25 hosted records. Native Android and live authenticated cross-platform acceptance remain unverified. The approved normal GitHub push succeeded at `f50ab20`; public history, all 369 file-tree entries and 32 source/documentation contents matched the local commit. The genuine results-documentation follow-up is published under the same approval and reverified before handoff. See [finalization and publication](docs/FLUTTER_FINALIZATION_PUBLICATION.md). The later historical sections describe their original checkpoints. No Next.js redesign, hosted mutation, Vercel deployment or APK release is included.
 
