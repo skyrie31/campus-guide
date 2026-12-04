@@ -1,0 +1,40 @@
+Proceed with the next CampusGuide completion phase: Git and GitHub version control setup.
+
+Use your completed audit report, `docs/IMPLEMENTATION_PLAN.md`, `docs/MANUAL_TEST_PLAN.md`, FINAL_TERM_PROJECTPROPOSAL.pdf, and IT415-Final Project Guidelines.pdf as the primary references.
+
+Do not repeat the completed application scaffolding or rebuild existing features.
+
+Perform the following:
+
+1. Inspect the workspace and determine whether an existing Git repository or original project history can be recovered.
+2. If no existing history is available, request confirmation before initializing a new repository.
+3. Review `.gitignore` and check that credentials, environment files, dependencies, temporary files, and generated build outputs are excluded.
+4. Review all files before staging them.
+5. Establish an honest baseline commit for the current implementation. Separate genuinely independent changes where appropriate, without fabricating historical development activity.
+6. Create or update `AGENTS.md` with the official project scope, development standards, security requirements, testing requirements, and Git workflow.
+7. Require clear and specific commits after each future completed feature, configuration change, test improvement, or bug fix.
+8. Preserve the existing Flutter application, `next-app/`, Supabase migrations, original campus data, branding, and documentation.
+9. Create `docs/COMPLETION_ROADMAP.md` containing the remaining phases:
+   - GitHub setup
+   - Hosted Supabase configuration
+   - Authentication and security testing
+   - Cross-platform CRUD and synchronization testing
+   - Native Flutter testing and APK build
+   - Vercel deployment
+   - Final system improvements
+   - AI documentation
+   - Presentation and submission verification
+10. Record this actual prompt, its purpose, AI tool, results, evaluation, and any modifications in the AI-assisted development documentation.
+
+Do not fabricate commits, test results, prompt records, or deployment evidence. Do not push, deploy, or modify a hosted database without approval.
+
+Report:
+
+- Git status and existing history findings.
+- Files created or modified.
+- Security checks performed.
+- Commits created, if authorized.
+- Exact manual actions required from me.
+- Updated project completion status.
+
+Stop after this phase and wait for my approval before configuring hosted Supabase.

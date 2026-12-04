@@ -1,0 +1,253 @@
+Act as a senior full-stack developer, software quality assurance engineer, database engineer, and technical reviewer.
+
+Perform a comprehensive audit of my existing CampusGuide: New Student Campus Assistant application and improve it according to the requirements of IT415-Final Project Guidelines.pdf and FINAL_TERM_PROJECTPROPOSAL.pdf.
+
+The project already exists. Do not rebuild it from scratch. Inspect the current implementation before making changes.
+
+## 1. Scan the Entire Project
+
+Analyze the existing codebase, including:
+
+- Next.js frontend, pages, layouts, components, and routing.
+- Existing Flutter mobile application.
+- Supabase database, authentication, queries, and RLS policies.
+- Database schema, relationships, and migrations.
+- Services, utilities, models, and dependencies.
+- Environment variables and configuration.
+- GitHub repository and commit history.
+- Vercel deployment configuration.
+- Existing documentation and tests.
+
+Run the website locally and inspect all accessible pages using available browser tools. Check actual functionality, not just source code.
+
+Identify missing features, broken functionality, incomplete implementations, security issues, hardcoded data, placeholder content, UI inconsistencies, and deployment problems.
+
+## 2. Verify Official System Modules
+
+Ensure that the following seven approved modules are present and functional:
+
+1. User Authentication
+2. Home and Navigation
+3. Campus Map and Location
+4. Student Procedures
+5. Ask Campus / FAQ
+6. School Information
+7. Favorites and Personal Notes
+
+Preserve the original CampusGuide purpose, green-and-white branding, logo, campus map, and verified school information.
+
+Do not introduce unrelated features or unnecessary changes to the approved project scope.
+
+## 3. Follow the Core Functional Requirements
+
+Audit and implement all applicable requirements from Section IV of the final project guidelines.
+
+### Authentication and Authorization
+- Working registration, login, and logout.
+- Secure session management.
+- Protected personal pages.
+- Form validation and appropriate error messages.
+- Users must only access their own personal records.
+
+### Database
+- Use Supabase PostgreSQL.
+- Ensure at least three related database tables.
+- Verify primary keys, foreign keys, constraints, and relationships.
+- Ensure database queries retrieve and modify actual records.
+- Identify unnecessary hardcoded data and migrate appropriate content to Supabase.
+
+### Row Level Security
+- Verify that RLS policies are enabled and correctly implemented.
+- Prevent unauthorized access to another user's favorites and notes.
+- Prevent ordinary students from modifying official campus information.
+- Test access control using two separate test accounts when available.
+- Never expose service-role keys or database credentials.
+
+### Complete CRUD Operations
+Ensure that the Favorites and Personal Notes module demonstrates all four operations through the actual website interface:
+
+- CREATE: Add favorites and personal notes.
+- READ: Retrieve and display saved records and notes.
+- UPDATE: Edit existing personal notes.
+- DELETE: Remove personal notes and favorites.
+
+Verify that changes persist in Supabase after refreshing the website.
+
+Prevent duplicate favorites and provide appropriate success and error feedback.
+
+### Responsive Interface
+- Verify desktop, tablet, and mobile layouts.
+- Check navigation, buttons, forms, typography, spacing, and alignment.
+- Fix overflow, broken layouts, and inconsistent components.
+- Provide loading, empty, success, and error states.
+- Preserve the existing CampusGuide design unless improvements are necessary.
+
+## 4. Next.js Code Quality
+
+Review the Next.js implementation based on the official grading rubric.
+
+Verify:
+- App Router implementation.
+- Correct routing and layouts.
+- Reusable components.
+- Appropriate server and client components.
+- TypeScript usage.
+- Modular architecture.
+- Efficient database queries.
+- Proper form handling.
+- Error handling and maintainability.
+
+Refactor unnecessary duplicated code without breaking existing functionality.
+
+## 5. Supabase and Flutter Integration
+
+Verify that both Flutter and Next.js use the same Supabase backend.
+
+Ensure that students can access the same favorites and personal notes using the same account on either platform.
+
+Preserve the existing Flutter application and avoid unnecessary rewrites.
+
+Verify that the existing campus map, procedures, location search, FAQ search, and school information remain functional.
+
+Maintain the existing rule-based FAQ search and prevent unrelated partial-word matches.
+
+## 6. GitHub and Vercel
+
+Inspect the existing GitHub repository and actual commit history.
+
+Verify:
+- Meaningful incremental commits.
+- Appropriate repository organization.
+- Proper .gitignore configuration.
+- No exposed secret credentials.
+- Correct Vercel project root.
+- Correct production environment variables.
+- Successful Next.js production build.
+- Publicly accessible deployment.
+- Working Supabase integration in production.
+
+Do not fabricate commit history, deployment links, or successful deployment results.
+
+Ask for approval before pushing changes, modifying production databases, or performing destructive operations.
+
+## 7. Testing and Debugging
+
+Perform systematic testing of the application.
+
+Test:
+- Registration, login, and logout.
+- Protected pages and authorization.
+- Campus map zooming, panning, and full-screen viewing.
+- Location search and category filters.
+- Location details.
+- Student procedures.
+- FAQ relevance and false-positive prevention.
+- School information.
+- Favorites and personal notes CRUD.
+- Database persistence.
+- Cross-platform data consistency.
+- Unauthorized access prevention.
+- Responsive layouts.
+- Broken links and navigation.
+- Browser console errors.
+- Failed network requests.
+
+Run applicable linting, TypeScript checks, automated tests, Flutter analysis, Flutter tests, and Next.js production builds.
+
+Fix verified problems and perform regression testing.
+
+Use isolated test records where possible. Do not modify or delete real student records during testing.
+
+## 8. Documentation Requirements
+
+Review and improve the README to include:
+
+- Project title and description.
+- Problem statement and target users.
+- Official system modules.
+- Technology stack.
+- Database schema and relationships.
+- Local installation and setup.
+- Required environment variables.
+- GitHub and deployment information.
+- Testing instructions.
+- Known limitations.
+
+Prepare a final project deliverables checklist.
+
+Review existing AI-assisted development documentation. The guidelines require at least six actual AI prompt records covering scaffolding, frontend implementation, backend/database integration, and debugging or refactoring.
+
+Each record must include the actual prompt, purpose, AI tool, evaluation of the response, and modifications made before implementation.
+
+Do not fabricate previous AI prompts, outputs, screenshots, or testing results.
+
+## 9. Evaluate Against the Official Grading Rubric
+
+Assess the project using these criteria:
+
+- Overall Functionality and Requirements — 20%
+- Next.js Application Development — 15%
+- Supabase Integration and Data Management — 15%
+- GitHub Collaboration and Version Control — 10%
+- Vercel Deployment and Configuration — 10%
+- AI-Assisted Development and Prompt Quality — 10%
+- Code Quality, Testing, and Debugging — 10%
+- Presentation and Technical Demonstration — 10%
+
+Identify weaknesses that could reduce our final project grade.
+
+Prioritize mandatory requirements and improvements with the greatest impact on functionality, security, and grading.
+
+## 10. Execution Instructions
+
+Work in the following order:
+
+Phase 1: Scan and audit the existing project.
+
+Phase 2: Produce a requirements compliance report and prioritized implementation plan.
+
+Phase 3: Implement missing requirements and fix verified issues incrementally.
+
+Phase 4: Test the modified application and check for regressions.
+
+Phase 5: Verify production build and deployment readiness.
+
+Phase 6: Update documentation and produce the final compliance report.
+
+Do not stop at recommendations. Implement necessary improvements that can safely be completed within the existing project.
+
+Preserve working features and existing user modifications. Ask for approval before major architectural changes, destructive database operations, or production deployment.
+
+## 11. Required Final Output
+
+Create docs/FINAL_PROJECT_AUDIT.md containing:
+
+- Executive summary.
+- Current project architecture.
+- Requirements compliance table.
+- Existing and missing features.
+- Problems identified.
+- Improvements implemented.
+- Files created or modified.
+- Database and security assessment.
+- Actual testing results.
+- GitHub and Vercel readiness.
+- Estimated rubric assessment with supporting evidence.
+- Remaining issues and blockers.
+- Manual actions required from me.
+- Final submission checklist.
+
+Use these statuses:
+- PASS
+- FAIL
+- PARTIALLY IMPLEMENTED
+- NOT IMPLEMENTED
+- NOT VERIFIED
+
+Do not mark a requirement as PASS simply because its code exists. Verify its actual behavior whenever possible.
+
+Also prepare a presentation checklist following the PDF's required order: title, description, official modules, frontend and backend technologies, GitHub integration, and live deployment.
+
+The final objective is to make CampusGuide fully functional, secure, responsive, maintainable, and ready for the IT415 final project presentation while preserving its original approved scope.
+
+Start by inspecting the existing project and reading the provided PDF guidelines.

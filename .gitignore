@@ -1,0 +1,115 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+build/
+coverage/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# Widget Preview related
+.widget_preview/
+
+# Local configuration and generated audit artifacts
+.env
+.env.*
+!.env.example
+!.env.flutter.example
+.audit-tools/
+tmp/
+node_modules/
+.next/
+.vercel/
+*.tsbuildinfo
+next-app/test-results/
+next-app/playwright-report/
+
+# Additional local credentials and signing material
+.envrc
+.envrc.*
+.npmrc
+.pypirc
+.netrc
+.git-credentials
+.aws/
+.azure/
+.gcloud/
+.secrets/
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+key.properties
+local.properties
+*service-account*.json
+
+# Dependency caches and generated release artifacts
+.gradle/
+.kotlin/
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+dist/
+out/
+.output/
+*.apk
+*.aab
+*.ipa
+*.dSYM/
+supabase/.temp/
+supabase/.branches/
+
+# Machine-local agent settings; keep the shared AGENTS.md tracked
+.codex/
+.agents/
+
+# Local academic originals and private student records (preserve on disk)
+/lib/services/docs/FINAL_TERM_PROJECTPROPOSAL.pdf
+private/
+student-records/
+signed-documents/
+*.signed.pdf
+*.signed.docx
+*.p7s

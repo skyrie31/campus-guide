@@ -1,0 +1,260 @@
+{
+  "phase": "Approved local Git baseline preparation",
+  "branch": "main",
+  "author_and_committer_validated": true,
+  "identity_or_date_environment_overrides": false,
+  "original_application_reference_files_hash_checked": 211,
+  "original_application_reference_files_changed": [],
+  "signed_proposal_preserved_on_disk": true,
+  "ignore_checks": [
+    {
+      "path": "lib/services/docs/FINAL_TERM_PROJECTPROPOSAL.pdf",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "pass": true
+    },
+    {
+      "path": ".env",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "pass": true
+    },
+    {
+      "path": ".env.flutter.json",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "pass": true
+    },
+    {
+      "path": "next-app/.env.local",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "pass": true
+    },
+    {
+      "path": ".npmrc",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "pass": true
+    },
+    {
+      "path": ".aws/credentials",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "pass": true
+    },
+    {
+      "path": "private/students.csv",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "pass": true
+    },
+    {
+      "path": "student-records/export.json",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "pass": true
+    },
+    {
+      "path": "signed-documents/submission.pdf",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "pass": true
+    },
+    {
+      "path": "submission.signed.pdf",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "pass": true
+    },
+    {
+      "path": "release.jks",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "pass": true
+    },
+    {
+      "path": "certificate.p12",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "pass": true
+    },
+    {
+      "path": "android/local.properties",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "pass": true
+    },
+    {
+      "path": "android/key.properties",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "pass": true
+    },
+    {
+      "path": "android/.gradle/cache.bin",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "pass": true
+    },
+    {
+      "path": "ios/Flutter/Generated.xcconfig",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "pass": true
+    },
+    {
+      "path": "macos/Flutter/ephemeral/Flutter-Generated.xcconfig",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "pass": true
+    },
+    {
+      "path": "windows/flutter/ephemeral/generated.bin",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "pass": true
+    },
+    {
+      "path": "next-app/node_modules/next/package.json",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "pass": true
+    },
+    {
+      "path": "next-app/.next/server/app/page.js",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "pass": true
+    },
+    {
+      "path": "build/web/index.html",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "pass": true
+    },
+    {
+      "path": "next-app/dist/output.js",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "pass": true
+    },
+    {
+      "path": "coverage/lcov.info",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "pass": true
+    },
+    {
+      "path": "tmp/git-phase/candidates.txt",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "pass": true
+    },
+    {
+      "path": ".audit-tools/pypdf/__init__.py",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "pass": true
+    },
+    {
+      "path": "next-app/test-results/results.json",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "pass": true
+    },
+    {
+      "path": "release.apk",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "pass": true
+    },
+    {
+      "path": "supabase/.temp/project-ref",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "pass": true
+    },
+    {
+      "path": ".env.flutter.example",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "pass": true
+    },
+    {
+      "path": "next-app/.env.example",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "pass": true
+    },
+    {
+      "path": "AGENTS.md",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "pass": true
+    },
+    {
+      "path": ".gitattributes",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "pass": true
+    },
+    {
+      "path": "pubspec.lock",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "pass": true
+    },
+    {
+      "path": "next-app/package-lock.json",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "pass": true
+    },
+    {
+      "path": "lib/main.dart",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "pass": true
+    },
+    {
+      "path": "assets/images/DNSC_MAP.jpg",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "pass": true
+    },
+    {
+      "path": "supabase/migrations/202612040001_campusguide.sql",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "pass": true
+    },
+    {
+      "path": "supabase/seed.sql",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "pass": true
+    },
+    {
+      "path": "docs/FINAL_PROJECT_AUDIT.md",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "pass": true
+    },
+    {
+      "path": "lib/services/docs/IT415-Final Project Guidelines.pdf",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "pass": true
+    }
+  ],
+  "credential_gate_regression_tests": {
+    "tests": 4,
+    "passed": 4
+  },
+  "remote_configured": false,
+  "pushed": false,
+  "hosted_supabase_changed": false,
+  "deployed": false,
+  "limitations": "Limited credential patterns plus manual path/content review; no claim of all-format PII detection or exhaustive external-history recovery."
+}

@@ -1,0 +1,16 @@
+# Hosted acceptance tests
+
+Use a dedicated Supabase test project and two consenting test accounts A and B. Do not test with real student records. This plan is NOT VERIFIED until executed; local PostgreSQL tests simulate identities and cannot prove hosted Auth settings, HTTP API behavior or deployment.
+
+1. Apply the reviewed migration and seed to the test project. Set the same public project URL and publishable key in Next.js and Flutter. Never put a service-role key in either app.
+2. In the web UI, create A with an invalid email, a short password and mismatched confirmation: each should fail clearly without creating an account. Register with valid values, confirm email, log in, refresh, and log out. Repeat with B. Confirm expired/invalid credentials show errors and submit buttons recover after a network failure.
+3. Open `/favorites` signed out: expect redirect to `/auth`. Visit a public campus page while signed out: it should remain readable. No personal records should be shown in the signed-out state or after switching accounts/back navigation.
+4. As A, save a location and a procedure. Save either twice: one record per item. Refresh and confirm persistence. Add a note, refresh, edit it, refresh, delete it, refresh. Empty/whitespace and over-2000-character notes must fail. Cancel a deletion and confirm no change. Remove a favorite with notes and confirm the warning and cascade.
+5. As B, confirm A's favorites and notes are invisible. From a test client using B's normal session, attempt SELECT/UPDATE/DELETE on A's note ID and INSERT with A's user_id. Select should return no records; writes must fail or affect zero records. Attempt to attach B's note to a favorite only A owns: it must fail. Ordinary students and anonymous clients must fail to insert/update/delete campus content.
+6. As A in Flutter, verify the web favorite and note appear. Edit in Flutter, refresh the web page, and verify the edit. Delete on the web, refresh/pull to refresh in Flutter, and verify deletion. Confirm B's login never shows A's records.
+7. On each platform, test map pan, zoom, reset, full-screen open/close; search Library and Registrar; filter Offices/Academic/Services; open every location and procedure detail, including responsible-location links. In FAQ search, `ID` should work and fragments `reg`, `lib`, `accounti` should not. Read all school information pages.
+8. Test 390px, 768px and 1440px web viewports, touch pinch/drag on a real phone, keyboard navigation, zoomed browser text, loading, empty lists, offline failures and retry. Inspect console and network. Flutter widget tests are not native-device acceptance tests.
+9. Repeat tests 2-8 against the actual production URL after an approved deployment. Verify callback redirect URLs and production environment configuration; record the literal URL, commit SHA, date and actual results. Do not infer production success from a local build.
+10. Delete only the dedicated records created for testing. Keep test account credentials out of logs, documentation, screenshots and source control.
+
+Record results in `FINAL_PROJECT_AUDIT.md` using PASS, FAIL, PARTIALLY IMPLEMENTED, NOT IMPLEMENTED or NOT VERIFIED, with evidence and date.

@@ -1,0 +1,1435 @@
+{
+  "scope": "Actual Git candidates reviewed before the authorized baseline; signed/private/local/build paths excluded.",
+  "files": [
+    {
+      "path": ".env.flutter.example",
+      "kind": "text-source-config-document",
+      "bytes": 59,
+      "sha256": "cc420b5d86ec08b6ce72402cde361427d378a21d1b0f4150c3f5e63d31e2e73a"
+    },
+    {
+      "path": ".gitattributes",
+      "kind": "text-source-config-document",
+      "bytes": 427,
+      "sha256": "f5458ffdcde317fa0dd7136c62acbe20b5e6b09cea47bf162547864147354c70"
+    },
+    {
+      "path": ".gitignore",
+      "kind": "text-source-config-document",
+      "bytes": 1800,
+      "sha256": "af4ca8101f4db58fb532c973660ff481868e37856e63320837f1ebeed0e988ad"
+    },
+    {
+      "path": ".metadata",
+      "kind": "text-source-config-document",
+      "bytes": 1706,
+      "sha256": "adf9465f630921e9859fe74f17580635c6d1c0f24934bca95637506430077099"
+    },
+    {
+      "path": "AGENTS.md",
+      "kind": "text-source-config-document",
+      "bytes": 8957,
+      "sha256": "94d65b91e4cc8f6918243c008d2103f22e22a300b41d9a25c5833ca709118ca4"
+    },
+    {
+      "path": "README.md",
+      "kind": "text-source-config-document",
+      "bytes": 9371,
+      "sha256": "92dcba2ec7b4f73095bba8783b957ca7f3c91683da603281c1c5beab94ceaee7"
+    },
+    {
+      "path": "analysis_options.yaml",
+      "kind": "text-source-config-document",
+      "bytes": 1585,
+      "sha256": "98d70dd5a9033911f40e2e7f3ff9d74618e2aa13652990efe860ed0fe1cedfa9"
+    },
+    {
+      "path": "android/.gitignore",
+      "kind": "text-source-config-document",
+      "bytes": 267,
+      "sha256": "c9af75dbc2c8aa867476a09426c80b178c4aeed8b9393ae48503eedfa3273d71"
+    },
+    {
+      "path": "android/app/build.gradle.kts",
+      "kind": "text-source-config-document",
+      "bytes": 1823,
+      "sha256": "3ef62031e5d77ccf5b328d55bd3c08fd8133afc78ada6ebf4c96e088b5aed00a"
+    },
+    {
+      "path": "android/app/src/debug/AndroidManifest.xml",
+      "kind": "text-source-config-document",
+      "bytes": 385,
+      "sha256": "b01a4541a8144c15bc617bab7eb267c99fa1476368fbbda5a12cdbf4e316a34c"
+    },
+    {
+      "path": "android/app/src/main/AndroidManifest.xml",
+      "kind": "text-source-config-document",
+      "bytes": 2313,
+      "sha256": "4b1b0f0bb0878bf75a675017a5fd8c5fbc5f3f213610100ca68ac653c39f8ce7"
+    },
+    {
+      "path": "android/app/src/main/kotlin/com/example/campus_guide/MainActivity.kt",
+      "kind": "text-source-config-document",
+      "bytes": 131,
+      "sha256": "7d27ff61eb18e1fe282dd0204065a81ce514a0333ef14ac3abea827ef9c9dc21"
+    },
+    {
+      "path": "android/app/src/main/res/drawable-v21/launch_background.xml",
+      "kind": "text-source-config-document",
+      "bytes": 450,
+      "sha256": "dca312ec77de83e43ef70a825c299b51451247286c29167d62f19165750b8793"
+    },
+    {
+      "path": "android/app/src/main/res/drawable/launch_background.xml",
+      "kind": "text-source-config-document",
+      "bytes": 446,
+      "sha256": "2df60e2cfbee873ce2858088cf003e6b93498f2f568476da437610467ea1a9d7"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 5374,
+      "sha256": "4afa5a3a40faf484bfde1cc7b52027f85f42fe36cc45091d4004f53fa8e6ee0f"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-mdpi/ic_launcher.png",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 3106,
+      "sha256": "4e5e58a8e0b371df40bd8ed1ddd01181a552cf7f0f8b6d9146812f0ec1b6be93"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 8111,
+      "sha256": "1d19526e41cf8582e2f62f82891889ba8891935a5c757ca80b98316a1b1bfe42"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 14388,
+      "sha256": "1ba36f642bf3732c3987e341c547b06fc3ac63a4c4701861a6e9b49bff8e4b6a"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 22341,
+      "sha256": "1ee8af8b424e5a7251aa714c21b6b83efc6e9ef53a1c355a89f87546d22bc9d7"
+    },
+    {
+      "path": "android/app/src/main/res/values-night/styles.xml",
+      "kind": "text-source-config-document",
+      "bytes": 1013,
+      "sha256": "ea763597dc1a84c8034251caee98d7753e0fbf57340ffc94677427de4b537516"
+    },
+    {
+      "path": "android/app/src/main/res/values/styles.xml",
+      "kind": "text-source-config-document",
+      "bytes": 1014,
+      "sha256": "cca15a99b59380a548bf6a890f7ca5380ee509b1f9bbb2f5f9ec3589fa25c2f7"
+    },
+    {
+      "path": "android/app/src/profile/AndroidManifest.xml",
+      "kind": "text-source-config-document",
+      "bytes": 385,
+      "sha256": "b01a4541a8144c15bc617bab7eb267c99fa1476368fbbda5a12cdbf4e316a34c"
+    },
+    {
+      "path": "android/build.gradle.kts",
+      "kind": "text-source-config-document",
+      "bytes": 561,
+      "sha256": "218f400e3fff31c9c986a2535dfb974560e1b4d33cc27b7c1fee96a2b7e44454"
+    },
+    {
+      "path": "android/gradle.properties",
+      "kind": "text-source-config-document",
+      "bytes": 306,
+      "sha256": "7714698de712a7872e371f0dbae626c255fc83ac1c15e52e7cd9fcaa241b5092"
+    },
+    {
+      "path": "android/gradle/wrapper/gradle-wrapper.properties",
+      "kind": "text-source-config-document",
+      "bytes": 207,
+      "sha256": "594a00250ef7a36609a01f3263bf5ed63963afaf9ca9f82f2cd1de0f6f056383"
+    },
+    {
+      "path": "android/settings.gradle.kts",
+      "kind": "text-source-config-document",
+      "bytes": 796,
+      "sha256": "092ba880c8d4a07591aafc082f45deedc9afcf60c113a4bb3d13cbe1a1fce9de"
+    },
+    {
+      "path": "assets/images/DNSC_MAP.jpg",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 126376,
+      "sha256": "170f1f51fc0f7ab0b02a614bc8fa32a6517e02c81bdabf297a055bc9c9981126"
+    },
+    {
+      "path": "assets/images/campus_guide_logo.png",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 109837,
+      "sha256": "1ed9f1bdf8f93095ec7b302ee54f76a4b255077f414d49e3d04065e4e6bbbb22"
+    },
+    {
+      "path": "docs/AI_ASSISTED_DEVELOPMENT.md",
+      "kind": "text-source-config-document",
+      "bytes": 5487,
+      "sha256": "ad25a2af6a4977db2ded92e7511b231b4438891c256d806b7888bfbdc0c650ef"
+    },
+    {
+      "path": "docs/COMPLETION_ROADMAP.md",
+      "kind": "text-source-config-document",
+      "bytes": 8623,
+      "sha256": "9940b7a2b27c5e8068800b0a8e37705c1981811b4ef2359a2cdbdc646270c95d"
+    },
+    {
+      "path": "docs/FINAL_PROJECT_AUDIT.md",
+      "kind": "text-source-config-document",
+      "bytes": 27603,
+      "sha256": "f030c8ddcf716a103610809a58b2c5ab7f0142317f2751aeb57f0f9b7e6bb410"
+    },
+    {
+      "path": "docs/IMPLEMENTATION_PLAN.md",
+      "kind": "text-source-config-document",
+      "bytes": 3060,
+      "sha256": "85b89bc2218eeedbfb2628ab30fbe10eec6b2f2e1ef53b8c811bca72faccb589"
+    },
+    {
+      "path": "docs/MANUAL_TEST_PLAN.md",
+      "kind": "text-source-config-document",
+      "bytes": 3204,
+      "sha256": "b7a10a3d6f32c430bff0676c3ae72fa5a10cb6c92df93beb0817f371d33aa4e7"
+    },
+    {
+      "path": "docs/PRESENTATION_CHECKLIST.md",
+      "kind": "text-source-config-document",
+      "bytes": 2740,
+      "sha256": "88394d50b1d5d55f1dd1f48bbdc5741efcdaa21f7c5733aa8d29086a21dcbbaf"
+    },
+    {
+      "path": "docs/VERSION_CONTROL_REVIEW.md",
+      "kind": "text-source-config-document",
+      "bytes": 8441,
+      "sha256": "a522017c6ad157ec527f097a4f5e7340feab30faf1f5b0546cd987d9e6c11886"
+    },
+    {
+      "path": "docs/ai-prompts/2026-12-04-audit-request.txt",
+      "kind": "text-source-config-document",
+      "bytes": 9620,
+      "sha256": "a1fbce939a977e4babcea9dc20d9ac196cab3d4c3f81787fe7069d5458688c5f"
+    },
+    {
+      "path": "docs/ai-prompts/2026-12-04-git-baseline-approval.txt",
+      "kind": "text-source-config-document",
+      "bytes": 933,
+      "sha256": "e404397da241bb6794be6353b97348460ff567cdbb67475b25fb88753fa5ddbb"
+    },
+    {
+      "path": "docs/ai-prompts/2026-12-04-git-version-control-request.txt",
+      "kind": "text-source-config-document",
+      "bytes": 2364,
+      "sha256": "c1d057a65f32330fd6c9a9172fa97ebe043317aee8fcf35d5d96be5c1940245d"
+    },
+    {
+      "path": "docs/verification/README.md",
+      "kind": "text-source-config-document",
+      "bytes": 1321,
+      "sha256": "ab18c2f17de20359f2a1130717941046e4c107c8b28935ae42cfe54f7cd997c4"
+    },
+    {
+      "path": "docs/verification/browser-results.json",
+      "kind": "text-source-config-document",
+      "bytes": 13382,
+      "sha256": "2981cb25adfbe714aed0c3c58926a9a392a16f1100d81b16e4bdabac45d8b4d8"
+    },
+    {
+      "path": "docs/verification/desktop-home.png",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 97655,
+      "sha256": "b9d9ecd85b1fb41715ad6a1e21b74d735558eddbfb7fbcfff7a1e1cac692fd17"
+    },
+    {
+      "path": "docs/verification/git-candidates.json",
+      "kind": "review-manifest",
+      "sha256": null,
+      "note": "Self-generated manifest; no self-referential digest."
+    },
+    {
+      "path": "docs/verification/git-security.json",
+      "kind": "text-source-config-document",
+      "bytes": 6432,
+      "sha256": "47ef48e93ac6f90a73e5841619cf26f45985c2b2e68b705166e4a3025a71d7c9"
+    },
+    {
+      "path": "docs/verification/mobile-home.png",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 443302,
+      "sha256": "1d9d1e772137e01e96820ce6de5b0a223203ff2c84d44e6aa99dc71a6f1fe889"
+    },
+    {
+      "path": "docs/verification/mobile-map.png",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 688301,
+      "sha256": "49f5f94551512e126e0bba3fc9e168083a5e48708211d4ad73492c800184a722"
+    },
+    {
+      "path": "ios/.gitignore",
+      "kind": "text-source-config-document",
+      "bytes": 603,
+      "sha256": "e85b4db8ba6ed14708e5f7d3c60336e5a3067ce11329b84aa8ba5d98603ee253"
+    },
+    {
+      "path": "ios/Flutter/AppFrameworkInfo.plist",
+      "kind": "text-source-config-document",
+      "bytes": 744,
+      "sha256": "e51cfa76fca1ae586244b43bf97423577315d2906394c1e7768ef43b8d23e161"
+    },
+    {
+      "path": "ios/Flutter/Debug.xcconfig",
+      "kind": "text-source-config-document",
+      "bytes": 31,
+      "sha256": "c0d1da54718e75f2028962b689258ecc741abf7cdaed50483aa5225264d0a7d7"
+    },
+    {
+      "path": "ios/Flutter/Release.xcconfig",
+      "kind": "text-source-config-document",
+      "bytes": 31,
+      "sha256": "c0d1da54718e75f2028962b689258ecc741abf7cdaed50483aa5225264d0a7d7"
+    },
+    {
+      "path": "ios/Runner.xcodeproj/project.pbxproj",
+      "kind": "text-source-config-document",
+      "bytes": 25763,
+      "sha256": "8f09c4f12ab933322156c37ec8030ea0a030ef1e3b6341cb7c51bee0b20f6f60"
+    },
+    {
+      "path": "ios/Runner.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+      "kind": "text-source-config-document",
+      "bytes": 142,
+      "sha256": "ac28b35c2b940210bec0fff8e424b07fd0efe9112ab178a10533583f251a386c"
+    },
+    {
+      "path": "ios/Runner.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist",
+      "kind": "text-source-config-document",
+      "bytes": 246,
+      "sha256": "d557c2c32fc6258ec28981fa45dc847b76c9968beb90a2e26d13ef9c4ea45c30"
+    },
+    {
+      "path": "ios/Runner.xcodeproj/project.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings",
+      "kind": "text-source-config-document",
+      "bytes": 234,
+      "sha256": "dd64c0308ab2971c456871b990b24a008bdc3ece09833e8dbe9675e33a496e74"
+    },
+    {
+      "path": "ios/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme",
+      "kind": "text-source-config-document",
+      "bytes": 4836,
+      "sha256": "a46c0d064503db8bf9f452b492c61fdf76f9febb8894005fe30b2facec21e550"
+    },
+    {
+      "path": "ios/Runner.xcworkspace/contents.xcworkspacedata",
+      "kind": "text-source-config-document",
+      "bytes": 159,
+      "sha256": "706a4c812f2a1e220e6785c27580020d58048e2ae4d30d1280f3c43344ce6b38"
+    },
+    {
+      "path": "ios/Runner.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist",
+      "kind": "text-source-config-document",
+      "bytes": 246,
+      "sha256": "d557c2c32fc6258ec28981fa45dc847b76c9968beb90a2e26d13ef9c4ea45c30"
+    },
+    {
+      "path": "ios/Runner.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings",
+      "kind": "text-source-config-document",
+      "bytes": 234,
+      "sha256": "dd64c0308ab2971c456871b990b24a008bdc3ece09833e8dbe9675e33a496e74"
+    },
+    {
+      "path": "ios/Runner/AppDelegate.swift",
+      "kind": "text-source-config-document",
+      "bytes": 555,
+      "sha256": "54a5e98d6c3e8a79413ad50607b83aac8ded8828bc913eda1fe86bb33a66cd5d"
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json",
+      "kind": "text-source-config-document",
+      "bytes": 2097,
+      "sha256": "59aee64f32dab46ad775da6ea2f3fc4efe6e8a78289a9185cd0d2d7e055845dd"
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 302201,
+      "sha256": "05e4d08d712788b1ef1c693443b503f9cd1949cf966de8c059c0f54d2038a654"
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@1x.png",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 862,
+      "sha256": "1dc41fc8121876e617d28c43cf7fbeba254967dc3536e51588c2b82e0dd9d236"
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@2x.png",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 2342,
+      "sha256": "8d0daa4128e9d9a4d80a45dce49cafae72bd5a725764d16b593fc7dc172c923e"
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@3x.png",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 4168,
+      "sha256": "7e029d89651fdfd6900df06798ee858905fa016109185a33e6f5c4f2861a873b"
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@1x.png",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 1442,
+      "sha256": "81384e8b5fe81b8f01378aa406c5785c245718d7fcc9d1dff681f8de3c651da9"
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@2x.png",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 3966,
+      "sha256": "8f491d75f10c5572c4a67895f1a0743cef9b5550851db7ebc63ebe68765a30bc"
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@3x.png",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 7061,
+      "sha256": "15c1b78c0501ceed25024e11be0e2cf66556373663ea23f8782c765b68b37738"
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@1x.png",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 2342,
+      "sha256": "8d0daa4128e9d9a4d80a45dce49cafae72bd5a725764d16b593fc7dc172c923e"
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@2x.png",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 6253,
+      "sha256": "245357a7ccddb463cefd2e5e8d70b5af45ff241f3ddab2853e021cab9b8b4151"
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@3x.png",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 11198,
+      "sha256": "5a14de5e32556d13bf96d30e0a3d405dcdb5f88b7687b83590203ed5a2924a6b"
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-50x50@1x.png",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 3232,
+      "sha256": "3acd460b748a1c2d7e6aa805e2bd9dd2c1eae0c8885024a820f9c061379efe60"
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-50x50@2x.png",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 8586,
+      "sha256": "a48889ffdd220eefed1603dce8b8d70190ae5a24812f8e55ef39d6c58c1d4e5c"
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-57x57@1x.png",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 3919,
+      "sha256": "31eb2d11b8c5e097e14dc1886d68bbb7874eea6be7f4e833fa684f04cdcce8d6"
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-57x57@2x.png",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 10427,
+      "sha256": "54a3a1afcb4563a7d03adb13b94e6ed640d3e6ca51ebf154c24bb21230a52f9a"
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@2x.png",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 11198,
+      "sha256": "5a14de5e32556d13bf96d30e0a3d405dcdb5f88b7687b83590203ed5a2924a6b"
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@3x.png",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 20066,
+      "sha256": "f5d9fac9c08f962460070052d6a7338ad48d004fe9bca510e9ec6a7457023ef3"
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-72x72@1x.png",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 5374,
+      "sha256": "4afa5a3a40faf484bfde1cc7b52027f85f42fe36cc45091d4004f53fa8e6ee0f"
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-72x72@2x.png",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 14388,
+      "sha256": "1ba36f642bf3732c3987e341c547b06fc3ac63a4c4701861a6e9b49bff8e4b6a"
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@1x.png",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 5918,
+      "sha256": "15e7cc44c0b92c8eae25b32f593ddc3771138739ba5b26f7664874c33e305c51"
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@2x.png",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 15630,
+      "sha256": "9300cd1cce47f50157e0a4eedb326d9ce120b4177f84c07e6bb9bc1ddd293213"
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-83.5x83.5@2x.png",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 18060,
+      "sha256": "7a2ff31be896ebb29d342908f018a2ed5e173a40fa37ca7cccfb9f22c9e01c5c"
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/LaunchImage.imageset/Contents.json",
+      "kind": "text-source-config-document",
+      "bytes": 414,
+      "sha256": "fbd112a9f3b541a1d811f71ac8e4fe68b6176687d973a5f4d99b7aa4a722e94e"
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage.png",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 68,
+      "sha256": "93ae7d494fad0fb30cbf3ae746a39c4bc7a0f8bbf87fbb587a3f3c01f3c5ce20"
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@2x.png",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 68,
+      "sha256": "93ae7d494fad0fb30cbf3ae746a39c4bc7a0f8bbf87fbb587a3f3c01f3c5ce20"
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@3x.png",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 68,
+      "sha256": "93ae7d494fad0fb30cbf3ae746a39c4bc7a0f8bbf87fbb587a3f3c01f3c5ce20"
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/LaunchImage.imageset/README.md",
+      "kind": "text-source-config-document",
+      "bytes": 340,
+      "sha256": "853ac958e2416fe2540f6f61165283a3618b71a7ba5f85f65ac41c2158dfcd21"
+    },
+    {
+      "path": "ios/Runner/Base.lproj/LaunchScreen.storyboard",
+      "kind": "text-source-config-document",
+      "bytes": 2414,
+      "sha256": "bc3644fbb251ff1e18de25a4932c927850ae1a025be3dd1447940429633fe4b2"
+    },
+    {
+      "path": "ios/Runner/Base.lproj/Main.storyboard",
+      "kind": "text-source-config-document",
+      "bytes": 1631,
+      "sha256": "dcea4686c02065e56217fd19fcfb73d7509b41872e7486126149d47a18559363"
+    },
+    {
+      "path": "ios/Runner/Info.plist",
+      "kind": "text-source-config-document",
+      "bytes": 2292,
+      "sha256": "9d2917deeded1a8c71a74a96f38bc3e0b03d7cb1950afe00f2ca0c9a39d527a3"
+    },
+    {
+      "path": "ios/Runner/Runner-Bridging-Header.h",
+      "kind": "text-source-config-document",
+      "bytes": 39,
+      "sha256": "efe657d8b27f7f8595a0d416bffb33fe7d93bd2869d81f7353b556c439d7a1a7"
+    },
+    {
+      "path": "ios/Runner/SceneDelegate.swift",
+      "kind": "text-source-config-document",
+      "bytes": 82,
+      "sha256": "edce811c671ca0a6ccb14753e14e16deb0d89a0adf4f1b685e362d87d8f4c366"
+    },
+    {
+      "path": "ios/RunnerTests/RunnerTests.swift",
+      "kind": "text-source-config-document",
+      "bytes": 297,
+      "sha256": "c0e04141287eb7f9c9f3d31cf5be8cb626a9ea71351206c9121578e8b8f480c3"
+    },
+    {
+      "path": "lib/main.dart",
+      "kind": "text-source-config-document",
+      "bytes": 10211,
+      "sha256": "1fdc49ae2f4f659db26df7381611e2d950bf4b93ca6fafc775a35f95fab8e25c"
+    },
+    {
+      "path": "lib/models/faq_model.dart",
+      "kind": "text-source-config-document",
+      "bytes": 313,
+      "sha256": "d599f54ffb086628c76057306cf69d688c1c0949b76693b40bf72df618fd80db"
+    },
+    {
+      "path": "lib/models/location_model.dart",
+      "kind": "text-source-config-document",
+      "bytes": 543,
+      "sha256": "52ac19fcb7a6871561a0579011be33285ed550cf1a87e43b494965a0fc577a5b"
+    },
+    {
+      "path": "lib/models/procedure_model.dart",
+      "kind": "text-source-config-document",
+      "bytes": 447,
+      "sha256": "7d5ceec34fcf81487f7d1f6c63152615e6d268064d82e214f4221056d3d546e3"
+    },
+    {
+      "path": "lib/models/school_info_model.dart",
+      "kind": "text-source-config-document",
+      "bytes": 262,
+      "sha256": "da627f3af367e8702f4ed300d992b32bb6d5126324998a750346873c5c3bd0e3"
+    },
+    {
+      "path": "lib/screens/account_screen.dart",
+      "kind": "text-source-config-document",
+      "bytes": 6664,
+      "sha256": "24f33d1ea57b5e6ab5891c30fb9c755df1a62a444834273b549f11712a57e389"
+    },
+    {
+      "path": "lib/screens/campus_screen.dart",
+      "kind": "text-source-config-document",
+      "bytes": 23505,
+      "sha256": "b0b0f1445bdb5519df7eb49ac38de83ce81ac1b7ac5ee6d62d1a27882aec7108"
+    },
+    {
+      "path": "lib/screens/faq_screen.dart",
+      "kind": "text-source-config-document",
+      "bytes": 16839,
+      "sha256": "2e517963ddbfcae2bc0f4423e72648bf9405744ec9def1a8d0ec8c4b95116758"
+    },
+    {
+      "path": "lib/screens/favorites_screen.dart",
+      "kind": "text-source-config-document",
+      "bytes": 26997,
+      "sha256": "a5d543d296e114a86b715a41b50729b8f1bd3275540164df2b452bb696890fdd"
+    },
+    {
+      "path": "lib/screens/full_screen_map_screen.dart",
+      "kind": "text-source-config-document",
+      "bytes": 13522,
+      "sha256": "c2b03d09936ba9b17cac30d32e9fc150f54ac64dd0fff5a86e644870008feccc"
+    },
+    {
+      "path": "lib/screens/home_screen.dart",
+      "kind": "text-source-config-document",
+      "bytes": 19992,
+      "sha256": "3ea9f4e63062d861c398315fe8bcc0afd4edd712f329452b7053da1e1ce3534c"
+    },
+    {
+      "path": "lib/screens/location_detail_screen.dart",
+      "kind": "text-source-config-document",
+      "bytes": 6157,
+      "sha256": "fc27d83d44ed03f8d9f7d278369b2c57608b35dd08a98fc3828eef2cdc59d4c3"
+    },
+    {
+      "path": "lib/screens/personal_notes_screen.dart",
+      "kind": "text-source-config-document",
+      "bytes": 9721,
+      "sha256": "5062a8fd1bd35443d3f5ae3a0fe5dc58ee0a11f78a4b97dcbcb478b3f3808471"
+    },
+    {
+      "path": "lib/screens/procedures_screen.dart",
+      "kind": "text-source-config-document",
+      "bytes": 28597,
+      "sha256": "d47cf532fb7cb3665695f0f9abbc47786d4229c5ff8e8ce74141f90ab44263b3"
+    },
+    {
+      "path": "lib/screens/school_info_detail_screen.dart",
+      "kind": "text-source-config-document",
+      "bytes": 2215,
+      "sha256": "3e2cb7475aba146cbe1a4bd2d5e563c37c3de8f0b6e80c953d429bea968eaf69"
+    },
+    {
+      "path": "lib/screens/school_info_screen.dart",
+      "kind": "text-source-config-document",
+      "bytes": 19203,
+      "sha256": "530c5564495d27974e5f418761129eb93ea2c6a5bc68d7522e8ef3200bb3b5af"
+    },
+    {
+      "path": "lib/screens/search_screen.dart",
+      "kind": "text-source-config-document",
+      "bytes": 20031,
+      "sha256": "408c382d98704a9ce707836045d41a63052f7186f060afe8021574091b56bbf1"
+    },
+    {
+      "path": "lib/screens/splash_screen.dart",
+      "kind": "text-source-config-document",
+      "bytes": 10904,
+      "sha256": "3dc601f6756ae2e89ef4878fedb5b08410d5bceb5edfb995adf0c002ffed76bc"
+    },
+    {
+      "path": "lib/services/backend_service.dart",
+      "kind": "text-source-config-document",
+      "bytes": 706,
+      "sha256": "294d71efe711dc8e269735c6bb81d75d75fd4c3e77b22a13780a778df4570792"
+    },
+    {
+      "path": "lib/services/docs/IT415-Final Project Guidelines.pdf",
+      "kind": "reviewed-unsigned-project-guidelines",
+      "bytes": 528852,
+      "sha256": "0ec35e903b7d1ca6ccc652ab88839c3db4c465b4c6a568b67734f4424a2c3e4c"
+    },
+    {
+      "path": "lib/services/faq_service.dart",
+      "kind": "text-source-config-document",
+      "bytes": 852,
+      "sha256": "173ddff3e3ccd9f8658b3a9859ebfbacb83487cb018e164f3ca8fadbbf537e3a"
+    },
+    {
+      "path": "lib/services/favorites_service.dart",
+      "kind": "text-source-config-document",
+      "bytes": 4034,
+      "sha256": "e34c034f2107404e0bc6268e0d210ac2e01c1c5a689d013c52b511fc5204dc71"
+    },
+    {
+      "path": "lib/services/notes_service.dart",
+      "kind": "text-source-config-document",
+      "bytes": 1756,
+      "sha256": "8ec84e210f75be2571a8ba3e7aef79ab9bb18cc7331bebe49fb9e191bd39881b"
+    },
+    {
+      "path": "lib/services/sample_data_service.dart",
+      "kind": "text-source-config-document",
+      "bytes": 17211,
+      "sha256": "706e9e7419edbc2207dd0acaf004f09484f5c538270798969e86548f412567db"
+    },
+    {
+      "path": "lib/services/search_service.dart",
+      "kind": "text-source-config-document",
+      "bytes": 5094,
+      "sha256": "90bece3368802183297206f5c387491fe1bb78934c2e852539ce8132d7b7f4b3"
+    },
+    {
+      "path": "lib/theme/app_colors.dart",
+      "kind": "text-source-config-document",
+      "bytes": 2213,
+      "sha256": "6aa3aa4a0d163f61a7cda3a729ee20da28a7ef97e541df0ba4aaa23dae7874a2"
+    },
+    {
+      "path": "lib/theme/app_theme.dart",
+      "kind": "text-source-config-document",
+      "bytes": 12757,
+      "sha256": "c62405cc4201debaf69a4e8a13e9937bddd8ef29d1882356c7d7999133a3bbb1"
+    },
+    {
+      "path": "lib/utils/search_matcher.dart",
+      "kind": "text-source-config-document",
+      "bytes": 2173,
+      "sha256": "ffcb5c3ed300237d33cb24e0f6037cd33b4febb11c61f844e6d2581a8b93cc88"
+    },
+    {
+      "path": "lib/widgets/favorite_removal_dialog.dart",
+      "kind": "text-source-config-document",
+      "bytes": 698,
+      "sha256": "fe4d0553703a4c06e4b08e7753ea0762f14660a33e63230683b83bdf111f6973"
+    },
+    {
+      "path": "linux/.gitignore",
+      "kind": "text-source-config-document",
+      "bytes": 19,
+      "sha256": "d7bbeac6ba86e2d94d8ccc63a1a2fbbac5ee7467f52f75c168165412d6ac3b60"
+    },
+    {
+      "path": "linux/CMakeLists.txt",
+      "kind": "text-source-config-document",
+      "bytes": 4891,
+      "sha256": "110cc4e8b50e4f6cac0754301585b1a357bcf8c903505d82c2410add801f0343"
+    },
+    {
+      "path": "linux/flutter/CMakeLists.txt",
+      "kind": "text-source-config-document",
+      "bytes": 2903,
+      "sha256": "4eb17836308c1cd53f6b2bb8edb3b7b30610bff3b1d9df7fecc9317f9109700c"
+    },
+    {
+      "path": "linux/flutter/generated_plugin_registrant.cc",
+      "kind": "text-source-config-document",
+      "bytes": 706,
+      "sha256": "4d99550cd4829ac0a34cded719a60961bcf44302d002fb3f989e249d9a3dcb64"
+    },
+    {
+      "path": "linux/flutter/generated_plugin_registrant.h",
+      "kind": "text-source-config-document",
+      "bytes": 303,
+      "sha256": "00f93bb5b1faefdede8f6065df327522900fb0b8efee86bacf424fd947ed14bb"
+    },
+    {
+      "path": "linux/flutter/generated_plugins.cmake",
+      "kind": "text-source-config-document",
+      "bytes": 778,
+      "sha256": "1408e6f194ebf5a9793c9c294515333d7e0c5fa743886b7cdaca1c02439333f7"
+    },
+    {
+      "path": "linux/runner/CMakeLists.txt",
+      "kind": "text-source-config-document",
+      "bytes": 1000,
+      "sha256": "81ecf2604c50f480c23d460b2ddf653ecd39df29cc5b2fe4913f1a59f008a5a7"
+    },
+    {
+      "path": "linux/runner/main.cc",
+      "kind": "text-source-config-document",
+      "bytes": 186,
+      "sha256": "905b4dfa4eab584c1eb6244899b7d5ef56d0bceaf3bffb5ea335ed7e0ba3c549"
+    },
+    {
+      "path": "linux/runner/my_application.cc",
+      "kind": "text-source-config-document",
+      "bytes": 5611,
+      "sha256": "c3e2a1892e438af93e328cea8f7d6196328daed05008fde8726ab9ce6c95e474"
+    },
+    {
+      "path": "linux/runner/my_application.h",
+      "kind": "text-source-config-document",
+      "bytes": 472,
+      "sha256": "880393cb82d7feaaa95d9acd6c2317749afae0e17ea5f5ee44b456bc081b5987"
+    },
+    {
+      "path": "macos/.gitignore",
+      "kind": "text-source-config-document",
+      "bytes": 96,
+      "sha256": "236a523a43625a2d63af3cd0f2ce8600a3668846f8cb278c1c7c5cbfd4aa4088"
+    },
+    {
+      "path": "macos/Flutter/Flutter-Debug.xcconfig",
+      "kind": "text-source-config-document",
+      "bytes": 49,
+      "sha256": "7e9b3ee3961b7d7718b418ceaed812a5f06a4e4cec894aae712a78e159c32ab0"
+    },
+    {
+      "path": "macos/Flutter/Flutter-Release.xcconfig",
+      "kind": "text-source-config-document",
+      "bytes": 49,
+      "sha256": "7e9b3ee3961b7d7718b418ceaed812a5f06a4e4cec894aae712a78e159c32ab0"
+    },
+    {
+      "path": "macos/Flutter/GeneratedPluginRegistrant.swift",
+      "kind": "text-source-config-document",
+      "bytes": 504,
+      "sha256": "3a0aca99b0750b1d8ac764550aab70720057a60268dd22d5b0f9de5d5bc5924d"
+    },
+    {
+      "path": "macos/Runner.xcodeproj/project.pbxproj",
+      "kind": "text-source-config-document",
+      "bytes": 28632,
+      "sha256": "f7b8699c45a59f135c724064985aca8cc05d3e7b79b529f9a1bf6bcd15a2e034"
+    },
+    {
+      "path": "macos/Runner.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist",
+      "kind": "text-source-config-document",
+      "bytes": 246,
+      "sha256": "d557c2c32fc6258ec28981fa45dc847b76c9968beb90a2e26d13ef9c4ea45c30"
+    },
+    {
+      "path": "macos/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme",
+      "kind": "text-source-config-document",
+      "bytes": 4707,
+      "sha256": "859a98654f45c57348d3634e70ed213a23744227398a5669cf72007c4657153c"
+    },
+    {
+      "path": "macos/Runner.xcworkspace/contents.xcworkspacedata",
+      "kind": "text-source-config-document",
+      "bytes": 159,
+      "sha256": "706a4c812f2a1e220e6785c27580020d58048e2ae4d30d1280f3c43344ce6b38"
+    },
+    {
+      "path": "macos/Runner.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist",
+      "kind": "text-source-config-document",
+      "bytes": 246,
+      "sha256": "d557c2c32fc6258ec28981fa45dc847b76c9968beb90a2e26d13ef9c4ea45c30"
+    },
+    {
+      "path": "macos/Runner/AppDelegate.swift",
+      "kind": "text-source-config-document",
+      "bytes": 324,
+      "sha256": "5b9cbdcb563ad8578a99b7c283958490e4af537322e9092fe1efbb3c29ab3e1b"
+    },
+    {
+      "path": "macos/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json",
+      "kind": "text-source-config-document",
+      "bytes": 1359,
+      "sha256": "992ba63d183dfb8f8e3af38ac203d834d23c004da1417c438b4c5a3d7d1d7103"
+    },
+    {
+      "path": "macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_1024.png",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 102994,
+      "sha256": "6232e5815af17e25e0268b2fec7aea9e068cc92ec709e9605c2b31df4ff2a313"
+    },
+    {
+      "path": "macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_128.png",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 5680,
+      "sha256": "15591f03f31313af6fd644ed0512106cc04365130b8b73244f1cfa6dddfb4400"
+    },
+    {
+      "path": "macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_16.png",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 520,
+      "sha256": "cc6928b5adfc00dbf526192e2705dd9af641cdf20ab4c6c7ca7cd4936dca59f0"
+    },
+    {
+      "path": "macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_256.png",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 14142,
+      "sha256": "416efd77cde932d42ef34168da24dd428a495b1f4f34bbbd125a18d2add186a2"
+    },
+    {
+      "path": "macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_32.png",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 1066,
+      "sha256": "ae8c4458e41f1e28b1e851ed87d3268d4a0351ceea427fa2a84cc94ddfb6d4c5"
+    },
+    {
+      "path": "macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_512.png",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 36406,
+      "sha256": "0a91c6c1bf242e54ee179e34629e9ef3e8a6d286c0fce01e302280a8be9277e6"
+    },
+    {
+      "path": "macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_64.png",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 2218,
+      "sha256": "6ad229623498e5f1277800db3ab7cb11faf85eb2569e1213f7d8e55003c07b42"
+    },
+    {
+      "path": "macos/Runner/Base.lproj/MainMenu.xib",
+      "kind": "text-source-config-document",
+      "bytes": 24072,
+      "sha256": "776c35481f6581f14148b90071558b25f6ce6262e771988985e9fe8d3e70a472"
+    },
+    {
+      "path": "macos/Runner/Configs/AppInfo.xcconfig",
+      "kind": "text-source-config-document",
+      "bytes": 624,
+      "sha256": "00069c70435f1c3f58e792dbe6ed027d14ad6a35af5ebfc1c5549be932c471e4"
+    },
+    {
+      "path": "macos/Runner/Configs/Debug.xcconfig",
+      "kind": "text-source-config-document",
+      "bytes": 79,
+      "sha256": "86be603022e2a385dd7884fce4cc29255676c3dda579d3d4a56c958bf1e57de0"
+    },
+    {
+      "path": "macos/Runner/Configs/Release.xcconfig",
+      "kind": "text-source-config-document",
+      "bytes": 81,
+      "sha256": "d1bf3f0349aadd5c58ee9d46c0ce4ce45467127c438936e9bb481d861d296565"
+    },
+    {
+      "path": "macos/Runner/Configs/Warnings.xcconfig",
+      "kind": "text-source-config-document",
+      "bytes": 593,
+      "sha256": "aa8ded4c14068cb05f51f5446509fe56805cf1e29961ad6d5a97233bb0632bc1"
+    },
+    {
+      "path": "macos/Runner/DebugProfile.entitlements",
+      "kind": "text-source-config-document",
+      "bytes": 417,
+      "sha256": "f2d32cd649ee57f5bd99345e729819a10f6bb85f5e6c14776903572079e0beb9"
+    },
+    {
+      "path": "macos/Runner/Info.plist",
+      "kind": "text-source-config-document",
+      "bytes": 1092,
+      "sha256": "047f9cb0f1122c04589483beaedbbe23492fdc8946b94e09bb13080736af4f93"
+    },
+    {
+      "path": "macos/Runner/MainFlutterWindow.swift",
+      "kind": "text-source-config-document",
+      "bytes": 403,
+      "sha256": "8178ad756f958f986f794a8bb06e321a6630ceaaf8f235b3b4ae3936e415dc7c"
+    },
+    {
+      "path": "macos/Runner/Release.entitlements",
+      "kind": "text-source-config-document",
+      "bytes": 305,
+      "sha256": "ae806792b2a54e409fd76963858adac422e8bd2883c1b61a5daafcc8f31df2d0"
+    },
+    {
+      "path": "macos/RunnerTests/RunnerTests.swift",
+      "kind": "text-source-config-document",
+      "bytes": 302,
+      "sha256": "8a0ff977c64ceac0750fffa48087988b7b4125d1b1c49019221e7fffb574423e"
+    },
+    {
+      "path": "next-app/.env.example",
+      "kind": "text-source-config-document",
+      "bytes": 64,
+      "sha256": "cb242010afc4b46d61b48b04c557f8b0fdd3fbc691f9ea5ca5476d6b9b13c277"
+    },
+    {
+      "path": "next-app/e2e/public-pages.spec.ts",
+      "kind": "text-source-config-document",
+      "bytes": 4442,
+      "sha256": "52b0f8d602089c62c9cd7cf6b89cd6f227e883f5c82af40252a997d4cbf38fd9"
+    },
+    {
+      "path": "next-app/eslint.config.mjs",
+      "kind": "text-source-config-document",
+      "bytes": 266,
+      "sha256": "193353cafab3f84f99c610fd6e6cb0d59b3ed806d4566c195b33024e3103fae1"
+    },
+    {
+      "path": "next-app/next-env.d.ts",
+      "kind": "text-source-config-document",
+      "bytes": 288,
+      "sha256": "1862ac4bbbc5192d4bf562161df66ea547ed3e67173100656ab606ae9797db2b"
+    },
+    {
+      "path": "next-app/next.config.ts",
+      "kind": "text-source-config-document",
+      "bytes": 563,
+      "sha256": "72b32be20f8829fc950d24e7628d53d9751dd3081a1b537951fa4413549aae58"
+    },
+    {
+      "path": "next-app/package-lock.json",
+      "kind": "text-source-config-document",
+      "bytes": 264487,
+      "sha256": "6d6b966891aac9fd0ef44245c21023fe8997dd943fdbc918dd9125200daf17a8"
+    },
+    {
+      "path": "next-app/package.json",
+      "kind": "text-source-config-document",
+      "bytes": 1006,
+      "sha256": "62f78f62c1ed1981bf37f21e2dc7edaeedf1ea6020c64fafa3b1a5274049950b"
+    },
+    {
+      "path": "next-app/playwright.config.ts",
+      "kind": "text-source-config-document",
+      "bytes": 604,
+      "sha256": "f2791c81e6108612d3b334dbc7891db1827c1a1d55b094ca9a86b4fcf6af1565"
+    },
+    {
+      "path": "next-app/postcss.config.mjs",
+      "kind": "text-source-config-document",
+      "bytes": 83,
+      "sha256": "b783348d5618047d0f37e12acd15c5a2c5f02809d8711e0764c9cea52750346c"
+    },
+    {
+      "path": "next-app/public/images/DNSC_MAP.jpg",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 126376,
+      "sha256": "170f1f51fc0f7ab0b02a614bc8fa32a6517e02c81bdabf297a055bc9c9981126"
+    },
+    {
+      "path": "next-app/public/images/campus_guide_logo.png",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 109837,
+      "sha256": "1ed9f1bdf8f93095ec7b302ee54f76a4b255077f414d49e3d04065e4e6bbbb22"
+    },
+    {
+      "path": "next-app/src/app/ask/page.tsx",
+      "kind": "text-source-config-document",
+      "bytes": 617,
+      "sha256": "8602f124b8146cd8ccc1658b5e9e283e39a46c691e68de3c14b3e98da3bdf7ac"
+    },
+    {
+      "path": "next-app/src/app/auth/callback/route.ts",
+      "kind": "text-source-config-document",
+      "bytes": 522,
+      "sha256": "9c8aeeece99a81170478a606491fad0bba70458aad8b356fd43b038f940a39f8"
+    },
+    {
+      "path": "next-app/src/app/auth/page.tsx",
+      "kind": "text-source-config-document",
+      "bytes": 1227,
+      "sha256": "b6b73bcaadf3d6d3fa1bc3926e17016f75ae5736fbf354c515ae98145011bf21"
+    },
+    {
+      "path": "next-app/src/app/campus/page.tsx",
+      "kind": "text-source-config-document",
+      "bytes": 702,
+      "sha256": "2e00e9b96d07732f619f36a604d0ff0c236b93d0b2e70e5f29bb06b65fe7b8ae"
+    },
+    {
+      "path": "next-app/src/app/content/[id]/page.tsx",
+      "kind": "text-source-config-document",
+      "bytes": 2823,
+      "sha256": "4dd58fc57875274510c55b9eac2c4e409b349ae2415b5092dbc87f919a8a876a"
+    },
+    {
+      "path": "next-app/src/app/error.tsx",
+      "kind": "text-source-config-document",
+      "bytes": 255,
+      "sha256": "d703a377b3f65e65f5dbf3c19b682df20a9a91780ebc20f959280ac5eea2a7d4"
+    },
+    {
+      "path": "next-app/src/app/favorites/loading.tsx",
+      "kind": "text-source-config-document",
+      "bytes": 99,
+      "sha256": "ba608c4a94b32ac56957c37782c9653bcab82bee3eb30200966718b7fd97ad46"
+    },
+    {
+      "path": "next-app/src/app/favorites/page.tsx",
+      "kind": "text-source-config-document",
+      "bytes": 1964,
+      "sha256": "1c7f942f6855a796c6cce259276f5fd5cfaa9ad92cb84b4e64c041102028865e"
+    },
+    {
+      "path": "next-app/src/app/globals.css",
+      "kind": "text-source-config-document",
+      "bytes": 5052,
+      "sha256": "8237ca5e794456c57331f16282d32f0dc897f96e640fe4ec823851f7fb704865"
+    },
+    {
+      "path": "next-app/src/app/information/page.tsx",
+      "kind": "text-source-config-document",
+      "bytes": 580,
+      "sha256": "8dc25ecb12a20776a3c53e5453d4ea39ea96ae384a733b01ece9d3efcd6cc6f7"
+    },
+    {
+      "path": "next-app/src/app/layout.tsx",
+      "kind": "text-source-config-document",
+      "bytes": 1699,
+      "sha256": "c12e4e054a8f42d4bb99f43444852cddfa3a477dc31d8f6dae8acd90101b23b5"
+    },
+    {
+      "path": "next-app/src/app/not-found.tsx",
+      "kind": "text-source-config-document",
+      "bytes": 220,
+      "sha256": "4a35e6e28b22d7892420854e492440f5e3842c6f437dff129b9135099b7818b9"
+    },
+    {
+      "path": "next-app/src/app/page.tsx",
+      "kind": "text-source-config-document",
+      "bytes": 1758,
+      "sha256": "8dd687e736c034d36bad9f6a25753341ebe41488e4f0d2652c03256feb352e55"
+    },
+    {
+      "path": "next-app/src/app/procedures/page.tsx",
+      "kind": "text-source-config-document",
+      "bytes": 690,
+      "sha256": "222b8c7375b3e46198858f065eb61ed112f9624b4302782472d30972c82cd8d3"
+    },
+    {
+      "path": "next-app/src/components/auth-form.tsx",
+      "kind": "text-source-config-document",
+      "bytes": 3975,
+      "sha256": "21f8a0b2a1c11d56a775c56d83f757002d7920b8fd6a43ccac109dc7d31b5207"
+    },
+    {
+      "path": "next-app/src/components/campus-map.tsx",
+      "kind": "text-source-config-document",
+      "bytes": 4363,
+      "sha256": "0ac775d875d9a78613e9daa7853bef60750598aa7d01a7fa3fd7ae53301460fe"
+    },
+    {
+      "path": "next-app/src/components/catalog-explorer.tsx",
+      "kind": "text-source-config-document",
+      "bytes": 1808,
+      "sha256": "2ae1b8be6103fe184d0db19013286ab7ec4e2ab71fe4634d8f7a180ec4d556b6"
+    },
+    {
+      "path": "next-app/src/components/catalog-notice.tsx",
+      "kind": "text-source-config-document",
+      "bytes": 450,
+      "sha256": "6978e40d3415e7a1043895735a77d939db5f5dc7f3f77f964bf9515f36b98d5f"
+    },
+    {
+      "path": "next-app/src/components/content-card.tsx",
+      "kind": "text-source-config-document",
+      "bytes": 432,
+      "sha256": "e80a1e52bcb0bbae59b63f7f780ab6180199cdbee3a0fc25065d9c17abe56d94"
+    },
+    {
+      "path": "next-app/src/components/favorites-manager.tsx",
+      "kind": "text-source-config-document",
+      "bytes": 7355,
+      "sha256": "a767bea797a9dfee78eaa4814af16be1b8b7b4cc94cbb75e5431d5eb8d72e6ea"
+    },
+    {
+      "path": "next-app/src/components/save-button.tsx",
+      "kind": "text-source-config-document",
+      "bytes": 1854,
+      "sha256": "ba413d2b285f3def3a083aac79a3f8e0646cb188288ac4df5809308a67e70cc3"
+    },
+    {
+      "path": "next-app/src/data/catalog.json",
+      "kind": "text-source-config-document",
+      "bytes": 12353,
+      "sha256": "785dee4d8c8bf0b528b29db32dcbf07b3345b26f0e5f2dd7b7178374209e37ed"
+    },
+    {
+      "path": "next-app/src/lib/catalog.ts",
+      "kind": "text-source-config-document",
+      "bytes": 700,
+      "sha256": "b6a87e8df9d3b82275df9ae32578176e7aea7525b3aa6e07d808969246d03b96"
+    },
+    {
+      "path": "next-app/src/lib/search.ts",
+      "kind": "text-source-config-document",
+      "bytes": 1285,
+      "sha256": "2ce6bba349f27efa597518dd0b0107c04eb525dd76288650c1d2f7a58ead2fe9"
+    },
+    {
+      "path": "next-app/src/lib/supabase/client.ts",
+      "kind": "text-source-config-document",
+      "bytes": 313,
+      "sha256": "cd1cb4b1c7f89fca7686522192f0acef7f8517364c0952376d3024f5eefcb920"
+    },
+    {
+      "path": "next-app/src/lib/supabase/config.ts",
+      "kind": "text-source-config-document",
+      "bytes": 205,
+      "sha256": "0af9c2e868e7e4a049e422468f093b6b4ac795a835b7fb609a5e7cb4dd536319"
+    },
+    {
+      "path": "next-app/src/lib/supabase/server.ts",
+      "kind": "text-source-config-document",
+      "bytes": 631,
+      "sha256": "3192125c55b473f002280144a2c28706716eafa7ad07333909d7e0878a60dbdc"
+    },
+    {
+      "path": "next-app/src/lib/types.ts",
+      "kind": "text-source-config-document",
+      "bytes": 512,
+      "sha256": "9ac24341cfb21fc2b7ca22dc07e8bee8598f6a47fb89f64682fb16e7a639c31e"
+    },
+    {
+      "path": "next-app/src/proxy.ts",
+      "kind": "text-source-config-document",
+      "bytes": 1037,
+      "sha256": "0befc309e157b6740f840e8f0e127e21e5c46f9d973bf381f793d1e53c08ae8e"
+    },
+    {
+      "path": "next-app/tests/database.test.ts",
+      "kind": "text-source-config-document",
+      "bytes": 6035,
+      "sha256": "78ec14820f97468953ad96265243d8b7059283b6096f1b56339f1665bd265a8d"
+    },
+    {
+      "path": "next-app/tests/search.test.ts",
+      "kind": "text-source-config-document",
+      "bytes": 1346,
+      "sha256": "242a19347c133f91fe44531019340979ad63a4587d616dcae4b2abadf463f629"
+    },
+    {
+      "path": "next-app/tsconfig.json",
+      "kind": "text-source-config-document",
+      "bytes": 618,
+      "sha256": "44e74ce141e5715c3bea4bbc66cf31a0e70f07f25345d23ed2e99eb575d6135e"
+    },
+    {
+      "path": "pubspec.lock",
+      "kind": "text-source-config-document",
+      "bytes": 20127,
+      "sha256": "6b49c5cc8e8851f5c5536b958729160a87e93bdeff83301fa4f690450ade8d07"
+    },
+    {
+      "path": "pubspec.yaml",
+      "kind": "text-source-config-document",
+      "bytes": 682,
+      "sha256": "41dff2bbaeed4a36fac8bbba59b757ebaeeb8d483681adeeadfbf0c718c68b39"
+    },
+    {
+      "path": "scripts/check_source_secrets.py",
+      "kind": "text-source-config-document",
+      "bytes": 5500,
+      "sha256": "fb3016e7ae1e55ebed7758190ef1bea16194493da06846e6152409f261dcc3f7"
+    },
+    {
+      "path": "scripts/export_catalog.dart",
+      "kind": "text-source-config-document",
+      "bytes": 2435,
+      "sha256": "1dba80b013ffd8857157fb2d5e2227a7fdda2bfb0e401e418a7346f533afc944"
+    },
+    {
+      "path": "scripts/pin_web_versions.cjs",
+      "kind": "text-source-config-document",
+      "bytes": 907,
+      "sha256": "70573007cdb4505e36665e16c1c9103b892b3bcbbc1579bdaad5e6352fe9a43a"
+    },
+    {
+      "path": "scripts/test_source_secrets.py",
+      "kind": "text-source-config-document",
+      "bytes": 2153,
+      "sha256": "536595298537c942cd5340e3c948680be1b59da3a7cdd5703f3c0eac10da2633"
+    },
+    {
+      "path": "supabase/migrations/202612040001_campusguide.sql",
+      "kind": "text-source-config-document",
+      "bytes": 4214,
+      "sha256": "4503cd41743080e73f2cb4dcd4f8b21d9a417dd9f884964a1c84e72c6cc99b63"
+    },
+    {
+      "path": "supabase/seed.sql",
+      "kind": "text-source-config-document",
+      "bytes": 18425,
+      "sha256": "b0b2457fbe21bb8cd9073d370e98451c52fbf3e3dd04fffd62ee1b41c197237b"
+    },
+    {
+      "path": "test/favorites_service_test.dart",
+      "kind": "text-source-config-document",
+      "bytes": 1464,
+      "sha256": "a05f7c604e50a322a6417467293b654d878e613dd0e4aaee62f7ec85a73755a0"
+    },
+    {
+      "path": "test/navigation_regression_test.dart",
+      "kind": "text-source-config-document",
+      "bytes": 3871,
+      "sha256": "13dd1d49bb2b126197dab23fc4bc9541164d2cd3f487edcd7616dd1e442375d3"
+    },
+    {
+      "path": "test/search_regression_test.dart",
+      "kind": "text-source-config-document",
+      "bytes": 890,
+      "sha256": "8008f6ac28b95c9a34cd48bd92ee130984b971fe124644d03e006e62d8d14604"
+    },
+    {
+      "path": "test/widget_test.dart",
+      "kind": "text-source-config-document",
+      "bytes": 1694,
+      "sha256": "55b95cd3c6b138daa39a414ac6ff0fd3d9ed37223f5ed1c340100aaa587095eb"
+    },
+    {
+      "path": "web/favicon.png",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 917,
+      "sha256": "7ab2525f4b86b65d3e4c70358a17e5a1aaf6f437f99cbcc046dad73d59bb9015"
+    },
+    {
+      "path": "web/icons/Icon-192.png",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 5292,
+      "sha256": "3dce99077602f70421c1c6b2a240bc9b83d64d86681d45f2154143310c980be3"
+    },
+    {
+      "path": "web/icons/Icon-512.png",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 8252,
+      "sha256": "baccb205ae45f0b421be1657259b4943ac40c95094ab877f3bcbe12cd544dcbe"
+    },
+    {
+      "path": "web/icons/Icon-maskable-192.png",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 5594,
+      "sha256": "d2c842e22a9f4ec9d996b23373a905c88d9a203b220c5c151885ad621f974b5c"
+    },
+    {
+      "path": "web/icons/Icon-maskable-512.png",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 20998,
+      "sha256": "6aee06cdcab6b2aef74b1734c4778f4421d2da100b0ff9e52b21b55240202929"
+    },
+    {
+      "path": "web/index.html",
+      "kind": "text-source-config-document",
+      "bytes": 1602,
+      "sha256": "26e7362a7ef5896c1e1b584473f4aaf26057d9abb28ffd07cd70cf791291a57f"
+    },
+    {
+      "path": "web/manifest.json",
+      "kind": "text-source-config-document",
+      "bytes": 1036,
+      "sha256": "f0c55e54f836967148020522e63984c52e76e18ed1ff93e47ddfb08ff9a74616"
+    },
+    {
+      "path": "windows/.gitignore",
+      "kind": "text-source-config-document",
+      "bytes": 308,
+      "sha256": "955e3110cb16494ee76e1cd5df47e2c212309eb94a49a123fe87f718de413cb8"
+    },
+    {
+      "path": "windows/CMakeLists.txt",
+      "kind": "text-source-config-document",
+      "bytes": 4268,
+      "sha256": "02e355fc015c6df1617c1017903513b4c71acbddda9191ec93caa956df0f25e6"
+    },
+    {
+      "path": "windows/flutter/CMakeLists.txt",
+      "kind": "text-source-config-document",
+      "bytes": 3851,
+      "sha256": "bd05e3268b2f246bcbafdb778165fe67a7bafdba04eb73599502563a67b8ae7e"
+    },
+    {
+      "path": "windows/flutter/generated_plugin_registrant.cc",
+      "kind": "text-source-config-document",
+      "bytes": 475,
+      "sha256": "2480cb989395a07db17dddffd0584887acd317890d4c732cf60b9839ffced056"
+    },
+    {
+      "path": "windows/flutter/generated_plugin_registrant.h",
+      "kind": "text-source-config-document",
+      "bytes": 302,
+      "sha256": "dbc11635d7b1ba1887adf40df5b83d634e9c3ab0bee34510c71528bb4d73602a"
+    },
+    {
+      "path": "windows/flutter/generated_plugins.cmake",
+      "kind": "text-source-config-document",
+      "bytes": 778,
+      "sha256": "a7f738b7a5428cbb5813194915e6982fc99aa89511da5c491e03ce515db96c8e"
+    },
+    {
+      "path": "windows/runner/CMakeLists.txt",
+      "kind": "text-source-config-document",
+      "bytes": 1836,
+      "sha256": "d765fdd05f63ad099e585a2cced0cbff13ec3229b7de68c8681b2107db850089"
+    },
+    {
+      "path": "windows/runner/Runner.rc",
+      "kind": "text-source-config-document",
+      "bytes": 3166,
+      "sha256": "f3a200e9fb71bc44772fb73220a87bdd98f0ad47ea5fc0293ab64c91842f4b67"
+    },
+    {
+      "path": "windows/runner/flutter_window.cpp",
+      "kind": "text-source-config-document",
+      "bytes": 2193,
+      "sha256": "d615eedc06ae37321e59c2c00c7687d1887dcd97904eb7225fafd8dcb5b83da6"
+    },
+    {
+      "path": "windows/runner/flutter_window.h",
+      "kind": "text-source-config-document",
+      "bytes": 961,
+      "sha256": "0252b804f5da380c7709cbe1daff2b8d18daf6c49d7e6dd43e5af3c99c19f56c"
+    },
+    {
+      "path": "windows/runner/main.cpp",
+      "kind": "text-source-config-document",
+      "bytes": 1308,
+      "sha256": "f2cc6077e268446cc1ad5ad624daec2bbadf1a69420f9ec30072297c8c613310"
+    },
+    {
+      "path": "windows/runner/resource.h",
+      "kind": "text-source-config-document",
+      "bytes": 448,
+      "sha256": "d0e8bf7835468b4b6b1f8f0747f2e8f25c19841f2df2ac60aaa584ddae3aa7c6"
+    },
+    {
+      "path": "windows/runner/resources/app_icon.ico",
+      "kind": "image-asset-or-captured-evidence",
+      "bytes": 33772,
+      "sha256": "c098d3fc85cacff98b8e69811b48e9f0d852fcee278132d794411d978869cbf8"
+    },
+    {
+      "path": "windows/runner/runner.exe.manifest",
+      "kind": "text-source-config-document",
+      "bytes": 616,
+      "sha256": "639a56233fcd8cbcb8bbefcd93e4680ec2664f32d9acfb3d2ec1d8726a96e090"
+    },
+    {
+      "path": "windows/runner/utils.cpp",
+      "kind": "text-source-config-document",
+      "bytes": 2237,
+      "sha256": "a128b67b9f3c2579e2ecef5b0dde2c33f222a097cdfe5da2a3067c73d1485b39"
+    },
+    {
+      "path": "windows/runner/utils.h",
+      "kind": "text-source-config-document",
+      "bytes": 691,
+      "sha256": "832e246b6758253f89016fb0374b30791242e97ad950d27fc678b3d9feacfdc4"
+    },
+    {
+      "path": "windows/runner/win32_window.cpp",
+      "kind": "text-source-config-document",
+      "bytes": 8822,
+      "sha256": "4e4f4dcf8e86ea6e097562cb3476039e693449bd8045367538afee579c017511"
+    },
+    {
+      "path": "windows/runner/win32_window.h",
+      "kind": "text-source-config-document",
+      "bytes": 3624,
+      "sha256": "d154cf89ba85f820631a9b5bedacbe64fc5815e428fe6bc5da579ce649f69841"
+    }
+  ],
+  "unknown_binary_paths": [],
+  "trailing_whitespace": []
+}

@@ -1,0 +1,147 @@
+# CampusGuide: New Student Campus Assistant
+
+CampusGuide helps freshmen, transferees and new DNSC students find campus offices, understand procedures and access school information. The original Flutter app is retained alongside a new Next.js web frontend and shared Supabase integration.
+
+## Official modules
+
+1. User Authentication: register, log in and log out for personal records.
+2. Home and Navigation: quick access to campus resources.
+3. Campus Map and Location: original DNSC map with zoom/pan/full-screen, search, category filters and location details.
+4. Student Procedures: requirements, ordered steps and responsible offices.
+5. Ask Campus / FAQ: rule-based whole-word matching, including the ID abbreviation.
+6. School Information: existing background, vision, mission, values, institutes and contacts.
+7. Favorites and Personal Notes: account-owned saved locations/procedures and note CRUD.
+
+## Configuration status
+
+The initial workspace contained Flutter only. No Next.js application, Supabase configuration, migrations, environment files, Git repository/remote or Vercel settings were found. Web/backend code is now prepared **locally**. Nothing was pushed, deployed or applied to a hosted database.
+
+Without backend configuration, Next.js shows a labeled preview catalog and disables accounts/saving. Flutter retains its existing device favorites. Device favorites are never silently uploaded into an account. With configuration, both apps read the same database and personal records require login. Live Auth, persistence and cross-platform acceptance tests remain necessary.
+
+## Technology and structure
+
+- Mobile: Flutter/Dart, Material Design, InteractiveViewer, supabase_flutter; SharedPreferences for legacy device favorites only when no backend is configured.
+- Web: Next.js 16 App Router, TypeScript, React 19, Tailwind CSS 4, Supabase SSR cookie clients and reusable server/client components.
+- Backend: Supabase Auth, PostgreSQL and owner-only RLS.
+- Tests: Flutter, Node test runner, isolated PostgreSQL through PGlite, Playwright with installed Edge.
+
+```text
+lib/                  Existing Flutter app and new backend/account/notes code
+assets/images/        Original logo and DNSC map
+next-app/             Next.js application; intended Vercel project root
+supabase/migrations/  Reviewable schema, not executed remotely
+supabase/seed.sql     Original catalog, preserving existing matching IDs
+scripts/              Catalog exporter and dependency-version pinning utility
+docs/                 Audit, AI evidence, test and presentation checklists
+```
+
+## Database schema
+
+| Table | Keys and relationships | Access |
+| --- | --- | --- |
+| `campus_content` | `id` PK; procedure `location_id` FK references a location in this catalog | Public read; no student writes |
+| `favorites` | `(user_id, content_id)` PK; FKs to `auth.users` and `campus_content` | Owner read/create/delete |
+| `personal_notes` | UUID PK; user FK; composite `(user_id, content_id)` FK to owner's favorite | Owner full CRUD |
+
+The composite FK prevents cross-account note attachment. Unique favorites prevent duplicates. Notes require 1-2000 trimmed characters. Removing a favorite cascades its notes after UI confirmation; account deletion cascades personal records. Official content administration stays outside student clients.
+
+## Local installation
+
+Prerequisites: Flutter compatible with Dart `^3.13.2`, Node.js 24 (tested), npm. Client apps require only a **public** project URL and publishable key.
+
+From the workspace root:
+
+```powershell
+flutter pub get
+flutter run
+```
+
+Start the web preview:
+
+```powershell
+cd next-app
+npm ci
+Copy-Item .env.example .env.local
+npm run dev
+```
+
+Open `http://127.0.0.1:3000`. Public preview pages work with blank variables. Stop a server before starting another on that port.
+
+### One Supabase project for both apps
+
+1. In your own Supabase account, look for an existing CampusGuide project before creating another. If missing, create a **test project** first. Keep its database password private.
+2. Review `supabase/migrations/202612040001_campusguide.sql`. On a new test project, execute it in SQL Editor, followed by `supabase/seed.sql`. The migration runs once and fails rather than replaces existing tables. Inspect an existing schema before applying it. Production SQL requires separate approval.
+3. Copy the public project URL and **publishable key** into the files below. Never use an `sb_secret_`, service-role key or database password in either app.
+4. Enable email/password Auth. Set its Site URL to your web app and allow `http://127.0.0.1:3000/auth/callback`, your localhost equivalent if used, and the final production HTTPS `/auth/callback` URL. Keep email confirmation enabled; configure email delivery as needed. Confirm web registration on its originating browser for the default PKCE flow. Flutter users can confirm email and return to the app to sign in; automatic mobile deep-link sign-in is not configured.
+5. Restart Next.js after changing `.env.local`; rebuild/restart Flutter after changing its compile-time defines. Use the **same account** on both platforms.
+6. Complete `docs/MANUAL_TEST_PLAN.md` with two dedicated test accounts before claiming hosted security or synchronization is verified.
+
+| Local file | Variable | Value type |
+| --- | --- | --- |
+| `next-app/.env.local` | `NEXT_PUBLIC_SUPABASE_URL` | Same public HTTPS project URL |
+| `next-app/.env.local` | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Public publishable key |
+| `.env.flutter.json` | `SUPABASE_URL` | Same public HTTPS project URL |
+| `.env.flutter.json` | `SUPABASE_PUBLISHABLE_KEY` | Same public publishable key |
+
+Flutter configuration uses JSON, not dotenv syntax:
+
+```powershell
+Copy-Item .env.flutter.example .env.flutter.json
+# Edit the public values locally.
+flutter run --dart-define-from-file=.env.flutter.json
+```
+
+Local environment files are ignored; examples have no credentials. Public keys are intentionally compiled into clients. RLS enforces access control.
+
+## Testing and builds
+
+From the root:
+
+```powershell
+flutter analyze
+flutter test
+flutter build web --release
+dart run scripts/export_catalog.dart
+```
+
+The exporter preserves 25 original records into the preview JSON and SQL seed without remote writes. Supabase becomes the shared runtime content source once configured. Avoid editing only one platform's fallback copy after database content changes.
+
+From `next-app`:
+
+```powershell
+npm run lint
+npm run typecheck
+npm test
+npm run build
+npm start
+```
+
+With the production server running, execute `npm run test:e2e` in another terminal. These tests use installed Microsoft Edge at desktop, tablet and mobile sizes. Results/screenshots go into ignored `next-app/test-results/`. Emulation does not establish native iOS/Safari behavior.
+
+`npm test` verifies schema, CRUD and RLS in isolated PostgreSQL with simulated Auth identities; it never contacts Supabase. Hosted acceptance is separate. See `docs/FINAL_PROJECT_AUDIT.md` for actual results and limits.
+
+## GitHub and Vercel
+
+No repository or public deployment URL has been verified. Find the team's original GitHub repository/history if it exists before initializing a new repository. Preserve real commits, and create genuine incremental commits going forward. Do not fabricate or backdate history. Pushing requires approval.
+
+After approval for deployment, import the real GitHub repository into Vercel with:
+
+- Framework: Next.js; root directory: **`next-app`**, not Flutter's `web` directory.
+- Install: `npm ci`; build: `npm run build`; output: Next.js default. Node 24 was tested locally.
+- Set both `NEXT_PUBLIC_SUPABASE_*` variables in the intended environments **before build**. Redeploy when these compiled client values change.
+- Add the actual production Auth callback URL to Supabase and test public access, authentication and CRUD against that URL.
+- Record the real repository/deployment URLs here and in the submission after verification.
+
+Standard Next.js hosting needs no `vercel.json`. No Sites hosting project was registered; this work prepares the requested local source for Vercel.
+
+## Known limitations and submission
+
+- Hosted Auth, RLS, refresh persistence and mobile/web data consistency remain NOT VERIFIED.
+- Native Android/iOS/macOS release builds and physical touch-pinch tests are not verified. Flutter web release build and widget tests were used locally.
+- The supplied map is an interactive image; it has no GPS or invented marker coordinates.
+- School text is preserved; office hours, room assignments, contacts and requirements need school confirmation.
+- Account notes are online-only; cross-device changes appear after refresh/pull-to-refresh. There is no automatic legacy-favorite migration or real-time sync.
+- GitHub history/collaboration, Vercel configuration and public deployment remain unverified.
+- Only one authentic prompt record is available here. At least six and evidence of ChatGPT plus Codex/Claude Code are required.
+
+Use `docs/PRESENTATION_CHECKLIST.md` for the required video/submission order, `docs/AI_ASSISTED_DEVELOPMENT.md` for genuine prompt evidence, and `docs/FINAL_PROJECT_AUDIT.md` for the compliance assessment and remaining actions.

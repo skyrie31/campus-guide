@@ -1,0 +1,20 @@
+Approved. Initialize the local Git repository on the `main` branch and create an honest baseline commit for the current CampusGuide implementation.
+
+Before committing:
+
+- Verify that sensitive credentials, private student information, signed academic documents, environment files, and generated build outputs are excluded.
+- Preserve all existing application features, assets, and documentation.
+- Verify the Git author configuration and ask me if any required information is missing.
+- Use clear and specific commit messages that accurately represent the current work.
+- Do not fabricate or backdate commit history.
+
+After committing, provide:
+
+- Git initialization result.
+- Commit messages and commit hashes.
+- Git status.
+- Number of tracked files.
+- Security verification results.
+- Instructions for connecting the GitHub remote.
+
+Do not push to GitHub, configure hosted Supabase, or deploy to Vercel yet. Wait for my approval.
