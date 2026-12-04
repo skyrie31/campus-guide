@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../models/location_model.dart';
@@ -7,6 +9,7 @@ import '../services/sample_data_service.dart';
 import '../theme/app_colors.dart';
 import '../services/backend_service.dart';
 import '../widgets/favorite_removal_dialog.dart';
+import '../widgets/guest_account_prompt.dart';
 import 'personal_notes_screen.dart';
 import 'location_detail_screen.dart';
 import 'procedures_screen.dart';
@@ -18,18 +21,65 @@ class FavoritesScreen extends StatefulWidget {
   State<FavoritesScreen> createState() => _FavoritesScreenState();
 }
 
-class _FavoritesScreenState extends State<FavoritesScreen> {
+class _FavoritesScreenState extends State<FavoritesScreen>
+    with WidgetsBindingObserver {
   Set<String> _favoriteLocationIds = {};
   Set<String> _favoriteProcedureIds = {};
 
   bool _isLoading = true;
   bool _busy = false;
   String? _error;
+  int _loadVersion = 0;
+  String? _owner;
+  StreamSubscription<dynamic>? _authSubscription;
+  bool get _signedIn => BackendService.signedIn;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _owner = BackendService.currentUser?.id;
+    if (BackendService.configured) {
+      _authSubscription = BackendService.client.auth.onAuthStateChange.listen(
+        (_) {
+          if (!mounted) return;
+          final owner = BackendService.currentUser?.id;
+          if (owner == _owner) return;
+          _owner = owner;
+          setState(() {
+            _favoriteLocationIds = {};
+            _favoriteProcedureIds = {};
+            _busy = false;
+            _isLoading = true;
+            _error = null;
+          });
+          _loadFavorites();
+        },
+        onError: (Object _) {
+          if (!mounted) return;
+          _loadVersion++;
+          setState(() {
+            _favoriteLocationIds = {};
+            _favoriteProcedureIds = {};
+            _isLoading = false;
+            _error = 'Your account could not be refreshed. Check your connection and retry.';
+          });
+        },
+      );
+    }
     _loadFavorites();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _authSubscription?.cancel();
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed && !_busy) _loadFavorites();
   }
 
   // ============================================================
@@ -38,10 +88,23 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
 
   Future<void> _loadFavorites() async {
     if (!mounted) return;
+    final version = ++_loadVersion;
+    final owner = BackendService.currentUser?.id;
+    if (!_signedIn) {
+      setState(() {
+        _favoriteLocationIds = {};
+        _favoriteProcedureIds = {};
+        _isLoading = false;
+        _error = null;
+      });
+      return;
+    }
     try {
       final locationFavorites = await FavoritesService.getLocationFavorites();
       final procedureFavorites = await FavoritesService.getProcedureFavorites();
-      if (mounted) {
+      if (mounted &&
+          version == _loadVersion &&
+          owner == BackendService.currentUser?.id) {
         setState(() {
           _favoriteLocationIds = locationFavorites;
           _favoriteProcedureIds = procedureFavorites;
@@ -49,13 +112,17 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
         });
       }
     } catch (_) {
-      if (mounted) {
+      if (mounted &&
+          version == _loadVersion &&
+          owner == BackendService.currentUser?.id) {
         setState(
           () => _error = 'Favorites could not be loaded. Please try again.',
         );
       }
     } finally {
-      if (mounted) setState(() => _isLoading = false);
+      if (mounted && version == _loadVersion) {
+        setState(() => _isLoading = false);
+      }
     }
   }
 
@@ -85,17 +152,19 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
 
   Future<void> _removeLocation(LocationModel location) async {
     if (_busy) return;
-    _busy = true;
+    final owner = BackendService.currentUser?.id;
+    setState(() => _busy = true);
     try {
       if (!await confirmFavoriteRemoval(context)) return;
+      if (owner == null || owner != BackendService.currentUser?.id) return;
       await FavoritesService.removeLocationFavorite(location.id);
-      if (mounted) {
+      if (mounted && owner == BackendService.currentUser?.id) {
         setState(() => _favoriteLocationIds.remove(location.id));
         ScaffoldMessenger.of(context)
             .showSnackBar(const SnackBar(content: Text('Favorite removed.')));
       }
     } catch (_) {
-      if (mounted) {
+      if (mounted && owner == BackendService.currentUser?.id) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Unable to remove favorite. Please try again.'),
@@ -103,7 +172,9 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
         );
       }
     } finally {
-      _busy = false;
+      if (mounted && owner == BackendService.currentUser?.id) {
+        setState(() => _busy = false);
+      }
     }
   }
 
@@ -113,17 +184,19 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
 
   Future<void> _removeProcedure(ProcedureModel procedure) async {
     if (_busy) return;
-    _busy = true;
+    final owner = BackendService.currentUser?.id;
+    setState(() => _busy = true);
     try {
       if (!await confirmFavoriteRemoval(context)) return;
+      if (owner == null || owner != BackendService.currentUser?.id) return;
       await FavoritesService.removeProcedureFavorite(procedure.id);
-      if (mounted) {
+      if (mounted && owner == BackendService.currentUser?.id) {
         setState(() => _favoriteProcedureIds.remove(procedure.id));
         ScaffoldMessenger.of(context)
             .showSnackBar(const SnackBar(content: Text('Favorite removed.')));
       }
     } catch (_) {
-      if (mounted) {
+      if (mounted && owner == BackendService.currentUser?.id) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Unable to remove favorite. Please try again.'),
@@ -131,7 +204,9 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
         );
       }
     } finally {
-      _busy = false;
+      if (mounted && owner == BackendService.currentUser?.id) {
+        setState(() => _busy = false);
+      }
     }
   }
 
@@ -204,6 +279,12 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
         ),
 
         actions: [
+          if (_signedIn)
+            IconButton(
+              tooltip: 'Refresh saved records',
+              icon: const Icon(Icons.refresh),
+              onPressed: _isLoading || _busy ? null : _loadFavorites,
+            ),
           IconButton(
             tooltip: 'Personal notes',
             icon: const Icon(Icons.edit_note),
@@ -225,16 +306,12 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
         ),
       ),
 
-      bottomNavigationBar: !BackendService.configured
-          ? const Padding(
-              padding: EdgeInsets.all(12),
-              child: Text(
-                'Device favorites only. Sign-in and sync will be available after account setup.',
-                textAlign: TextAlign.center,
-              ),
+      body: !_signedIn
+          ? GuestAccountPrompt(
+              feature: 'favorites',
+              onAccountChanged: _loadFavorites,
             )
-          : null,
-      body: _error != null
+          : _error != null
           ? Center(
               child: Column(
                 mainAxisSize: MainAxisSize.min,

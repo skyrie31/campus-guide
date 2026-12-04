@@ -66,11 +66,15 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
   void initState() {
     super.initState();
     if (BackendService.configured) {
-      _authSubscription = BackendService.client.auth.onAuthStateChange.listen((
-        _,
-      ) {
-        if (mounted) setState(() {});
-      });
+      _authSubscription = BackendService.client.auth.onAuthStateChange.listen(
+        (_) {
+          if (mounted) setState(() {});
+        },
+        onError: (Object _) {
+          // Individual account screens show retry states; public navigation stays usable.
+          if (mounted) setState(() {});
+        },
+      );
     }
   }
 

@@ -1,0 +1,155 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:campus_guide/services/backend_service.dart';
+
+// Isolated HTTP/session simulation, never a hosted Supabase account or JWT.
+class FakeBackend {
+  static const a = '00000000-0000-0000-0000-000000000001';
+  static const b = '00000000-0000-0000-0000-000000000002';
+  late final SupabaseClient client;
+  int reads = 0, writes = 0;
+  final trace = <String>[];
+  Completer<void>? pauseNotesForA;
+  final favorites = <String, Set<String>>{
+    a: {'LOC001'},
+    b: {'LOC002'},
+  };
+  final notes = <String, List<Map<String, dynamic>>>{
+    a: [
+      {
+        'id': 'note-a',
+        'user_id': a,
+        'content_id': 'LOC001',
+        'body': 'Test reminder A',
+      },
+    ],
+    b: [
+      {
+        'id': 'note-b',
+        'user_id': b,
+        'content_id': 'LOC002',
+        'body': 'Test reminder B',
+      },
+    ],
+  };
+
+  FakeBackend() {
+    client = SupabaseClient(
+      'https://campusguide-test.invalid',
+      'public-test-key',
+      httpClient: MockClient(_request),
+      authOptions: const AuthClientOptions(autoRefreshToken: false),
+    );
+    BackendService.clientForTesting = client;
+  }
+
+  Future<void> signIn([String owner = a]) => client.auth.setInitialSession(
+    jsonEncode({
+      'access_token':
+          '${_encode({'alg': 'HS256'})}.${_encode({'sub': owner, 'exp': DateTime.now().millisecondsSinceEpoch ~/ 1000 + 3600})}.test',
+      'refresh_token': 'test',
+      'token_type': 'bearer',
+      'expires_in': 3600,
+      'user': {
+        'id': owner,
+        'aud': 'authenticated',
+        'app_metadata': <String, dynamic>{},
+        'user_metadata': <String, dynamic>{},
+        'created_at': '2026-12-04T00:00:00Z',
+        'email': owner == a ? 'a@example.invalid' : 'b@example.invalid',
+      },
+    }),
+  );
+
+  String _encode(Map<String, dynamic> value) =>
+      base64Url.encode(utf8.encode(jsonEncode(value))).replaceAll('=', '');
+  Future<http.Response> _request(http.Request request) async {
+    http.Response respond(Object body, [int status = 200]) => http.Response(
+      jsonEncode(body),
+      status,
+      request: request,
+      headers: {'content-type': 'application/json'},
+    );
+    if (request.url.path.startsWith('/auth/v1/')) return respond({});
+    final token =
+        request.headers['Authorization'] ??
+        request.headers['authorization'] ??
+        '';
+    String? owner;
+    try {
+      owner = (jsonDecode(
+        utf8.decode(base64Url.decode(base64Url.normalize(token.split('.')[1]))),
+      ) as Map)['sub'];
+    } catch (_) {
+      /* Deliberately missing session. */
+    }
+    if (owner == null) {
+      return respond({'message': 'Sign in required', 'code': '42501'}, 401);
+    }
+    final query = request.url.queryParameters;
+    if (query['user_id'] != null && query['user_id'] != 'eq.$owner') {
+      return respond({'message': 'Owner mismatch', 'code': '42501'}, 403);
+    }
+    final table = request.url.path.split('/').last;
+    trace.add(
+      '${request.method} $table owner=${owner == a ? "A" : "B"} kind=${query['campus_content.kind']}',
+    );
+    if (request.method == 'GET') {
+      reads++;
+      if (table == 'favorites') {
+        final kind = query['campus_content.kind'];
+        return respond([
+          for (final id in favorites[owner] ?? <String>{})
+            if (kind == null ||
+                kind == (id.startsWith('LOC') ? 'eq.location' : 'eq.procedure'))
+              {
+                'content_id': id,
+                'campus_content': {
+                  'kind': id.startsWith('LOC') ? 'location' : 'procedure',
+                },
+              },
+        ]);
+      }
+      if (table == 'personal_notes') {
+        final snapshot = [
+          for (final note in notes[owner] ?? <Map<String, dynamic>>[])
+            {...note},
+        ];
+        if (owner == a && pauseNotesForA != null) await pauseNotesForA!.future;
+        return respond(snapshot);
+      }
+    }
+    writes++;
+    if (table == 'favorites' && request.method == 'DELETE') {
+      final id = query['content_id']?.replaceFirst('eq.', '');
+      favorites[owner]?.remove(id);
+      notes[owner]?.removeWhere((note) => note['content_id'] == id);
+      return respond([]);
+    }
+    if (table == 'favorites' && request.method == 'POST') {
+      final body = jsonDecode(request.body) as Map;
+      if (body['user_id'] != owner) {
+        return respond({'message': 'Owner mismatch', 'code': '42501'}, 403);
+      }
+      final added = favorites
+          .putIfAbsent(owner, () => {})
+          .add(body['content_id']);
+      return added
+          ? respond([])
+          : respond({'message': 'Duplicate', 'code': '23505'}, 409);
+    }
+    return respond({
+      'message': 'Unexpected mock request',
+      'code': 'MOCK_UNHANDLED',
+    }, 500);
+  }
+
+  Future<void> dispose() async {
+    BackendService.clientForTesting = null;
+    await client.dispose();
+  }
+}

@@ -6,7 +6,7 @@ import '../services/backend_service.dart';
 import '../services/favorites_service.dart';
 import '../services/notes_service.dart';
 import '../services/sample_data_service.dart';
-import 'account_screen.dart';
+import '../widgets/guest_account_prompt.dart';
 
 class PersonalNotesScreen extends StatefulWidget {
   const PersonalNotesScreen({super.key});
@@ -14,53 +14,102 @@ class PersonalNotesScreen extends StatefulWidget {
   State<PersonalNotesScreen> createState() => _PersonalNotesScreenState();
 }
 
-class _PersonalNotesScreenState extends State<PersonalNotesScreen> {
+class _PersonalNotesScreenState extends State<PersonalNotesScreen>
+    with WidgetsBindingObserver {
   List<PersonalNote> _notes = [];
   Map<String, String> _saved = {};
   bool _loading = true, _busy = false;
   String? _error;
   StreamSubscription<dynamic>? _authSubscription;
-  bool get _signedIn =>
-      BackendService.configured &&
-      BackendService.client.auth.currentUser != null;
+  int _loadVersion = 0;
+  String? _owner;
+  BuildContext? _personalDialogContext;
+  TextEditingController? _activeEditor;
+  bool get _signedIn => BackendService.signedIn;
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _owner = BackendService.currentUser?.id;
     if (BackendService.configured) {
-      _authSubscription = BackendService.client.auth.onAuthStateChange.listen((
-        _,
-      ) {
-        if (!mounted) return;
-        setState(() {
-          _notes = [];
-          _saved = {};
-          _loading = true;
-        });
-        _load();
-      });
+      _authSubscription = BackendService.client.auth.onAuthStateChange.listen(
+        (_) {
+          if (!mounted) return;
+          final owner = BackendService.currentUser?.id;
+          if (owner == _owner) return;
+          _owner = owner;
+          _activeEditor?.clear();
+          final dialog = _personalDialogContext;
+          _personalDialogContext = null;
+          if (dialog != null &&
+              dialog.mounted &&
+              (ModalRoute.of(dialog)?.isCurrent ?? false)) {
+            Navigator.of(dialog).pop();
+          }
+          setState(() {
+            _notes = [];
+            _saved = {};
+            _busy = false;
+            _loading = true;
+          });
+          _load();
+        },
+        onError: (Object _) {
+          if (!mounted) return;
+          _loadVersion++;
+          setState(() {
+            _notes = [];
+            _saved = {};
+            _loading = false;
+            _error = 'Your account could not be refreshed. Check your connection and retry.';
+          });
+        },
+      );
     }
     _load();
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _authSubscription?.cancel();
     super.dispose();
   }
 
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed && !_busy) _load();
+  }
+
   Future<void> _load() async {
+    final version = ++_loadVersion;
     if (!_signedIn) {
-      if (mounted) setState(() => _loading = false);
+      if (mounted) {
+        setState(() {
+          _notes = [];
+          _saved = {};
+          _error = null;
+          _loading = false;
+        });
+      }
       return;
     }
     final owner = BackendService.client.auth.currentUser?.id;
+    if (mounted) {
+      setState(() {
+        _loading = true;
+        _error = null;
+      });
+    }
     try {
       final notes = await NotesService.read();
       final ids = {
         ...await FavoritesService.getLocationFavorites(),
         ...await FavoritesService.getProcedureFavorites(),
       };
-      if (!mounted || BackendService.client.auth.currentUser?.id != owner) {
+      if (!mounted ||
+          version != _loadVersion ||
+          BackendService.currentUser?.id != owner) {
         return;
       }
       setState(() {
@@ -79,7 +128,9 @@ class _PersonalNotesScreenState extends State<PersonalNotesScreen> {
         };
       });
     } catch (_) {
-      if (mounted) {
+      if (mounted &&
+          version == _loadVersion &&
+          BackendService.currentUser?.id == owner) {
         setState(() {
           _error = 'Your notes could not be loaded. Please try again.';
           _loading = false;
@@ -89,65 +140,82 @@ class _PersonalNotesScreenState extends State<PersonalNotesScreen> {
   }
 
   Future<void> _edit({PersonalNote? note}) async {
+    final owner = BackendService.currentUser?.id;
     if (_saved.isEmpty || _busy) return;
     final controller = TextEditingController(text: note?.body ?? '');
+    _activeEditor = controller;
     var contentId = note?.contentId ?? _saved.keys.first;
     final form = GlobalKey<FormState>();
     final accepted = await showDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: Text(note == null ? 'Add personal note' : 'Edit personal note'),
-        content: SingleChildScrollView(
-          child: Form(
-            key: form,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                DropdownButtonFormField<String>(
-                  initialValue: contentId,
-                  isExpanded: true,
-                  decoration: const InputDecoration(labelText: 'Saved item'),
-                  items: _saved.entries
-                      .map(
-                        (x) => DropdownMenuItem(
-                          value: x.key,
-                          child: Text(x.value, overflow: TextOverflow.ellipsis),
-                        ),
-                      )
-                      .toList(),
-                  onChanged: note == null ? (v) => contentId = v! : null,
-                ),
-                TextFormField(
-                  controller: controller,
-                  maxLength: 2000,
-                  minLines: 3,
-                  maxLines: 8,
-                  decoration: const InputDecoration(labelText: 'Personal note'),
-                  validator: (v) =>
-                      (v?.trim().isEmpty ?? true) ? 'Enter a note.' : null,
-                ),
-              ],
+      builder: (context) {
+        _personalDialogContext = context;
+        return AlertDialog(
+          title: Text(
+            note == null ? 'Add personal note' : 'Edit personal note',
+          ),
+          content: SingleChildScrollView(
+            child: Form(
+              key: form,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  DropdownButtonFormField<String>(
+                    initialValue: contentId,
+                    isExpanded: true,
+                    decoration: const InputDecoration(labelText: 'Saved item'),
+                    items: _saved.entries
+                        .map(
+                          (x) => DropdownMenuItem(
+                            value: x.key,
+                            child: Text(
+                              x.value,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        )
+                        .toList(),
+                    onChanged: note == null ? (v) => contentId = v! : null,
+                  ),
+                  TextFormField(
+                    controller: controller,
+                    maxLength: 2000,
+                    minLines: 3,
+                    maxLines: 8,
+                    decoration: const InputDecoration(
+                      labelText: 'Personal note',
+                    ),
+                    validator: (v) =>
+                        (v?.trim().isEmpty ?? true) ? 'Enter a note.' : null,
+                  ),
+                ],
+              ),
             ),
           ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
-          ),
-          FilledButton(
-            onPressed: () {
-              if (form.currentState!.validate()) Navigator.pop(context, true);
-            },
-            child: const Text('Save'),
-          ),
-        ],
-      ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('Cancel'),
+            ),
+            FilledButton(
+              onPressed: () {
+                if (form.currentState!.validate()) Navigator.pop(context, true);
+              },
+              child: const Text('Save'),
+            ),
+          ],
+        );
+      },
     );
+    _personalDialogContext = null;
+    if (identical(_activeEditor, controller)) _activeEditor = null;
     final body = controller.text;
     // Dispose after the dialog route's closing animation releases its text field.
     Future<void>.delayed(const Duration(seconds: 1), controller.dispose);
-    if (accepted == true && mounted) {
+    if (accepted == true &&
+        mounted &&
+        owner != null &&
+        owner == BackendService.currentUser?.id) {
       await _change(
         () => NotesService.save(contentId, body, id: note?.id),
         'Note saved.',
@@ -157,16 +225,18 @@ class _PersonalNotesScreenState extends State<PersonalNotesScreen> {
 
   Future<void> _change(Future<void> Function() action, String success) async {
     if (_busy) return;
+    final owner = BackendService.currentUser?.id;
     setState(() => _busy = true);
     try {
       await action();
+      if (!mounted || owner != BackendService.currentUser?.id) return;
       await _load();
-      if (mounted) {
+      if (mounted && owner == BackendService.currentUser?.id) {
         ScaffoldMessenger.of(context)
             .showSnackBar(SnackBar(content: Text(success)));
       }
     } catch (_) {
-      if (mounted) {
+      if (mounted && owner == BackendService.currentUser?.id) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Change could not be saved. Please try again.'),
@@ -174,35 +244,54 @@ class _PersonalNotesScreenState extends State<PersonalNotesScreen> {
         );
       }
     } finally {
-      if (mounted) setState(() => _busy = false);
+      if (mounted && owner == BackendService.currentUser?.id) {
+        setState(() => _busy = false);
+      }
     }
   }
 
   Future<void> _delete(PersonalNote note) async {
+    final owner = BackendService.currentUser?.id;
     final yes = await showDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Delete this note?'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('Delete'),
-          ),
-        ],
-      ),
+      builder: (context) {
+        _personalDialogContext = context;
+        return AlertDialog(
+          title: const Text('Delete this note?'),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('Cancel'),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('Delete'),
+            ),
+          ],
+        );
+      },
     );
-    if (yes == true) {
+    _personalDialogContext = null;
+    if (yes == true &&
+        owner != null &&
+        owner == BackendService.currentUser?.id) {
       await _change(() => NotesService.delete(note.id), 'Note deleted.');
     }
   }
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Personal notes')),
+    appBar: AppBar(
+      title: const Text('Personal notes'),
+      actions: [
+        if (_signedIn)
+          IconButton(
+            tooltip: 'Refresh saved records',
+            onPressed: _busy || _loading ? null : _load,
+            icon: const Icon(Icons.refresh),
+          ),
+      ],
+    ),
     floatingActionButton: _signedIn && _saved.isNotEmpty
         ? FloatingActionButton.extended(
             onPressed: _busy ? null : _edit,
@@ -211,34 +300,7 @@ class _PersonalNotesScreenState extends State<PersonalNotesScreen> {
           )
         : null,
     body: !_signedIn
-        ? Center(
-            child: Padding(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Text(
-                    'Sign in to access personal notes shared with your web account.',
-                  ),
-                  TextButton(
-                    onPressed: () async {
-                      await Navigator.push(
-                        context,
-                        MaterialPageRoute<void>(
-                          builder: (_) => const AccountScreen(),
-                        ),
-                      );
-                      if (mounted) {
-                        setState(() => _loading = true);
-                        _load();
-                      }
-                    },
-                    child: const Text('Student account'),
-                  ),
-                ],
-              ),
-            ),
-          )
+        ? GuestAccountPrompt(feature: 'personal notes', onAccountChanged: _load)
         : _loading
         ? const Center(child: CircularProgressIndicator())
         : _error != null

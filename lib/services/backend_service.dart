@@ -1,10 +1,18 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:flutter/foundation.dart';
 
 class BackendService {
   static const url = String.fromEnvironment('SUPABASE_URL');
   static const publicKey = String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY');
-  static bool get configured => url.isNotEmpty && publicKey.isNotEmpty;
-  static SupabaseClient get client => Supabase.instance.client;
+  static SupabaseClient? _testClient;
+  static bool get configured =>
+      _testClient != null || (url.isNotEmpty && publicKey.isNotEmpty);
+  static SupabaseClient get client => _testClient ?? Supabase.instance.client;
+  static User? get currentUser => configured ? client.auth.currentUser : null;
+  static bool get signedIn => currentUser != null;
+
+  @visibleForTesting
+  static set clientForTesting(SupabaseClient? value) => _testClient = value;
 
   static Future<void> initialize() async {
     if (configured) {
@@ -13,7 +21,7 @@ class BackendService {
   }
 
   static String requireUser() {
-    final user = client.auth.currentUser;
+    final user = currentUser;
     if (user == null) {
       throw StateError('Please sign in to access your saved records.');
     }

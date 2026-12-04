@@ -1,4 +1,9 @@
+import '../widgets/account_aware_state.dart';
+
 import 'package:flutter/material.dart';
+
+import '../services/backend_service.dart';
+import '../widgets/guest_account_prompt.dart';
 
 import '../widgets/favorite_removal_dialog.dart';
 
@@ -341,7 +346,15 @@ class ProcedureDetailScreen extends StatefulWidget {
   State<ProcedureDetailScreen> createState() => _ProcedureDetailScreenState();
 }
 
-class _ProcedureDetailScreenState extends State<ProcedureDetailScreen> {
+class _ProcedureDetailScreenState extends State<ProcedureDetailScreen>
+    with AccountAwareState<ProcedureDetailScreen> {
+  int _loadVersion = 0;
+  @override
+  void accountChanged() {
+    setState(() => _isFavorite = false);
+    _loadFavoriteStatus();
+  }
+
   bool _isFavorite = false;
   bool _isLoadingFavorite = true;
 
@@ -356,13 +369,32 @@ class _ProcedureDetailScreenState extends State<ProcedureDetailScreen> {
   // ==========================================================
 
   Future<void> _loadFavoriteStatus() async {
+    final version = ++_loadVersion;
+    final owner = BackendService.currentUser?.id;
+    if (!BackendService.signedIn) {
+      if (mounted &&
+          version == _loadVersion &&
+          owner == BackendService.currentUser?.id) {
+        setState(() {
+          _isFavorite = false;
+          _isLoadingFavorite = false;
+        });
+      }
+      return;
+    }
     try {
       final favorite = await FavoritesService.isProcedureFavorite(
         widget.procedure.id,
       );
-      if (mounted) setState(() => _isFavorite = favorite);
+      if (mounted &&
+          version == _loadVersion &&
+          owner == BackendService.currentUser?.id) {
+        setState(() => _isFavorite = favorite);
+      }
     } catch (_) {
-      if (mounted) {
+      if (mounted &&
+          version == _loadVersion &&
+          owner == BackendService.currentUser?.id) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Unable to load favorites. Please try again.'),
@@ -370,7 +402,11 @@ class _ProcedureDetailScreenState extends State<ProcedureDetailScreen> {
         );
       }
     } finally {
-      if (mounted) setState(() => _isLoadingFavorite = false);
+      if (mounted &&
+          version == _loadVersion &&
+          owner == BackendService.currentUser?.id) {
+        setState(() => _isLoadingFavorite = false);
+      }
     }
   }
 
@@ -380,14 +416,21 @@ class _ProcedureDetailScreenState extends State<ProcedureDetailScreen> {
 
   Future<void> _toggleFavorite() async {
     if (_isLoadingFavorite) return;
+    if (!BackendService.signedIn) {
+      await showGuestAccountPrompt(context);
+      if (mounted) await _loadFavoriteStatus();
+      return;
+    }
+    final owner = BackendService.currentUser?.id;
     setState(() => _isLoadingFavorite = true);
     try {
       if (_isFavorite && !await confirmFavoriteRemoval(context)) return;
+      if (owner != BackendService.currentUser?.id) return;
       await FavoritesService.toggleProcedureFavorite(widget.procedure.id);
       final favorite = await FavoritesService.isProcedureFavorite(
         widget.procedure.id,
       );
-      if (!mounted) return;
+      if (!mounted || owner != BackendService.currentUser?.id) return;
       setState(() => _isFavorite = favorite);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -397,7 +440,7 @@ class _ProcedureDetailScreenState extends State<ProcedureDetailScreen> {
         ),
       );
     } catch (_) {
-      if (mounted) {
+      if (mounted && owner == BackendService.currentUser?.id) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text(
@@ -407,7 +450,9 @@ class _ProcedureDetailScreenState extends State<ProcedureDetailScreen> {
         );
       }
     } finally {
-      if (mounted) setState(() => _isLoadingFavorite = false);
+      if (mounted && owner == BackendService.currentUser?.id) {
+        setState(() => _isLoadingFavorite = false);
+      }
     }
   }
 

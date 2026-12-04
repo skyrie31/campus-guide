@@ -5,8 +5,15 @@ import 'package:campus_guide/main.dart';
 import 'package:campus_guide/screens/campus_screen.dart';
 import 'package:campus_guide/screens/full_screen_map_screen.dart';
 
+import 'support/fake_backend.dart';
+
 void main() {
-  setUp(() => SharedPreferences.setMockInitialValues({}));
+  late FakeBackend backend;
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    backend = FakeBackend();
+  });
+  tearDown(() => backend.dispose());
   for (final size in [
     const Size(360, 800),
     const Size(768, 1024),
@@ -52,9 +59,7 @@ void main() {
   testWidgets(
     'location filters keep favorite status attached to the correct record',
     (tester) async {
-      SharedPreferences.setMockInitialValues({
-        'campusguide_location_favorites': ['LOC001'],
-      });
+      await backend.signIn();
       await tester.pumpWidget(
         const MaterialApp(home: Scaffold(body: CampusScreen())),
       );
@@ -72,9 +77,7 @@ void main() {
   testWidgets('campus favorite status refreshes after changing it in details', (
     tester,
   ) async {
-    SharedPreferences.setMockInitialValues({
-      'campusguide_location_favorites': ['LOC001'],
-    });
+    await backend.signIn();
     await tester.pumpWidget(
       const MaterialApp(home: Scaffold(body: CampusScreen())),
     );

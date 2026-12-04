@@ -4,7 +4,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../services/backend_service.dart';
 
 class AccountScreen extends StatefulWidget {
-  const AccountScreen({super.key});
+  final bool createAccount;
+  const AccountScreen({super.key, this.createAccount = false});
   @override
   State<AccountScreen> createState() => _AccountScreenState();
 }
@@ -15,6 +16,12 @@ class _AccountScreenState extends State<AccountScreen> {
   final _password = TextEditingController();
   bool _signup = false, _busy = false;
   String? _message;
+
+  @override
+  void initState() {
+    super.initState();
+    _signup = widget.createAccount;
+  }
 
   @override
   void dispose() {
@@ -77,8 +84,19 @@ class _AccountScreenState extends State<AccountScreen> {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 500),
             child: !BackendService.configured
-                ? const Text(
-                    'Account services are not configured yet. Campus information and device favorites remain available.',
+                ? Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Text(
+                        'Account services are not configured yet. You can still explore all campus information as a guest.',
+                      ),
+                      TextButton(
+                        onPressed: () =>
+                            Navigator.of(context)
+                                .popUntil((route) => route.isFirst),
+                        child: const Text('Continue as Guest'),
+                      ),
+                    ],
                   )
                 : Form(
                     key: _form,
@@ -164,6 +182,15 @@ class _AccountScreenState extends State<AccountScreen> {
                           Padding(
                             padding: const EdgeInsets.only(top: 16),
                             child: Text(_message!, semanticsLabel: _message),
+                          ),
+                        if (user == null)
+                          TextButton(
+                            onPressed: _busy
+                                ? null
+                                : () =>
+                                      Navigator.of(context)
+                                          .popUntil((route) => route.isFirst),
+                            child: const Text('Continue as Guest'),
                           ),
                       ],
                     ),

@@ -1,9 +1,13 @@
+import '../widgets/account_aware_state.dart';
+
 import 'package:flutter/material.dart';
 
 import '../widgets/favorite_removal_dialog.dart';
 
 import '../models/location_model.dart';
 import '../services/favorites_service.dart';
+import '../services/backend_service.dart';
+import '../widgets/guest_account_prompt.dart';
 
 class LocationDetailScreen extends StatefulWidget {
   final LocationModel location;
@@ -14,7 +18,15 @@ class LocationDetailScreen extends StatefulWidget {
   State<LocationDetailScreen> createState() => _LocationDetailScreenState();
 }
 
-class _LocationDetailScreenState extends State<LocationDetailScreen> {
+class _LocationDetailScreenState extends State<LocationDetailScreen>
+    with AccountAwareState<LocationDetailScreen> {
+  int _loadVersion = 0;
+  @override
+  void accountChanged() {
+    setState(() => _isFavorite = false);
+    _loadFavoriteStatus();
+  }
+
   bool _isFavorite = false;
   bool _isLoadingFavorite = true;
 
@@ -25,11 +37,30 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
   }
 
   Future<void> _loadFavoriteStatus() async {
+    final version = ++_loadVersion;
+    final owner = BackendService.currentUser?.id;
+    if (!BackendService.signedIn) {
+      if (mounted &&
+          version == _loadVersion &&
+          owner == BackendService.currentUser?.id) {
+        setState(() {
+          _isFavorite = false;
+          _isLoadingFavorite = false;
+        });
+      }
+      return;
+    }
     try {
       final favorite = await FavoritesService.isFavorite(widget.location.id);
-      if (mounted) setState(() => _isFavorite = favorite);
+      if (mounted &&
+          version == _loadVersion &&
+          owner == BackendService.currentUser?.id) {
+        setState(() => _isFavorite = favorite);
+      }
     } catch (_) {
-      if (mounted) {
+      if (mounted &&
+          version == _loadVersion &&
+          owner == BackendService.currentUser?.id) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Unable to load favorites. Please try again.'),
@@ -37,18 +68,29 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
         );
       }
     } finally {
-      if (mounted) setState(() => _isLoadingFavorite = false);
+      if (mounted &&
+          version == _loadVersion &&
+          owner == BackendService.currentUser?.id) {
+        setState(() => _isLoadingFavorite = false);
+      }
     }
   }
 
   Future<void> _toggleFavorite() async {
     if (_isLoadingFavorite) return;
+    if (!BackendService.signedIn) {
+      await showGuestAccountPrompt(context);
+      if (mounted) await _loadFavoriteStatus();
+      return;
+    }
+    final owner = BackendService.currentUser?.id;
     setState(() => _isLoadingFavorite = true);
     try {
       if (_isFavorite && !await confirmFavoriteRemoval(context)) return;
+      if (owner != BackendService.currentUser?.id) return;
       await FavoritesService.toggleFavorite(widget.location.id);
       final favorite = await FavoritesService.isFavorite(widget.location.id);
-      if (!mounted) return;
+      if (!mounted || owner != BackendService.currentUser?.id) return;
       setState(() => _isFavorite = favorite);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -58,7 +100,7 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
         ),
       );
     } catch (_) {
-      if (mounted) {
+      if (mounted && owner == BackendService.currentUser?.id) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text(
@@ -68,7 +110,9 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
         );
       }
     } finally {
-      if (mounted) setState(() => _isLoadingFavorite = false);
+      if (mounted && owner == BackendService.currentUser?.id) {
+        setState(() => _isLoadingFavorite = false);
+      }
     }
   }
 
