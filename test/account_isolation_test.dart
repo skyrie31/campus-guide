@@ -3,11 +3,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:campus_guide/screens/account_screen.dart';
-import 'package:campus_guide/screens/campus_screen.dart';
 import 'package:campus_guide/screens/favorites_screen.dart';
 import 'package:campus_guide/screens/location_detail_screen.dart';
 import 'package:campus_guide/screens/personal_notes_screen.dart';
-import 'package:campus_guide/screens/procedures_screen.dart';
 import 'package:campus_guide/services/sample_data_service.dart';
 
 import 'support/fake_backend.dart';
@@ -18,102 +16,6 @@ void main() {
     backend = FakeBackend();
   });
   tearDown(() => backend.dispose());
-
-  void expectGuestChoices() {
-    expect(find.text('Sign In'), findsOneWidget);
-    expect(find.text('Create an Account'), findsOneWidget);
-    expect(find.text('Continue as Guest'), findsOneWidget);
-  }
-
-  testWidgets(
-    'guest favorite prompts without saving and Continue keeps public detail',
-    (tester) async {
-      await tester.pumpWidget(
-        MaterialApp(
-          home: LocationDetailScreen(
-            location: SampleDataService.locations.first,
-          ),
-        ),
-      );
-      await tester.pumpAndSettle();
-      await tester.tap(find.byTooltip('Add to favorites'));
-      await tester.pumpAndSettle();
-      expectGuestChoices();
-      await tester.tap(find.text('Continue as Guest'));
-      await tester.pumpAndSettle();
-      expect(find.byType(AlertDialog), findsNothing);
-      expect(find.byType(LocationDetailScreen), findsOneWidget);
-      expect(backend.reads, 0);
-      expect(backend.writes, 0);
-    },
-  );
-
-  testWidgets('guest procedure and campus stars use the same prompt', (
-    tester,
-  ) async {
-    await tester.pumpWidget(
-      MaterialApp(
-        home: ProcedureDetailScreen(
-          procedure: SampleDataService.procedures.first,
-        ),
-      ),
-    );
-    await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Add to favorites'));
-    await tester.pumpAndSettle();
-    expectGuestChoices();
-    await tester.tap(find.text('Continue as Guest'));
-    await tester.pumpAndSettle();
-    await tester.pumpWidget(
-      const MaterialApp(home: Scaffold(body: CampusScreen())),
-    );
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(find.byTooltip('Add to favorites').first);
-    await tester.tap(find.byTooltip('Add to favorites').first);
-    await tester.pumpAndSettle();
-    expectGuestChoices();
-    expect(backend.writes, 0);
-  });
-
-  testWidgets(
-    'guest personal pages offer sign in, signup and return to public home',
-    (tester) async {
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Builder(
-            builder: (context) => Scaffold(
-              body: TextButton(
-                onPressed: () => Navigator.push(
-                  context,
-                  MaterialPageRoute<void>(
-                    builder: (_) => const FavoritesScreen(),
-                  ),
-                ),
-                child: const Text('Open favorites'),
-              ),
-            ),
-          ),
-        ),
-      );
-      await tester.tap(find.text('Open favorites'));
-      await tester.pumpAndSettle();
-      expectGuestChoices();
-      await tester.tap(find.text('Create an Account'));
-      await tester.pumpAndSettle();
-      expect(find.byType(AccountScreen), findsOneWidget);
-      expect(find.text('Confirm password'), findsOneWidget);
-      await tester.binding.handlePopRoute();
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Continue as Guest'));
-      await tester.pumpAndSettle();
-      expect(find.text('Open favorites'), findsOneWidget);
-      await tester.pumpWidget(const MaterialApp(home: PersonalNotesScreen()));
-      await tester.pumpAndSettle();
-      expectGuestChoices();
-      expect(backend.reads, 0);
-      expect(backend.writes, 0);
-    },
-  );
 
   testWidgets('saved favorites clear on account switch and logout', (
     tester,
@@ -133,7 +35,8 @@ void main() {
     expect(find.text('Library / LIRC'), findsOneWidget);
     await backend.client.auth.signOut();
     await tester.pumpAndSettle();
-    expectGuestChoices();
+    expect(find.byType(LoginScreen), findsOneWidget);
+    expect(find.text('Continue as Guest'), findsNothing);
     expect(find.text('Library / LIRC'), findsNothing);
   });
 
@@ -154,7 +57,8 @@ void main() {
       expect(find.text('Test reminder B'), findsOneWidget);
       await backend.client.auth.signOut();
       await tester.pumpAndSettle();
-      expectGuestChoices();
+      expect(find.byType(LoginScreen), findsOneWidget);
+      expect(find.text('Continue as Guest'), findsNothing);
       expect(find.text('Test reminder B'), findsNothing);
     },
   );

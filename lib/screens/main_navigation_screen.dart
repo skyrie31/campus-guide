@@ -1,3 +1,5 @@
+import '../widgets/authenticated_content.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -78,7 +80,10 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      AuthenticatedContent(builder: _buildContent);
+
+  Widget _buildContent(BuildContext context) {
     return Scaffold(
       extendBody: true,
       appBar: AppBar(
@@ -122,7 +127,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
             ),
           Expanded(
             child: IndexedStack(
-              key: ValueKey(BackendService.currentUser?.id ?? 'guest'),
+              key: ValueKey(BackendService.currentUser?.id),
               index: _currentIndex,
               children: _screens,
             ),

@@ -41,24 +41,38 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('fresh launch shows splash then Login, never automatic Home', (
-    tester,
-  ) async {
-    await launch(tester);
-    expect(find.byType(LoginScreen), findsOneWidget);
-    expect(find.byType(MainNavigationScreen), findsNothing);
-    await tester.pump(const Duration(seconds: 5));
-    expect(find.byType(LoginScreen), findsOneWidget);
-    await tap(tester, 'Continue as Guest');
-    expect(find.byType(MainNavigationScreen), findsOneWidget);
-    await tester.tap(find.byTooltip('Personal notes'));
-    await tester.pumpAndSettle();
-    expect(find.text('Sign In'), findsOneWidget);
-    expect(backend.writes, 0);
-  });
+  testWidgets(
+    'fresh launch shows Login with no unauthenticated campus navigation',
+    (tester) async {
+      await launch(tester);
+      expect(find.byType(LoginScreen), findsOneWidget);
+      expect(find.byType(MainNavigationScreen), findsNothing);
+      expect(find.text('Continue as Guest'), findsNothing);
+      await tester.pump(const Duration(seconds: 5));
+      expect(find.byType(LoginScreen), findsOneWidget);
+      // Named route attempts cannot bypass the gate either.
+      for (final route in [
+        '/home',
+        '/campus',
+        '/procedures',
+        '/faq',
+        '/information',
+        '/favorites',
+        '/notes',
+      ]) {
+        final context = tester.element(find.byType(LoginScreen).last);
+        unawaited(Navigator.of(context).pushNamed<void>(route));
+        await tester.pumpAndSettle();
+        expect(find.byType(MainNavigationScreen), findsNothing);
+        expect(find.text('Welcome Back'), findsOneWidget);
+      }
+      expect(backend.reads, 0);
+      expect(backend.writes, 0);
+    },
+  );
 
   testWidgets(
-    'missing local configuration has feedback and explicit public guest access',
+    'missing configuration shows one accurate diagnostic and no fake connection retry',
     (tester) async {
       BackendService.clientForTesting = null;
       await launch(tester);
@@ -68,17 +82,30 @@ void main() {
         isNull,
       );
       expect(
-        find.textContaining('Account services are unavailable.'),
+        find.textContaining('Missing Flutter Supabase configuration.'),
         findsOneWidget,
       );
-      await tap(tester, 'Continue as Guest');
-      expect(find.byType(MainNavigationScreen), findsOneWidget);
-      await tester.tap(find.byTooltip('Personal notes'));
+      expect(find.text('Retry Connection'), findsNothing);
+      expect(find.text('Continue as Guest'), findsNothing);
+      expect(find.byType(MainNavigationScreen), findsNothing);
+      await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
-      expect(find.text('Sign In'), findsOneWidget);
-      expect(tester.takeException(), isNull);
+      expect(find.byType(MainNavigationScreen), findsNothing);
     },
   );
+
+  testWidgets('a protected initial deep link cannot bypass Login', (
+    tester,
+  ) async {
+    tester.binding.platformDispatcher.defaultRouteNameTestValue = '/campus';
+    addTearDown(
+      tester.binding.platformDispatcher.clearDefaultRouteNameTestValue,
+    );
+    await launch(tester);
+    expect(find.byType(LoginScreen), findsOneWidget);
+    expect(find.byType(MainNavigationScreen), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
 
   testWidgets(
     'Login and separate Register routes return to Login with confirmation instructions',

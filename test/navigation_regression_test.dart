@@ -20,6 +20,7 @@ void main() {
     const Size(1366, 900),
   ]) {
     testWidgets('main navigation is usable at $size', (tester) async {
+      await backend.signIn();
       tester.view.physicalSize = size;
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.resetPhysicalSize);
@@ -41,6 +42,7 @@ void main() {
     });
   }
   testWidgets('map zoom, pan and reset change its transform', (tester) async {
+    await backend.signIn();
     await tester.pumpWidget(const MaterialApp(home: FullScreenMapScreen()));
     await tester.pumpAndSettle();
     final viewer = tester.widget<InteractiveViewer>(

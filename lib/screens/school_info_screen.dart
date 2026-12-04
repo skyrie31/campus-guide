@@ -1,3 +1,4 @@
+import '../widgets/authenticated_content.dart';
 import '../widgets/responsive_content.dart';
 
 import 'package:flutter/material.dart';
@@ -11,7 +12,10 @@ class SchoolInfoScreen extends StatelessWidget {
   const SchoolInfoScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      AuthenticatedContent(builder: _buildContent);
+
+  Widget _buildContent(BuildContext context) {
     final infos = SampleDataService.schoolInformation;
 
     final aboutInfos = infos.where((info) => info.category == 'About').toList();

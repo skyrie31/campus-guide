@@ -7,7 +7,7 @@ const { createRequire } = require('node:module');
 const { chromium } = createRequire(path.resolve('next-app/package.json'))('playwright');
 const config = JSON.parse(fs.readFileSync('.env.flutter.json', 'utf8').replace(/^\uFEFF/, ''));
 const catalog = JSON.parse(fs.readFileSync('next-app/src/data/catalog.json', 'utf8'));
-const output = path.resolve('docs/verification/flutter-auth-ui');
+const output = path.resolve('docs/verification/flutter-mandatory-auth-ui');
 fs.mkdirSync(output, { recursive: true });
 const encoded = value => Buffer.from(JSON.stringify(value)).toString('base64url');
 function session() {
@@ -20,6 +20,7 @@ function session() {
 (async () => {
     const browser = await chromium.launch({ channel: 'msedge', headless: true });
     let loginRequests = 0, signupRequests = 0, personalWrites = 0, unhandled = 0;
+    let rejectLoginOnce = true;
     const errors = [];
     let latestPage, phase = 'initial';
     try {
@@ -42,7 +43,14 @@ function session() {
                 let body, status = 200;
                 if (url.pathname === '/auth/v1/token') {
                     loginRequests++;
-                    body = session();
+                    if (rejectLoginOnce) {
+                        rejectLoginOnce = false;
+                        status = 503;
+                        body = { msg: 'Synthetic service unavailable' };
+                    }
+                    else {
+                        body = session();
+                    }
                 }
                 else if (url.pathname === '/auth/v1/signup') {
                     signupRequests++;
@@ -90,6 +98,10 @@ function session() {
         }
         const { context, page } = await open({ width: 390, height: 844 });
         await waitLogin(page);
+        assert.equal(await page.getByRole('button', { name: 'Sign In', exact: true }).isEnabled(), true);
+        assert.equal(await page.getByRole('button', { name: 'Continue as Guest', exact: true }).count(), 0);
+        assert.equal(await page.getByRole('button', { name: 'Retry Connection', exact: true }).count(), 0);
+        assert.equal(await page.getByText(/Missing Flutter Supabase configuration|Unable to connect to CampusGuide/).count(), 0);
         await page.waitForTimeout(350);
         await page.screenshot({ path: path.join(output, 'phone-login.png') });
         await page.getByRole('button', { name: "Don't have an account? Register", exact: true }).click();
@@ -108,6 +120,8 @@ function session() {
         await enter(page, 'Password', 'x'.repeat(12));
         phase = 'after login';
         await page.getByRole('button', { name: 'Sign In', exact: true }).click();
+        await page.getByText('Unable to connect to CampusGuide. Please check your internet connection and try again.', { exact: true }).last().waitFor();
+        await page.getByRole('button', { name: 'Retry Connection', exact: true }).click();
         phase = 'home after ' + (phase === 'after login' ? 'login' : phase);
         await page.getByText('What can we help you find today?', { exact: true }).waitFor();
         // Real browser reload retains SDK local storage, while server identity stays synthetic.
@@ -122,11 +136,16 @@ function session() {
         await page.getByRole('button', { name: 'Student account', exact: true }).click();
         await page.getByRole('button', { name: 'Logout', exact: true }).click();
         await waitLogin(page);
-        await page.getByRole('button', { name: 'Continue as Guest', exact: true }).click();
-        phase = 'home after ' + (phase === 'after login' ? 'login' : phase);
-        await page.getByText('What can we help you find today?', { exact: true }).waitFor();
-        await page.getByRole('button', { name: 'Personal notes', exact: true }).click();
-        await page.getByRole('button', { name: 'Create an Account', exact: true }).waitFor();
+        assert.equal(await page.getByRole('button', { name: 'Continue as Guest', exact: true }).count(), 0);
+        assert.equal(await page.getByText('What can we help you find today?', { exact: true }).count(), 0);
+        // A browser reload/deep-link attempt after logout must still pass Login.
+        await page.goto('http://127.0.0.1:4300/#/campus');
+        await page.locator('flutter-view').waitFor({ state: 'attached' });
+        const reenable = page.getByRole('button', { name: 'Enable accessibility' });
+        if (await reenable.count())
+            await reenable.dispatchEvent('click');
+        await waitLogin(page);
+        assert.equal(await page.getByText('What can we help you find today?', { exact: true }).count(), 0);
         await context.close();
         const tablet = await open({ width: 768, height: 1024 });
         await waitLogin(tablet.page);
@@ -137,13 +156,13 @@ function session() {
         await tablet.page.waitForTimeout(350);
         await tablet.page.screenshot({ path: path.join(output, 'tablet-register.png') });
         await tablet.context.close();
-        assert.equal(loginRequests, 1);
+        assert.equal(loginRequests, 2);
         assert.equal(signupRequests, 1);
         assert.equal(personalWrites, 0);
         assert.equal(unhandled, 0);
         assert.equal(errors.length, 0);
         console.log(JSON.stringify({ result: 'PASS', browser: 'Edge', viewports: ['390x844', '768x1024'], synthetic_signup_requests: signupRequests, synthetic_login_requests: loginRequests,
-            sdk_session_survives_browser_reload: true, logout_to_login: true, explicit_guest_private_gate: true, hosted_requests: 0, personal_writes: personalWrites, page_errors: errors.length,
+            network_retry_recovery: true, sdk_session_survives_browser_reload: true, logout_to_login: true, unauthenticated_home_and_deep_link_denied: true, guest_access_absent: true, hosted_requests: 0, personal_writes: personalWrites, page_errors: errors.length,
             screenshots: ['phone-login.png', 'phone-register.png', 'tablet-login.png', 'tablet-register.png'] }));
     }
     catch (error) {

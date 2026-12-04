@@ -1,10 +1,10 @@
+import '../widgets/authenticated_content.dart';
 import '../widgets/responsive_content.dart';
 import '../widgets/account_aware_state.dart';
 
 import 'package:flutter/material.dart';
 
 import '../services/backend_service.dart';
-import '../widgets/guest_account_prompt.dart';
 
 import '../widgets/favorite_removal_dialog.dart';
 
@@ -154,7 +154,10 @@ class _CampusScreenState extends State<CampusScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      AuthenticatedContent(builder: _buildContent);
+
+  Widget _buildContent(BuildContext context) {
     return SafeArea(
       child: ResponsiveContent(
         child: SingleChildScrollView(
@@ -571,8 +574,6 @@ class _LocationCardState extends State<_LocationCard>
   Future<void> _toggleFavorite() async {
     if (_isLoading) return;
     if (!BackendService.signedIn) {
-      await showGuestAccountPrompt(context);
-      if (mounted) await _loadFavorite();
       return;
     }
     final owner = BackendService.currentUser?.id;

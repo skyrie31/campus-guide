@@ -1,3 +1,4 @@
+import '../widgets/authenticated_content.dart';
 import '../widgets/responsive_content.dart';
 
 import 'dart:async';
@@ -11,7 +12,6 @@ import '../services/sample_data_service.dart';
 import '../theme/app_colors.dart';
 import '../services/backend_service.dart';
 import '../widgets/favorite_removal_dialog.dart';
-import '../widgets/guest_account_prompt.dart';
 import 'personal_notes_screen.dart';
 import 'location_detail_screen.dart';
 import 'procedures_screen.dart';
@@ -251,7 +251,10 @@ class _FavoritesScreenState extends State<FavoritesScreen>
   // ============================================================
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      AuthenticatedContent(builder: _buildContent);
+
+  Widget _buildContent(BuildContext context) {
     final locations = _favoriteLocations;
     final procedures = _favoriteProcedures;
 
@@ -308,12 +311,7 @@ class _FavoritesScreenState extends State<FavoritesScreen>
         ),
       ),
 
-      body: !_signedIn
-          ? GuestAccountPrompt(
-              feature: 'favorites',
-              onAccountChanged: _loadFavorites,
-            )
-          : _error != null
+      body: _error != null
           ? Center(
               child: Column(
                 mainAxisSize: MainAxisSize.min,

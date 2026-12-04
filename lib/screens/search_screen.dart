@@ -1,3 +1,4 @@
+import '../widgets/authenticated_content.dart';
 import '../widgets/responsive_content.dart';
 
 import 'package:flutter/material.dart';
@@ -216,7 +217,10 @@ class _SearchScreenState extends State<SearchScreen> {
   // ============================================================
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      AuthenticatedContent(builder: _buildContent);
+
+  Widget _buildContent(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(

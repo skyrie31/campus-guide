@@ -1,3 +1,4 @@
+import '../widgets/authenticated_content.dart';
 import '../widgets/responsive_content.dart';
 import '../widgets/account_aware_state.dart';
 
@@ -8,7 +9,6 @@ import '../widgets/favorite_removal_dialog.dart';
 import '../models/location_model.dart';
 import '../services/favorites_service.dart';
 import '../services/backend_service.dart';
-import '../widgets/guest_account_prompt.dart';
 
 class LocationDetailScreen extends StatefulWidget {
   final LocationModel location;
@@ -80,8 +80,6 @@ class _LocationDetailScreenState extends State<LocationDetailScreen>
   Future<void> _toggleFavorite() async {
     if (_isLoadingFavorite) return;
     if (!BackendService.signedIn) {
-      await showGuestAccountPrompt(context);
-      if (mounted) await _loadFavoriteStatus();
       return;
     }
     final owner = BackendService.currentUser?.id;
@@ -118,7 +116,10 @@ class _LocationDetailScreenState extends State<LocationDetailScreen>
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      AuthenticatedContent(builder: _buildContent);
+
+  Widget _buildContent(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: Text(widget.location.name),

@@ -1,3 +1,4 @@
+import '../widgets/authenticated_content.dart';
 import '../widgets/responsive_content.dart';
 
 import 'package:flutter/material.dart';
@@ -10,7 +11,10 @@ class SchoolInfoDetailScreen extends StatelessWidget {
   const SchoolInfoDetailScreen({super.key, required this.information});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      AuthenticatedContent(builder: _buildContent);
+
+  Widget _buildContent(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text(information.title)),
       body: ResponsiveContent(

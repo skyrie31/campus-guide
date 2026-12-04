@@ -16,7 +16,20 @@ class CampusGuideApp extends StatelessWidget {
   Widget build(BuildContext context) => MaterialApp(
     debugShowCheckedModeBanner: false,
     title: 'CampusGuide',
+    // All startup/deep-link entry points must pass the same session gate.
+    initialRoute: Navigator.defaultRouteName,
+    onGenerateInitialRoutes: (_) => [
+      _authenticationRoute(
+        const RouteSettings(name: Navigator.defaultRouteName),
+      ),
+    ],
+    onGenerateRoute: _authenticationRoute,
     theme: AppTheme.lightTheme,
-    home: const AuthenticationGate(),
   );
 }
+
+Route<void> _authenticationRoute(RouteSettings settings) =>
+    MaterialPageRoute<void>(
+      settings: settings,
+      builder: (_) => const AuthenticationGate(),
+    );

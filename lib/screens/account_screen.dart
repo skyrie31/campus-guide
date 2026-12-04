@@ -1,8 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../services/backend_service.dart';
-import '../widgets/authentication_gate.dart';
 import '../widgets/responsive_content.dart';
 
 /// Existing account entry point remains compatible with all current links.
@@ -66,6 +67,7 @@ class _AuthenticationFormState extends State<_AuthenticationForm> {
       _hidePassword = true,
       _hideConfirm = true,
       _success = false;
+  bool _connectionFailed = false;
   String? _message;
 
   @override
@@ -104,6 +106,7 @@ class _AuthenticationFormState extends State<_AuthenticationForm> {
       _busy = true;
       _message = null;
       _success = false;
+      _connectionFailed = false;
     });
     try {
       final auth = BackendService.client.auth;
@@ -127,20 +130,23 @@ class _AuthenticationFormState extends State<_AuthenticationForm> {
           await auth.signOut(scope: SignOutScope.local);
           throw const AuthException('Confirm your email, then sign in.');
         }
-        // The central listener replaces the whole stack. Standalone entry points
-        // used outside the app gate still discard the form when returning.
-        if (mounted && AuthNavigation.maybeOf(context) == null) {
-          Navigator.of(context).popUntil((route) => route.isFirst);
-        }
+        // The central Auth listener replaces the entire route stack.
       }
     } on AuthException catch (error) {
-      if (mounted) setState(() => _message = error.message);
+      if (mounted) {
+        setState(() {
+          _connectionFailed = error is AuthRetryableFetchException;
+          _message = _connectionFailed
+              ? 'Unable to connect to CampusGuide. Please check your internet connection and try again.'
+              : error.message;
+        });
+      }
     } catch (_) {
       if (mounted) {
-        setState(
-          () => _message =
-              'Unable to connect. Check your connection and try again.',
-        );
+        setState(() {
+          _connectionFailed = true;
+          _message = 'Unable to connect to CampusGuide. Please check your internet connection and try again.';
+        });
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -207,12 +213,6 @@ class _AuthenticationFormState extends State<_AuthenticationForm> {
                             : 'Sign in to keep your campus favorites and personal notes with you.',
                       ),
                       const SizedBox(height: 24),
-                      if (!BackendService.ready) ...[
-                        const Text(
-                          'Account services are unavailable. Check the local configuration or continue as a guest.',
-                        ),
-                        const SizedBox(height: 16),
-                      ],
                       TextFormField(
                         controller: _email,
                         enabled: !_busy,
@@ -278,12 +278,16 @@ class _AuthenticationFormState extends State<_AuthenticationForm> {
                               : null,
                         ),
                       ],
-                      if (_message != null || widget.message != null) ...[
+                      if (_message != null ||
+                          widget.message != null ||
+                          BackendService.setupDiagnostic != null) ...[
                         const SizedBox(height: 16),
                         Semantics(
                           liveRegion: true,
                           child: Text(
-                            _message ?? widget.message!,
+                            _message ??
+                                widget.message ??
+                                BackendService.setupDiagnostic!,
                             key: const ValueKey('auth-message'),
                             style: TextStyle(
                               color: _success
@@ -328,28 +332,13 @@ class _AuthenticationFormState extends State<_AuthenticationForm> {
                         ),
                       ),
                       if (!_busy &&
-                          widget.onRetry != null &&
-                          widget.message != null)
+                          (_connectionFailed || widget.onRetry != null))
                         TextButton(
-                          onPressed: widget.onRetry,
-                          child: const Text('Retry connection'),
+                          onPressed: _connectionFailed
+                              ? _submit
+                              : widget.onRetry,
+                          child: const Text('Retry Connection'),
                         ),
-                      TextButton(
-                        onPressed: _busy
-                            ? null
-                            : () {
-                                final navigation = AuthNavigation.maybeOf(
-                                  context,
-                                );
-                                if (navigation != null) {
-                                  navigation.continueAsGuest();
-                                } else {
-                                  Navigator.of(context)
-                                      .popUntil((route) => route.isFirst);
-                                }
-                              },
-                        child: const Text('Continue as Guest'),
-                      ),
                     ],
                   ),
                 ),
@@ -369,6 +358,26 @@ class _SignedInAccount extends StatefulWidget {
 }
 
 class _SignedInAccountState extends State<_SignedInAccount> {
+  StreamSubscription<dynamic>? _subscription;
+  @override
+  void initState() {
+    super.initState();
+    _subscription = BackendService.client.auth.onAuthStateChange.listen(
+      (_) {
+        if (mounted) setState(() {});
+      },
+      onError: (Object _) {
+        if (mounted) setState(() {});
+      },
+    );
+  }
+
+  @override
+  void dispose() {
+    _subscription?.cancel();
+    super.dispose();
+  }
+
   bool _busy = false;
   String? _error;
   Future<void> _logout() async {
@@ -380,9 +389,6 @@ class _SignedInAccountState extends State<_SignedInAccount> {
     try {
       // End this device's session; the same account stays usable on other devices.
       await BackendService.client.auth.signOut(scope: SignOutScope.local);
-      if (mounted && AuthNavigation.maybeOf(context) == null) {
-        Navigator.of(context).popUntil((route) => route.isFirst);
-      }
     } catch (_) {
       if (mounted) {
         setState(
@@ -395,29 +401,31 @@ class _SignedInAccountState extends State<_SignedInAccount> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Student account')),
-    body: ResponsiveContent(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              'Your account',
-              style: Theme.of(context).textTheme.headlineSmall,
+  Widget build(BuildContext context) => !BackendService.signedIn
+      ? const LoginScreen()
+      : Scaffold(
+          appBar: AppBar(title: const Text('Student account')),
+          body: ResponsiveContent(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    'Your account',
+                    style: Theme.of(context).textTheme.headlineSmall,
+                  ),
+                  const SizedBox(height: 16),
+                  Text(BackendService.currentUser?.email ?? ''),
+                  const SizedBox(height: 24),
+                  FilledButton(
+                    onPressed: _busy ? null : _logout,
+                    child: Text(_busy ? 'Signing out...' : 'Logout'),
+                  ),
+                  if (_error != null) Text(_error!),
+                ],
+              ),
             ),
-            const SizedBox(height: 16),
-            Text(BackendService.currentUser?.email ?? ''),
-            const SizedBox(height: 24),
-            FilledButton(
-              onPressed: _busy ? null : _logout,
-              child: Text(_busy ? 'Signing out?' : 'Logout'),
-            ),
-            if (_error != null) Text(_error!),
-          ],
-        ),
-      ),
-    ),
-  );
+          ),
+        );
 }

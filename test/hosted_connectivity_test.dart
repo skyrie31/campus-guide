@@ -18,9 +18,9 @@ void main() {
         reason: 'Pass the ignored Flutter configuration through --dart-define-from-file.',
       );
       expect(
-        BackendService.publicKey.startsWith('sb_publishable_'),
+        BackendService.configuration.valid,
         isTrue,
-        reason: 'Use a public publishable key only.',
+        reason: 'Use valid public client configuration only.',
       );
       final client = SupabaseClient(
         BackendService.url,

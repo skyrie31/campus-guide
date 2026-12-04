@@ -1,10 +1,10 @@
+import '../widgets/authenticated_content.dart';
 import '../widgets/responsive_content.dart';
 import '../widgets/account_aware_state.dart';
 
 import 'package:flutter/material.dart';
 
 import '../services/backend_service.dart';
-import '../widgets/guest_account_prompt.dart';
 
 import '../widgets/favorite_removal_dialog.dart';
 
@@ -21,7 +21,10 @@ class ProceduresScreen extends StatelessWidget {
   const ProceduresScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      AuthenticatedContent(builder: _buildContent);
+
+  Widget _buildContent(BuildContext context) {
     final procedures = SampleDataService.procedures;
 
     return Scaffold(
@@ -423,8 +426,6 @@ class _ProcedureDetailScreenState extends State<ProcedureDetailScreen>
   Future<void> _toggleFavorite() async {
     if (_isLoadingFavorite) return;
     if (!BackendService.signedIn) {
-      await showGuestAccountPrompt(context);
-      if (mounted) await _loadFavoriteStatus();
       return;
     }
     final owner = BackendService.currentUser?.id;
@@ -467,7 +468,10 @@ class _ProcedureDetailScreenState extends State<ProcedureDetailScreen>
   // ==========================================================
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      AuthenticatedContent(builder: _buildContent);
+
+  Widget _buildContent(BuildContext context) {
     final procedure = widget.procedure;
 
     return Scaffold(

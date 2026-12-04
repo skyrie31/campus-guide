@@ -1,3 +1,5 @@
+import 'backend_configuration.dart';
+
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter/foundation.dart';
 
@@ -8,8 +10,13 @@ class BackendService {
   static bool _initialized = false;
   static Future<void>? _initialization;
   static bool _registering = false;
-  static bool get configured =>
-      _testClient != null || (url.isNotEmpty && publicKey.isNotEmpty);
+  static const configuration = BackendConfiguration(url, publicKey);
+  static bool get configured => _testClient != null || configuration.valid;
+  static String? get setupDiagnostic => configured
+      ? (ready
+            ? null
+            : 'Unable to connect to CampusGuide. Please check your internet connection and try again.')
+      : configuration.diagnostic;
   static SupabaseClient get client => _testClient ?? Supabase.instance.client;
   static bool get ready => _testClient != null || _initialized;
   static User? get currentUser => ready ? client.auth.currentUser : null;
@@ -25,12 +32,17 @@ class BackendService {
 
   static Future<void> initialize() async {
     if (_testClient != null) return;
-    if (!configured || _initialized) return;
+    if (!configured) {
+      throw BackendConfigurationException(configuration.diagnostic!);
+    }
+    if (_initialized) return;
     // A gate timeout must not start a second SDK initialization on Retry.
     final pending = _initialization ??=
-        Supabase.initialize(url: url, publishableKey: publicKey).then<void>((
-          _,
-        ) {
+        Supabase.initialize(
+          url: url,
+          publishableKey: publicKey,
+          debug: false,
+        ).then<void>((_) {
           _initialized = true;
         });
     try {

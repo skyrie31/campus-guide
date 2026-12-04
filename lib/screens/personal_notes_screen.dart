@@ -1,3 +1,4 @@
+import '../widgets/authenticated_content.dart';
 import '../widgets/responsive_content.dart';
 
 import 'dart:async';
@@ -8,7 +9,6 @@ import '../services/backend_service.dart';
 import '../services/favorites_service.dart';
 import '../services/notes_service.dart';
 import '../services/sample_data_service.dart';
-import '../widgets/guest_account_prompt.dart';
 
 class PersonalNotesScreen extends StatefulWidget {
   const PersonalNotesScreen({super.key});
@@ -284,7 +284,10 @@ class _PersonalNotesScreenState extends State<PersonalNotesScreen>
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
+  Widget build(BuildContext context) =>
+      AuthenticatedContent(builder: _buildContent);
+
+  Widget _buildContent(BuildContext context) => Scaffold(
     appBar: AppBar(
       title: const Text('Personal notes'),
       actions: [
@@ -303,9 +306,7 @@ class _PersonalNotesScreenState extends State<PersonalNotesScreen>
             icon: const Icon(Icons.add),
           )
         : null,
-    body: !_signedIn
-        ? GuestAccountPrompt(feature: 'personal notes', onAccountChanged: _load)
-        : _loading
+    body: _loading
         ? const Center(child: CircularProgressIndicator())
         : _error != null
         ? Center(

@@ -69,11 +69,17 @@ void main() {
           await tester.pumpAndSettle();
           expect(find.text('Enter a valid email address.'), findsOneWidget);
           expect(tester.takeException(), isNull);
-          await tester.ensureVisible(find.text('Continue as Guest'));
+          final link = find.text(
+            screen is LoginScreen
+                ? "Don't have an account? Register"
+                : 'Already have an account? Login',
+          );
+          await tester.ensureVisible(link);
           expect(
-            tester.getRect(find.text('Continue as Guest')).bottom,
+            tester.getRect(link).bottom,
             lessThanOrEqualTo(viewport.height - viewport.height * .4),
           );
+          expect(find.text('Continue as Guest'), findsNothing);
           await tester.pumpWidget(const SizedBox());
         }
         tester.view.resetViewInsets();
@@ -84,7 +90,7 @@ void main() {
     );
 
     testWidgets(
-      'all public modules and saved records fit $viewport at enlarged text',
+      'all authenticated modules and saved records fit $viewport at enlarged text',
       (tester) async {
         size(tester, viewport);
         await backend.signIn();
