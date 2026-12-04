@@ -1,23 +1,18 @@
 import { catalog } from "@/lib/catalog";
 import { CatalogNotice } from "@/components/catalog-notice";
-import { ContentCard } from "@/components/content-card";
+import { ResourceList } from "@/components/resource-list";
+import { PageHeading } from "@/components/page-heading";
 export default async function Procedures() {
   const data = await catalog();
   return (
     <>
-      <p className="eyebrow">One step at a time</p>
-      <h1>Student procedures</h1>
-      <p className="lead">
-        Prepare your documents and find the office that can help.
-      </p>
+      <PageHeading
+        eyebrow="One step at a time"
+        title="Student procedures"
+        description="Know what to prepare and where to go. Confirm current requirements with the responsible office."
+      />
       <CatalogNotice {...data} />
-      <div className="grid">
-        {data.items
-          .filter((x) => x.kind === "procedure")
-          .map((x) => (
-            <ContentCard key={x.id} item={x} />
-          ))}
-      </div>
+      <ResourceList items={data.items.filter((x) => x.kind === "procedure")} />
     </>
   );
 }

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { catalog } from "@/lib/catalog";
 import { CatalogNotice } from "@/components/catalog-notice";
 import { SaveButton } from "@/components/save-button";
+import { SourceInfo } from "@/components/source-info";
 export default async function Detail({
   params,
 }: {
@@ -45,7 +46,7 @@ export default async function Detail({
       <CatalogNotice {...data} />
       <p className="eyebrow">{item.category}</p>
       <h1>{item.title}</h1>
-      <article className="card">
+      <article className="surface detail-article">
         <p className="preline">{item.body}</p>
         <dl>
           {Object.entries({
@@ -92,14 +93,20 @@ export default async function Detail({
         )}
         {item.kind === "location" && (
           <p>
-            <Link href="/campus">Open campus map</Link>
+            <Link className="button" href={`/campus?to=${item.id}`}>
+              Get Directions · View on Map
+            </Link>
           </p>
         )}
+        <SourceInfo item={item} />
       </article>
       {["location", "procedure"].includes(item.kind) && (
         <section className="card" style={{ marginTop: 20 }}>
           <h2>Keep this for later</h2>
-          <SaveButton contentId={id} />
+          <SaveButton
+            contentId={id}
+            available={!item.pendingSharedPublication}
+          />
         </section>
       )}
     </>

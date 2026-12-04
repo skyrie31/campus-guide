@@ -10,6 +10,8 @@ import '../services/favorites_service.dart';
 import '../services/sample_data_service.dart';
 import '../theme/app_colors.dart';
 import 'location_detail_screen.dart';
+import '../widgets/campus_source_note.dart';
+import '../services/shared_campus_data.dart';
 
 class ProceduresScreen extends StatelessWidget {
   const ProceduresScreen({super.key});
@@ -133,6 +135,16 @@ class _ProcedureDetailScreenState extends State<ProcedureDetailScreen>
   // ==========================================================
 
   Future<void> _toggleFavorite() async {
+    if (!SharedCampusData.canSave(widget.procedure.id)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Saving becomes available after the shared catalog is published.',
+          ),
+        ),
+      );
+      return;
+    }
     if (_isLoadingFavorite) return;
     if (!BackendService.signedIn) {
       return;
@@ -204,6 +216,11 @@ class _ProcedureDetailScreenState extends State<ProcedureDetailScreen>
                 title: p.title,
                 description: p.description,
               ),
+              CampusSourceNote(contentId: p.id),
+              if (!SharedCampusData.canSave(p.id))
+                const CampusNotice(
+                  'Saving this newly reviewed entry becomes available after the shared catalog is published.',
+                ),
               const SectionHeading('Requirements'),
               CampusSurface(
                 child: Column(

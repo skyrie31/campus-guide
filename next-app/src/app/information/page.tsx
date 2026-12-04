@@ -1,20 +1,20 @@
 import { catalog } from "@/lib/catalog";
 import { CatalogNotice } from "@/components/catalog-notice";
-import { ContentCard } from "@/components/content-card";
+import { ResourceList } from "@/components/resource-list";
+import { PageHeading } from "@/components/page-heading";
 export default async function Information() {
   const data = await catalog();
   return (
     <>
-      <p className="eyebrow">Our college</p>
-      <h1>Get to know DNSC</h1>
+      <PageHeading
+        eyebrow="Our college"
+        title="Get to know DNSC"
+        description="The college’s identity, student community and essential information in one place."
+      />
       <CatalogNotice {...data} />
-      <div className="grid">
-        {data.items
-          .filter((x) => x.kind === "information")
-          .map((x) => (
-            <ContentCard key={x.id} item={x} />
-          ))}
-      </div>
+      <ResourceList
+        items={data.items.filter((x) => x.kind === "information")}
+      />
     </>
   );
 }

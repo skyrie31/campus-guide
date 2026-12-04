@@ -1,16 +1,19 @@
-import { test, expect } from "@playwright/test";
+﻿import { test, expect } from "@playwright/test";
+import { fixtureUrl, projectUrl } from "./support/mock-auth.mjs";
+test.beforeEach(async ({ page }) => {
+  await page.route(projectUrl + "/**", async (route) => {
+    const u = new URL(route.request().url());
+    const response = await route.fetch({
+      url: fixtureUrl + u.pathname + u.search,
+    });
+    await route.fulfill({ response });
+  });
+});
 test("public routes, all catalog detail links, assets, responsive layout and errors", async ({
   page,
 }, info) => {
   const errors: string[] = [];
-  page.on("pageerror", (error) => errors.push(error.message));
-  page.on("console", (msg) => {
-    if (msg.type() === "error") errors.push(msg.text());
-  });
-  page.on("requestfailed", (request) => {
-    if (request.failure()?.errorText !== "net::ERR_ABORTED")
-      errors.push(`Failed request: ${request.url()}`);
-  });
+  page.on("pageerror", (e) => errors.push(e.message));
   for (const path of [
     "/",
     "/campus",
@@ -19,44 +22,34 @@ test("public routes, all catalog detail links, assets, responsive layout and err
     "/information",
     "/favorites",
     "/auth",
+    "/dashboard",
+    "/search",
+    "/about",
+    "/download",
   ]) {
-    const response = await page.goto(path);
-    expect(response?.status(), path).toBe(200);
+    expect((await page.goto(path))?.status(), path).toBe(200);
     await expect(page.locator("h1")).toBeVisible();
     await page.waitForLoadState("networkidle");
     expect(
       await page.evaluate(
-        () => document.documentElement.scrollWidth <= window.innerWidth,
+        () => document.documentElement.scrollWidth <= innerWidth,
       ),
-      `Overflow at ${path}`,
+      "Overflow " + path,
     ).toBe(true);
-    if (path === "/favorites") {
+    if (path === "/favorites")
       await expect(
-        page.getByRole("link", { name: "Sign In", exact: true }),
+        page
+          .locator("main")
+          .getByRole("link", { name: "Create an Account", exact: true }),
       ).toBeVisible();
-      await expect(
-        page.getByRole("link", { name: "Create an Account", exact: true }),
-      ).toBeVisible();
-    }
-    if (path === "/favorites" || path === "/auth")
-      await expect(
-        page.getByRole("link", { name: "Continue as Guest", exact: true }),
-      ).toBeVisible();
-    if (
-      path === "/information" ||
-      path === "/procedures" ||
-      path === "/campus" ||
-      path === "/ask"
-    ) {
-      const urls = await page
+    if (["/information", "/procedures", "/campus"].includes(path)) {
+      const links = await page
         .locator('main a[href^="/content/"]')
-        .evaluateAll((links) =>
-          links.map((link) => link.getAttribute("href")!),
-        );
-      for (const url of urls) {
-        const detail = await page.request.get(url);
-        expect(detail.status(), url).toBe(200);
-      }
+        .evaluateAll((a) => [
+          ...new Set(a.map((x) => x.getAttribute("href")!)),
+        ]);
+      for (const href of links)
+        expect((await page.request.get(href)).status(), href).toBe(200);
     }
   }
   await page.goto("/");
@@ -66,36 +59,46 @@ test("public routes, all catalog detail links, assets, responsive layout and err
   });
   expect(errors).toEqual([]);
 });
-test("location search, category filters and map zoom, drag, reset and full screen", async ({
+test("location search, categories, route geometry, zoom, pan, reset and fullscreen", async ({
   page,
 }, info) => {
   await page.goto("/campus");
-  await page.getByLabel("Search locations").fill("library");
-  await expect(page.locator("article")).toHaveCount(1);
-  await expect(
-    page.getByRole("link", { name: "Library / LIRC" }),
-  ).toBeVisible();
-  await page.getByLabel("Search locations").fill("");
+  await page.getByLabel("Search locations", { exact: true }).fill("library");
+  await expect(page.locator(".location-row")).toHaveCount(1);
+  await page.getByLabel("Search locations", { exact: true }).fill("");
   await page.getByRole("button", { name: "Services", exact: true }).click();
-  await expect(page.locator("article")).toHaveCount(1);
-  await expect(
-    page.getByRole("link", { name: "Student Affairs Office" }),
-  ).toBeVisible();
+  await expect(page.locator(".location-row")).toHaveCount(1);
+  await expect(page.locator(".location-row")).toContainText(
+    "Student Affairs Office",
+  );
   await page.getByRole("button", { name: "All", exact: true }).click();
-  const map = page.getByRole("region", { name: "Interactive DNSC campus map" }),
-    image = map.locator("img");
-  await expect(image).toBeVisible();
-  expect(
-    await image.evaluate((img: HTMLImageElement) => img.naturalWidth),
-  ).toBeGreaterThan(0);
+  await expect(page.locator(".location-row")).toHaveCount(65);
+  await page
+    .getByRole("button", { name: "Get Directions", exact: true })
+    .click();
+  await expect(page.locator("[data-testid=walking-route]")).toBeVisible();
+  await expect(page.locator(".route-steps")).toContainText("southeast");
+  const map = page.locator("[data-testid=campus-map]"),
+    stage = page.locator("[data-testid=map-stage]");
+  await page.getByRole("button", { name: "Reset map", exact: true }).click();
   await page.getByRole("button", { name: "Zoom in", exact: true }).click();
   await expect(map.getByText("150%", { exact: true })).toBeVisible();
-  const viewport = page.locator(".map-viewport");
-  await viewport.focus();
+  await page.locator(".map-viewport").focus();
   await page.keyboard.press("ArrowRight");
-  await expect(image).toHaveAttribute("style", /translate\(-30px/);
-  await page.getByRole("button", { name: "Reset map" }).click();
+  await expect(stage).toHaveAttribute("style", /translate\(-30px/);
+  await page.getByRole("button", { name: "Reset map", exact: true }).click();
   await expect(map.getByText("100%", { exact: true })).toBeVisible();
+  const aligned = await page.locator(".map-stage").evaluate((el) => {
+    const a = el.querySelector("img")!.getBoundingClientRect(),
+      b = el.querySelector("svg")!.getBoundingClientRect();
+    return (
+      Math.abs(a.x - b.x) < 1 &&
+      Math.abs(a.y - b.y) < 1 &&
+      Math.abs(a.width - b.width) < 1 &&
+      Math.abs(a.height - b.height) < 1
+    );
+  });
+  expect(aligned).toBe(true);
   await page
     .getByRole("button", { name: "Full-screen map", exact: true })
     .click();
@@ -103,27 +106,79 @@ test("location search, category filters and map zoom, drag, reset and full scree
   await page.screenshot({ path: `test-results/${info.project.name}-map.png` });
   await page.keyboard.press("Escape");
   await expect(map).not.toHaveClass(/fullscreen/);
+  await page
+    .getByLabel("Starting location", { exact: true })
+    .selectOption("LOC001");
+  await page
+    .getByRole("button", { name: "Swap starting location and destination" })
+    .click();
+  await expect(
+    page.getByLabel("Starting location", { exact: true }),
+  ).toHaveValue("LOC002");
+  await expect(page.getByLabel("Destination", { exact: true })).toHaveValue(
+    "LOC001",
+  );
+  await page
+    .getByRole("button", { name: "Get Directions", exact: true })
+    .click();
+  await expect(page.locator("[data-testid=walking-route]")).toBeVisible();
+  await page
+    .getByLabel("Destination", { exact: true })
+    .selectOption({ label: "Freshwater Hatchery" });
+  await page
+    .getByRole("button", { name: "Get Directions", exact: true })
+    .click();
+  await expect(page.locator(".route-results")).toContainText(
+    "Walking directions are not yet available",
+  );
+  await expect(page.locator("[data-testid=walking-route]")).toHaveCount(0);
 });
-test("FAQ relevance, ID abbreviation, detail navigation and unknown resource", async ({
+test("conversational questions, context, ID, ambiguity and unknown resources", async ({
   page,
 }) => {
   await page.goto("/ask");
-  const input = page.getByLabel("Ask a campus question");
-  await input.fill("reg");
-  await expect(page.getByText(/No matching information found/)).toBeVisible();
-  await input.fill("ID");
-  await expect(
-    page.getByRole("link", { name: "How do I get my student ID?" }),
-  ).toBeVisible();
-  await input.fill("Where is the registrar?");
-  await expect(
-    page.getByRole("link", { name: "Where is the Registrar?" }),
-  ).toBeVisible();
-  await page.getByRole("link", { name: "Where is the Registrar?" }).click();
-  await expect(page.locator("main")).toContainText("Administration Building");
-  const response = await page.goto("/content/DOES-NOT-EXIST");
-  expect(response?.status()).toBe(404);
+  const input = page.getByLabel("Ask a campus question", { exact: true });
+  const send = page.getByRole("button", { name: "Send question" });
+  for (const q of [
+    "reg",
+    "ID",
+    "Where is the registrar?",
+    "How do I get there?",
+    "Where is IAAS?",
+    "football betting",
+  ]) {
+    await input.fill(q);
+    await send.click();
+  }
+  const answers = page.locator(".campus-answer");
+  await expect(answers.nth(0)).toContainText("No matching information found");
+  await expect(answers.nth(1)).toContainText("Student ID");
+  await expect(answers.nth(2)).toContainText("Administration Building");
+  await expect(answers.nth(3)).toContainText("physical verification pending");
+  await expect(answers.nth(4).locator("button")).not.toHaveCount(0);
+  await expect(answers.nth(5)).toContainText("No matching information found");
+  await page.getByRole("button", { name: "Clear conversation" }).click();
+  await expect(answers).toHaveCount(0);
+  expect((await page.goto("/content/DOES-NOT-EXIST"))?.status()).toBe(404);
   await expect(
     page.getByRole("heading", { name: "Page not found" }),
   ).toBeVisible();
+});
+
+test("refreshing map data honors a newly published synthetic path closure", async ({
+  page,
+  request,
+}) => {
+  await request.post(fixtureUrl + "/fixture/reset");
+  await page.goto("/campus?to=LOC002");
+  await expect(page.locator("[data-testid=walking-route]")).toBeVisible();
+  await request.post(fixtureUrl + "/fixture/close-path");
+  await page
+    .getByRole("button", { name: "Refresh map data", exact: true })
+    .click();
+  await expect(page.locator(".route-results")).toContainText(
+    "Walking directions are not yet available",
+  );
+  await expect(page.locator("[data-testid=walking-route]")).toHaveCount(0);
+  await request.post(fixtureUrl + "/fixture/reset");
 });

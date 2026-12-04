@@ -20,7 +20,7 @@ export function CatalogExplorer({
   return (
     <>
       <label htmlFor="campus-search">
-        {mode === "faq" ? "Ask a campus question" : "Search locations"}
+        {mode === "faq" ? "Search all FAQs" : "Search locations"}
       </label>
       <input
         id="campus-search"

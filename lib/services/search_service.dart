@@ -4,6 +4,7 @@ import '../models/procedure_model.dart';
 import '../models/school_info_model.dart';
 import '../utils/search_matcher.dart';
 import 'sample_data_service.dart';
+import 'shared_campus_data.dart';
 
 class SearchResult {
   final String title;
@@ -44,6 +45,9 @@ class SearchService {
       final tokens = SearchMatcher.tokenize(
         [
           location.name,
+          ...List<String>.from(
+            SharedCampusData.details(location.id)['aliases'] ?? [],
+          ),
           location.building,
           location.room,
           location.description,

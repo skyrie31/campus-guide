@@ -1,59 +1,43 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import Image from "next/image";
+import localFont from "next/font/local";
+import { SiteShell } from "@/components/site-shell";
+import { serverClient } from "@/lib/supabase/server";
 import "./globals.css";
+const sans = localFont({
+  src: "../../../assets/fonts/DMSans.ttf",
+  variable: "--font-sans",
+  display: "swap",
+  weight: "100 900",
+});
+const serif = localFont({
+  src: "../../../assets/fonts/SourceSerif4.ttf",
+  variable: "--font-serif",
+  display: "swap",
+  weight: "200 900",
+});
 export const metadata: Metadata = {
-  title: "CampusGuide | New Student Campus Assistant",
+  title: {
+    default: "CampusGuide | Your first steps at DNSC",
+    template: "%s | CampusGuide",
+  },
   description:
-    "Find your way around DNSC. Campus locations, student procedures, answers and your personal notes.",
+    "Find campus places, follow student procedures and keep useful information close. A student-built guide to Davao del Norte State College.",
   icons: { icon: "/images/campus_guide_logo.png" },
 };
-const links = [
-  ["/", "Home"],
-  ["/campus", "Campus map"],
-  ["/procedures", "Procedures"],
-  ["/ask", "Ask Campus"],
-  ["/information", "School info"],
-  ["/favorites", "Favorites & notes"],
-  ["/auth", "Account"],
-];
-export default function Layout({
+export default async function Layout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  let signedIn = false;
+  try {
+    const client = await serverClient();
+    if (client) signedIn = !!(await client.auth.getUser()).data.user;
+  } catch {
+    /* Personal routes verify independently and remain protected. */
+  }
   return (
-    <html lang="en">
+    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
       <body>
-        <a href="#main" className="skip">
-          Skip to content
-        </a>
-        <header>
-          <Link href="/" className="brand">
-            <Image
-              src="/images/campus_guide_logo.png"
-              width={48}
-              height={48}
-              alt=""
-              priority
-            />
-            <span>
-              CampusGuide<small>DAVAO DEL NORTE STATE COLLEGE</small>
-            </span>
-          </Link>
-          <nav aria-label="Main navigation">
-            {links.map(([href, label]) => (
-              <Link key={href} href={href}>
-                {label}
-              </Link>
-            ))}
-          </nav>
-        </header>
-        <main id="main">{children}</main>
-        <footer>
-          CampusGuide · Your first steps at DNSC.
-          <br />
-          Confirm current office hours and requirements with the responsible
-          office.
-        </footer>
+        <SiteShell signedIn={signedIn}>{children}</SiteShell>
       </body>
     </html>
   );

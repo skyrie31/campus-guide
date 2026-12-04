@@ -7,6 +7,10 @@ import 'package:flutter/material.dart';
 import '../models/faq_model.dart';
 import '../services/faq_service.dart';
 import '../services/sample_data_service.dart';
+import '../services/campus_assistant.dart';
+import '../services/shared_campus_data.dart';
+import '../widgets/campus_source_note.dart';
+import 'directions_screen.dart';
 
 class FaqScreen extends StatefulWidget {
   const FaqScreen({super.key});
@@ -22,6 +26,7 @@ class _FaqScreenState extends State<FaqScreen> {
   String _answer = '';
   String? _selectedQuestion;
   bool _hasAsked = false;
+  CampusAnswer? _structured;
 
   List<FaqModel> get _faqs => SampleDataService.faqs;
 
@@ -46,11 +51,18 @@ class _FaqScreenState extends State<FaqScreen> {
     }
 
     final matchedFaq = FaqService.findAnswer(question);
+    final structured = SharedCampusData.records.isEmpty
+        ? null
+        : CampusAssistant.answer(question, previous: _structured);
 
     setState(() {
       _hasAsked = true;
       _selectedQuestion = question;
-      _answer = matchedFaq?.answer ?? 'No matching information found.';
+      _structured = structured;
+      _answer =
+          structured?.text ??
+          matchedFaq?.answer ??
+          'No matching information found.';
     });
     _revealAnswer();
   }
@@ -66,6 +78,9 @@ class _FaqScreenState extends State<FaqScreen> {
       _hasAsked = true;
       _selectedQuestion = faq.question;
       _answer = faq.answer;
+      _structured = SharedCampusData.records.isEmpty
+          ? null
+          : CampusAssistant.answer(faq.question);
     });
     _revealAnswer();
   }
@@ -81,6 +96,7 @@ class _FaqScreenState extends State<FaqScreen> {
       _hasAsked = false;
       _selectedQuestion = null;
       _answer = '';
+      _structured = null;
     });
   }
 
@@ -140,6 +156,45 @@ class _FaqScreenState extends State<FaqScreen> {
                   ),
                   const SizedBox(height: 16),
                   Text(_answer, style: Theme.of(context).textTheme.bodyLarge),
+                  if (_structured?.route?.status == 'available') ...[
+                    const SizedBox(height: 12),
+                    for (final step in _structured!.route!.steps)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 6),
+                        child: Text('${step.number}. ${step.text}'),
+                      ),
+                  ],
+                  if (_structured?.candidates.isNotEmpty ?? false)
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        for (final r in _structured!.candidates)
+                          OutlinedButton(
+                            onPressed: () {
+                              _questionController.text = r['title'];
+                              _askQuestion();
+                            },
+                            child: Text(r['title']),
+                          ),
+                      ],
+                    ),
+                  if (_structured?.locationId != null)
+                    TextButton.icon(
+                      onPressed: () => Navigator.push(
+                        context,
+                        MaterialPageRoute<void>(
+                          builder: (_) => DirectionsScreen(
+                            destinationId: _structured!.locationId!,
+                            startId: _structured!.startId ?? 'REF',
+                          ),
+                        ),
+                      ),
+                      icon: const Icon(Icons.directions_walk),
+                      label: const Text('View Route on Map'),
+                    ),
+                  if (_structured?.record != null)
+                    CampusSourceNote(contentId: _structured!.record!['id']),
                   const SizedBox(height: 16),
                   TextButton.icon(
                     onPressed: () => Navigator.push(

@@ -1,19 +1,38 @@
 import { catalog } from "@/lib/catalog";
 import { CatalogNotice } from "@/components/catalog-notice";
-import { CampusMap } from "@/components/campus-map";
-import { CatalogExplorer } from "@/components/catalog-explorer";
-export default async function Campus() {
-  const data = await catalog();
+import { CampusExplorer } from "@/components/campus-explorer";
+import { PageHeading } from "@/components/page-heading";
+import { createHash } from "node:crypto";
+export default async function Campus({
+  searchParams,
+}: {
+  searchParams: Promise<{ to?: string; from?: string }>;
+}) {
+  const data = await catalog({ navigation: true });
+  const query = await searchParams;
   const locations = data.items.filter((x) => x.kind === "location");
   return (
     <>
-      <p className="eyebrow">Find your way</p>
-      <h1>Explore the campus</h1>
-      <p className="lead">A familiar place starts with knowing where to go.</p>
+      <PageHeading
+        eyebrow="Find your way"
+        title="Explore the campus"
+        description="Find an office, follow a mapped pathway and make your next stop familiar."
+      />
       <CatalogNotice {...data} />
-      <CampusMap />
-      <h2>Campus locations</h2>
-      <CatalogExplorer items={locations} mode="location" />
+      <CampusExplorer
+        key={`${query.from}:${query.to}:${createHash("sha256").update(JSON.stringify(data.navigation)).digest("hex")}`}
+        items={locations}
+        graph={data.navigation}
+        initialDestination={
+          locations.some((x) => x.id === query.to) ? query.to : undefined
+        }
+        initialStart={
+          query.from && data.navigation?.destinations[query.from]
+            ? query.from
+            : "REF"
+        }
+        autoRoute={!!query.to}
+      />
     </>
   );
 }

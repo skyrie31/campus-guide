@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import '../widgets/authenticated_content.dart';
 import '../widgets/campus_ui.dart';
 import '../models/school_info_model.dart';
+import '../widgets/campus_source_note.dart';
 
 class SchoolInfoDetailScreen extends StatelessWidget {
   final SchoolInfoModel information;
@@ -51,6 +52,7 @@ class SchoolInfoDetailScreen extends StatelessWidget {
                 ),
               ],
               const SizedBox(height: 24),
+              CampusSourceNote(contentId: information.id),
             ],
           ),
         ),

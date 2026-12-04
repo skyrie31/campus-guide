@@ -5,14 +5,17 @@ import { browserClient } from "@/lib/supabase/client";
 export function AuthForm({
   signedIn,
   initialSignup = false,
+  accountLabel,
 }: {
   signedIn: boolean;
   initialSignup?: boolean;
+  accountLabel?: string;
 }) {
   const [signup, setSignup] = useState(initialSignup),
     [busy, setBusy] = useState(false),
     [message, setMessage] = useState(""),
-    [failed, setFailed] = useState(false);
+    [failed, setFailed] = useState(false),
+    [visible, setVisible] = useState(false);
   const router = useRouter();
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -47,7 +50,7 @@ export function AuthForm({
       if (signup) {
         setMessage("Check your email to confirm your account, then sign in.");
       } else {
-        router.replace("/favorites");
+        router.replace("/dashboard");
         router.refresh();
       }
     } catch (error) {
@@ -63,6 +66,20 @@ export function AuthForm({
   }
   return (
     <>
+      <h1>
+        {signedIn
+          ? "Your account"
+          : signup
+            ? "Create your account"
+            : "Welcome back."}
+      </h1>
+      <p>
+        {signedIn
+          ? `Signed in as ${accountLabel ?? "student"}`
+          : signup
+            ? "Create one account for CampusGuide on the web and Android."
+            : "Sign in to save locations, procedures, and personal notes."}
+      </p>
       <form onSubmit={submit}>
         {!signedIn && (
           <>
@@ -79,19 +96,27 @@ export function AuthForm({
             <input
               id="password"
               name="password"
-              type="password"
+              type={visible ? "text" : "password"}
               autoComplete={signup ? "new-password" : "current-password"}
               minLength={signup ? 8 : 1}
               maxLength={128}
               required
             />
+            <button
+              className="text-button"
+              type="button"
+              aria-pressed={visible}
+              onClick={() => setVisible(!visible)}
+            >
+              {visible ? "Hide password" : "Show password"}
+            </button>
             {signup && (
               <>
                 <label htmlFor="confirm">Confirm password</label>
                 <input
                   id="confirm"
                   name="confirm"
-                  type="password"
+                  type={visible ? "text" : "password"}
                   autoComplete="new-password"
                   required
                 />
@@ -99,7 +124,7 @@ export function AuthForm({
             )}
             <p className="muted">
               {signup
-                ? "Use at least 8 characters. Your email may need confirmation."
+                ? "Use at least 8 characters. Confirm your email before signing in."
                 : "Use the same account as your CampusGuide mobile app."}
             </p>
           </>

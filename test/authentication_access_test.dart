@@ -13,6 +13,7 @@ import 'package:campus_guide/screens/full_screen_map_screen.dart';
 import 'package:campus_guide/screens/location_detail_screen.dart';
 import 'package:campus_guide/screens/personal_notes_screen.dart';
 import 'package:campus_guide/screens/procedures_screen.dart';
+import 'package:campus_guide/screens/directions_screen.dart';
 import 'package:campus_guide/services/sample_data_service.dart';
 
 import 'support/fake_backend.dart';
@@ -28,6 +29,7 @@ void main() {
         const MainNavigationScreen(),
         HomeScreen(onNavigate: (_) {}),
         const CampusScreen(),
+        const DirectionsScreen(),
         const FaqScreen(),
         const SchoolInfoScreen(),
         SchoolInfoDetailScreen(

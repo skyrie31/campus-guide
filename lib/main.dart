@@ -4,10 +4,33 @@ import 'package:flutter/foundation.dart';
 
 import 'theme/app_theme.dart';
 import 'widgets/authentication_gate.dart';
+import 'services/shared_campus_assets.dart';
 export 'screens/main_navigation_screen.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  try {
+    await SharedCampusAssets.load();
+  } catch (_) {
+    runApp(
+      MaterialApp(
+        theme: AppTheme.lightTheme,
+        home: const Scaffold(
+          body: SafeArea(
+            child: Center(
+              child: Padding(
+                padding: EdgeInsets.all(24),
+                child: Text(
+                  'CampusGuide could not load its campus reference files. Please reopen the app or reinstall a verified build.',
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    return;
+  }
   LicenseRegistry.addLicense(() async* {
     yield LicenseEntryWithLineBreaks([
       'DM Sans',

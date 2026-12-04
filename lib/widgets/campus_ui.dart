@@ -417,7 +417,12 @@ class FactRow extends StatelessWidget {
                     ?.copyWith(color: AppColors.textMuted),
               ),
               const SizedBox(height: 4),
-              Text(value, style: Theme.of(context).textTheme.bodyMedium),
+              Text(
+                value.trim().isEmpty
+                    ? 'Not verified in the supplied source'
+                    : value,
+                style: Theme.of(context).textTheme.bodyMedium,
+              ),
             ],
           ),
         ),

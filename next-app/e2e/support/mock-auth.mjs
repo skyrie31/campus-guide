@@ -8,7 +8,8 @@ const root = resolve(process.cwd());
 const require = createRequire(resolve(root, "package.json"));
 require("@next/env").loadEnvConfig(root, true, { info() {}, error() {} });
 export const fixtureUrl = "http://127.0.0.1:3131";
-export const appUrl = "http://127.0.0.1:3001";
+export const appUrl =
+  process.env.PLAYWRIGHT_BASE_URL || "http://127.0.0.1:3001";
 export const projectUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 export const users = [
   "00000000-0000-0000-0000-000000000001",
@@ -51,7 +52,8 @@ if (process.env.CAMPUSGUIDE_AUTH_PRELOAD === "true") {
     const request = new Request(input, init);
     if (
       new URL(request.url).origin === new URL(projectUrl).origin &&
-      request.headers.get("authorization")?.endsWith(".campusguide-ui-test")
+      (process.env.CAMPUSGUIDE_PUBLIC_PRELOAD === "true" ||
+        request.headers.get("authorization")?.endsWith(".campusguide-ui-test"))
     ) {
       const path = new URL(request.url);
       return realFetch(
@@ -66,8 +68,17 @@ if (process.argv.includes("--serve")) {
   const catalog = JSON.parse(
     readFileSync(resolve(root, "src/data/catalog.json"), "utf8"),
   );
-  let favorites, notes;
+  const navigation = JSON.parse(
+    readFileSync(resolve(root, "../shared/campus-navigation.json"), "utf8"),
+  );
+  const additions = JSON.parse(
+    readFileSync(resolve(root, "../shared/campus-knowledge.json"), "utf8"),
+  ).records;
+  let favorites,
+    notes,
+    graphFixture = null;
   function reset() {
+    graphFixture = null;
     favorites = users.map((id, i) => ({
       owner: id,
       ids: new Set([`LOC00${i + 1}`]),
@@ -100,6 +111,54 @@ if (process.argv.includes("--serve")) {
         notes[0].updated_at = "2026-12-04T01:00:00Z";
         return reply({ ok: true });
       }
+      if (url.pathname === "/fixture/close-path") {
+        graphFixture = structuredClone(navigation);
+        graphFixture.edges.find((e) => e.from === "REF").enabled = false;
+        return reply({ ok: true });
+      }
+      if (url.pathname === "/rest/v1/campus_content" && req.method === "GET")
+        return reply(graphFixture ? [...catalog, ...additions] : catalog);
+      if (
+        [
+          "campus_nav_nodes",
+          "campus_nav_edges",
+          "campus_location_navigation",
+        ].includes(url.pathname.split("/").at(-1))
+      ) {
+        if (graphFixture) {
+          const table = url.pathname.split("/").at(-1),
+            g = graphFixture;
+          return reply(
+            table === "campus_nav_nodes"
+              ? g.nodes.map((n) => ({
+                  ...n,
+                  map_id: g.id,
+                  map_sha: g.map.sha256,
+                }))
+              : table === "campus_nav_edges"
+                ? g.edges.map((e) => ({
+                    ...e,
+                    map_id: g.id,
+                    from_id: e.from,
+                    to_id: e.to,
+                  }))
+                : Object.entries(g.markers).map(([id, p]) => ({
+                    content_id: id,
+                    map_id: g.id,
+                    node_id: g.destinations[id] ?? null,
+                    position_x: p.x,
+                    position_y: p.y,
+                  })),
+          );
+        }
+        return reply(
+          {
+            code: "PGRST205",
+            message: "Prepared migration not applied in fixture",
+          },
+          404,
+        );
+      }
       const token = req.headers.authorization ?? "";
       if (!token.endsWith(".campusguide-ui-test"))
         return reply({ code: "bad_jwt" }, 401);
@@ -119,6 +178,12 @@ if (process.argv.includes("--serve")) {
       )
         return reply({ code: "42501" }, 403);
       if (table === "favorites") {
+        if (req.method === "HEAD") {
+          res.writeHead(200, {
+            "content-range": `*/${favorites[index].ids.size}`,
+          });
+          return res.end();
+        }
         if (req.method === "GET")
           return reply(
             [...favorites[index].ids].map((id) => ({
@@ -133,9 +198,51 @@ if (process.argv.includes("--serve")) {
           favorites[index].ids.add(data.content_id);
           return reply([]);
         }
+        if (req.method === "DELETE") {
+          const id = url.searchParams.get("content_id")?.replace(/^eq\./, "");
+          if (!favorites[index].ids.has(id)) return reply([]);
+          favorites[index].ids.delete(id);
+          notes = notes.filter(
+            (n) => n.user_id !== owner || n.content_id !== id,
+          );
+          return reply([{ content_id: id }]);
+        }
       }
       if (table === "personal_notes" && req.method === "GET")
         return reply(notes.filter((x) => x.user_id === owner));
+      if (table === "personal_notes") {
+        const single = req.headers.accept?.includes("vnd.pgrst.object");
+        if (req.method === "POST") {
+          if (
+            data.user_id !== owner ||
+            !favorites[index].ids.has(data.content_id) ||
+            !data.body?.trim() ||
+            data.body.length > 2000
+          )
+            return reply({ code: "42501" }, 403);
+          const note = {
+            ...data,
+            id: `00000000-0000-0000-0000-${String(notes.length + 20).padStart(12, "0")}`,
+            updated_at: "2026-12-05T00:00:00Z",
+          };
+          notes.push(note);
+          return reply(single ? note : [note]);
+        }
+        const id = url.searchParams.get("id")?.replace(/^eq\./, ""),
+          note = notes.find((n) => n.id === id && n.user_id === owner);
+        if (!note) return reply([]);
+        if (req.method === "PATCH") {
+          if (!data.body?.trim() || data.body.length > 2000)
+            return reply({ code: "23514" }, 400);
+          note.body = data.body;
+          note.updated_at = "2026-12-05T01:00:00Z";
+          return reply(single ? note : [note]);
+        }
+        if (req.method === "DELETE") {
+          notes = notes.filter((n) => n !== note);
+          return reply([{ id: note.id }]);
+        }
+      }
       return reply({ code: "MOCK_UNHANDLED" }, 400);
     } catch {
       reply({ code: "MOCK_FAILURE" }, 500);

@@ -1,5 +1,15 @@
 ﻿import { test, expect } from "@playwright/test";
 
+import { fixtureUrl, projectUrl } from "./support/mock-auth.mjs";
+test.beforeEach(async ({ page }) => {
+  await page.route(projectUrl + "/**", async (route) => {
+    const url = new URL(route.request().url());
+    const response = await route.fetch({
+      url: fixtureUrl + url.pathname + url.search,
+    });
+    await route.fulfill({ response });
+  });
+});
 // Explicit configured-project check. No signup or hosted records are created.
 test.skip(
   process.env.RUN_HOSTED_AUTH_GUEST_TESTS !== "true",
@@ -15,7 +25,7 @@ test("guest personal records show choices without revealing private data", async
     page.getByRole("heading", { name: "Favorites & personal notes" }),
   ).toBeVisible();
   await expect(
-    page.getByRole("link", { name: "Sign In", exact: true }),
+    page.locator("main").getByRole("link", { name: "Sign In", exact: true }),
   ).toBeVisible();
   await expect(
     page.getByRole("link", { name: "Create an Account", exact: true }),
@@ -113,6 +123,7 @@ test("invalid registration inputs make no signup request", async ({ page }) => {
     .getByRole("button", { name: "New student? Create an account" })
     .click();
   const email = page.getByLabel("Email address");
+  await expect(page.locator("h1")).toHaveText("Create your account");
   const password = page.getByLabel("Password", { exact: true });
   const confirm = page.getByLabel("Confirm password");
   const submit = page.getByRole("button", {
@@ -120,6 +131,8 @@ test("invalid registration inputs make no signup request", async ({ page }) => {
     exact: true,
   });
   await email.fill("invalid-address");
+  await page.waitForTimeout(150);
+  await expect(email).toHaveValue("invalid-address");
   await password.fill("x".repeat(12));
   await confirm.fill("x".repeat(12));
   await submit.click();

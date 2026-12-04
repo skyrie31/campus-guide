@@ -1,21 +1,18 @@
 import { catalog } from "@/lib/catalog";
 import { CatalogNotice } from "@/components/catalog-notice";
-import { CatalogExplorer } from "@/components/catalog-explorer";
+import { AskCampus } from "@/components/ask-campus";
+import { PageHeading } from "@/components/page-heading";
 export default async function Ask() {
-  const data = await catalog();
+  const data = await catalog({ navigation: true });
   return (
     <>
-      <p className="eyebrow">A helping hand</p>
-      <h1>Ask Campus</h1>
-      <p className="lead">
-        Search our frequently asked questions. Answers come from the campus
-        guide.
-      </p>
-      <CatalogNotice {...data} />
-      <CatalogExplorer
-        items={data.items.filter((x) => x.kind === "faq")}
-        mode="faq"
+      <PageHeading
+        eyebrow="A helping hand"
+        title="Ask Campus"
+        description="Practical answers for your first days, drawn from the campus guide."
       />
+      <CatalogNotice {...data} />
+      <AskCampus items={data.items} graph={data.navigation} />
     </>
   );
 }

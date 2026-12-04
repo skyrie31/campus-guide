@@ -11,6 +11,9 @@ import '../widgets/favorite_removal_dialog.dart';
 import '../models/location_model.dart';
 import '../services/favorites_service.dart';
 import '../services/backend_service.dart';
+import '../services/shared_campus_data.dart';
+import 'directions_screen.dart';
+import '../widgets/campus_source_note.dart';
 
 class LocationDetailScreen extends StatefulWidget {
   final LocationModel location;
@@ -80,6 +83,16 @@ class _LocationDetailScreenState extends State<LocationDetailScreen>
   }
 
   Future<void> _toggleFavorite() async {
+    if (!SharedCampusData.canSave(widget.location.id)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Saving becomes available after the shared catalog is published.',
+          ),
+        ),
+      );
+      return;
+    }
     if (_isLoadingFavorite) return;
     if (!BackendService.signedIn) {
       return;
@@ -139,6 +152,29 @@ class _LocationDetailScreenState extends State<LocationDetailScreen>
               title: widget.location.name,
               description: widget.location.description,
             ),
+            const SizedBox(height: 24),
+            Wrap(
+              spacing: 12,
+              runSpacing: 12,
+              children: [
+                FilledButton.icon(
+                  onPressed: () => Navigator.push(
+                    context,
+                    MaterialPageRoute<void>(
+                      builder: (_) =>
+                          DirectionsScreen(destinationId: widget.location.id),
+                    ),
+                  ),
+                  icon: const Icon(Icons.directions_walk),
+                  label: const Text('Get Directions'),
+                ),
+              ],
+            ),
+            if (!SharedCampusData.canSave(widget.location.id))
+              const CampusNotice(
+                'Saving this newly reviewed entry becomes available after the shared catalog is published.',
+              ),
+            CampusSourceNote(contentId: widget.location.id),
             const SizedBox(height: 24),
             LayoutBuilder(
               builder: (context, c) {

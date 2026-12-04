@@ -4,7 +4,7 @@ description: "CampusGuide: New Student Campus Assistant for DNSC."
 
 publish_to: 'none'
 
-version: 1.0.0+1
+version: 1.1.0+2
 
 environment:
   sdk: ^3.13.2
@@ -33,6 +33,9 @@ flutter:
     - assets/images/campus_guide_logo.png
     - assets/fonts/DMSans-OFL.txt
     - assets/fonts/SourceSerif4-OFL.txt
+    - shared/campus-knowledge.json
+    - shared/campus-navigation.json
+    - next-app/src/data/catalog.json
 
   fonts:
     - family: CampusSans

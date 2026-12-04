@@ -7,7 +7,7 @@ const config = JSON.parse(fs.readFileSync('.env.flutter.json', 'utf8').replace(/
 const catalog = JSON.parse(fs.readFileSync('next-app/src/data/catalog.json', 'utf8'));
 const stage = process.argv[2] || 'after';
 assert(['before', 'after'].includes(stage));
-const dir = path.resolve('docs/verification/flutter-redesign', stage);
+const dir = process.env.CAMPUSGUIDE_SCREENSHOT_DIR ? path.resolve(process.env.CAMPUSGUIDE_SCREENSHOT_DIR) : path.resolve('docs/verification/flutter-redesign', stage);
 fs.mkdirSync(dir, { recursive: true });
 const enc = x => Buffer.from(JSON.stringify(x)).toString('base64url');
 function session() { const exp = Math.floor(Date.now() / 1000) + 3600; return { access_token: `${enc({ alg: 'HS256' })}.${enc({ sub: '00000000-0000-0000-0000-000000000001', exp })}.campusguide-ui-test`, refresh_token: 'test', token_type: 'bearer', expires_in: 3600, expires_at: exp, user: { id: '00000000-0000-0000-0000-000000000001', aud: 'authenticated', role: 'authenticated', email: 'fixture@example.invalid', app_metadata: {}, user_metadata: {}, created_at: '2026-12-05T00:00:00Z', email_confirmed_at: '2026-12-05T00:00:00Z' } }; }
@@ -51,7 +51,11 @@ function session() { const exp = Math.floor(Date.now() / 1000) + 3600; return { 
                 body = catalog;
             else {
                 const table = u.pathname.split('/').at(-1), q = u.searchParams;
-                if (failPrivate) {
+                if (['campus_nav_nodes','campus_nav_edges','campus_location_navigation'].includes(table)) {
+                    status = 404;
+                    body = { code: 'PGRST205', message: 'Prepared navigation migration not applied in fixture' };
+                }
+                else if (failPrivate) {
                     status = 400;
                     body = { code: 'MOCK_FAILURE', message: 'Synthetic connection error' };
                 }
@@ -177,6 +181,14 @@ function session() { const exp = Math.floor(Date.now() / 1000) + 3600; return { 
         await shot('home');
         await click('Campus');
         await shot('campus');
+        if (process.env.CAMPUSGUIDE_ROUTE_REVIEW === 'true') {
+            await click('Walking directions');
+            await shot('directions');
+            await click('Full-screen map');
+            await shot('directions-fullscreen');
+            await back();
+            await back();
+        }
         await click(catalog.find(x => x.id === 'LOC001').title);
         await shot('location');
         await back();

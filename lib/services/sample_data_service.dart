@@ -2,6 +2,7 @@ import '../models/faq_model.dart';
 import '../models/location_model.dart';
 import '../models/procedure_model.dart';
 import '../models/school_info_model.dart';
+import 'shared_campus_data.dart';
 
 class SampleDataService {
   static List<LocationModel>? _remoteLocations;
@@ -20,7 +21,7 @@ class SampleDataService {
     final procedures = <ProcedureModel>[];
     final faqs = <FaqModel>[];
     final information = <SchoolInfoModel>[];
-    for (final row in rows) {
+    for (final row in SharedCampusData.merge(rows)) {
       final d = row['details'] as Map<String, dynamic>;
       switch (row['kind']) {
         case 'location':

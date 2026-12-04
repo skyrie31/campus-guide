@@ -5,7 +5,22 @@ export type Content = {
   category: string;
   body: string;
   location_id?: string | null;
+  pendingSharedPublication?: boolean;
   details: {
+    aliases?: string[];
+    alternatives?: string[];
+    sourceIds?: string[];
+    verifiedOn?: string;
+    verification?: string;
+    reviewNote?: string;
+    position?: { x: number; y: number };
+    navigationNode?: string | null;
+    nearbyLandmarks?: string[];
+    relatedLocationId?: string | null;
+    relatedProcedureId?: string | null;
+    relatedInformationId?: string | null;
+    purpose?: string;
+    eligibility?: string;
     building?: string;
     room?: string;
     officeHours?: string;

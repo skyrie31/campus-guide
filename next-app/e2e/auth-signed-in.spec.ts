@@ -74,3 +74,47 @@ test("switching accounts and signing out clears the prior personal UI", async ({
   ).toBeVisible();
   await expect(page.getByLabel("Edit note")).toHaveCount(0);
 });
+
+test("synthetic notes CRUD, cascading favorite removal and private global search", async ({
+  page,
+  context,
+}) => {
+  await page.goto("/search");
+  await page
+    .getByLabel("Search the campus guide", { exact: true })
+    .fill("Private reminder");
+  await expect(page.locator("main")).toContainText("Private reminder A");
+  await expect(page.locator("main")).not.toContainText("Private reminder B");
+  await page.goto("/favorites");
+  await page
+    .getByLabel("Edit note", { exact: true })
+    .fill("Synthetic revised reminder");
+  await page.getByRole("button", { name: "Save changes", exact: true }).click();
+  await expect(page.getByRole("status")).toHaveText("Note updated.");
+  await page
+    .getByLabel("Add a personal note", { exact: true })
+    .fill("Synthetic added reminder");
+  await page.getByRole("button", { name: "Add note", exact: true }).click();
+  await expect(page.getByLabel("Edit note")).toHaveCount(2);
+  page.once("dialog", (dialog) => dialog.accept());
+  await page
+    .getByRole("button", { name: "Delete note", exact: true })
+    .last()
+    .click();
+  await expect(page.getByLabel("Edit note")).toHaveCount(1);
+  page.once("dialog", (dialog) => dialog.accept());
+  await page
+    .getByRole("button", { name: "Remove favorite", exact: true })
+    .click();
+  await expect(page.getByLabel("Edit note")).toHaveCount(0);
+  await expect(page.locator("main")).toContainText("Your favorites start here");
+  await context.addCookies([cookie(1)]);
+  await page.goto("/search");
+  await page
+    .getByLabel("Search the campus guide", { exact: true })
+    .fill("Private reminder");
+  await expect(page.locator("main")).toContainText("Private reminder B");
+  await expect(page.locator("main")).not.toContainText(
+    "Synthetic revised reminder",
+  );
+});

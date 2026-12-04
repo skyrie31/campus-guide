@@ -2,7 +2,68 @@
 /// consistent. Matching is done on whole words only (never substrings),
 /// with common stopwords removed, so short fragments like "reg" can no
 /// longer accidentally match inside unrelated words like "registrar".
+library;
+
+import '../services/shared_campus_data.dart';
+
 class SearchMatcher {
+  static String normalize(String text) {
+    var value = text
+        .toLowerCase()
+        .replaceAll(RegExp(r'[^a-z0-9]+'), ' ')
+        .trim()
+        .replaceAll(RegExp(r'\s+'), ' ');
+    final aliases = Map<String, dynamic>.from(
+      SharedCampusData.knowledge['matching']?['phraseAliases'] ?? {},
+    );
+    final phrases = aliases.keys.toList()
+      ..sort((a, b) => b.length.compareTo(a.length));
+    for (final phrase in phrases) {
+      value = value.replaceAll(
+        RegExp('\\b${RegExp.escape(phrase)}\\b'),
+        aliases[phrase] as String,
+      );
+    }
+    return value;
+  }
+
+  static bool oneTypo(String a, String b) {
+    if (a.length < 5 ||
+        b.length < 5 ||
+        (a.length - b.length).abs() > 1 ||
+        a.startsWith(b) ||
+        b.startsWith(a)) {
+      return false;
+    }
+    if (a.length == b.length) {
+      final diff = [
+        for (int i = 0; i < a.length; i++)
+          if (a[i] != b[i]) i,
+      ];
+      return diff.length == 1 ||
+          (diff.length == 2 &&
+              diff[1] == diff[0] + 1 &&
+              a[diff[0]] == b[diff[1]] &&
+              a[diff[1]] == b[diff[0]]);
+    }
+    final shorter = a.length < b.length ? a : b,
+        longer = a.length < b.length ? b : a;
+    int i = 0, j = 0;
+    bool skipped = false;
+    while (i < shorter.length && j < longer.length) {
+      if (shorter[i] == longer[j]) {
+        i++;
+        j++;
+      } else if (!skipped) {
+        skipped = true;
+        j++;
+      } else {
+        return false;
+      }
+    }
+    return true;
+  }
+
   static const Set<String> stopWords = {
     'a',
     'an',
@@ -73,10 +134,15 @@ class SearchMatcher {
   /// Splits [text] into lowercase whole-word tokens, dropping stopwords
   /// and words shorter than 3 characters, except the campus keyword "ID".
   static Set<String> tokenize(String text) {
-    return text
-        .toLowerCase()
+    final fillers = Set<String>.from(
+      SharedCampusData.knowledge['matching']?['queryFillers'] ?? stopWords,
+    );
+    return normalize(text)
         .split(RegExp(r'[^a-z0-9]+'))
-        .where((w) => (w.length >= 3 || w == 'id') && !stopWords.contains(w))
+        .where(
+          (w) =>
+              (w.length >= 3 || w == 'id' || w == 'ic') && !fillers.contains(w),
+        )
         .toSet();
   }
 
@@ -92,11 +158,17 @@ class SearchMatcher {
     if (queryTokens.isEmpty) return null;
 
     final matches = queryTokens.intersection(candidateTokens);
-    if (matches.isEmpty) return null;
+    final fuzzy = queryTokens
+        .where(
+          (w) =>
+              !matches.contains(w) && candidateTokens.any((c) => oneTypo(w, c)),
+        )
+        .length;
+    if (matches.isEmpty && fuzzy == 0) return null;
 
-    final ratio = matches.length / queryTokens.length;
+    final ratio = (matches.length + fuzzy * .8) / queryTokens.length;
     if (ratio < minRatio) return null;
 
-    return matches.length;
+    return matches.length + fuzzy;
   }
 }

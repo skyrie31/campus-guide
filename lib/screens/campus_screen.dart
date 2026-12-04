@@ -14,6 +14,8 @@ import '../services/favorites_service.dart';
 import '../services/sample_data_service.dart';
 import 'location_detail_screen.dart';
 import 'full_screen_map_screen.dart';
+import 'directions_screen.dart';
+import '../services/shared_campus_data.dart';
 
 class CampusScreen extends StatefulWidget {
   const CampusScreen({super.key});
@@ -30,7 +32,15 @@ class _CampusScreenState extends State<CampusScreen> {
   String _selectedFilter = 'All';
   int _favoriteRevision = 0;
 
-  final List<String> _filters = ['All', 'Offices', 'Academic', 'Services'];
+  List<String> get _filters => [
+    'All',
+    ...SampleDataService.locations.map((x) => x.category).toSet(),
+  ];
+  @override
+  void didUpdateWidget(covariant CampusScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _filterLocations(_searchController.text.trim().toLowerCase());
+  }
 
   @override
   void initState() {
@@ -165,6 +175,15 @@ class _CampusScreenState extends State<CampusScreen> {
             description: 'Find the right place, then make it familiar.',
           ),
           const SizedBox(height: 24),
+          OutlinedButton.icon(
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute<void>(builder: (_) => const DirectionsScreen()),
+            ),
+            icon: const Icon(Icons.directions_walk),
+            label: const Text('Walking directions'),
+          ),
+          const SizedBox(height: 16),
           CampusSearchField(
             controller: _searchController,
             label: 'Search campus locations',
@@ -172,17 +191,21 @@ class _CampusScreenState extends State<CampusScreen> {
             onClear: _searchController.text.isEmpty ? null : _clearSearch,
           ),
           const SizedBox(height: 16),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              for (final filter in _filters)
-                ChoiceChip(
-                  label: Text(filter),
-                  selected: filter == _selectedFilter,
-                  onSelected: (_) => _selectFilter(filter),
-                ),
-            ],
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                for (final filter in _filters)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: ChoiceChip(
+                      label: Text(filter),
+                      selected: filter == _selectedFilter,
+                      onSelected: (_) => _selectFilter(filter),
+                    ),
+                  ),
+              ],
+            ),
           ),
           const SizedBox(height: 24),
           LayoutBuilder(
@@ -321,6 +344,16 @@ class _LocationCardState extends State<_LocationCard>
   // ============================================================
 
   Future<void> _toggleFavorite() async {
+    if (!SharedCampusData.canSave(widget.location.id)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Saving becomes available after the shared catalog is published.',
+          ),
+        ),
+      );
+      return;
+    }
     if (_isLoading) return;
     if (!BackendService.signedIn) {
       return;

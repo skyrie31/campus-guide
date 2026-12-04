@@ -1,0 +1,25 @@
+{
+  "applicationVersion": "1.1.0+2",
+  "capturedOn": "2026-12-05",
+  "source": "Actual Flutter web release at 390x844; isolated synthetic fixtures, not native Android runtime evidence",
+  "files": {
+    "home": {
+      "sha256": "8def02207a0bea39852db7327809174aaa614910f9cc591d6ef519167e49d24b"
+    },
+    "campus": {
+      "sha256": "f98b204d81bf88e95b41db6a8235eb586ef6d4434757415e8bdc5f782ad6357a"
+    },
+    "procedures": {
+      "sha256": "a651819094907f217be623eeb11a19d4cf18414dbab14de9d813e10de64c8571"
+    },
+    "faq": {
+      "sha256": "91f9a53e236fffd358c4433f8db600b2d4176a4a6624e2557e21920867ba8c3c"
+    },
+    "favorites": {
+      "sha256": "8860b5cae921b48aba959c10c0da4242b0f84613eb8bd89eda182b1e945a476c"
+    },
+    "notes": {
+      "sha256": "6807b0ce9db95b5c05153150c3bbd3395819998040c45184fe106040d5dda50b"
+    }
+  }
+}

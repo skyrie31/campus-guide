@@ -45,6 +45,7 @@ export function FavoritesManager({
       if (activeOwner.current !== ownerId) return;
       setMessage(success);
     } catch {
+      if (activeOwner.current !== ownerId) return;
       setFailed(true);
       setMessage("Your change could not be saved. Please try again.");
     } finally {
