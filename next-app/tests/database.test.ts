@@ -9,6 +9,13 @@ test("schema, CRUD, constraints and two-user RLS in isolated PostgreSQL", async 
   const a = "00000000-0000-0000-0000-000000000001",
     b = "00000000-0000-0000-0000-000000000002";
   try {
+    const preflight = await readFile(
+      new URL("../../supabase/verification/01_preflight.sql", import.meta.url),
+      "utf8",
+    );
+    const before = await db.query<{ present: boolean }>(preflight);
+    assert.equal(before.rows.length, 5);
+    assert.ok(before.rows.every((row) => row.present === false));
     await db.exec(`create role anon; create role authenticated; create schema auth;
       create table auth.users(id uuid primary key);
       insert into auth.users values ('${a}'),('${b}');
@@ -30,6 +37,36 @@ test("schema, CRUD, constraints and two-user RLS in isolated PostgreSQL", async 
         "utf8",
       ),
     );
+    const after = await db.query<{ present: boolean }>(preflight);
+    assert.ok(after.rows.every((row) => row.present === true));
+    const inspection = await db.query<{ configuration_report: string }>(
+      await readFile(
+        new URL(
+          "../../supabase/verification/02_schema_and_counts.sql",
+          import.meta.url,
+        ),
+        "utf8",
+      ),
+    );
+    const configuration = JSON.parse(inspection.rows[0].configuration_report);
+    assert.deepEqual(configuration.record_counts, {
+      campus_content: 25,
+      favorites: 0,
+      personal_notes: 0,
+    });
+    assert.deepEqual(configuration.content_kinds, {
+      location: 4,
+      procedure: 4,
+      faq: 5,
+      information: 12,
+    });
+    assert.equal(configuration.rls.length, 3);
+    assert.ok(
+      configuration.rls.every((row: { enabled: boolean }) => row.enabled),
+    );
+    assert.equal(configuration.policies.length, 8);
+    assert.equal(configuration.triggers.length, 3);
+    assert.equal(configuration.functions.length, 2);
     await db.exec("set role anon");
     assert.equal(
       (await db.query("select * from public.campus_content")).rows.length,

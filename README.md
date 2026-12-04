@@ -14,7 +14,7 @@ CampusGuide helps freshmen, transferees and new DNSC students find campus office
 
 ## Configuration status
 
-The initial workspace contained Flutter only. No Next.js application, Supabase configuration, migrations, environment files, Git repository/remote or Vercel settings were found. Web/backend code is now prepared **locally**. Nothing was pushed, deployed or applied to a hosted database.
+The initial workspace contained Flutter only. The approved Next.js/shared backend implementation is now published at [skyrie31/campus-guide](https://github.com/skyrie31/campus-guide). The user applied the approved migration and original 25-record seed to the selected hosted Supabase project. Both clients' read-only SDK checks and actual local Next.js public pages reached that catalog. The current phase's new local changes require approval before another GitHub push. No Vercel deployment has occurred.
 
 Without backend configuration, Next.js shows a labeled preview catalog and disables accounts/saving. Flutter retains its existing device favorites. Device favorites are never silently uploaded into an account. With configuration, both apps read the same database and personal records require login. Live Auth, persistence and cross-platform acceptance tests remain necessary.
 
@@ -29,7 +29,7 @@ Without backend configuration, Next.js shows a labeled preview catalog and disab
 lib/                  Existing Flutter app and new backend/account/notes code
 assets/images/        Original logo and DNSC map
 next-app/             Next.js application; intended Vercel project root
-supabase/migrations/  Reviewable schema, not executed remotely
+supabase/migrations/  Applied initial schema; preserve it and use new migrations for future changes
 supabase/seed.sql     Original catalog, preserving existing matching IDs
 scripts/              Catalog exporter and dependency-version pinning utility
 docs/                 Audit, AI evidence, test and presentation checklists
@@ -61,7 +61,7 @@ Start the web preview:
 ```powershell
 cd next-app
 npm ci
-Copy-Item .env.example .env.local
+if (-not (Test-Path .env.local)) { Copy-Item .env.example .env.local }
 npm run dev
 ```
 
@@ -69,8 +69,8 @@ Open `http://127.0.0.1:3000`. Public preview pages work with blank variables. St
 
 ### One Supabase project for both apps
 
-1. In your own Supabase account, look for an existing CampusGuide project before creating another. If missing, create a **test project** first. Keep its database password private.
-2. Review `supabase/migrations/202612040001_campusguide.sql`. On a new test project, execute it in SQL Editor, followed by `supabase/seed.sql`. The migration runs once and fails rather than replaces existing tables. Inspect an existing schema before applying it. Production SQL requires separate approval.
+1. Reuse the existing CampusGuide hosted project; do not create a duplicate. The user reports Free plan/Tokyo/Healthy. Obtain the Project URL and publishable key from Connect or Settings → API Keys; keep the database password private.
+2. The approved `supabase/migrations/202612040001_campusguide.sql` and `supabase/seed.sql` have already been applied to that project. Do not rerun the migration. A fresh environment requires inspection with `supabase/verification/01_preflight.sql`, review and explicit approval before hosted SQL. `02_schema_and_counts.sql` is a read-only metadata/count report. Preserve applied migrations; use a new migration for future schema changes. See [actual hosted results](docs/HOSTED_SUPABASE_CONFIGURATION.md).
 3. Copy the public project URL and **publishable key** into the files below. Never use an `sb_secret_`, service-role key or database password in either app.
 4. Enable email/password Auth. Set its Site URL to your web app and allow `http://127.0.0.1:3000/auth/callback`, your localhost equivalent if used, and the final production HTTPS `/auth/callback` URL. Keep email confirmation enabled; configure email delivery as needed. Confirm web registration on its originating browser for the default PKCE flow. Flutter users can confirm email and return to the app to sign in; automatic mobile deep-link sign-in is not configured.
 5. Restart Next.js after changing `.env.local`; rebuild/restart Flutter after changing its compile-time defines. Use the **same account** on both platforms.
@@ -86,12 +86,14 @@ Open `http://127.0.0.1:3000`. Public preview pages work with blank variables. St
 Flutter configuration uses JSON, not dotenv syntax:
 
 ```powershell
-Copy-Item .env.flutter.example .env.flutter.json
+if (-not (Test-Path .env.flutter.json)) { Copy-Item .env.flutter.example .env.flutter.json }
 # Edit the public values locally.
 flutter run --dart-define-from-file=.env.flutter.json
 ```
 
 Local environment files are ignored; examples have no credentials. Public keys are intentionally compiled into clients. RLS enforces access control.
+
+The hosted report confirms `campus_content` **25**, `favorites` **0**, `personal_notes` **0**, RLS enabled on all three tables and intended owner policies/grants. Both client roles have read-only official-content access. Anonymous private reads were rejected. Auth settings enable email/signup and require email confirmation. The user confirmed Site URL `http://127.0.0.1:3000` and both local `/auth/callback` URLs above. Successful email delivery/login and authenticated A/B isolation remain untested.
 
 ## Testing and builds
 
@@ -120,6 +122,17 @@ With the production server running, execute `npm run test:e2e` in another termin
 
 `npm test` verifies schema, CRUD and RLS in isolated PostgreSQL with simulated Auth identities; it never contacts Supabase. Hosted acceptance is separate. See `docs/FINAL_PROJECT_AUDIT.md` for actual results and limits.
 
+Explicit read-only hosted checks (use only the intended configured project):
+
+```powershell
+# Repository root
+flutter test test/hosted_connectivity_test.dart --dart-define-from-file=.env.flutter.json --dart-define=RUN_HOSTED_CONNECTIVITY=true
+# From next-app
+npm run check:hosted
+```
+
+Both passed against the 25-record hosted catalog. The ordinary Flutter suite intentionally skips its hosted test. The original full browser suite above expects blank backend configuration for preview/account-setup assertions; do not treat that preview scenario as configured Auth acceptance. This phase instead checked actual configured public pages read-only. See `docs/HOSTED_SUPABASE_CONFIGURATION.md` for commands, results and limits; comprehensive account/CRUD/synchronization testing requires approval for the next phase.
+
 ## GitHub and Vercel
 
 Local version control is initialized on `main`. The honest current-state baseline is `1e3e897e87fc3563e789428a34cb01073bd1c62b` (`chore: establish current CampusGuide implementation baseline`), created after the user's explicit approval. This records the existing implementation rather than reconstructing earlier development history. The configured author/committer identities were verified, and no dates or identities were overridden. Future completed features, fixes, configuration changes and test improvements require specific commits under `AGENTS.md`.
@@ -146,12 +159,12 @@ Standard Next.js hosting needs no `vercel.json`. No Sites hosting project was re
 
 ## Known limitations and submission
 
-- Hosted Auth, RLS, refresh persistence and mobile/web data consistency remain NOT VERIFIED.
+- Hosted catalog reads and reported RLS/ownership/grants are verified within the configuration review. Hosted authenticated Auth/RLS behavior, refresh persistence and personal-record consistency remain NOT VERIFIED.
 - Native Android/iOS/macOS release builds and physical touch-pinch tests are not verified. Flutter web release build and widget tests were used locally.
 - The supplied map is an interactive image; it has no GPS or invented marker coordinates.
 - School text is preserved; office hours, room assignments, contacts and requirements need school confirmation.
 - Account notes are online-only; cross-device changes appear after refresh/pull-to-refresh. There is no automatic legacy-favorite migration or real-time sync.
 - GitHub destination/owner, approved publication, upstream tracking and public source/history are verified. Historical collaboration/review evidence, branch protection, Vercel configuration and live deployment remain unverified.
-- Three authentic task-prompt records are available here. At least six, required lifecycle coverage, and evidence of ChatGPT plus Codex/Claude Code are required. Approval follow-ups are retained with their original record rather than counted separately.
+- Four authentic task-prompt records are available here. At least six, required lifecycle coverage, and evidence of ChatGPT plus Codex/Claude Code are required. Approval/debugging follow-ups are retained with their original record rather than counted separately.
 
 Use `docs/PRESENTATION_CHECKLIST.md` for the required video/submission order, `docs/AI_ASSISTED_DEVELOPMENT.md` for genuine prompt evidence, and `docs/FINAL_PROJECT_AUDIT.md` for the compliance assessment and remaining actions.

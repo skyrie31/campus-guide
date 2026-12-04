@@ -30,3 +30,5 @@ The general guidelines allow alternative stacks with a Next.js/Supabase bonus. T
 ## External gates
 
 Supabase URL and public key, a dedicated test project and two test accounts are unavailable. Creating projects, executing production SQL, pushing and deploying require user action/approval. Finish local code, scripts and reviewable documentation first.
+
+Later checkpoint, December 4, 2026: the original baseline/gates above are historical. GitHub publication was approved and verified. The user subsequently supplied matching ignored public client configuration and separately approved/applied the hosted migration/seed and local Auth URLs. Initial hosted catalog/metadata/client reads now pass; comprehensive hosted Auth/CRUD/synchronization, native testing and deployment still require their remaining phases. See `HOSTED_SUPABASE_CONFIGURATION.md` and `COMPLETION_ROADMAP.md` for current evidence and approval gates.

@@ -58,6 +58,8 @@ void main() {
   File('next-app/src/data/catalog.json')
       .writeAsStringSync(const JsonEncoder.withIndent('  ').convert(records));
   final sql = StringBuffer(
+    '-- Atomic seed: all 25 original inserts succeed together or none are committed.\n'
+    'begin;\n'
     '-- Preserved from the original Flutter catalog. Review school facts before production use.\n',
   );
   for (final record in records) {
@@ -69,6 +71,7 @@ void main() {
       'on conflict (id) do nothing;',
     );
   }
+  sql.writeln('commit;');
   File('supabase/seed.sql').writeAsStringSync(sql.toString());
   stdout.writeln('Exported ${records.length} original catalog records.');
 }

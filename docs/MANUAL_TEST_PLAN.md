@@ -2,6 +2,8 @@
 
 Use a dedicated Supabase test project and two consenting test accounts A and B. Do not test with real student records. This plan is NOT VERIFIED until executed; local PostgreSQL tests simulate identities and cannot prove hosted Auth settings, HTTP API behavior or deployment.
 
+Configuration checkpoint: the existing CampusGuide project already has the approved migration and all 25 original seed records; do not rerun the migration. Matching client configuration, reported schema/RLS/permissions and initial read-only connectivity passed in `HOSTED_SUPABASE_CONFIGURATION.md`. No test accounts or hosted personal CRUD have been created/performed. Obtain the next-phase approval before running the account/security/CRUD/synchronization steps below. This checkpoint does not mark those acceptance steps complete.
+
 1. Apply the reviewed migration and seed to the test project. Set the same public project URL and publishable key in Next.js and Flutter. Never put a service-role key in either app.
 2. In the web UI, create A with an invalid email, a short password and mismatched confirmation: each should fail clearly without creating an account. Register with valid values, confirm email, log in, refresh, and log out. Repeat with B. Confirm expired/invalid credentials show errors and submit buttons recover after a network failure.
 3. Open `/favorites` signed out: expect redirect to `/auth`. Visit a public campus page while signed out: it should remain readable. No personal records should be shown in the signed-out state or after switching accounts/back navigation.

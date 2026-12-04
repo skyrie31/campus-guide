@@ -39,7 +39,7 @@ Flutter/Dart remains the mobile application. Next.js App Router, TypeScript, Rea
 - Validate note length/nonempty content and form inputs. Confirm deletion when removing a favorite also deletes its notes. Clear personal UI when the account/session changes.
 - Test with isolated records and two dedicated accounts. Do not modify real student records for testing.
 - Obtain explicit user approval before pushing, deploying, changing any hosted database/configuration, destructive operations, rewriting history, or major architecture/scope changes.
-- The current phase is GitHub connection/publication. The destination may be verified and configured locally, but committing/publishing this phase's documentation and pushing require the user's explicit pre-publication approval. Stop after the GitHub phase; hosted Supabase configuration and Vercel deployment each require separate approval.
+- The current phase is hosted Supabase configuration and initial read-only connectivity. The user approved applying the existing migration/25-record seed to the selected CampusGuide project and the exact local Auth URL settings. These approvals do not authorize further schema changes, hosted test accounts/CRUD, comprehensive synchronization testing, GitHub pushes or deployment. Stop after this phase and obtain approval for the next phase.
 
 ## Testing requirements
 
@@ -61,7 +61,7 @@ Run checks relevant to actual changes and record the commands, results and limit
 - Run `python scripts/check_source_secrets.py --git-candidates` for all unignored files and `--staged` for the actual index when the repository exists. Pattern scans are limited checks; manually review config, text/binary references, filenames and any new credential format too.
 - Use the user's configured Git author identity. If missing, ask for the intended identity; never invent one or change global identity settings. Never embed authentication credentials in a remote URL.
 - Default branch for a newly approved repository is `main`. Use short feature/fix/docs branches and real PR/review workflows when collaborating. Do not claim branch protection or reviews exist until verified.
-- No force pushes, history rewriting, resets, cleanup deletions, remote overwrite, pushes or deployments without explicit permission. The user approved this GitHub phase's reviewed `main` publication and verification-documentation pushes only; subsequent publication work requires new authorization.
+- No force pushes, history rewriting, resets, cleanup deletions, remote overwrite, pushes or deployments without explicit permission. The prior GitHub publication approval is completed; publishing this phase's new commits requires new authorization.
 - Finish with commit hashes/subjects, branch, clean/dirty state, actual checks, remaining manual actions and approval gates. A local commit does not prove GitHub publication or satisfy missing historical collaboration evidence.
 
 ## AI documentation and handoff

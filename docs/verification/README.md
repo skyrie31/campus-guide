@@ -1,6 +1,6 @@
 # Local verification evidence
 
-Executed December 4, 2026 in this workspace. This evidence does not establish hosted Supabase or Vercel behavior.
+Executed December 4, 2026 in this workspace. The original local evidence below does not establish hosted Supabase or Vercel behavior. The later `hosted-supabase-configuration.json` receipt separately records observed hosted catalog reads, user-transferred metadata review, approved/user-confirmed Auth URL settings and initial client/page checks. Its explicit limitations remain unverified; it contains no populated environment values or private record rows. See `../HOSTED_SUPABASE_CONFIGURATION.md` for the scoped review and actual refinements.
 
 - `browser-results.json`: actual final Playwright JSON report, nine passed checks and zero failures, using installed Edge with desktop/tablet/mobile projects.
 - `desktop-home.png`, `mobile-home.png`, `mobile-map.png`: actual screenshots captured in those tests. Mobile screenshots have the emulated device's pixel density; layout width is 390 CSS pixels.

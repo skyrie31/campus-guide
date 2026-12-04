@@ -1,0 +1,165 @@
+Actual user request — Hosted Supabase Configuration
+Date: December 4, 2026 (Asia/Manila). Tool: OpenAI Codex, this workspace session.
+The request below is preserved from this conversation. Later approvals and debugging follow-ups continue this same record.
+
+Proceed with the next CampusGuide completion phase: Hosted Supabase Configuration.
+
+
+
+I have successfully created a hosted Supabase project named CampusGuide using the Free plan in the Northeast Asia (Tokyo) region. The project status is Healthy.
+
+
+
+GitHub publication is already completed and verified:\
+[https://github.com/skyrie31/campus-guide](https://github.com/skyrie31/campus-guide)
+
+
+
+Use the following references:
+
+- FINAL_TERM_PROJECTPROPOSAL.pdf
+- IT415-Final Project Guidelines.pdf
+- AGENTS.md
+- docs/COMPLETION_ROADMAP.md
+- docs/IMPLEMENTATION_PLAN.md
+- docs/MANUAL_TEST_PLAN.md
+- Existing Flutter and Next.js source code
+
+Do not rebuild the applications or repeat completed development tasks.
+
+
+
+**1. Database preparation**
+
+- Review the existing Supabase integration in Flutter and next-app/.
+- Review supabase/migrations/202612040001_campusguide.sql and supabase/seed.sql.
+- Verify primary keys, foreign keys, constraints, indexes, relationships, and Row Level Security policies.
+- Preserve all 25 original campus content records.
+
+**2. Hosted Supabase connection**
+
+- Guide me step by step through connecting my newly created Supabase project.
+- Tell me exactly where to obtain the project URL and publishable key.
+- Identify the exact environment files and variable names required by Flutter and Next.js.
+- Guide me through entering the credentials into ignored local configuration files.
+- Ensure both applications connect to the same Supabase project.
+
+**3. Database migration and seeding**
+
+- Request my explicit approval before executing hosted database changes.
+- Guide me through applying the existing migration and seed files safely.
+- Verify the following three related application tables:
+  - campus_content
+  - favorites
+  - personal_notes
+- Verify that all 25 original campus content records are successfully imported.
+- Confirm that RLS policies and ownership constraints are correctly configured.
+- Prevent duplicate favorites and unauthorized access to personal records.
+- Prevent students from modifying official campus information.
+
+**4. Authentication preparation**
+
+- Review Supabase email authentication settings.
+- Verify registration, email confirmation, and local callback configuration requirements.
+- Ensure both applications use the same authentication service.
+- Prepare for comprehensive authentication testing in the next phase.
+
+**5. Initial integration testing**
+
+- Test Flutter connectivity to the hosted Supabase database.
+- Test Next.js connectivity to the same database.
+- Verify that both applications retrieve actual hosted campus content.
+- Run relevant regression tests.
+- Fix any actual integration issues discovered during testing.
+- Preserve the existing Flutter application, original campus data, assets, working features, and green-and-white branding.
+
+**6. GitHub and documentation**
+
+- Follow the established Git workflow in AGENTS.md.
+- Create meaningful commits for actual completed changes.
+- Update README.md and docs/COMPLETION_ROADMAP.md.
+- Document actual testing results and remaining limitations.
+- Record this genuine prompt, purpose, AI tool, evaluation, results, and modifications in the AI-assisted development documentation.
+- Request approval before pushing new commits to GitHub.
+
+**Security requirements**
+
+- Never expose or commit database passwords, service-role keys, secret API keys, access tokens, or populated environment files.
+- Use only appropriate public client credentials in frontend configuration.
+- Never disable RLS to bypass errors.
+- Do not perform destructive database operations.
+- Do not overwrite existing hosted data without approval.
+- Do not fabricate test results, commit history, or implementation evidence.
+
+**Final report**
+
+
+
+Provide:
+
+- Supabase connection status.
+- Database migration and seed results.
+- Actual table names and record counts.
+- RLS and security verification results.
+- Flutter connectivity results.
+- Next.js connectivity results.
+- Files created or modified.
+- Tests executed and actual results.
+- Git commits created.
+- Remaining blockers.
+- Required manual actions.
+- Updated project completion roadmap.
+
+Guide me through necessary manual dashboard actions one step at a time.
+
+
+
+Stop after hosted Supabase configuration and initial connectivity verification. Wait for my approval before proceeding to comprehensive authentication, CRUD, and cross-platform synchronization testing.
+
+
+
+Do not deploy to Vercel yet.
+
+--- Actual approval follow-up (same record) ---
+
+Approved. Proceed with applying supabase/migrations/202612040001_campusguide.sql to my selected CampusGuide Supabase project, followed by supabase/seed.sql.
+Guide me through the two SQL Editor operations separately, one step at a time.
+Verify that the migration succeeds before proceeding with the seed.
+After both operations, verify:
+- All three application tables exist.
+- All 25 original campus content records are imported.
+- Primary keys, foreign keys, constraints, indexes, and triggers are configured correctly.
+- Row Level Security is enabled on all three tables.
+- Ownership policies are correctly configured.
+- No existing records are deleted or overwritten.
+Do not disable RLS, create test accounts, perform destructive operations, or deploy to Vercel.
+Report the actual results before proceeding to application connectivity testing.
+
+--- Actual seed warning/debugging follow-up (same record) ---
+
+When I attempted to run seed.sql, Supabase displayed a "Potential issue detected" warning stating that the query creates a table without enabling Row Level Security. It mentions Davao and provides three options: Cancel, Run without RLS, and Run and enable RLS.
+I have not proceeded.
+Please inspect the complete current contents of seed.sql and determine whether this is a false-positive warning or an actual security issue. Confirm whether the seed only inserts the 25 campus records and advise me which option is safe to select.
+Do not disable RLS or modify existing security policies.
+
+--- Actual seed execution result follow-up (same record) ---
+
+I selected Run without RLS as instructed. The seed.sql execution completed successfully without errors. Please proceed with the read-only database verification. I have not created any test accounts or performed CRUD tests.
+
+--- Actual metadata review follow-up (same record) ---
+
+I successfully ran 02_schema_and_counts.sql in the CampusGuide Supabase SQL Editor. I copied the complete configuration_report JSON result into tmp/supabase-phase/schema-report.json, replaced the existing {}, and saved the file.
+
+Please inspect the report and verify the database structure, record counts, constraints, indexes, triggers, RLS policies, ownership rules, and permissions before proceeding to application connectivity testing.
+
+--- Actual Auth configuration approval and confirmations (same record) ---
+
+The approval question proposed Site URL http://127.0.0.1:3000 and two exact callback entries, http://127.0.0.1:3000/auth/callback and http://localhost:3000/auth/callback, with email confirmation left enabled.
+User's approval answer:
+Approve these local Auth URL settings
+
+User's Site URL confirmation:
+Site URL saved as http://127.0.0.1:3000
+
+User's redirect-list confirmation:
+Both callback URLs are listed

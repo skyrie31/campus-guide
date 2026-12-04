@@ -6,11 +6,12 @@ Updated December 4, 2026 (Asia/Manila). This roadmap follows the revised proposa
 
 - Local Flutter/Next.js/Supabase code, migration/seed, tests and audit documentation exist.
 - The prior phase recorded 14 Flutter tests, five web/database tests and nine browser checks passing, plus successful local builds. Those are historical local results; this Git phase does not claim fresh hosted or native tests.
-- The approved local baseline and verification commits remain intact on clean `main` before this phase's documentation edits. Signed originals/private records remain excluded. `origin` now points to the verified public [skyrie31/campus-guide](https://github.com/skyrie31/campus-guide) repository; its owner is correct and read-only checks found zero remote refs/commits. The current GitHub sign-in matches `skyrie31` and has push permission.
+- The approved local baseline and subsequent genuine commits remain intact on `main`. Signed originals/private records remain excluded. `origin` points to the verified public [skyrie31/campus-guide](https://github.com/skyrie31/campus-guide) repository. During the completed GitHub phase, its owner/account/write permission were checked and its initially empty history was preserved; the later approved publication is verified below.
 - Both original commits passed a history-wide credential/privacy/artifact review: 476 path versions, 229 distinct file blobs, zero findings; all 40 ignore checks and four scanner regressions passed. See `GITHUB_PUBLICATION_REVIEW.md` for scope and limits.
 - After explicit approval, documentation commit `cfea11b49c8fd1ffc47d120526a9ded979ae2f20` and both preserved commits were pushed. `main` tracks `origin/main`. Live Git refs, exact remote/local commit chain, canonical tree, all 241 initial-publication file entries, and public README/Flutter/Next.js/migration contents were verified. This results-documentation commit records the actual checks; final receipt publication is covered by the same explicit approval.
-- Hosted Supabase, native release/device testing and Vercel deployment remain NOT VERIFIED. Historical development/collaboration, branch protection and review policies are not established by the publication alone.
-- **Stop after the GitHub phase; do not configure hosted Supabase or deploy to Vercel without separate approval.**
+- After separate approval, the user applied the migration and original 25-record seed to the selected hosted CampusGuide project. Hosted metadata confirms counts 25/0/0, all three tables' RLS enabled and intended keys/checks/indexes/triggers/policies/permissions. Both clients' read-only SDK checks and actual local Next.js public pages passed. Local Auth URLs were separately approved and confirmed. See `HOSTED_SUPABASE_CONFIGURATION.md` and `verification/hosted-supabase-configuration.json` for evidence and limits.
+- Native release/device testing, hosted authenticated acceptance and Vercel deployment remain NOT VERIFIED. Historical development/collaboration, branch protection and review policies are not established by publication alone.
+- **Stop after hosted configuration and initial connectivity. Do not push this phase's new local commits, create test accounts, start comprehensive Auth/CRUD/synchronization testing or deploy to Vercel without new approval.**
 
 ## 1. GitHub setup
 
@@ -27,11 +28,13 @@ Updated December 4, 2026 (Asia/Manila). This roadmap follows the revised proposa
 
 ## 2. Hosted Supabase configuration
 
-**Status: NOT VERIFIED. Separate approval required before starting.**
+**Status: PASS for the approved configuration and initial read-only connectivity scope.**
 
-Locate/reuse an existing project before creating a dedicated test project. Inspect its current schema before reviewing/executing migrations; do not overwrite unknown tables. Apply approved schema/seed only to the selected environment. Configure email/password Auth, Site URL/callback allowlist and email delivery. Set the same public project URL/publishable key in both apps using ignored local environment files. Do not expose service-role keys or database passwords. Production database changes require separate approval.
+Reused the user's existing Healthy/Free/Tokyo project (these dashboard identity/plan/region details are user-reported). Five-object preflight was clear. After explicit approval, the user separately ran the existing migration and atomically wrapped original seed. Independently read all 25 hosted records and compared exact content; reviewed the user-transferred read-only metadata report against isolated execution of the exact schema/seed. RLS is enabled on all three tables, owner policies/composite relationships and role privileges match the migration, and anonymous private reads were denied. Both ignored client configurations match; JS and Flutter SDK reads and actual local Next.js public pages passed. Fixed Flutter's descending catalog order by explicitly requesting ascending IDs; relevant regressions passed. No original content/assets or applied migration were changed.
 
-**Exit evidence:** identified environment, migration/seed results, expected related tables/constraints/RLS/grants, configured public-value file paths (no secret values), both clients reaching the same project.
+Email provider/signup are enabled and confirmation is required. After separate approval, the user saved Site URL `http://127.0.0.1:3000` and exact `127.0.0.1`/`localhost` `/auth/callback` entries. Actual email delivery/SMTP, registration/login/session behavior and authenticated A/B ownership tests remain for phase 3; native automatic deep-link login is not configured. No test accounts, personal CRUD, Vercel deployment or current-phase GitHub push occurred. Local changes are committed only after reviewed staging; publication requires approval.
+
+**Exit evidence:** `HOSTED_SUPABASE_CONFIGURATION.md`, sanitized receipt and actual local commits. Counts are `campus_content=25`, `favorites=0`, `personal_notes=0`; three RLS-enabled tables, twelve primary-key/foreign-key/check constraints, five indexes, three enabled triggers and eight policies. The report omits column defaults/nullability and function bodies; comprehensive hosted mutation/session security is not inferred from metadata/read checks.
 
 ## 3. Authentication and security testing
 
@@ -77,7 +80,7 @@ Fix verified defects incrementally within the seven-module scope, commit each co
 
 **Status: PARTIALLY IMPLEMENTED.**
 
-Three genuine task-prompt records are now documented, including this GitHub connection/publication request; authorization follow-ups remain attached to their original record. Recover at least three more authentic records and ensure the complete set covers initial scaffolding, frontend, backend/database and debugging/refactoring across the project's life. Include actual prompt, purpose, tool, team evaluation and modifications. Evidence of ChatGPT plus Codex or Claude Code is required; these Codex records alone do not establish that coverage. Never invent missing conversations or split a prompt into multiple records.
+Four genuine task-prompt records are now documented, including hosted Supabase configuration; authorization and debugging follow-ups remain attached to their original record. Recover at least two more authentic records and ensure the complete set covers initial scaffolding, frontend, backend/database and debugging/refactoring across the project's life. Include actual prompt, purpose, tool, team evaluation and modifications. Evidence of ChatGPT plus Codex or Claude Code is required; these Codex records alone do not establish that coverage. Never invent missing conversations or split a prompt into multiple records.
 
 **Exit evidence:** six or more authentic records with required tool/phase coverage, evaluated and understood by the team.
 

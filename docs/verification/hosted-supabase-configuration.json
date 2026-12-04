@@ -1,0 +1,232 @@
+{
+  "date": "2026-12-04",
+  "timezone": "Asia/Manila",
+  "scope": "Hosted configuration, reported schema/security metadata and initial public read connectivity only",
+  "github_repository": "https://github.com/skyrie31/campus-guide",
+  "project_identity": {
+    "name": "CampusGuide",
+    "plan": "Free",
+    "region": "Northeast Asia (Tokyo)",
+    "status": "Healthy",
+    "source": "user-reported dashboard details; admin identity not independently read"
+  },
+  "configuration": {
+    "next_file": "next-app/.env.local",
+    "flutter_file": ".env.flutter.json",
+    "matching_public_values": true,
+    "values_omitted": true
+  },
+  "hosted_sql": {
+    "execution": "user-operated SQL Editor, after explicit approval",
+    "migration": "supabase/migrations/202612040001_campusguide.sql",
+    "seed": "supabase/seed.sql",
+    "migration_success": "user-reported success without errors",
+    "seed_success": "user-reported success without errors",
+    "preflight": "user-reported five absent objects",
+    "overwrites_or_deletions_in_seed": false
+  },
+  "public_database_probe": {
+    "checked_at": "2026-12-04T12:38:53.074178+00:00",
+    "operation": "read-only post-seed database verification",
+    "hosted_writes_executed_by_assistant": false,
+    "campus_content": {
+      "http_status": 200,
+      "content_range": "0-24/25",
+      "record_count": 25,
+      "original_records_match": true
+    },
+    "content_kinds": {
+      "faq": 5,
+      "information": 12,
+      "location": 4,
+      "procedure": 4
+    },
+    "favorites": {
+      "http_status": 401,
+      "error_code": "42501",
+      "anonymous_read_denied": true,
+      "record_count": "requires dashboard aggregate verification"
+    },
+    "personal_notes": {
+      "http_status": 401,
+      "error_code": "42501",
+      "anonymous_read_denied": true,
+      "record_count": "requires dashboard aggregate verification"
+    },
+    "result": "PASS: exact 25 original records; anonymous private-table reads rejected. Full RLS/schema metadata pending dashboard report."
+  },
+  "metadata_review": {
+    "result": "PASS",
+    "source": "User-saved hosted SQL Editor configuration_report compared with isolated PostgreSQL execution of the exact reviewed migration and seed",
+    "read_only_hosted_review": true,
+    "record_counts": {
+      "favorites": 0,
+      "campus_content": 25,
+      "personal_notes": 0
+    },
+    "content_kinds": {
+      "faq": 5,
+      "location": 4,
+      "procedure": 4,
+      "information": 12
+    },
+    "sections_matched": [
+      "constraints",
+      "content_kinds",
+      "effective_privileges",
+      "functions",
+      "grants",
+      "indexes",
+      "policies",
+      "record_counts",
+      "rls",
+      "triggers"
+    ],
+    "constraints": 12,
+    "indexes": 5,
+    "triggers": 3,
+    "policies": 8,
+    "functions": 2,
+    "effective_privilege_rows": 6,
+    "hosted_accounts_created_by_assistant": 0,
+    "hosted_writes_by_assistant": 0,
+    "limitations": [
+      "No hosted authenticated A/B behavior tested",
+      "Report includes trigger/function configuration but not function bodies or column defaults/nullability",
+      "Supplied dashboard metadata is user-transferred; public catalog equality and anonymous denial were independently read from the hosted API"
+    ]
+  },
+  "auth_public_settings": {
+    "http_status": 200,
+    "email_provider_enabled": true,
+    "signups_disabled": false,
+    "email_autoconfirm": false
+  },
+  "auth_dashboard": {
+    "source": "User-confirmed dashboard edits following explicit approval",
+    "site_url": "http://127.0.0.1:3000",
+    "redirect_urls": [
+      "http://127.0.0.1:3000/auth/callback",
+      "http://localhost:3000/auth/callback"
+    ],
+    "test_accounts_created_by_assistant": 0,
+    "email_delivery_and_completed_confirmation_flow": "NOT VERIFIED",
+    "mobile_automatic_deep_link_login": "NOT CONFIGURED"
+  },
+  "next_pages": {
+    "client": "actual local Next.js pages",
+    "read_only": true,
+    "checks": [
+      {
+        "path": "/campus",
+        "http_status": 200,
+        "cards": 4,
+        "preview_banner": false,
+        "catalog_error": false
+      },
+      {
+        "path": "/procedures",
+        "http_status": 200,
+        "cards": 4,
+        "preview_banner": false,
+        "catalog_error": false
+      },
+      {
+        "path": "/information",
+        "http_status": 200,
+        "cards": 12,
+        "preview_banner": false,
+        "catalog_error": false
+      },
+      {
+        "path": "/ask",
+        "id_faq_visible": true
+      }
+    ],
+    "account_forms_submitted": 0,
+    "hosted_writes_performed": false
+  },
+  "checks": [
+    {
+      "command": "npm run check:hosted",
+      "directory": "next-app",
+      "result": "PASS",
+      "records": 25,
+      "original_content_match": true,
+      "matching_flutter_configuration": true,
+      "anonymous_private_reads_denied": true
+    },
+    {
+      "command": "flutter test test/hosted_connectivity_test.dart --no-pub --dart-define-from-file=.env.flutter.json --dart-define=RUN_HOSTED_CONNECTIVITY=true",
+      "result": "PASS",
+      "tests_passed": 1,
+      "records": 25,
+      "original_content_match": true,
+      "model_counts": [
+        4,
+        4,
+        5,
+        12
+      ]
+    },
+    {
+      "command": "flutter analyze",
+      "result": "PASS",
+      "issues": 0
+    },
+    {
+      "command": "flutter test --no-pub",
+      "result": "PASS",
+      "tests_passed": 14,
+      "hosted_test_skipped_without_opt_in": 1
+    },
+    {
+      "command": "npm run lint",
+      "directory": "next-app",
+      "result": "PASS"
+    },
+    {
+      "command": "npm run typecheck",
+      "directory": "next-app",
+      "result": "PASS"
+    },
+    {
+      "command": "npm test",
+      "directory": "next-app",
+      "result": "PASS",
+      "tests_passed": 5,
+      "environment": "isolated PostgreSQL; simulated Auth; no hosted mutation"
+    },
+    {
+      "command": "dart run scripts/export_catalog.dart",
+      "result": "PASS",
+      "exported_records": 25,
+      "preview_json_unchanged": true
+    }
+  ],
+  "refinements": [
+    "Reproduced Studio false positive matching SELECT plus quoted into Davao; executed original seed without appended ALTER; hosted RLS stayed enabled",
+    "Accepted documented unauthenticated 401 for SQLSTATE 42501",
+    "Compared common PK/FK/CHECK metadata separately from PostgreSQL-version-specific NOT NULL catalog entries",
+    "Flutter order defaults descending: explicit ascending ID order added and hosted test passed",
+    "Scoped browser error checks to app content, excluding Next.js development announcements",
+    "Sandbox network/OS-user-info failures rerun with approved external execution"
+  ],
+  "source_sha256": {
+    "supabase/migrations/202612040001_campusguide.sql": "4503cd41743080e73f2cb4dcd4f8b21d9a417dd9f884964a1c84e72c6cc99b63",
+    "supabase/seed.sql": "cff5d91cd38c79036f882f4a18f01ffa7f26f1c6863675b2a3cdf6033fd73bf9",
+    "next-app/src/data/catalog.json": "785dee4d8c8bf0b528b29db32dcbf07b3345b26f0e5f2dd7b7178374209e37ed"
+  },
+  "not_verified": [
+    "Completed email delivery/confirmation/login/logout/session persistence",
+    "Hosted authenticated A/B access and mutation tests",
+    "Cross-platform personal CRUD and refresh/synchronization",
+    "Column defaults/nullability and function bodies omitted from supplied metadata report",
+    "Native Flutter app/device/APK",
+    "Vercel deployment",
+    "Publication of this phase local changes"
+  ],
+  "hosted_writes_by_assistant": 0,
+  "hosted_test_accounts_created_by_assistant": 0,
+  "account_forms_submitted": 0
+}
