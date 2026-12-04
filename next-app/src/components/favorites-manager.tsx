@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { browserClient } from "@/lib/supabase/client";
@@ -19,14 +19,17 @@ export function FavoritesManager({
     [message, setMessage] = useState(""),
     [failed, setFailed] = useState(false);
   const router = useRouter();
+  const activeOwner = useRef<string | null>(ownerId);
+  const [refreshing, startRefresh] = useTransition();
   useEffect(() => {
     const {
       data: { subscription },
     } = browserClient().auth.onAuthStateChange((_event, session) => {
+      activeOwner.current = session?.user.id ?? null;
       if (session?.user.id !== ownerId) {
         setItems([]);
         setNotes([]);
-        router.replace("/auth");
+        router.replace("/favorites");
         router.refresh();
       }
     });
@@ -39,6 +42,7 @@ export function FavoritesManager({
     setFailed(false);
     try {
       await action();
+      if (activeOwner.current !== ownerId) return;
       setMessage(success);
     } catch {
       setFailed(true);
@@ -66,7 +70,7 @@ export function FavoritesManager({
           {
             data: { user },
           } = await client.auth.getUser();
-        if (!user) throw new Error("Sign in required");
+        if (!user || user.id !== ownerId) throw new Error("Sign in required");
         const result = note
           ? await client
               .from("personal_notes")
@@ -81,6 +85,7 @@ export function FavoritesManager({
               .select("id,content_id,body,updated_at")
               .single();
         if (result.error) throw result.error;
+        if (activeOwner.current !== ownerId) return;
         setNotes((old) => [
           ...old.filter((x) => x.id !== result.data.id),
           result.data as Note,
@@ -97,7 +102,7 @@ export function FavoritesManager({
         {
           data: { user },
         } = await client.auth.getUser();
-      if (!user) throw new Error();
+      if (!user || user.id !== ownerId) throw new Error();
       const { data, error } = await client
         .from("personal_notes")
         .delete()
@@ -105,6 +110,7 @@ export function FavoritesManager({
         .eq("user_id", user.id)
         .select("id");
       if (error || !data?.length) throw error ?? new Error();
+      if (activeOwner.current !== ownerId) return;
       setNotes((old) => old.filter((x) => x.id !== note.id));
     }, "Note deleted.");
   }
@@ -116,7 +122,7 @@ export function FavoritesManager({
         {
           data: { user },
         } = await client.auth.getUser();
-      if (!user) throw new Error();
+      if (!user || user.id !== ownerId) throw new Error();
       const { data, error } = await client
         .from("favorites")
         .delete()
@@ -124,12 +130,25 @@ export function FavoritesManager({
         .eq("user_id", user.id)
         .select("content_id");
       if (error || !data?.length) throw error ?? new Error();
+      if (activeOwner.current !== ownerId) return;
       setItems((old) => old.filter((x) => x.id !== item.id));
       setNotes((old) => old.filter((x) => x.content_id !== item.id));
     }, "Favorite and associated notes removed.");
   }
   return (
     <>
+      <div className="actions">
+        <button
+          className="secondary"
+          disabled={busy || refreshing}
+          onClick={() => startRefresh(() => router.refresh())}
+        >
+          {refreshing ? "Refreshing…" : "Refresh saved records"}
+        </button>
+        <span className="muted">
+          Refresh to see changes from your other device.
+        </span>
+      </div>
       {message && (
         <p
           className={`notice ${failed ? "error" : ""}`}

@@ -1,8 +1,8 @@
-import { redirect } from "next/navigation";
-import Link from "next/link";
+import { createHash } from "node:crypto";
 import { serverClient } from "@/lib/supabase/server";
 import type { Content, Note } from "@/lib/types";
 import { FavoritesManager } from "@/components/favorites-manager";
+import { GuestAuthPrompt } from "@/components/guest-auth-prompt";
 export const dynamic = "force-dynamic";
 export default async function Favorites() {
   const client = await serverClient();
@@ -14,14 +14,20 @@ export default async function Favorites() {
           Account services are not configured yet. Saving and personal notes
           require a student account.
         </p>
-        <Link href="/campus">Browse campus information</Link>
+        <GuestAuthPrompt />
       </>
     );
   const {
     data: { user },
     error: authError,
   } = await client.auth.getUser();
-  if (authError || !user) redirect("/auth");
+  if (authError || !user)
+    return (
+      <section className="narrow card">
+        <h1>Favorites & personal notes</h1>
+        <GuestAuthPrompt />
+      </section>
+    );
   const [favorites, notes] = await Promise.all([
     client
       .from("favorites")
@@ -46,6 +52,10 @@ export default async function Favorites() {
   const items = favorites.data
     .map((x) => x.campus_content as unknown as Content)
     .filter(Boolean);
+  // A refresh must replace local UI state even when the owner is unchanged.
+  const revision = createHash("sha256")
+    .update(JSON.stringify([favorites.data, notes.data]))
+    .digest("hex");
   return (
     <>
       <p className="eyebrow">Your own corner of campus</p>
@@ -55,7 +65,7 @@ export default async function Favorites() {
         CampusGuide mobile account.
       </p>
       <FavoritesManager
-        key={user.id}
+        key={`${user.id}:${revision}`}
         ownerId={user.id}
         initialItems={items}
         initialNotes={notes.data as Note[]}

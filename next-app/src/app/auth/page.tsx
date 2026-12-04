@@ -1,13 +1,14 @@
 import { serverClient } from "@/lib/supabase/server";
 import { AuthForm } from "@/components/auth-form";
+import Link from "next/link";
 export const dynamic = "force-dynamic";
 export default async function Auth({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; mode?: string }>;
 }) {
   const client = await serverClient(),
-    { error } = await searchParams;
+    { error, mode } = await searchParams;
   const user = client ? (await client.auth.getUser()).data.user : null;
   return (
     <section className="narrow card">
@@ -31,9 +32,18 @@ export default async function Auth({
               ? `Signed in as ${user.email}`
               : "Sign in to save locations, procedures, and personal notes."}
           </p>
-          <AuthForm key={user?.id ?? "guest"} signedIn={!!user} />
+          <AuthForm
+            key={`${user?.id ?? "guest"}:${mode}`}
+            signedIn={!!user}
+            initialSignup={mode === "signup"}
+          />
         </>
       )}
+      <p>
+        <Link href="/">
+          {user ? "Browse campus information" : "Continue as Guest"}
+        </Link>
+      </p>
     </section>
   );
 }

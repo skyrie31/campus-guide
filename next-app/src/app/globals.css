@@ -118,6 +118,16 @@ p {
 .card h3 {
   margin-top: 0;
 }
+.guest-dialog {
+  width: min(36rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  margin: auto;
+  color: var(--ink);
+}
+.guest-dialog::backdrop {
+  background: rgb(10 35 24 / 45%);
+}
 .actions {
   display: flex;
   gap: 12px;

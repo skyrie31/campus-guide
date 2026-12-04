@@ -2,8 +2,14 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { browserClient } from "@/lib/supabase/client";
-export function AuthForm({ signedIn }: { signedIn: boolean }) {
-  const [signup, setSignup] = useState(false),
+export function AuthForm({
+  signedIn,
+  initialSignup = false,
+}: {
+  signedIn: boolean;
+  initialSignup?: boolean;
+}) {
+  const [signup, setSignup] = useState(initialSignup),
     [busy, setBusy] = useState(false),
     [message, setMessage] = useState(""),
     [failed, setFailed] = useState(false);
@@ -22,6 +28,7 @@ export function AuthForm({ signedIn }: { signedIn: boolean }) {
       if (signedIn) {
         const { error } = await client.auth.signOut();
         if (error) throw error;
+        router.replace("/");
         router.refresh();
         return;
       }

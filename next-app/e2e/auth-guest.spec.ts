@@ -6,19 +6,83 @@ test.skip(
   "Opt in against the configured local app; ordinary preview tests remain separate.",
 );
 
-test("signed-out students are redirected from personal records", async ({
+test("guest personal records show choices without revealing private data", async ({
   page,
 }) => {
   const response = await page.goto("/favorites");
-  await expect(page).toHaveURL(/\/auth$/);
+  await expect(page).toHaveURL(/\/favorites$/);
   await expect(
-    page.getByRole("heading", { name: "Welcome, student" }),
+    page.getByRole("heading", { name: "Favorites & personal notes" }),
   ).toBeVisible();
-  await expect(page.getByLabel("Email address")).toBeVisible();
-  expect(response?.headers()["cache-control"]).toContain("no-store");
   await expect(
-    page.getByText("Favorites & personal notes", { exact: true }),
-  ).toHaveCount(0);
+    page.getByRole("link", { name: "Sign In", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Create an Account", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Continue as Guest", exact: true }),
+  ).toBeVisible();
+  expect(response?.headers()["cache-control"]).toContain("no-store");
+  await expect(page.locator("main textarea")).toHaveCount(0);
+});
+
+test("guest save prompt keeps browsing and opens the selected account mode", async ({
+  page,
+}, info) => {
+  let privateWrites = 0;
+  await page.route("**/rest/v1/favorites**", async (route) => {
+    if (route.request().method() !== "GET") privateWrites++;
+    await route.abort();
+  });
+  await page.goto("/content/LOC001");
+  await page
+    .getByRole("button", { name: "Save to favorites", exact: true })
+    .click();
+  const dialog = page.getByRole("dialog", { name: "Make CampusGuide yours" });
+  await expect(dialog).toBeVisible();
+  await expect(
+    dialog.getByRole("link", { name: "Sign In", exact: true }),
+  ).toHaveAttribute("href", "/auth");
+  await expect(
+    dialog.getByRole("link", { name: "Create an Account", exact: true }),
+  ).toHaveAttribute("href", "/auth?mode=signup");
+  await page.screenshot({
+    path: `test-results/${info.project.name}-guest-prompt.png`,
+    fullPage: true,
+  });
+  await dialog.getByRole("button", { name: "Continue as Guest" }).click();
+  await expect(dialog).toHaveCount(0);
+  await expect(page).toHaveURL(/\/content\/LOC001$/);
+  await page
+    .getByRole("button", { name: "Save to favorites", exact: true })
+    .click();
+  await page
+    .getByRole("dialog")
+    .getByRole("link", { name: "Create an Account", exact: true })
+    .click();
+  await expect(page.getByLabel("Confirm password")).toBeVisible();
+  await page
+    .getByRole("link", { name: "Continue as Guest", exact: true })
+    .click();
+  await expect(page).toHaveURL("/");
+  expect(privateWrites).toBe(0);
+});
+
+test("account mode links retain an unrestricted route back to public information", async ({
+  page,
+}) => {
+  await page.goto("/auth?mode=signup");
+  await expect(page.getByLabel("Confirm password")).toBeVisible();
+  await page
+    .getByRole("button", { name: "Already registered? Log in" })
+    .click();
+  await expect(page.getByLabel("Confirm password")).toHaveCount(0);
+  await page
+    .getByRole("link", { name: "Continue as Guest", exact: true })
+    .click();
+  await expect(page).toHaveURL("/");
+  await expect(page.locator("h1")).toBeVisible();
 });
 
 test("missing or invalid confirmation codes produce a safe error", async ({

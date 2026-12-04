@@ -121,6 +121,34 @@ test("schema, CRUD, constraints and two-user RLS in isolated PostgreSQL", async 
       ),
     );
     await assert.rejects(db.query("select * from public.personal_notes"));
+    await assert.rejects(db.query("select * from public.favorites"));
+    await assert.rejects(
+      db.query(
+        "update public.campus_content set title='Blocked' where id='LOC001'",
+      ),
+    );
+    await assert.rejects(
+      db.query("delete from public.campus_content where id='LOC001'"),
+    );
+    await assert.rejects(
+      db.query(
+        "insert into public.favorites(user_id,content_id) values ($1,$2)",
+        [a, "LOC001"],
+      ),
+    );
+    await assert.rejects(
+      db.query("delete from public.favorites where content_id='LOC001'"),
+    );
+    await assert.rejects(
+      db.query(
+        "insert into public.personal_notes(user_id,content_id,body) values ($1,$2,$3)",
+        [a, "LOC001", "Blocked"],
+      ),
+    );
+    await assert.rejects(
+      db.query("update public.personal_notes set body='Blocked'"),
+    );
+    await assert.rejects(db.query("delete from public.personal_notes"));
     await db.exec("reset role; set role authenticated");
     await db.query("select set_config('request.jwt.claim.sub',$1,false)", [a]);
     await db.query(
@@ -236,11 +264,37 @@ test("schema, CRUD, constraints and two-user RLS in isolated PostgreSQL", async 
       "insert into public.favorites(user_id,content_id) values ($1,$2)",
       [b, "LOC002"],
     );
-    await db.query(
-      "insert into public.personal_notes(user_id,content_id,body) values ($1,$2,$3)",
+    const noteB = await db.query<{ id: string }>(
+      "insert into public.personal_notes(user_id,content_id,body) values ($1,$2,$3) returning id",
       [b, "LOC002", "Account B note"],
     );
     await db.query("select set_config('request.jwt.claim.sub',$1,false)", [a]);
+    assert.equal(
+      (
+        await db.query("select id from public.personal_notes where id=$1", [
+          noteB.rows[0].id,
+        ])
+      ).rows.length,
+      0,
+    );
+    assert.equal(
+      (
+        await db.query(
+          "update public.personal_notes set body='Blocked' where id=$1 returning id",
+          [noteB.rows[0].id],
+        )
+      ).rows.length,
+      0,
+    );
+    assert.equal(
+      (
+        await db.query(
+          "delete from public.personal_notes where id=$1 returning id",
+          [noteB.rows[0].id],
+        )
+      ).rows.length,
+      0,
+    );
     assert.equal(
       (await db.query("select * from public.personal_notes")).rows.length,
       1,

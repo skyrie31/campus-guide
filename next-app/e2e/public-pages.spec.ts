@@ -30,8 +30,18 @@ test("public routes, all catalog detail links, assets, responsive layout and err
       ),
       `Overflow at ${path}`,
     ).toBe(true);
+    if (path === "/favorites") {
+      await expect(
+        page.getByRole("link", { name: "Sign In", exact: true }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("link", { name: "Create an Account", exact: true }),
+      ).toBeVisible();
+    }
     if (path === "/favorites" || path === "/auth")
-      await expect(page.getByText(/not configured yet/)).toBeVisible();
+      await expect(
+        page.getByRole("link", { name: "Continue as Guest", exact: true }),
+      ).toBeVisible();
     if (
       path === "/information" ||
       path === "/procedures" ||
