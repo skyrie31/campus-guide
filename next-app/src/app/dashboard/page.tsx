@@ -1,23 +1,14 @@
 import Link from "next/link";
 import { serverClient } from "@/lib/supabase/server";
 import { PageHeading } from "@/components/page-heading";
-import { GuestAuthPrompt } from "@/components/guest-auth-prompt";
+import { redirect } from "next/navigation";
 import { Icon } from "@/components/icon";
 import Image from "next/image";
 export const dynamic = "force-dynamic";
 export default async function Dashboard() {
   const client = await serverClient(),
     user = client ? (await client.auth.getUser()).data.user : null;
-  if (!user)
-    return (
-      <>
-        <PageHeading
-          eyebrow="Your student portal"
-          title="A familiar place to begin."
-        />
-        <GuestAuthPrompt />
-      </>
-    );
+  if (!user?.email_confirmed_at) redirect("/auth");
   const saved = await client!
     .from("favorites")
     .select("content_id", { count: "exact", head: true })

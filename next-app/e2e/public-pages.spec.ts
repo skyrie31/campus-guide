@@ -1,4 +1,4 @@
-﻿import { test, expect } from "@playwright/test";
+import { test, expect } from "@playwright/test";
 import { fixtureUrl, projectUrl } from "./support/mock-auth.mjs";
 test.beforeEach(async ({ page }) => {
   await page.route(projectUrl + "/**", async (route) => {
@@ -36,11 +36,11 @@ test("public routes, all catalog detail links, assets, responsive layout and err
       ),
       "Overflow " + path,
     ).toBe(true);
-    if (path === "/favorites")
+    if (path === "/favorites" || path === "/dashboard")
       await expect(
         page
           .locator("main")
-          .getByRole("link", { name: "Create an Account", exact: true }),
+          .getByRole("link", { name: "Sign up", exact: true }),
       ).toBeVisible();
     if (["/information", "/procedures", "/campus"].includes(path)) {
       const links = await page

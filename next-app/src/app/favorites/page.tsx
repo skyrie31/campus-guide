@@ -2,32 +2,16 @@ import { createHash } from "node:crypto";
 import { serverClient } from "@/lib/supabase/server";
 import type { Content, Note } from "@/lib/types";
 import { FavoritesManager } from "@/components/favorites-manager";
-import { GuestAuthPrompt } from "@/components/guest-auth-prompt";
+import { redirect } from "next/navigation";
 export const dynamic = "force-dynamic";
 export default async function Favorites() {
   const client = await serverClient();
-  if (!client)
-    return (
-      <>
-        <h1>Favorites & personal notes</h1>
-        <p className="notice">
-          Account services are not configured yet. Saving and personal notes
-          require a student account.
-        </p>
-        <GuestAuthPrompt />
-      </>
-    );
+  if (!client) redirect("/auth");
   const {
     data: { user },
     error: authError,
   } = await client.auth.getUser();
-  if (authError || !user)
-    return (
-      <section className="narrow card">
-        <h1>Favorites & personal notes</h1>
-        <GuestAuthPrompt />
-      </section>
-    );
+  if (authError || !user?.email_confirmed_at) redirect("/auth");
   const [favorites, notes] = await Promise.all([
     client
       .from("favorites")

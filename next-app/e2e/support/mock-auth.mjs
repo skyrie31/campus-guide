@@ -76,8 +76,10 @@ if (process.argv.includes("--serve")) {
   ).records;
   let favorites,
     notes,
+    unconfirmed = false,
     graphFixture = null;
   function reset() {
+    unconfirmed = false;
     graphFixture = null;
     favorites = users.map((id, i) => ({
       owner: id,
@@ -105,6 +107,17 @@ if (process.argv.includes("--serve")) {
       if (url.pathname === "/fixture/reset") {
         reset();
         return reply({ ok: true });
+      }
+      if (url.pathname === "/fixture/unconfirmed") {
+        unconfirmed = true;
+        return reply({ ok: true });
+      }
+      if (
+        url.pathname === "/auth/v1/token" &&
+        url.searchParams.get("grant_type") === "pkce" &&
+        data.auth_code === "confirmed-ui-test-code"
+      ) {
+        return reply(session(0));
       }
       if (url.pathname === "/fixture/change-note") {
         notes[0].body = "Changed by another client";
@@ -171,7 +184,11 @@ if (process.argv.includes("--serve")) {
       ).sub;
       const index = users.indexOf(owner);
       if (index < 0) return reply({ code: "bad_jwt" }, 401);
-      if (url.pathname === "/auth/v1/user") return reply(session(index).user);
+      if (url.pathname === "/auth/v1/user")
+        return reply({
+          ...session(index).user,
+          ...(unconfirmed ? { email_confirmed_at: null } : {}),
+        });
       if (url.pathname === "/auth/v1/logout") return reply({});
       const table = url.pathname.split("/").at(-1);
       if (table === "campus_content" && req.method === "GET")

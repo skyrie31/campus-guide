@@ -1,6 +1,5 @@
 import { serverClient } from "@/lib/supabase/server";
 import { AuthForm } from "@/components/auth-form";
-import Link from "next/link";
 import Image from "next/image";
 export const dynamic = "force-dynamic";
 export default async function Auth({
@@ -9,27 +8,34 @@ export default async function Auth({
   searchParams: Promise<{ error?: string; mode?: string }>;
 }) {
   const client = await serverClient(),
-    { error, mode } = await searchParams;
+    { error } = await searchParams;
   const user = client ? (await client.auth.getUser()).data.user : null;
   return (
     <div className="auth-layout">
       <aside className="auth-editorial">
-        <Image
-          src="/images/campus_guide_logo.png"
-          alt="CampusGuide logo"
-          width={54}
-          height={70}
-        />
-        <p className="eyebrow">Your campus, together</p>
-        <h2>
-          A familiar place.
-          <br />A confident start.
-        </h2>
-        <p>
-          Keep your places, procedures and personal reminders close. Use one
-          account on the web and Android.
-        </p>
-        <Link href="/campus">Explore CampusGuide</Link>
+        <div className="auth-brand">
+          <Image
+            src="/images/campus_guide_logo.png"
+            alt="CampusGuide logo"
+            width={88}
+            height={112}
+            priority
+          />
+          <span>
+            CampusGuide<small>Your first steps at DNSC</small>
+          </span>
+        </div>
+        <div className="auth-brand-story">
+          <p className="eyebrow">Your campus, together</p>
+          <h2>
+            A familiar place.
+            <br />A confident start.
+          </h2>
+          <p>
+            Keep your places, procedures and personal reminders close. Use one
+            account on the web and Android.
+          </p>
+        </div>
       </aside>
       <section className="auth-form-panel">
         <p className="eyebrow">Your CampusGuide</p>
@@ -39,29 +45,29 @@ export default async function Auth({
             try signing in.
           </p>
         )}
+        {user && !user.email_confirmed_at && (
+          <p className="notice" role="status">
+            Confirm your email before signing in. Check your inbox for the
+            confirmation link.
+          </p>
+        )}
         {!client ? (
           <>
             <h1>Welcome to CampusGuide</h1>
             <p className="notice">
-              Account services are not configured yet. You can still browse
-              public campus information.
+              Account services are not configured yet. Please contact the
+              CampusGuide team to enable student sign-in.
             </p>
           </>
         ) : (
           <>
             <AuthForm
-              key={`${user?.id ?? "guest"}:${mode}`}
-              signedIn={!!user}
-              initialSignup={mode === "signup"}
+              key={user?.id ?? "signed-out"}
+              signedIn={!!user?.email_confirmed_at}
               accountLabel={user?.email}
             />
           </>
         )}
-        <p>
-          <Link href="/">
-            {user ? "Browse campus information" : "Continue as Guest"}
-          </Link>
-        </p>
       </section>
     </div>
   );

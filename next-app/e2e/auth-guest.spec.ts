@@ -1,4 +1,4 @@
-﻿import { test, expect } from "@playwright/test";
+import { test, expect } from "@playwright/test";
 
 import { fixtureUrl, projectUrl } from "./support/mock-auth.mjs";
 test.beforeEach(async ({ page }) => {
@@ -10,29 +10,25 @@ test.beforeEach(async ({ page }) => {
     await route.fulfill({ response });
   });
 });
-// Explicit configured-project check. No signup or hosted records are created.
+// Isolated SSR/Auth fixture only; no hosted users or writes.
 test.skip(
-  process.env.RUN_HOSTED_AUTH_GUEST_TESTS !== "true",
-  "Opt in against the configured local app; ordinary preview tests remain separate.",
+  process.env.RUN_AUTH_SIMULATION !== "true",
+  "Requires isolated Auth fixture and SSR preload.",
 );
-
-test("guest personal records show choices without revealing private data", async ({
+test("protected personal records require authentication without guest entry", async ({
   page,
 }) => {
   const response = await page.goto("/favorites");
-  await expect(page).toHaveURL(/\/favorites$/);
+  await expect(page).toHaveURL(/\/auth$/);
   await expect(
-    page.getByRole("heading", { name: "Favorites & personal notes" }),
+    page.getByRole("heading", { name: "Welcome back." }),
   ).toBeVisible();
   await expect(
-    page.locator("main").getByRole("link", { name: "Sign In", exact: true }),
+    page.locator("main").getByRole("link", { name: "Sign up", exact: true }),
   ).toBeVisible();
   await expect(
-    page.getByRole("link", { name: "Create an Account", exact: true }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("link", { name: "Continue as Guest", exact: true }),
-  ).toBeVisible();
+    page.getByText("Continue as Guest", { exact: true }),
+  ).toHaveCount(0);
   expect(response?.headers()["cache-control"]).toContain("no-store");
   await expect(page.locator("main textarea")).toHaveCount(0);
 });
@@ -61,7 +57,7 @@ test("guest save prompt keeps browsing and opens the selected account mode", asy
     path: `test-results/${info.project.name}-guest-prompt.png`,
     fullPage: true,
   });
-  await dialog.getByRole("button", { name: "Continue as Guest" }).click();
+  await dialog.getByRole("button", { name: "Close", exact: true }).click();
   await expect(dialog).toHaveCount(0);
   await expect(page).toHaveURL(/\/content\/LOC001$/);
   await page
@@ -71,28 +67,33 @@ test("guest save prompt keeps browsing and opens the selected account mode", asy
     .getByRole("dialog")
     .getByRole("link", { name: "Create an Account", exact: true })
     .click();
-  await expect(page.getByLabel("Confirm password")).toBeVisible();
-  await page
-    .getByRole("link", { name: "Continue as Guest", exact: true })
-    .click();
-  await expect(page).toHaveURL("/");
+  await expect(
+    page.getByLabel("Confirm password", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Continue as Guest", { exact: true }),
+  ).toHaveCount(0);
   expect(privateWrites).toBe(0);
 });
 
-test("account mode links retain an unrestricted route back to public information", async ({
+test("account mode links switch forms without offering a guest bypass", async ({
   page,
 }) => {
   await page.goto("/auth?mode=signup");
-  await expect(page.getByLabel("Confirm password")).toBeVisible();
+  await expect(
+    page.getByLabel("Confirm password", { exact: true }),
+  ).toBeVisible();
   await page
-    .getByRole("button", { name: "Already registered? Log in" })
+    .locator("main")
+    .getByRole("link", { name: "Log in", exact: true })
     .click();
-  await expect(page.getByLabel("Confirm password")).toHaveCount(0);
-  await page
-    .getByRole("link", { name: "Continue as Guest", exact: true })
-    .click();
-  await expect(page).toHaveURL("/");
-  await expect(page.locator("h1")).toBeVisible();
+  await expect(
+    page.getByLabel("Confirm password", { exact: true }),
+  ).toHaveCount(0);
+  await expect(page).toHaveURL(/\/auth$/);
+  await expect(
+    page.getByText("Continue as Guest", { exact: true }),
+  ).toHaveCount(0);
 });
 
 test("missing or invalid confirmation codes produce a safe error", async ({
@@ -119,13 +120,11 @@ test("invalid registration inputs make no signup request", async ({ page }) => {
     await route.abort();
   });
   await page.goto("/auth");
-  await page
-    .getByRole("button", { name: "New student? Create an account" })
-    .click();
+  await page.getByRole("link", { name: "Sign up", exact: true }).click();
   const email = page.getByLabel("Email address");
   await expect(page.locator("h1")).toHaveText("Create your account");
   const password = page.getByLabel("Password", { exact: true });
-  const confirm = page.getByLabel("Confirm password");
+  const confirm = page.getByLabel("Confirm password", { exact: true });
   const submit = page.getByRole("button", {
     name: "Create account",
     exact: true,

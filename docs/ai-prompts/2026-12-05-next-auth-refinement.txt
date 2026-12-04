@@ -1,0 +1,41 @@
+Focus exclusively on improving the Next.js Login and Register pages.
+
+
+
+Preserve the current premium minimalist design, green-and-white branding, and existing typography.
+
+
+
+Fix the following:
+
+1. Center the authentication container vertically and horizontally.
+2. Improve the balance between the branding panel and authentication form.
+3. Reduce excessive whitespace and unnecessary container height.
+4. Make the CampusGuide logo larger and properly aligned.
+5. Use consistent input heights, spacing, borders, and typography.
+6. Replace the external Show Password text with an eye icon inside the password field.
+7. Make the primary Login and Register buttons full-width.
+8. Replace the secondary outlined button with a clean text link:
+   - Don't have an account? Sign up
+   - Already have an account? Log in
+9. Remove Continue as Guest and any underlying guest authentication bypass. Students must authenticate before accessing the protected student portal.
+10. Apply the same design system to the registration page.
+11. Add proper validation, password visibility controls, loading states, and readable error messages.
+12. Ensure successful authentication redirects to the student dashboard.
+13. Preserve the existing Supabase authentication configuration.
+14. Ensure both pages are responsive on mobile, tablet, and desktop.
+15. On mobile, simplify the branding panel and prioritize the authentication form.
+
+Keep the interface professional, compact, balanced, and minimalist.
+
+
+
+Do not redesign other pages, modify the database, or change unrelated modules.
+
+
+
+Inspect the actual rendered Login and Register pages after implementation. Fix any alignment, spacing, or overflow issues.
+
+
+
+Keep the final report concise to minimize token usage.

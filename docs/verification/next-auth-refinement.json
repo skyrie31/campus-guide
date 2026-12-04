@@ -1,0 +1,149 @@
+{
+  "date_local": "2026-12-05",
+  "timezone": "Asia/Manila",
+  "scope": "Next.js Login/Register and their required student-portal authentication guards only",
+  "routes": {
+    "login": "/auth",
+    "register": "/auth?mode=signup",
+    "authenticated_destination": "/dashboard",
+    "logout_destination": "/auth",
+    "protected": [
+      "/dashboard",
+      "/favorites"
+    ]
+  },
+  "checks": [
+    {
+      "command": "npm.cmd run lint",
+      "cwd": "next-app",
+      "result": "PASS"
+    },
+    {
+      "command": "npm.cmd run typecheck",
+      "cwd": "next-app",
+      "result": "PASS"
+    },
+    {
+      "command": "npm.cmd test",
+      "cwd": "next-app",
+      "result": "PASS",
+      "passed": 18,
+      "scope": "Existing unit/data/security/locator regressions"
+    },
+    {
+      "command": "node_modules/.bin/tsx.cmd --test tests/auth-redirect.test.ts",
+      "cwd": "next-app",
+      "result": "PASS",
+      "passed": 1,
+      "scope": "New cookie-host/open-redirect regression"
+    },
+    {
+      "command": "npm.cmd run build",
+      "cwd": "next-app",
+      "result": "PASS"
+    },
+    {
+      "command": "npm.cmd run test:e2e -- e2e/auth-polish.spec.ts e2e/auth-guest.spec.ts e2e/auth-signed-in.spec.ts e2e/public-pages.spec.ts --grep-invert 'location search|conversational questions|refreshing map'",
+      "cwd": "next-app",
+      "environment": {
+        "PLAYWRIGHT_BASE_URL": "http://127.0.0.1:3010",
+        "RUN_AUTH_SIMULATION": "true"
+      },
+      "result": "PASS",
+      "passed": 46,
+      "skipped": 2,
+      "failed": 0,
+      "skip_reason": "Manual viewport matrix already executes once under desktop; repeated matrix cases skipped under tablet/mobile",
+      "scope": "Synthetic local Auth/PKCE/accounts/private records only"
+    },
+    {
+      "command": "python scripts/check_source_secrets.py --git-candidates",
+      "result": "PASS",
+      "scanned": 455,
+      "matches": 0,
+      "scope": "Limited pattern scan plus manual reviewed-path/configuration checks"
+    }
+  ],
+  "viewport_matrix": [
+    [
+      1440,
+      1000
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      320,
+      568
+    ],
+    [
+      375,
+      667
+    ],
+    [
+      390,
+      420
+    ],
+    [
+      844,
+      390
+    ],
+    [
+      1920,
+      1080
+    ]
+  ],
+  "visual_inspection": {
+    "actual_configured_website": true,
+    "empty_forms_captured_without_fixtures": true,
+    "widths": [
+      1440,
+      768,
+      390
+    ],
+    "screenshots": "Ignored tmp/auth-polish/final-{login,register}-{1440,768,390}.png",
+    "final_overflow_failures": 0,
+    "native_keyboard_tested": false
+  },
+  "initial_failures": {
+    "test_encoding": "UTF-8/BOM conversion corrected before final checks",
+    "browser": {
+      "passed": 28,
+      "failed": 15,
+      "skipped": 2,
+      "selector_failures": 12,
+      "local_callback_host_failures": 3
+    },
+    "resolution": "Exact/scoped selectors and restricted same-port loopback callback origin; final run passed"
+  },
+  "preserved": [
+    "Supabase configuration/environment",
+    "Email confirmation",
+    "Database/RLS",
+    "Flutter app",
+    "Campus Locator graph/data/UI",
+    "Other-page design",
+    "Original logo and font assets"
+  ],
+  "hosted_writes_performed": false,
+  "hosted_accounts_created": false,
+  "push_performed": false,
+  "deployment_performed": false,
+  "remaining_manual_acceptance": [
+    "Real existing-account and email confirmation walkthrough",
+    "Physical mobile keyboard behavior",
+    "Student-team design/evaluation"
+  ],
+  "git_note": "Read the actual following local commit; no self-referential commit or publication evidence is invented. Pre-existing generated next-app/next-env.d.ts remains excluded.",
+  "final_local_state": {
+    "branch": "main",
+    "normal_development_server": "http://127.0.0.1:3000",
+    "isolated_test_servers": "stopped",
+    "excluded_preexisting_generated_change": "next-app/next-env.d.ts"
+  }
+}
