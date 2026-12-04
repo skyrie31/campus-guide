@@ -21,7 +21,7 @@ Future<void> main() async {
       final rows = await BackendService.client
           .from('campus_content')
           .select()
-          .order('id')
+          .order('id', ascending: true)
           .timeout(const Duration(seconds: 15));
       SampleDataService.replaceRemote(rows);
     }
