@@ -6,20 +6,21 @@ Updated December 4, 2026 (Asia/Manila). This roadmap follows the revised proposa
 
 - Local Flutter/Next.js/Supabase code, migration/seed, tests and audit documentation exist.
 - The prior phase recorded 14 Flutter tests, five web/database tests and nine browser checks passing, plus successful local builds. Those are historical local results; this Git phase does not claim fresh hosted or native tests.
-- No original project Git metadata was recovered in the bounded search; three folders were inaccessible. After explicit approval, local initialization on `main` and the reviewed 238-file baseline succeeded: `1e3e897e87fc3563e789428a34cb01073bd1c62b`. Signed academic originals/private records are excluded from Git but preserved locally. Staged credential/whitespace checks and 40 ignore checks passed; no remote is configured.
-- Hosted Supabase, remote GitHub publication, native release/device testing and Vercel deployment are NOT VERIFIED.
-- **Stop after the local Git phase. Do not configure hosted Supabase until the user explicitly approves that next phase.**
+- The approved local baseline and verification commits remain intact on clean `main` before this phase's documentation edits. Signed originals/private records remain excluded. `origin` now points to the verified public [skyrie31/campus-guide](https://github.com/skyrie31/campus-guide) repository; its owner is correct and read-only checks found zero remote refs/commits. The current GitHub sign-in matches `skyrie31` and has push permission.
+- Both original commits passed a history-wide credential/privacy/artifact review: 476 path versions, 229 distinct file blobs, zero findings; all 40 ignore checks and four scanner regressions passed. See `GITHUB_PUBLICATION_REVIEW.md` for scope and limits.
+- GitHub publication, upstream tracking, hosted Supabase, native release/device testing and Vercel deployment remain NOT VERIFIED. This phase's URL/review/prompt documentation is prepared but not yet committed/pushed.
+- **Explicit push approval is pending. Stop after the GitHub phase; do not configure hosted Supabase or deploy to Vercel without separate approval.**
 
 ## 1. GitHub setup
 
-**Status: PARTIALLY IMPLEMENTED.** Local repository setup and baseline are complete. GitHub destination, authentication, publication/collaboration and a push remain NOT VERIFIED and unauthorized. See `VERSION_CONTROL_REVIEW.md` for exact local evidence.
+**Status: PARTIALLY IMPLEMENTED.** Local baseline and GitHub destination/owner/empty history/permission verification are complete; `origin` is configured. Publication, upstream tracking, source accessibility after publication and collaboration remain NOT VERIFIED. Commit/push approval for this phase is pending. See `GITHUB_PUBLICATION_REVIEW.md` for exact evidence.
 
 1. Locate any original checkout, backup, Git bundle or GitHub repository supplied by the team; preserve authentic history if recovered.
 2. If no history is available, obtain confirmation for `git init -b main` and one clearly labeled baseline of the existing implementation. Use the configured author; no invented historical commits.
 3. Review every candidate, run credential/ignore checks and inspect the staged diff before committing. Keep future genuinely independent work in specific commits, as required by `AGENTS.md`.
-4. Obtain the exact GitHub owner/repository URL and visibility. Check whether it exists and has commits before attaching a remote. Authenticate locally without sharing a PAT/password in chat.
-5. Obtain explicit approval before creating a hosted repository or pushing. Fetch/read remote history first if applicable; do not force-push or overwrite it.
-6. Verify the actual remote URL, published branch/commit, collaborators and any real branch protection/review setup. Add only verified links to README/submission.
+4. Completed: verified public `skyrie31/campus-guide`, empty remote, matching authenticated account and write permission; configured `origin` without credentials in the URL.
+5. Pending: present the reviewed code/history/documentation publication scope and obtain explicit approval. Recheck remote refs before committing/pushing; if new remote commits appear, stop and inspect them. Never force-push or overwrite them.
+6. After approval: commit the prepared documentation, push `main` with upstream tracking, fetch/read the published branch and verify exact commit-chain equality plus public source accessibility. Record actual results and publish the genuine verification documentation. Collaborators/branch protection/reviews require their own evidence; do not infer them from a successful push.
 
 **Exit evidence:** real local history and clean working tree; verified remote owner/URL, successful approved push and visible commits. A new baseline does not recover the team's past development/collaboration history.
 
@@ -75,7 +76,7 @@ Fix verified defects incrementally within the seven-module scope, commit each co
 
 **Status: PARTIALLY IMPLEMENTED.**
 
-This request is the second genuine prompt record in this workspace once recorded. Recover at least four more authentic records, ensuring the complete set covers initial scaffolding, frontend, backend/database and debugging/refactoring across the project's life. Include actual prompt, purpose, tool, team evaluation and modifications. Evidence of ChatGPT plus Codex or Claude Code is required; two Codex prompts alone do not establish that coverage. Never invent missing conversations or split a prompt into multiple records.
+Three genuine task-prompt records are now documented, including this GitHub connection/publication request; authorization follow-ups remain attached to their original record. Recover at least three more authentic records and ensure the complete set covers initial scaffolding, frontend, backend/database and debugging/refactoring across the project's life. Include actual prompt, purpose, tool, team evaluation and modifications. Evidence of ChatGPT plus Codex or Claude Code is required; these Codex records alone do not establish that coverage. Never invent missing conversations or split a prompt into multiple records.
 
 **Exit evidence:** six or more authentic records with required tool/phase coverage, evaluated and understood by the team.
 

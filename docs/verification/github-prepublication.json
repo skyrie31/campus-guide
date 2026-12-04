@@ -1,0 +1,61 @@
+{
+  "repository_url": "https://github.com/skyrie31/campus-guide",
+  "owner": "skyrie31",
+  "visibility": "public",
+  "remote_was_empty": true,
+  "remote_access": "read-only Git check succeeded with zero refs; unauthenticated GitHub API owner/full_name matched",
+  "publication_approved": true,
+  "pushed": false,
+  "initial_commits": [
+    {
+      "commit": "1e3e897e87fc3563e789428a34cb01073bd1c62b",
+      "subject": "chore: establish current CampusGuide implementation baseline",
+      "tracked_files": 238
+    },
+    {
+      "commit": "ebc6ef3277c4baf98047513b2df6467ba5ee1eff",
+      "subject": "docs: record Git baseline verification and remote setup guidance",
+      "tracked_files": 238
+    }
+  ],
+  "unique_reachable_blobs_reviewed": 229,
+  "tracked_path_versions_reviewed": 476,
+  "credential_or_private_path_findings": [],
+  "tracked_dependency_build_or_local_artifact_findings": [],
+  "ignore_checks_passed": 40,
+  "signed_proposal_present_locally": true,
+  "signed_proposal_reachable_in_history": false,
+  "manual_privacy_review": "Existing public campus data, synthetic test identities, unsigned school guidelines and public-app screenshots retained; signed academic original/private record paths excluded. No application changes made. Credential-pattern scans are not an all-format PII guarantee.",
+  "origin": "https://github.com/skyrie31/campus-guide.git",
+  "auth_write_access": {
+    "authenticated_account_matches_skyrie31": true,
+    "repository_owner_matches_skyrie31": true,
+    "repository_push_permission": true,
+    "credential_values_printed_or_saved": false
+  },
+  "hosted_supabase_changed": false,
+  "vercel_deployed": false,
+  "verified_at": "2026-12-04T11:49:58.165236+00:00",
+  "phase_state": "Explicit user approval received for committing the nine reviewed files and publishing main plus subsequent actual-result documentation; no push performed at this pre-publication checkpoint.",
+  "prepared_candidate_scan": {
+    "files": 241,
+    "findings": 0
+  },
+  "prepared_documentation_diff_whitespace_check": "PASS",
+  "prepared_files": [
+    "AGENTS.md",
+    "README.md",
+    "docs/AI_ASSISTED_DEVELOPMENT.md",
+    "docs/COMPLETION_ROADMAP.md",
+    "docs/FINAL_PROJECT_AUDIT.md",
+    "docs/VERSION_CONTROL_REVIEW.md",
+    "docs/GITHUB_PUBLICATION_REVIEW.md",
+    "docs/ai-prompts/2026-12-04-github-publication-request.txt",
+    "docs/verification/github-prepublication.json"
+  ],
+  "immediate_remote_recheck": {
+    "checked_at": "2026-12-04T11:52:33.885621+00:00",
+    "remote_refs": [],
+    "approved_publication": true
+  }
+}

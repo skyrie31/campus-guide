@@ -1,0 +1,47 @@
+Proceed with the CampusGuide GitHub connection and publication phase.
+
+My GitHub repository is:
+https://github.com/skyrie31/campus-guide
+
+The local repository has already been initialized on `main`, with 238 tracked files, two genuine commits, and a clean working tree.
+
+Perform the following:
+
+1. Review `AGENTS.md`, `docs/COMPLETION_ROADMAP.md`, and `docs/VERSION_CONTROL_REVIEW.md`.
+2. Verify the current Git status, branch, commit history, and remote configuration.
+3. Verify that the provided GitHub repository is accessible and belongs to the intended account.
+4. Inspect the remote repository for existing commits or conflicting history.
+5. If the remote is empty and correct, configure it as `origin`.
+6. Perform a final security and privacy review of all tracked files and both commits before publication.
+7. Ensure that credentials, populated environment files, signed academic documents, private student information, dependencies, signing keys, and build outputs are excluded.
+8. Report the verification results and request my explicit approval before pushing to GitHub.
+9. After I approve, push the local `main` branch and establish upstream tracking.
+10. Verify that the remote commit history matches the local repository and that the source code is accessible.
+11. Update the README and project documentation with the actual GitHub repository URL.
+12. Record this genuine prompt and its results in the AI-assisted development documentation.
+13. Commit and publish the resulting documentation changes after approval.
+
+Do not force-push, overwrite existing remote history, fabricate commits, expose credentials, or make unnecessary application changes.
+
+If GitHub authentication is required, guide me through the secure authentication process. Do not request passwords or personal access tokens through chat.
+
+Report:
+
+- GitHub repository verification.
+- Remote configuration.
+- Security review results.
+- Local and remote commit history.
+- Push status.
+- Files modified.
+- Any manual actions required.
+- Updated completion roadmap.
+
+Do not configure hosted Supabase or deploy to Vercel yet. Stop after completing the GitHub phase and wait for my approval.
+
+Actual pre-publication approval follow-up (same task record):
+
+Assistant question:
+Approve committing the nine prepared instruction/documentation files and publishing local main to the public repository https://github.com/skyrie31/campus-guide? This will preserve the two existing commits, add the reviewed documentation commit, establish upstream tracking, and publish a subsequent documentation commit with the observed verification results. Owner/account/write permission and empty remote history are verified; both commits and all 241 current candidate files passed the scoped security review. No force push, hosted Supabase configuration, or Vercel deployment is included.
+
+User response:
+Approve GitHub commit and publication

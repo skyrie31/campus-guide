@@ -39,7 +39,7 @@ Flutter/Dart remains the mobile application. Next.js App Router, TypeScript, Rea
 - Validate note length/nonempty content and form inputs. Confirm deletion when removing a favorite also deletes its notes. Clear personal UI when the account/session changes.
 - Test with isolated records and two dedicated accounts. Do not modify real student records for testing.
 - Obtain explicit user approval before pushing, deploying, changing any hosted database/configuration, destructive operations, rewriting history, or major architecture/scope changes.
-- The current phase is local Git/version-control setup. Stop after it; hosted Supabase configuration requires a new explicit user approval.
+- The current phase is GitHub connection/publication. The destination may be verified and configured locally, but committing/publishing this phase's documentation and pushing require the user's explicit pre-publication approval. Stop after the GitHub phase; hosted Supabase configuration and Vercel deployment each require separate approval.
 
 ## Testing requirements
 

@@ -2,6 +2,8 @@
 
 Date: December 4, 2026 (Asia/Manila). Scope: local recovery investigation, repository hygiene, honest baseline preparation, project instructions and completion planning. Hosted Supabase setup is explicitly outside this phase and awaits a later approval.
 
+**Subsequent GitHub-phase checkpoint:** The local-setup evidence below is historical. The user supplied `https://github.com/skyrie31/campus-guide`; read-only Git/API checks verified a public repository with the expected owner and no remote commits/refs. It is now configured as local `origin`. Existing authentication matches the intended account and has push permission. Both original commits passed the history-wide review. Actual publication, documentation committing and upstream tracking await the requested explicit push approval. See `GITHUB_PUBLICATION_REVIEW.md` for the current phase; no hosted Supabase or Vercel work is authorized.
+
 ## History and repository findings
 
 **Original finding:** this workspace was not a Git repository. No original `.git` directory/pointer, bare project repository, nested repository or ancestor repository was found. No Git directory/work-tree/index override was set in the inspected process environment. **Approved follow-up:** `git init -b main` succeeded, followed by the honest current-state baseline `1e3e897e87fc3563e789428a34cb01073bd1c62b` with 238 tracked files. Its author/committer timestamp is December 4, 2026, 19:38:25 +08:00, using the configured identity with no date/identity overrides. No remote work is authorized.
