@@ -6,7 +6,7 @@ Flutter now has no Guest Mode. Use the existing ignored `.env.flutter.json` thro
 
 Verify fresh startup shows the original Splash then Login, with no campus module or guest link. Open Register, validate inputs, submit with an approved account only, confirm email, return to Login and sign in. Confirm a valid restored session opens Home, invalid/unconfirmed/expired sessions cannot enter, and logout/session loss clears all pushed campus/profile/private routes. Check Android hardware/predictive back and direct/deep-link access. Missing definitions must show one developer diagnostic; genuinely failed connection/initialization must show a clear error and Retry Connection. No configuration problem may enable offline/preview entry.
 
-Exercise all seven modules after authentication at the eight logical viewport sizes recorded in the responsive report, including landscape, increased text and a real keyboard. Confirm legacy local data is neither imported nor deleted and both clients retain the shared backend. Native storage/restart, real IME/touch/back and live cross-platform CRUD remain acceptance work; local widgets and synthetic browser sessions do not establish those results. Do not create additional hosted accounts, expand existing fixture approval or perform cleanup without approval.
+Exercise all seven modules after authentication at the nine logical viewport sizes recorded in the responsive report, including landscape, increased text and a real keyboard. Confirm legacy local data is neither imported nor deleted and both clients retain the shared backend. Native storage/restart, real IME/touch/back and live cross-platform CRUD remain acceptance work; local widgets and synthetic browser sessions do not establish those results. Do not create additional hosted accounts, expand existing fixture approval or perform cleanup without approval.
 
 ## Next.js guest checks
 
@@ -32,3 +32,11 @@ Authentication-phase checkpoint: the user has now approved the bounded plan in `
 10. After separate cleanup approval, delete only the dedicated records created for testing. Keep test account credentials out of logs, documentation, screenshots and source control.
 
 Record results in `FINAL_PROJECT_AUDIT.md` using PASS, FAIL, PARTIALLY IMPLEMENTED, NOT IMPLEMENTED or NOT VERIFIED, with evidence and date.
+
+## December 5 final Flutter/publication verification
+
+Fresh results: 38-file formatting check, clean analysis, 61 local tests (two opt-ins skipped), configured web release/debug Android builds, separate SDK initialization (two passed/one missing-config case skipped), hosted GET-only catalog equality (25 records) and isolated actual-release Edge walkthrough (36 captures; five in-memory note/favorite writes; zero hosted requests/page errors). Nine-size widget matrix and simulated keyboard are described in FLUTTER_RESPONSIVE_VERIFICATION.md. These are not native-device or live authenticated CRUD results. No new source regression was observed. See FLUTTER_FINALIZATION_PUBLICATION.md.
+
+For student-operated review, run `flutter run -d edge --dart-define-from-file=.env.flutter.json` using the saved public configuration and an existing confirmed approved account. Review startup, empty-field validation, all modules and detail links, original map controls, category filters, FAQ whole-word/ID behavior, responsive navigation, existing saved-record displays and logout/back. Register/modify/delete hosted fixtures only within explicit approval. Keep registration confirmation enabled. Do not assume the native app passed because browser widgets did.
+
+For Android acceptance, connect an authorized test phone/emulator and record the actual target identity, installation result, real IME/rotation/text scaling, touch pan/pinch/reset/full-screen, session restoration/process restart and back behavior. The existing debug APK is local only; this publication task authorizes no APK release or public download. Walking routes/landmarks require school-verified data and currently have no acceptance claim.

@@ -1,0 +1,200 @@
+# CampusGuide — Finalize Flutter UI Redesign and GitHub Publication
+
+Before proceeding with the Next.js web frontend redesign, finalize the existing Flutter UI redesign and publish the completed development work to GitHub.
+
+Repository:
+https://github.com/skyrie31/campus-guide
+
+## 1. Review the current project status
+
+Inspect:
+- AGENTS.md
+- FINAL_TERM_PROJECTPROPOSAL.pdf
+- IT415-Final Project Guidelines.pdf
+- docs/COMPLETION_ROADMAP.md
+- Existing Git commit history.
+- Current working tree.
+- All modified and untracked files.
+- Completed Flutter UI redesign.
+- Authentication improvements.
+- Responsive layout improvements.
+- Existing testing documentation.
+
+Run:
+- git status
+- git diff
+- git log --oneline -20
+- git remote -v
+- git branch -vv
+
+Identify which changes have already been committed and which remain unpublished.
+
+## 2. Verify the Flutter redesign
+
+Review all existing Flutter screens and confirm that the completed redesign preserves:
+
+- Professional Material Design interface.
+- Centralized design system.
+- Green-and-white CampusGuide branding.
+- Splash screen.
+- Login and Register screens.
+- Mandatory student authentication.
+- No guest access.
+- Working Supabase configuration.
+- Home dashboard.
+- Main navigation.
+- InteractiveViewer campus map.
+- Location search and walking directions.
+- Student procedures.
+- Ask Campus / FAQ.
+- School information.
+- Favorites.
+- Personal notes CRUD.
+- Account management.
+- Responsive layouts.
+
+Identify and fix remaining UI issues or regressions before committing.
+
+Do not claim that a feature is verified unless actual testing evidence exists.
+
+## 3. Run final Flutter verification
+
+Execute:
+- dart format on modified Dart files.
+- flutter analyze.
+- flutter test.
+- Appropriate Flutter build verification.
+- Actual application launch using the existing Supabase configuration.
+
+Verify responsive layouts, navigation, and authentication behavior.
+
+Report actual results and distinguish automated tests from actual emulator or physical-device testing.
+
+Do not create additional hosted accounts or modify hosted data without approval.
+
+## 4. Create meaningful Git commits
+
+Organize actual uncommitted changes into logical development milestones.
+
+Suggested commit messages:
+
+- feat(flutter): establish professional Material 3 design system
+- feat(auth): redesign login and registration screens
+- feat(flutter): redesign home dashboard and navigation
+- feat(map): improve campus map and location interfaces
+- feat(flutter): redesign procedures FAQ and school information
+- feat(flutter): redesign favorites notes and account screens
+- fix(flutter): improve responsive layouts and accessibility
+- test(flutter): add UI and authentication regression tests
+- docs: document Flutter redesign and AI-assisted development
+
+Use these messages only when they accurately describe actual changes.
+
+If changes are tightly related, combine them into an appropriate coherent commit.
+
+Do not:
+- Create empty commits.
+- Fabricate development history.
+- Backdate commits.
+- Duplicate existing commits.
+- Rewrite previously published history.
+- Force-push.
+- Artificially increase the commit count.
+
+Preserve all existing genuine commits.
+
+## 5. Verify repository security
+
+Before publishing, inspect all pending changes and unpublished commits for sensitive information.
+
+Ensure the following remain excluded:
+- .env.flutter.json
+- Populated environment files.
+- Supabase secret keys.
+- Service-role keys.
+- Database passwords.
+- Authentication tokens.
+- Private student information.
+- Signing keystores and signing passwords.
+- Private or signed academic documents.
+- Temporary verification files.
+- Build directories.
+- Large APK binaries.
+
+Keep safe environment configuration examples and setup instructions available.
+
+Do not expose credential values in logs or reports.
+
+## 6. Update academic documentation
+
+Review the actual IT415 Final Project Guidelines and identify the GitHub and AI-assisted development requirements.
+
+Update:
+- README.md
+- docs/COMPLETION_ROADMAP.md
+- docs/MANUAL_TEST_PLAN.md
+- Existing Flutter UI redesign documentation.
+- AI-assisted development documentation.
+- Genuine AI prompt records.
+
+Document:
+- Purpose of the Flutter redesign.
+- AI tools actually used.
+- Actual prompts used.
+- Generated suggestions.
+- Evaluation of those suggestions.
+- Modifications made.
+- Bugs discovered and fixed.
+- Actual testing results.
+- Remaining limitations.
+
+Verify whether at least six genuine AI prompt records are available, or the actual number required by the official guidelines.
+
+Do not fabricate missing AI prompt records.
+
+## 7. Publish the completed work
+
+I explicitly approve publishing the completed and security-reviewed Flutter UI redesign commits to the existing public GitHub repository:
+
+https://github.com/skyrie31/campus-guide
+
+Before pushing:
+- Verify the correct repository and branch.
+- Confirm the working tree is clean.
+- Confirm all unpublished commits are appropriate for public release.
+- Confirm credential scans passed.
+- Confirm no unrelated or private files are included.
+
+Push normally to origin/main.
+
+After pushing, verify:
+- Local main matches origin/main.
+- The remote repository contains the new commits.
+- The latest Flutter source files are available remotely.
+- README.md and documentation are updated.
+- No sensitive files were published.
+- The working tree is clean.
+
+## 8. Final report
+
+Provide:
+1. Flutter redesign completion status.
+2. Actual files changed.
+3. Actual testing results.
+4. Git commits created, including hashes and messages.
+5. Total genuine repository commits.
+6. GitHub publication status.
+7. Credential and sensitive-file verification.
+8. AI prompt documentation count.
+9. IT415 GitHub requirement compliance.
+10. Remaining academic requirements.
+11. Remaining technical blockers.
+12. Updated project completion roadmap.
+
+Stop after verifying the Flutter redesign and GitHub publication.
+
+Do not begin the Next.js frontend redesign yet.
+
+Do not deploy to Vercel or publish an APK release yet.
+
+The next phase will be the complete professional Next.js web frontend redesign with actual Flutter application previews and a functional Android APK download button.

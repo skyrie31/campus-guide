@@ -2,6 +2,10 @@
 
 Updated December 5, 2026 (Asia/Manila). This roadmap follows the revised proposal and IT415 guidelines. It continues the existing application; no new scaffolding is planned. See `VERSION_CONTROL_REVIEW.md` for the current Git-phase evidence and `FINAL_PROJECT_AUDIT.md` for the earlier application audit.
 
+## Latest finalization/publication checkpoint
+
+December 5, 2026: fresh final Flutter verification passed (61 local tests, 38-file formatting check, configured web/debug APK builds, separate SDK/catalog read checks and isolated browser walkthrough). Eleven genuine unpublished commits were reviewed in a 17-commit history; publication to the existing public repository is explicitly approved. Actual publication results will be recorded after the push in [the phase report](FLUTTER_FINALIZATION_PUBLICATION.md). The existing seven-module UI is finalized within the documented native/hosted testing limits. Next.js redesign is the requested next phase but has not begun. Hosted mutations, Vercel and APK release are outside this phase.
+
 ## Current checkpoint
 
 - Local Flutter/Next.js/Supabase code, migration/seed, tests and audit documentation exist.
@@ -94,7 +98,7 @@ Fix verified defects incrementally within the seven-module scope, commit each co
 
 **Status: PARTIALLY IMPLEMENTED.**
 
-Nine genuine task-prompt records are now documented, including the mandatory Flutter authentication/configuration request; authorization and debugging follow-ups remain attached to their original record. The count threshold is met. The team must still review phase/lifecycle coverage, explanations/evaluation and evidence of ChatGPT plus Codex or Claude Code; these Codex records alone do not establish ChatGPT use. Never invent missing conversations or split a prompt into multiple records.
+Ten genuine task-prompt records are now documented, including the mandatory Flutter authentication/configuration request; authorization and debugging follow-ups remain attached to their original record. The count threshold is met. The team must still review phase/lifecycle coverage, explanations/evaluation and evidence of ChatGPT plus Codex or Claude Code; these Codex records alone do not establish ChatGPT use. Never invent missing conversations or split a prompt into multiple records.
 
 **Exit evidence:** six or more authentic records with required tool/phase coverage, evaluated and understood by the team.
 

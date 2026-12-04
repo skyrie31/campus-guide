@@ -1,0 +1,195 @@
+{
+  "date": "2026-12-05",
+  "timezone": "Asia/Manila",
+  "scope": "Finalize existing Flutter UI and publish already completed work; no Next.js redesign or hosted mutation",
+  "initial_head": "e6b0dd1a7dbba2c7f7f34e761b473cfed1f88404",
+  "initial_remote_head": "117d708c74806bae7f9c78de07021597c1c3e21d",
+  "initial_commit_count": 17,
+  "initial_working_tree": "clean",
+  "existing_unpublished_commits": [
+    {
+      "hash": "0ed20064388325a1dcaf58e28c830caf9d1a4ab6",
+      "subject": "test(auth): cover guest guards and hosted schema definitions"
+    },
+    {
+      "hash": "f73f695a2cac37f17afdc531d5daa328e59a9522",
+      "subject": "test(auth): record read-only checks and guided testing checkpoint"
+    },
+    {
+      "hash": "96a302fe5da4b8502e08dbb7e77c96870119ceab",
+      "subject": "feat(flutter): add guest prompts and account-safe saved records"
+    },
+    {
+      "hash": "6224cdb57a032ba91a410e74f3171046820726c4",
+      "subject": "feat(web): add guest gates and refresh shared saved records"
+    },
+    {
+      "hash": "6dc5e39d3001a6d77814e3d86206d381d02eaac4",
+      "subject": "docs: record Guest Mode implementation and verification"
+    },
+    {
+      "hash": "33e93df79d1bf4ed18b53ca8ddf58c0a945fcc70",
+      "subject": "feat(flutter): gate startup by session and adapt campus screens"
+    },
+    {
+      "hash": "a783dc183b5a5a71da1b91807895822592e5e274",
+      "subject": "docs: record Flutter authentication and responsive verification"
+    },
+    {
+      "hash": "133e302687fb973da293fd8e52a794b5192e1f92",
+      "subject": "fix(flutter): configure Supabase launches and require sign-in"
+    },
+    {
+      "hash": "3499ffaa8e894d933decbab1876731e3cdf79d82",
+      "subject": "docs: record Flutter configuration fix and mandatory-auth checks"
+    },
+    {
+      "hash": "6328e50dbcfbe69abab84931e70c275fb70fec4d",
+      "subject": "feat(flutter): redesign campus modules with an adaptive design system"
+    },
+    {
+      "hash": "e6b0dd1a7dbba2c7f7f34e761b473cfed1f88404",
+      "subject": "docs: record Flutter redesign verification and screenshot evidence"
+    }
+  ],
+  "destination": {
+    "repository": "https://github.com/skyrie31/campus-guide",
+    "owner": "skyrie31",
+    "public": true,
+    "default_branch": "main",
+    "archived": false,
+    "disabled": false
+  },
+  "verification": {
+    "dart_format_files_checked": 38,
+    "dart_format_files_changed": 0,
+    "flutter_analyze": "PASS: no issues",
+    "flutter_test_passed": 61,
+    "ordinary_suite_opt_in_skipped": 2,
+    "configured_sdk_tests_passed": 2,
+    "configured_sdk_missing_configuration_case_skipped": 1,
+    "separate_hosted_get_only_catalog_test_passed": 1,
+    "hosted_catalog_records": 25,
+    "hosted_catalog_matches_original": true,
+    "web_release_build": "PASS",
+    "android_debug_build": "PASS",
+    "native_android_runtime": "NOT VERIFIED: only Windows and Edge targets connected",
+    "browser": {
+      "result": "PASS",
+      "stage": "after",
+      "screenshots": [
+        "splash",
+        "login",
+        "register",
+        "register-confirmation",
+        "home",
+        "campus",
+        "location",
+        "full-map",
+        "procedures",
+        "procedure-detail",
+        "faq",
+        "faq-answer",
+        "information",
+        "information-detail",
+        "favorites",
+        "notes",
+        "note-editor",
+        "note-delete",
+        "account",
+        "search",
+        "search-results",
+        "search-empty",
+        "notes-empty",
+        "records-error",
+        "favorites-empty",
+        "tablet-home",
+        "tablet-campus",
+        "tablet-information",
+        "tablet-login",
+        "tablet-register",
+        "login-320x568",
+        "login-360x640",
+        "login-412x915",
+        "login-600x960",
+        "login-768x1024",
+        "login-844x390"
+      ],
+      "requests_intercepted": 56,
+      "synthetic_writes": 5,
+      "hosted_requests": 0,
+      "page_errors": 0
+    },
+    "browser_output": "Ignored tmp/flutter-publication/ui; maintained harness copied with output directory changed only",
+    "email_enabled": true,
+    "signup_enabled": true,
+    "email_confirmation_required": true
+  },
+  "security": {
+    "history": {
+      "commits_reviewed": 17,
+      "tracked_path_versions_reviewed": 4575,
+      "unique_blobs_reviewed": 500,
+      "credential_or_private_path_findings": [],
+      "tracked_generated_artifacts": [],
+      "populated_local_config_value_matches": 0,
+      "unpublished_commits_reviewed": 11
+    },
+    "configuration_and_ignore_checks": {
+      "ignore_checks_passed": 17,
+      "populated_config_value_matches_in_tracked_files": 0,
+      "shared_public_client_configuration_matches": true,
+      "public_examples_tracked": true,
+      "signed_original_preserved_and_ignored": true,
+      "tracked_files": 366
+    },
+    "candidate_files_scanned_before_documentation": 366,
+    "candidate_pattern_findings": 0,
+    "scanner_regression_tests_passed": 4,
+    "no_hosted_accounts_or_mutations": true,
+    "signed_original_not_published": true,
+    "apk_and_temporary_files_not_published": true,
+    "limitations": "Pattern scan is limited; filenames, text, public campus content, synthetic fixtures and screenshot identity were also reviewed."
+  },
+  "apk": {
+    "path": "build/app/outputs/flutter-apk/app-debug.apk",
+    "bytes": 173866046,
+    "sha256": "3c527330d1fcceb59e9d45035a40ed942c4a729ee0ccdc974926e3f9c24424f3",
+    "tracked": false,
+    "installed_or_released": false
+  },
+  "academic": {
+    "guidelines_sections_reviewed": [
+      "III",
+      "V",
+      "VI",
+      "VII",
+      "X"
+    ],
+    "genuine_task_records_including_this_request": 10,
+    "minimum_required_records": 6,
+    "required_phase_coverage": [
+      "Initial Next.js scaffolding: record 1",
+      "Frontend implementation: records 6 and 9",
+      "Backend/database: record 4",
+      "Debugging/refactoring: record 8"
+    ],
+    "chatgpt_plus_codex_or_claude_evidence": "NOT VERIFIED: current authentic records establish Codex; team must supply authentic ChatGPT evidence",
+    "team_evaluation_and_explanation": "Required; agent evaluation is not proof of student understanding",
+    "repository_history_limit": "Original Flutter work predates the honest Git baseline; no history was reconstructed"
+  },
+  "publication": {
+    "explicit_approval": "Section 7 of the verbatim attached request",
+    "status": "APPROVED, NOT YET PUSHED AT THIS CHECKPOINT",
+    "push_mode": "ordinary main:main; no force",
+    "followup_receipt": "Record actual GitHub verification after the successful push"
+  },
+  "remaining": [
+    "Native Android runtime/IME/touch/back/TalkBack/process restoration",
+    "Controlled hosted authentication, A/B RLS and real same-account Flutter/Next.js CRUD/refresh acceptance",
+    "Walking routes/nearby landmarks/geographic marker coordinates absent from verified catalog",
+    "ChatGPT tool evidence, team evaluation/explanation and presentation video",
+    "Live deployment and submission links; Vercel not authorized in this phase",
+    "Official scope submission receipt and actual Week 17/18 dates; unresolved bonus amount"
+  ]
+}

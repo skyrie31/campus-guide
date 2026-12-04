@@ -51,3 +51,7 @@ The read-only public Auth settings check still reports email confirmation requir
 Remaining acceptance: real controlled-account login/registration/confirmation and same-account Flutter/Next.js CRUD/refresh; native Android execution (no Android target connected), OS restart/keyboard/back/touch/accessibility; release signing/distribution; verified route/landmark content. No Vercel deployment or GitHub publication of this phase is authorized. Source and evidence are committed locally under the existing workflow; see actual Git history for hashes.
 
 Local source commit: `6328e50dbcfbe69abab84931e70c275fb70fec4d` - feat(flutter): redesign campus modules with an adaptive design system. A subsequent documentation commit records observed results. Credential scanning covered all 366 candidate files with zero findings and the 29 staged source blobs with zero findings. Source whitespace passed; two verbatim upstream OFL files retain their original line-21 trailing space and fingerprints.
+
+## Finalization follow-up
+
+The December 5 publication phase reran analysis, 61 local tests, configured builds, SDK/GET-only catalog checks and the isolated 36-capture release walkthrough without changing application source or overwriting the original screenshots. No UI regression was found. See [actual finalization/publication evidence](FLUTTER_FINALIZATION_PUBLICATION.md); earlier local-only statements describe the original redesign checkpoint.

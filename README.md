@@ -2,6 +2,10 @@
 
 CampusGuide helps freshmen, transferees and new DNSC students find campus offices, understand procedures and access school information. The original Flutter app is retained alongside a new Next.js web frontend and shared Supabase integration.
 
+## Latest Flutter verification and publication checkpoint
+
+December 5, 2026: the existing redesign passed fresh analysis, 61 local tests, configured web/debug Android builds and the 36-capture isolated browser walkthrough. A separate GET-only Flutter SDK test matched all 25 hosted records. Native Android and live authenticated cross-platform acceptance remain unverified. The user approved normal publication of the security-reviewed pending commits; the push result is recorded after execution in [finalization and publication](docs/FLUTTER_FINALIZATION_PUBLICATION.md). The later historical sections describe their original checkpoints. No Next.js redesign, hosted mutation, Vercel deployment or APK release is included.
+
 ## Official modules
 
 1. User Authentication: register, log in and log out for personal records.

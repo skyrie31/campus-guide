@@ -43,3 +43,7 @@ The final actual Edge traversal captures every screen plus empty/error states, p
 Seventeen baseline captures are retained; the baseline walkthrough did not finish. Final after/result.json records the successful rendered-app run: 36 screenshots, 56 intercepted requests, five in-memory writes, zero hosted requests and zero page errors. review.json records checks, artifact fingerprint, preservation and security review. Raw logs and APK remain ignored. Browser fixtures show synthetic identity only.
 
 No physical-device, TalkBack, native IME/predictive-back, iOS or release-signing result is claimed. Simulated keyboard insets are not native keyboard execution. Hosted authenticated CRUD/ownership and real Flutter/Next.js synchronization still require the controlled accounts and approval boundaries in the existing testing plan. The currently required email confirmation setting was not changed.
+
+## Finalization follow-up
+
+The December 5 publication phase reran analysis, 61 local tests, configured builds, SDK/GET-only catalog checks and the isolated 36-capture release walkthrough without changing application source or overwriting the original screenshots. No UI regression was found. See [actual finalization/publication evidence](FLUTTER_FINALIZATION_PUBLICATION.md); earlier local-only statements describe the original redesign checkpoint.

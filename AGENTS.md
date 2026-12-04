@@ -72,8 +72,12 @@ Run checks relevant to actual changes and record the commands, results and limit
 - No force pushes, history rewriting, resets, cleanup deletions, remote overwrite, pushes or deployments without explicit permission. The prior GitHub publication approval is completed; publishing this phase's new commits requires new authorization.
 - Finish with commit hashes/subjects, branch, clean/dirty state, actual checks, remaining manual actions and approval gates. A local commit does not prove GitHub publication or satisfy missing historical collaboration evidence.
 
+## December 5 finalization publication authorization
+
+The user explicitly approved normal origin/main publication of completed, security-reviewed work in `docs/ai-prompts/2026-12-05-flutter-finalization-publication-request.txt`, section 7. Preserve all genuine commits, recheck the remote ancestor/clean tree/scans, then verify public history/source and record actual results. This authorization covers this finalization handoff; it does not authorize Next.js redesign, hosted mutations, Vercel or APK release. Future phases still require their applicable approvals.
+
 ## AI documentation and handoff
 
-Preserve actual prompts verbatim in `docs/ai-prompts/`; update `docs/AI_ASSISTED_DEVELOPMENT.md` with purpose, tool, actual results, evaluation and modifications. Do not split one prompt into several records or manufacture past prompts, outputs, screenshots, commits or tests. Nine genuine task records are now preserved; the team must still verify required lifecycle/tool coverage, including evidence of ChatGPT plus Codex/Claude Code. These Codex records alone do not establish ChatGPT use.
+Preserve actual prompts verbatim in `docs/ai-prompts/`; update `docs/AI_ASSISTED_DEVELOPMENT.md` with purpose, tool, actual results, evaluation and modifications. Do not split one prompt into several records or manufacture past prompts, outputs, screenshots, commits or tests. Ten genuine task records are now preserved; the team must still verify required lifecycle/tool coverage, including evidence of ChatGPT plus Codex/Claude Code. These Codex records alone do not establish ChatGPT use.
 
 Keep the roadmap and status evidence current. Present the final video in the required order: title; description; official modules; frontend/backend technologies; GitHub integration/history, then the actual live deployment.
