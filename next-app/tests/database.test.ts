@@ -67,6 +67,49 @@ test("schema, CRUD, constraints and two-user RLS in isolated PostgreSQL", async 
     assert.equal(configuration.policies.length, 8);
     assert.equal(configuration.triggers.length, 3);
     assert.equal(configuration.functions.length, 2);
+    const definitions = await db.query<{ definition_report: string }>(
+      await readFile(
+        new URL(
+          "../../supabase/verification/03_columns_and_functions.sql",
+          import.meta.url,
+        ),
+        "utf8",
+      ),
+    );
+    const definitionReport = JSON.parse(definitions.rows[0].definition_report);
+    assert.equal(definitionReport.columns.length, 17);
+    assert.equal(
+      definitionReport.columns.filter(
+        (column: { not_null: boolean }) => column.not_null,
+      ).length,
+      16,
+    );
+    assert.equal(
+      definitionReport.columns.filter(
+        (column: { default: string | null }) => column.default !== null,
+      ).length,
+      6,
+    );
+    assert.equal(definitionReport.functions.length, 2);
+    assert.ok(
+      definitionReport.functions.every(
+        (fn: { security_definer: boolean; definition: string }) =>
+          !fn.security_definer && fn.definition.includes("RETURNS trigger"),
+      ),
+    );
+    assert.equal(definitionReport.client_roles.length, 2);
+    assert.ok(
+      definitionReport.client_roles.every(
+        (role: { superuser: boolean; bypass_rls: boolean }) =>
+          !role.superuser && !role.bypass_rls,
+      ),
+    );
+    assert.equal(definitionReport.constraint_validation.length, 12);
+    assert.ok(
+      definitionReport.constraint_validation.every(
+        (constraint: { validated: boolean }) => constraint.validated,
+      ),
+    );
     await db.exec("set role anon");
     assert.equal(
       (await db.query("select * from public.campus_content")).rows.length,
