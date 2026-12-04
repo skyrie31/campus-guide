@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 import path from "node:path";
 import previewManifest from "./src/data/flutter-previews.json";
 const config: NextConfig = {
+  devIndicators: false,
   // Flutter and Next.js consume the same reviewed JSON and bundled fonts.
   turbopack: { root: path.resolve(__dirname, "..") },
   outputFileTracingRoot: path.resolve(__dirname, ".."),

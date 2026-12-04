@@ -1,0 +1,9 @@
+Remove the Next.js development indicator (the black circular N icon appearing in the bottom-left corner of the CampusGuide website).
+
+Inspect the existing Next.js configuration and set devIndicators to false, using the configuration supported by the installed Next.js version.
+
+Preserve all existing configuration settings and functionality.
+
+Restart the development server and verify that the icon no longer appears.
+
+Do not modify any other UI components or interrupt the ongoing website redesign.
