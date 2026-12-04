@@ -61,7 +61,7 @@ Run checks relevant to actual changes and record the commands, results and limit
 - Run `python scripts/check_source_secrets.py --git-candidates` for all unignored files and `--staged` for the actual index when the repository exists. Pattern scans are limited checks; manually review config, text/binary references, filenames and any new credential format too.
 - Use the user's configured Git author identity. If missing, ask for the intended identity; never invent one or change global identity settings. Never embed authentication credentials in a remote URL.
 - Default branch for a newly approved repository is `main`. Use short feature/fix/docs branches and real PR/review workflows when collaborating. Do not claim branch protection or reviews exist until verified.
-- No force pushes, history rewriting, resets, cleanup deletions, remote overwrite, pushes or deployments without explicit permission. The current user has not authorized a push.
+- No force pushes, history rewriting, resets, cleanup deletions, remote overwrite, pushes or deployments without explicit permission. The user approved this GitHub phase's reviewed `main` publication and verification-documentation pushes only; subsequent publication work requires new authorization.
 - Finish with commit hashes/subjects, branch, clean/dirty state, actual checks, remaining manual actions and approval gates. A local commit does not prove GitHub publication or satisfy missing historical collaboration evidence.
 
 ## AI documentation and handoff

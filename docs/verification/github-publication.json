@@ -1,0 +1,68 @@
+{
+  "verified_at": "2026-12-04T11:59:38.981803+00:00",
+  "repository_url": "https://github.com/skyrie31/campus-guide",
+  "owner": "skyrie31",
+  "visibility": "public",
+  "published_branch": "main",
+  "verified_publication_head": "cfea11b49c8fd1ffc47d120526a9ded979ae2f20",
+  "upstream": "origin/main",
+  "remote_head_matches_local": true,
+  "remote_commit_chain_matches_local": true,
+  "published_commits": [
+    {
+      "sha": "cfea11b49c8fd1ffc47d120526a9ded979ae2f20",
+      "subject": "docs: prepare verified CampusGuide GitHub publication"
+    },
+    {
+      "sha": "ebc6ef3277c4baf98047513b2df6467ba5ee1eff",
+      "subject": "docs: record Git baseline verification and remote setup guidance"
+    },
+    {
+      "sha": "1e3e897e87fc3563e789428a34cb01073bd1c62b",
+      "subject": "chore: establish current CampusGuide implementation baseline"
+    }
+  ],
+  "canonical_commit_tree_sha": "867a8a1f8c3bf264258ecdc756580fcc1b1ef570",
+  "public_tree_matches_local": true,
+  "public_tracked_files": 241,
+  "public_source_checks": [
+    {
+      "path": "README.md",
+      "public_content_access": true,
+      "blob_matches_local_commit": true,
+      "html_url": "https://github.com/skyrie31/campus-guide/blob/cfea11b49c8fd1ffc47d120526a9ded979ae2f20/README.md"
+    },
+    {
+      "path": "lib/main.dart",
+      "public_content_access": true,
+      "blob_matches_local_commit": true,
+      "html_url": "https://github.com/skyrie31/campus-guide/blob/cfea11b49c8fd1ffc47d120526a9ded979ae2f20/lib/main.dart"
+    },
+    {
+      "path": "next-app/src/app/page.tsx",
+      "public_content_access": true,
+      "blob_matches_local_commit": true,
+      "html_url": "https://github.com/skyrie31/campus-guide/blob/cfea11b49c8fd1ffc47d120526a9ded979ae2f20/next-app/src/app/page.tsx"
+    },
+    {
+      "path": "supabase/migrations/202612040001_campusguide.sql",
+      "public_content_access": true,
+      "blob_matches_local_commit": true,
+      "html_url": "https://github.com/skyrie31/campus-guide/blob/cfea11b49c8fd1ffc47d120526a9ded979ae2f20/supabase/migrations/202612040001_campusguide.sql"
+    }
+  ],
+  "working_tree_after_push": "clean",
+  "force_push_used": false,
+  "hosted_supabase_changed": false,
+  "vercel_deployed": false,
+  "verification_scope": "Observed initial three-commit publication before the result-receipt commit. The final receipt commit is separately checked against the live remote after its approved push; its own hash is not embedded here.",
+  "history_security_review": {
+    "commits_reviewed": 3,
+    "tracked_path_versions_reviewed": 717,
+    "unique_blobs_reviewed": 238,
+    "credential_or_private_path_findings": [],
+    "tracked_generated_artifacts": []
+  },
+  "explicit_user_approval": "Approve GitHub commit and publication",
+  "verification_refinement": "Branch-alias tree response reported the commit ID; canonical tree identity was verified through the published Git commit, followed by full file/blob/mode and sampled content equality."
+}

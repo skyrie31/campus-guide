@@ -126,7 +126,9 @@ Local version control is initialized on `main`. The honest current-state baselin
 
 The verified GitHub destination is [skyrie31/campus-guide](https://github.com/skyrie31/campus-guide), a public repository owned by `skyrie31`. It is configured as local `origin` for fetch and push: `https://github.com/skyrie31/campus-guide.git`. Read-only Git/API checks found the repository empty before publication. The existing Git Credential Manager identity matches `skyrie31`, and the GitHub API reports repository push permission. No credential values were printed or committed.
 
-**Publication is pending explicit approval.** No push or upstream tracking has been established yet. This README update and the genuine prompt/review documentation are prepared locally and will be committed/published only after approval. A public repository URL existing is not proof that the CampusGuide source/history has been published. See `docs/GITHUB_PUBLICATION_REVIEW.md` for the pre-publication review and `docs/VERSION_CONTROL_REVIEW.md` for the earlier local setup.
+**Publication verified after explicit approval.** Local `main` tracks `origin/main`. The initial publication head was `cfea11b49c8fd1ffc47d120526a9ded979ae2f20` (`docs: prepare verified CampusGuide GitHub publication`), preserving both original local commits. Live Git refs and unauthenticated GitHub API checks confirmed the same commit chain, the exact canonical Git tree and all 241 file entries at that checkpoint. Public README, Flutter/Next.js source and migration contents were also compared byte-for-byte with their committed blobs.
+
+This results-documentation commit records those observed checks; [the live commit history](https://github.com/skyrie31/campus-guide/commits/main) includes subsequent genuine verification documentation. See `docs/GITHUB_PUBLICATION_REVIEW.md` and `docs/verification/github-publication.json` for scoped evidence, and `docs/VERSION_CONTROL_REVIEW.md` for the earlier local setup. Collaboration reviews and branch protection are not inferred from successful publication.
 
 Preserve any authentic original history recovered later and inspect it before integration. Do not force-push or overwrite remote history. No public Vercel deployment URL has been verified.
 
@@ -149,7 +151,7 @@ Standard Next.js hosting needs no `vercel.json`. No Sites hosting project was re
 - The supplied map is an interactive image; it has no GPS or invented marker coordinates.
 - School text is preserved; office hours, room assignments, contacts and requirements need school confirmation.
 - Account notes are online-only; cross-device changes appear after refresh/pull-to-refresh. There is no automatic legacy-favorite migration or real-time sync.
-- The GitHub destination/owner, empty pre-publication history and current account permission are verified; actual publication/upstream tracking, collaboration, Vercel configuration and live deployment remain unverified.
+- GitHub destination/owner, approved publication, upstream tracking and public source/history are verified. Historical collaboration/review evidence, branch protection, Vercel configuration and live deployment remain unverified.
 - Three authentic task-prompt records are available here. At least six, required lifecycle coverage, and evidence of ChatGPT plus Codex/Claude Code are required. Approval follow-ups are retained with their original record rather than counted separately.
 
 Use `docs/PRESENTATION_CHECKLIST.md` for the required video/submission order, `docs/AI_ASSISTED_DEVELOPMENT.md` for genuine prompt evidence, and `docs/FINAL_PROJECT_AUDIT.md` for the compliance assessment and remaining actions.
