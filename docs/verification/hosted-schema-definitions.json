@@ -1,0 +1,51 @@
+{
+  "result": "PASS",
+  "source": "User-transferred read-only hosted definition_report compared with exact migration in isolated PostgreSQL",
+  "hosted_postgres_version": "17.12",
+  "column_count": 17,
+  "not_null_columns": 16,
+  "nullable_columns": [
+    "campus_content.location_id"
+  ],
+  "defaults": [
+    {
+      "table": "campus_content",
+      "column": "details",
+      "default": "'{}'::jsonb"
+    },
+    {
+      "table": "campus_content",
+      "column": "created_at",
+      "default": "now()"
+    },
+    {
+      "table": "favorites",
+      "column": "created_at",
+      "default": "now()"
+    },
+    {
+      "table": "personal_notes",
+      "column": "id",
+      "default": "gen_random_uuid()"
+    },
+    {
+      "table": "personal_notes",
+      "column": "created_at",
+      "default": "now()"
+    },
+    {
+      "table": "personal_notes",
+      "column": "updated_at",
+      "default": "now()"
+    }
+  ],
+  "complete_function_definitions_match_migration": true,
+  "security_invoker_functions": [
+    "touch_personal_note",
+    "validate_campus_reference"
+  ],
+  "empty_function_search_paths": true,
+  "client_roles_no_superuser_or_rls_bypass": true,
+  "validated_constraints": 12,
+  "hosted_writes_performed": false
+}

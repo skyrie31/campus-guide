@@ -1,0 +1,24 @@
+{
+  "result": "PASS",
+  "repository": "https://github.com/skyrie31/campus-guide",
+  "public": true,
+  "owner": "skyrie31",
+  "remote_main": "117d708c74806bae7f9c78de07021597c1c3e21d",
+  "approved_commits": [
+    "de78d2d60d23078ee86378e12264dd66f509f8ea",
+    "117d708c74806bae7f9c78de07021597c1c3e21d"
+  ],
+  "previous_remote_head": "16e7766824f6c83b8e9d132a8322b0dc3c1b3614",
+  "public_files_verified_byte_for_byte": [
+    "lib/main.dart",
+    "next-app/scripts/check-hosted-connection.mjs",
+    "docs/HOSTED_SUPABASE_CONFIGURATION.md"
+  ],
+  "force_push": false,
+  "commits_reviewed": 2,
+  "path_versions_reviewed": 492,
+  "distinct_blobs_reviewed": 246,
+  "credential_privacy_pattern_findings": 0,
+  "tracked_files": 249,
+  "ignore_checks_passed": 11
+}

@@ -1,0 +1,41 @@
+{
+  "result": "PASS",
+  "date": "2026-12-04",
+  "command": "RUN_HOSTED_AUTH_GUEST_TESTS=true npx playwright test auth-guest.spec.ts --project=desktop",
+  "browser": "installed Edge, headless desktop",
+  "checks": [
+    {
+      "title": "signed-out students are redirected from personal records",
+      "project": "desktop",
+      "statuses": [
+        "passed"
+      ]
+    },
+    {
+      "title": "missing or invalid confirmation codes produce a safe error",
+      "project": "desktop",
+      "statuses": [
+        "passed"
+      ]
+    },
+    {
+      "title": "invalid registration inputs make no signup request",
+      "project": "desktop",
+      "statuses": [
+        "passed"
+      ]
+    },
+    {
+      "title": "mocked login rejection releases the loading state",
+      "project": "desktop",
+      "statuses": [
+        "passed"
+      ]
+    }
+  ],
+  "hosted_accounts_created": 0,
+  "hosted_personal_writes": 0,
+  "signup_requests_blocked": true,
+  "login_rejection_mocked": true,
+  "real_authenticated_behavior_verified": false
+}

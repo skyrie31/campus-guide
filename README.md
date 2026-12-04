@@ -16,6 +16,8 @@ CampusGuide helps freshmen, transferees and new DNSC students find campus office
 
 The initial workspace contained Flutter only. The approved Next.js/shared backend implementation is now published at [skyrie31/campus-guide](https://github.com/skyrie31/campus-guide). The user applied the approved migration and original 25-record seed to the selected hosted Supabase project. Both clients' read-only SDK checks and actual local Next.js public pages reached that catalog. The current phase's new local changes require approval before another GitHub push. No Vercel deployment has occurred.
 
+The two hosted-configuration commits were subsequently approved and published through `117d708`; public history/source and synchronized local/upstream branches were verified. Authentication/authorization testing is now in progress under separate approval. The remaining hosted definition gaps are closed: seventeen columns, defaults/nullability, complete trigger-function source and non-bypass role flags match the migration. Four guest/validation/error browser checks passed, with no real signup/login performed by those tests. Controlled A/B registration, confirmation, real sessions and authorization results remain pending in [the phase report](docs/AUTHENTICATION_AUTHORIZATION_TESTING.md). New testing-phase commits need separate publication approval.
+
 Without backend configuration, Next.js shows a labeled preview catalog and disables accounts/saving. Flutter retains its existing device favorites. Device favorites are never silently uploaded into an account. With configuration, both apps read the same database and personal records require login. Live Auth, persistence and cross-platform acceptance tests remain necessary.
 
 ## Technology and structure
@@ -165,6 +167,6 @@ Standard Next.js hosting needs no `vercel.json`. No Sites hosting project was re
 - School text is preserved; office hours, room assignments, contacts and requirements need school confirmation.
 - Account notes are online-only; cross-device changes appear after refresh/pull-to-refresh. There is no automatic legacy-favorite migration or real-time sync.
 - GitHub destination/owner, approved publication, upstream tracking and public source/history are verified. Historical collaboration/review evidence, branch protection, Vercel configuration and live deployment remain unverified.
-- Four authentic task-prompt records are available here. At least six, required lifecycle coverage, and evidence of ChatGPT plus Codex/Claude Code are required. Approval/debugging follow-ups are retained with their original record rather than counted separately.
+- Five authentic task-prompt records are available here. At least six, required lifecycle coverage, and evidence of ChatGPT plus Codex/Claude Code are required. Approval/debugging follow-ups are retained with their original record rather than counted separately.
 
 Use `docs/PRESENTATION_CHECKLIST.md` for the required video/submission order, `docs/AI_ASSISTED_DEVELOPMENT.md` for genuine prompt evidence, and `docs/FINAL_PROJECT_AUDIT.md` for the compliance assessment and remaining actions.

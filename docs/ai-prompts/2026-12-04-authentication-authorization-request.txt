@@ -1,0 +1,190 @@
+Proceed with the next CampusGuide completion phase: GitHub Publication Update and Comprehensive Authentication and Authorization Testing.
+
+The hosted Supabase configuration and initial read-only connectivity phase has been completed successfully.
+
+Current verified results:
+- campus_content: 25 records.
+- favorites: 0 records.
+- personal_notes: 0 records.
+- RLS enabled on all three tables.
+- 12 key/check constraints, 5 indexes, 3 enabled triggers, and 8 policies verified.
+- Anonymous access to private tables denied.
+- Flutter and Next.js successfully retrieve all 25 hosted campus records.
+- Flutter analysis, 14 ordinary Flutter tests, 1 hosted read test, web lint/typecheck, and 5 local web/database tests passed.
+
+Use the following references:
+- AGENTS.md
+- FINAL_TERM_PROJECTPROPOSAL.pdf
+- IT415-Final Project Guidelines.pdf
+- docs/COMPLETION_ROADMAP.md
+- docs/HOSTED_SUPABASE_CONFIGURATION.md
+- docs/IMPLEMENTATION_PLAN.md
+- docs/MANUAL_TEST_PLAN.md
+- Existing Flutter, Next.js, and Supabase source code
+
+Preserve all completed work. Do not rebuild the application.
+
+**Part 1 — Publish completed GitHub commits**
+
+I explicitly approve publishing these two existing local commits to the established public GitHub repository:
+
+- de78d2d — fix(flutter): keep hosted campus content in ascending ID order
+- 117d708 — chore(supabase): record verified hosted setup and read checks
+
+Repository:
+https://github.com/skyrie31/campus-guide
+
+Before pushing:
+- Verify the current branch, remote, working tree, and unpublished commits.
+- Repeat necessary credential and sensitive-file checks.
+- Confirm populated environment files, private documents, and credentials remain excluded.
+
+Push the approved commits normally without force-pushing or rewriting history.
+
+Verify that local main and origin/main are synchronized.
+
+**Part 2 — Authentication and authorization preparation**
+
+Review the existing authentication implementation in both Flutter and Next.js.
+
+Inspect:
+- Registration.
+- Email confirmation.
+- Login and logout.
+- Session management and persistence.
+- Protected routes and screens.
+- Authentication callback handling.
+- Input validation.
+- Error messages.
+- Loading states.
+- Expired or invalid sessions.
+- Access to personal records.
+
+Review the remaining hosted schema verification gaps, including column defaults, nullability, and function bodies, using safe read-only checks.
+
+Do not claim these items are verified until actual evidence is obtained.
+
+**Part 3 — Hosted authentication testing**
+
+I approve proceeding with the authentication and authorization testing phase.
+
+Before creating test accounts or inserting hosted test records, explain the required test data and request my explicit approval for those operations.
+
+Guide me through creating two controlled test accounts, Student A and Student B, using email addresses that I can access.
+
+Never request my email account password or expose test passwords, authentication tokens, or private credentials.
+
+Test the following:
+- Valid registration.
+- Email confirmation and delivery.
+- Successful login.
+- Invalid login rejection.
+- Duplicate registration handling.
+- Logout.
+- Session persistence after refreshing or reopening.
+- Access to protected features.
+- Authentication callback behavior.
+- Using the same account on Flutter and Next.js.
+
+Do not disable email confirmation to bypass testing problems.
+
+**Part 4 — Authorization and RLS testing**
+
+Using approved test accounts and ordinary authenticated client credentials, verify:
+- Student A can access their own private records.
+- Student B can access their own private records.
+- Student A cannot read, modify, or delete Student B's records.
+- Student B cannot read, modify, or delete Student A's records.
+- Anonymous users cannot access private records.
+- Students cannot modify official campus content.
+- Users cannot create favorites or notes on behalf of another user.
+- Duplicate favorites are prevented.
+- Notes cannot be attached to another user's favorite.
+
+Use only the minimum approved test records needed for authorization verification.
+
+Do not use service-role credentials to bypass RLS during client authorization tests.
+
+Request approval before deleting hosted test records or accounts.
+
+**Part 5 — Fixes and regression testing**
+
+Fix actual authentication or authorization issues discovered during testing.
+
+Preserve:
+- All seven official CampusGuide modules.
+- Original verified campus data.
+- Existing Flutter application and assets.
+- Green-and-white branding.
+- Shared Supabase architecture.
+- Rule-based FAQ matching.
+- Existing responsive Next.js interface.
+
+Run all relevant Flutter, Next.js, database, and security regression tests.
+
+Report actual results. Clearly distinguish local, hosted, simulated, browser, emulator, and physical-device testing.
+
+**Part 6 — Documentation and version control**
+
+Update:
+- README.md
+- docs/COMPLETION_ROADMAP.md
+- docs/MANUAL_TEST_PLAN.md
+- Authentication and authorization testing documentation.
+- AI-assisted development documentation.
+- Genuine AI prompt records.
+
+Document this actual prompt, its purpose, tool, evaluation, results, and modifications.
+
+Create meaningful Git commits for completed changes.
+
+Request separate approval before publishing any new commits created during this testing phase.
+
+**Security requirements**
+
+- Never disable RLS.
+- Never expose or commit credentials.
+- Never perform destructive database operations without approval.
+- Never overwrite official campus information.
+- Never fabricate testing results or AI usage records.
+- Preserve existing working features.
+- Follow AGENTS.md.
+
+**Final report**
+
+Provide:
+1. GitHub publication status.
+2. Authentication implementation findings.
+3. Actual authentication test results.
+4. Student A and Student B authorization test results.
+5. RLS verification results.
+6. Bugs discovered and fixed.
+7. Files created or modified.
+8. Regression test results.
+9. Git commits created.
+10. Remaining blockers and limitations.
+11. Updated project completion roadmap.
+12. Recommended next phase.
+
+Guide me through manual dashboard or application actions one step at a time.
+
+Stop after comprehensive authentication and authorization testing. Wait for my approval before proceeding to full CRUD and cross-platform synchronization testing, native APK testing, or Vercel deployment.
+
+--- Actual bounded-test approval follow-up (same record) ---
+The approval question proposed the documented two controlled accounts, A-to-LOC001 and B-to-LOC002 favorite/note fixtures, duplicate/forged-owner attempts and expected-denied cross-owner UPDATE/DELETE attempts; stop at the first unexpected mutation; no planned cleanup/account deletion or official-content changes.
+User's exact answer:
+Approve these test accounts, fixtures and denial attempts
+
+--- Actual read-only definition-report confirmation (same record) ---
+Definition report saved
+
+--- Actual SMTP status answer (same record) ---
+Custom SMTP is enabled
+
+--- Actual Student A guided answers (same record; no credentials retained) ---
+Registration response: The check-your-email message appeared
+Initial email confirmation response: Email arrived; a sign-in or error page appeared
+Visible result clarification: its says unavailable
+Further clarification: The browser says the site cannot be reached/unavailable
+Explicit HTTP loopback page: Yes, the CampusGuide login page opens
+Subsequent login result: Favorites & personal notes opens

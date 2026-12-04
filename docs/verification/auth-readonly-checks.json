@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-04",
+  "command": "node scripts/check-auth-readonly.mjs",
+  "result": "PASS",
+  "read_only": true,
+  "campus_content_records": 25,
+  "anonymous_private_reads_denied": {
+    "favorites": true,
+    "personal_notes": true
+  },
+  "invalid_token_user_rejected": {
+    "status": 403,
+    "code": "bad_jwt"
+  },
+  "invalid_token_private_read_rejected": {
+    "status": 401,
+    "code": "PGRST301"
+  },
+  "accounts_created": 0,
+  "sign_in_attempts": 0,
+  "hosted_data_writes": 0,
+  "real_expired_session_tested": false
+}

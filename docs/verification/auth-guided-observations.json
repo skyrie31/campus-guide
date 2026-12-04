@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-04",
+  "source": "User-reported guided UI operations, not direct SDK session inspection",
+  "student_a": {
+    "registration_check_email_message": true,
+    "confirmation_email_received": true,
+    "automatic_confirmation_redirect": "Browser site-unreachable result; failing origin/device not yet established",
+    "explicit_http_loopback_auth_page_accessible": true,
+    "subsequent_password_login_opened_protected_favorites": true,
+    "refresh_and_tab_reopen_persistence": "PENDING USER RESULT"
+  },
+  "student_b": "NOT STARTED",
+  "private_test_fixtures_created_by_assistant": 0,
+  "credentials_or_session_values_included": false
+}
