@@ -13,6 +13,7 @@ Updated December 4, 2026 (Asia/Manila). This roadmap follows the revised proposa
 - Native release/device testing, hosted authenticated acceptance and Vercel deployment remain NOT VERIFIED. Historical development/collaboration, branch protection and review policies are not established by publication alone.
 - The user subsequently approved publishing `de78d2d` and `117d708`; an ordinary push and live public GitHub checks verified synchronization at `117d708`. Comprehensive Auth/authorization preparation is now approved, including the bounded A/B fixture/denial-attempt plan. Report 03 closes column/default/nullability/function-source gaps; five local tests and four guest browser checks passed. Actual controlled registration/delivery/sessions/A/B results remain pending; see `AUTHENTICATION_AUTHORIZATION_TESTING.md`.
 - **Stop after authentication/authorization testing. New testing-phase commits require separate publication approval. Planned fixture/account cleanup, full CRUD/synchronization acceptance, native APK testing and Vercel deployment require separate approval.**
+- Subsequent Guest Mode request implemented: both apps keep public browsing open, offer consistent three-choice prompts for personalized features, refresh shared saved records correctly and clear private state/dialogs on account changes. Flutter analysis/22 local tests, five web/database tests, production web build and 36 browser checks passed; nine browser cases use synthetic authenticated sessions. Existing hosted public data/anonymous-denial checks still pass. See `GUEST_MODE_IMPLEMENTATION.md`; live authenticated cross-platform records remain NOT VERIFIED because the optional local Student A test configuration is empty.
 
 ## 1. GitHub setup
 
@@ -41,6 +42,8 @@ Email provider/signup are enabled and confirmation is required. After separate a
 
 **Status: IN PROGRESS; authenticated hosted behavior remains NOT VERIFIED.**
 
+Guest Mode and isolated authenticated UX coverage now pass, including account-switch races/private-editor dismissal and pending-action cancellation. These do not complete the remaining hosted A/B, confirmation-callback or real-session acceptance work.
+
 Source review, read-only complete schema definitions, signed-out guards/callback errors, client validation and mocked loading/error recovery are complete within their recorded limits. The user reports custom SMTP enabled and approved two controlled accounts, one favorite/note each (A→LOC001, B→LOC002), and the bounded negative attempts. Registration and real sessions are guided one step at a time. Do not expand fixtures, perform planned cleanup, or infer A/B acceptance from local mocks. See `AUTHENTICATION_AUTHORIZATION_TESTING.md` for the exact approval and actual results.
 
 Use two dedicated accounts A/B and isolated records. Execute registration, email confirmation, login/logout, validation, expired session and protected-route tests. Verify account switching/back navigation clears personal data. Test owner-only visibility, rejected forged ownership, cross-owner relationship constraints and denied student/anonymous official-content writes through real sessions. Follow `MANUAL_TEST_PLAN.md` and retain sanitized actual results.
@@ -50,6 +53,8 @@ Use two dedicated accounts A/B and isolated records. Execute registration, email
 ## 4. Cross-platform CRUD and synchronization testing
 
 **Status: NOT VERIFIED against a shared hosted backend.**
+
+Guest Mode fixes implement refresh/resume synchronization and correct stale web server-prop state. Isolated browser and Flutter tests verify other-client updates becoming visible and account separation; no new hosted personal-record CRUD was performed. Full live same-account acceptance remains pending the controlled credentials/records and existing approval boundaries.
 
 Through the website, create/read/update/delete notes linked to saved locations/procedures; verify duplicates, deletion confirmation, validation/errors and persistence after refresh. Use the same account in Flutter, refresh/pull-to-refresh, and verify web/mobile changes in both directions. Test account B isolation and failed network/retry behavior. Keep device-only favorites distinct and never silently import them.
 
@@ -83,7 +88,7 @@ Fix verified defects incrementally within the seven-module scope, commit each co
 
 **Status: PARTIALLY IMPLEMENTED.**
 
-Five genuine task-prompt records are now documented, including the new publication/authentication/authorization request; authorization and debugging follow-ups remain attached to their original record. Recover at least one more authentic record and ensure the complete set covers initial scaffolding, frontend, backend/database and debugging/refactoring across the project's life. Include actual prompt, purpose, tool, team evaluation and modifications. Evidence of ChatGPT plus Codex or Claude Code is required; these Codex records alone do not establish that coverage. Never invent missing conversations or split a prompt into multiple records.
+Six genuine task-prompt records are now documented, including the Guest Mode request; authorization and debugging follow-ups remain attached to their original record. The count threshold is met. The team must still review phase/lifecycle coverage, explanations/evaluation and evidence of ChatGPT plus Codex or Claude Code; these Codex records alone do not establish ChatGPT use. Never invent missing conversations or split a prompt into multiple records.
 
 **Exit evidence:** six or more authentic records with required tool/phase coverage, evaluated and understood by the team.
 

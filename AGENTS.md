@@ -26,6 +26,8 @@ Flutter/Dart remains the mobile application. Next.js App Router, TypeScript, Rea
 - Use explicit location categories. Keep card/UI state attached to record IDs and refresh it after detail mutations.
 - Preserve the supplied interactive map and its pan/zoom/reset/full-screen behavior. Do not invent coordinates, GPS features or school facts.
 - Prefer the configured Supabase catalog as the shared source. Clearly label offline/preview data. Never silently upload device favorites into an account.
+- Keep public startup/navigation available to guests. Gate favorites and notes with Sign In, Create an Account and Continue as Guest; do not turn public campus pages into a login wall. Preserve legacy device data without exposing or writing it through guest UI.
+- Refresh shared saved records on explicit refresh (and Flutter resume), replace stale server-prop state, and clear account-dependent data/dialogs when the owner changes. Bind pending mutations to the initiating owner; never describe refresh-based synchronization as realtime.
 - Review schema changes and add new migrations for future applied-schema changes; do not rewrite a migration already used by another environment.
 - Preserve lockfiles. Do not commit dependency directories, generated build outputs or machine-specific configuration. Portable Flutter platform registration/type declaration files may be intentionally tracked; review them rather than excluding all generated source indiscriminately.
 - Record results honestly with PASS, FAIL, PARTIALLY IMPLEMENTED, NOT IMPLEMENTED or NOT VERIFIED. Code existence is not a behavioral test.
@@ -39,7 +41,7 @@ Flutter/Dart remains the mobile application. Next.js App Router, TypeScript, Rea
 - Validate note length/nonempty content and form inputs. Confirm deletion when removing a favorite also deletes its notes. Clear personal UI when the account/session changes.
 - Test with isolated records and two dedicated accounts. Do not modify real student records for testing.
 - Obtain explicit user approval before pushing, deploying, changing any hosted database/configuration, destructive operations, rewriting history, or major architecture/scope changes.
-- The current phase is comprehensive authentication/authorization testing. The user approved publication of the existing `de78d2d` and `117d708` commits; that ordinary push is completed and verified. They separately approved two controlled A/B accounts, one favorite/note per account (A→LOC001, B→LOC002), duplicate/forged-owner attempts and expected-denied cross-owner UPDATE/DELETE attempts against only those synthetic fixtures. Stop at the first unexpected successful mutation. These approvals do not authorize planned cleanup/account deletion, other schema/configuration changes, full CRUD/synchronization acceptance, native APK testing, Vercel deployment or publication of new testing-phase commits. Keep confirmation and RLS enabled; use ordinary client credentials. New approvals must be recorded before expanding this scope.
+- The user subsequently requested consistent Guest Mode and shared-record UX in both existing apps; local implementation and isolated guest/authenticated testing are authorized. The earlier bounded hosted A/B approval remains recorded in `docs/AUTHENTICATION_AUTHORIZATION_TESTING.md` (one favorite/note per account, A→LOC001 and B→LOC002, specific negative attempts; stop at an unexpected mutation). Guest Mode made no hosted changes. Planned cleanup/account deletion, new hosted schema/configuration changes, native APK testing, Vercel deployment and publication of new local commits still require separate approval. Keep confirmation and RLS enabled; use ordinary client credentials. Report live authenticated synchronization separately from simulated tests.
 
 ## Testing requirements
 
@@ -66,6 +68,6 @@ Run checks relevant to actual changes and record the commands, results and limit
 
 ## AI documentation and handoff
 
-Preserve actual prompts verbatim in `docs/ai-prompts/`; update `docs/AI_ASSISTED_DEVELOPMENT.md` with purpose, tool, actual results, evaluation and modifications. Do not split one prompt into several records or manufacture past prompts, outputs, screenshots, commits or tests. At least six authentic records covering the required project phases and evidence of ChatGPT plus Codex/Claude Code are still required for submission.
+Preserve actual prompts verbatim in `docs/ai-prompts/`; update `docs/AI_ASSISTED_DEVELOPMENT.md` with purpose, tool, actual results, evaluation and modifications. Do not split one prompt into several records or manufacture past prompts, outputs, screenshots, commits or tests. Six genuine task records are now preserved; the team must still verify required lifecycle/tool coverage, including evidence of ChatGPT plus Codex/Claude Code. These Codex records alone do not establish ChatGPT use.
 
 Keep the roadmap and status evidence current. Present the final video in the required order: title; description; official modules; frontend/backend technologies; GitHub integration/history, then the actual live deployment.

@@ -1,0 +1,23 @@
+&#x20;Implement a consistent Guest Mode and authenticated user experience across my existing CampusGuide Flutter and Next.js applications.
+
+
+
+Requirements:
+
+- Do not require users to log in when opening either application.
+- Allow guests to access the homepage, interactive campus map, location search, student procedures, FAQs, and school information.
+- Require authentication only for personalized features such as saved favorites and personal notes.
+- When a guest attempts to use a restricted feature, display a user-friendly authentication prompt with Sign In, Create an Account, and Continue as Guest options.
+- Use the existing shared Supabase authentication system.
+- Allow users to use the same account on both Flutter and Next.js.
+- Synchronize favorites and personal notes across both platforms.
+- Configure Row Level Security to allow anonymous read-only access to public campus information while protecting private user records.
+- Prevent unauthorized creation, modification, or deletion of private records.
+- Preserve the existing UI, branding, navigation, and functionality.
+- Test both guest and authenticated user experiences.
+
+Inspect the existing implementation before making changes. Do not create another Supabase project or unnecessarily modify the database schema.
+
+
+
+Report all changes, actual test results, and remaining issues.

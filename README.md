@@ -18,7 +18,9 @@ The initial workspace contained Flutter only. The approved Next.js/shared backen
 
 The two hosted-configuration commits were subsequently approved and published through `117d708`; public history/source and synchronized local/upstream branches were verified. Authentication/authorization testing is now in progress under separate approval. The remaining hosted definition gaps are closed: seventeen columns, defaults/nullability, complete trigger-function source and non-bypass role flags match the migration. Four guest/validation/error browser checks passed, with no real signup/login performed by those tests. Controlled A/B registration, confirmation, real sessions and authorization results remain pending in [the phase report](docs/AUTHENTICATION_AUTHORIZATION_TESTING.md). New testing-phase commits need separate publication approval.
 
-Without backend configuration, Next.js shows a labeled preview catalog and disables accounts/saving. Flutter retains its existing device favorites. Device favorites are never silently uploaded into an account. With configuration, both apps read the same database and personal records require login. Live Auth, persistence and cross-platform acceptance tests remain necessary.
+Both apps open campus information in Guest Mode without requiring login. Home, map, location search, procedures, FAQs and school information stay public. Favorites and personal notes require an account; restricted actions offer **Sign In**, **Create an Account** and **Continue as Guest**. Guests never load personal rows. Without backend configuration, the web catalog is labeled as a preview and accounts cannot be used. Flutter's legacy device-favorite data is preserved without guest access or silent account upload.
+
+Signed-in clients use the same Supabase Auth/project and shared saved records. Web users can select **Refresh saved records**; Flutter also supports refresh/pull-to-refresh and reloads on app resume. Account changes clear private UI and open note editors. Synchronization is refresh/resume based, not realtime. See [Guest Mode changes and actual tests](docs/GUEST_MODE_IMPLEMENTATION.md). Live same-account Flutter/web personal-record acceptance remains unverified.
 
 ## Technology and structure
 
@@ -133,7 +135,7 @@ flutter test test/hosted_connectivity_test.dart --dart-define-from-file=.env.flu
 npm run check:hosted
 ```
 
-Both passed against the 25-record hosted catalog. The ordinary Flutter suite intentionally skips its hosted test. The original full browser suite above expects blank backend configuration for preview/account-setup assertions; do not treat that preview scenario as configured Auth acceptance. This phase instead checked actual configured public pages read-only. See `docs/HOSTED_SUPABASE_CONFIGURATION.md` for commands, results and limits; comprehensive account/CRUD/synchronization testing requires approval for the next phase.
+Both passed against the 25-record hosted catalog. The ordinary Flutter suite intentionally skips its hosted test. The public browser cases now work with either the configured catalog or preview data; opt-in guest/authenticated cases have separate scope. Guest Mode verification passed 22 local Flutter tests, five web/database tests and 36 responsive browser checks, including nine synthetic signed-in cases. See `docs/GUEST_MODE_IMPLEMENTATION.md` for the separate loopback Auth/SSR fixture commands and evidence limits; simulated sessions are not hosted Auth/CRUD/synchronization acceptance.
 
 ## GitHub and Vercel
 
@@ -167,6 +169,6 @@ Standard Next.js hosting needs no `vercel.json`. No Sites hosting project was re
 - School text is preserved; office hours, room assignments, contacts and requirements need school confirmation.
 - Account notes are online-only; cross-device changes appear after refresh/pull-to-refresh. There is no automatic legacy-favorite migration or real-time sync.
 - GitHub destination/owner, approved publication, upstream tracking and public source/history are verified. Historical collaboration/review evidence, branch protection, Vercel configuration and live deployment remain unverified.
-- Five authentic task-prompt records are available here. At least six, required lifecycle coverage, and evidence of ChatGPT plus Codex/Claude Code are required. Approval/debugging follow-ups are retained with their original record rather than counted separately.
+- Six authentic task-prompt records are available here. Required lifecycle/tool coverage and evidence of ChatGPT plus Codex/Claude Code still need team verification. Approval/debugging follow-ups are retained with their original record rather than counted separately.
 
 Use `docs/PRESENTATION_CHECKLIST.md` for the required video/submission order, `docs/AI_ASSISTED_DEVELOPMENT.md` for genuine prompt evidence, and `docs/FINAL_PROJECT_AUDIT.md` for the compliance assessment and remaining actions.
