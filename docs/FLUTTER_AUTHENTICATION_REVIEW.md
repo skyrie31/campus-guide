@@ -1,5 +1,7 @@
 # Flutter authentication and startup review
 
+Current Flutter access policy was superseded on December 5: all modules now require authentication and configured launch arguments. This report preserves its earlier observed results. See [the current review](FLUTTER_MANDATORY_AUTH_CONFIGURATION_REVIEW.md); Next.js guest behavior is unchanged.
+
 December 4, 2026 (Asia/Manila). Scope: the genuine Flutter authentication/responsive request and its mandatory startup addendum. The addendum supersedes automatic guest startup in Flutter; Next.js retains its existing Guest Mode.
 
 ## Existing findings and implemented flow

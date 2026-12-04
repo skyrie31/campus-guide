@@ -1,16 +1,16 @@
 # Hosted acceptance tests
 
-## Guest Mode checks
+## Current Flutter mandatory-authentication checks
 
-The Guest Mode implementation and isolated results are documented in `GUEST_MODE_IMPLEMENTATION.md`. Before live personal-record acceptance, verify Flutter first opens Login after the splash and exposes public home/map/search/procedures/FAQ/information only after Continue as Guest; Next.js public startup remains unchanged; guest save actions and personal screens offer Sign In, Create an Account and Continue as Guest; continuing makes no private write and leaves public browsing usable. Verify both account-mode choices and the route back to public content.
+Flutter now has no Guest Mode. Use the existing ignored `.env.flutter.json` through the configured VS Code profiles or `flutter run -d edge --dart-define-from-file=.env.flutter.json`; stop the old run first. The configuration omission and actual checks are documented in `FLUTTER_MANDATORY_AUTH_CONFIGURATION_REVIEW.md`. Next.js keeps its existing public behavior; do not change shared anonymous catalog RLS to enforce this Flutter-only UI policy.
 
-With an approved controlled account, verify save/note access, refresh/resume after a change from the other platform, account switching/logout, dismissal of a prior account's open note editor, and cancellation of pending removals after switching. Keep the same Supabase project/account. Use the existing bounded fixture approval only; do not expand hosted records or perform planned cleanup/account deletion without approval. Local synthetic-session tests and SQL mock identities do not establish hosted cross-platform results.
+Verify fresh startup shows the original Splash then Login, with no campus module or guest link. Open Register, validate inputs, submit with an approved account only, confirm email, return to Login and sign in. Confirm a valid restored session opens Home, invalid/unconfirmed/expired sessions cannot enter, and logout/session loss clears all pushed campus/profile/private routes. Check Android hardware/predictive back and direct/deep-link access. Missing definitions must show one developer diagnostic; genuinely failed connection/initialization must show a clear error and Retry Connection. No configuration problem may enable offline/preview entry.
 
-## Flutter startup and responsive acceptance
+Exercise all seven modules after authentication at the eight logical viewport sizes recorded in the responsive report, including landscape, increased text and a real keyboard. Confirm legacy local data is neither imported nor deleted and both clients retain the shared backend. Native storage/restart, real IME/touch/back and live cross-platform CRUD remain acceptance work; local widgets and synthetic browser sessions do not establish those results. Do not create additional hosted accounts, expand existing fixture approval or perform cleanup without approval.
 
-The automated Flutter suite passed 52 tests (one hosted opt-in skipped). See `FLUTTER_AUTHENTICATION_REVIEW.md` and `FLUTTER_RESPONSIVE_UI_REVIEW.md` for the exact mock/session/layout limits and current build evidence. On an available Android device/emulator, verify a clean launch shows Splash ? Login without automatic Home; Login ? Register ? confirmation instructions ? Login; valid confirmed login removes auth routes; a valid persisted session opens Home after restart; invalid/unconfirmed/expired sessions cannot expose personal records. Logout from Home/account must show Login, and hardware/predictive back must not reopen the prior Home/private stack. Register back returns to Login. Explicit guest browsing keeps all public modules available and personal screens gated.
+## Next.js guest checks
 
-Test the listed eight viewports/orientations, larger system text, real IME/keyboard submission, long content and note/removal dialogs. The debug APK compilation is not native runtime proof. Keep the shared project, confirmation and RLS enabled; create no further hosted accounts/records or redirect changes without the existing explicit approval scope. A complete password-recovery flow is not implemented.
+Next.js remains unchanged: public home/map/search/procedures/FAQ/information remain accessible without authentication; personal actions/pages keep Sign In/Create an Account/Continue as Guest. Historical Guest Mode evidence remains in `GUEST_MODE_IMPLEMENTATION.md`. Those Flutter guest expectations are superseded by the current mandatory-authentication request.
 
 ## Remaining hosted acceptance
 

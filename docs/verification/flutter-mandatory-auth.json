@@ -1,0 +1,159 @@
+{
+  "date": "2026-12-05",
+  "timezone": "Asia/Manila",
+  "scope": "Fix Flutter compile-time Supabase setup and require authentication for all modules",
+  "root_cause_evidence": {
+    "ignored_file_present_valid_and_populated": true,
+    "expected_variable_names": [
+      "SUPABASE_URL",
+      "SUPABASE_PUBLISHABLE_KEY"
+    ],
+    "client_values_match_nextjs": true,
+    "without_define_file_before_fix": {
+      "configured": false,
+      "sdk_ready": false
+    },
+    "with_existing_define_file_before_fix": {
+      "configured": true,
+      "sdk_ready": true
+    },
+    "vscode_launch_file_previously_present": false,
+    "readme_previously_contained_plain_flutter_run": true,
+    "exact_screenshot_launch_command_captured": false
+  },
+  "launch_profiles": {
+    "file": ".vscode/launch.json",
+    "profiles": 3,
+    "all_pass_existing_ignored_define_file": true,
+    "debug_edge_release_covered": true,
+    "vscode_F5_itself_automated": false
+  },
+  "flutter": {
+    "analysis": "PASS: no issues",
+    "ordinary_suite_passed": 56,
+    "ordinary_suite_opt_in_skipped": 2,
+    "configured_sdk_group_passed": 2,
+    "configured_sdk_group_missing_case_skipped": 1,
+    "separate_hosted_catalog_test_passed": 1,
+    "auth_flow_cases": 15,
+    "direct_screen_types_checked": 14,
+    "legacy_preference_data_preserved_in_tests": true,
+    "web_release_build": "PASS",
+    "native_debug_build": "PASS"
+  },
+  "layout": {
+    "sizes": [
+      "320x568",
+      "360x640",
+      "390x844",
+      "412x915",
+      "600x960",
+      "768x1024",
+      "844x390",
+      "568x320"
+    ],
+    "text_scale_forms_and_modules": 1.6,
+    "splash_text_scale": 2,
+    "keyboard_insets": "40 percent of viewport height"
+  },
+  "browser": {
+    "result": "PASS",
+    "browser": "headless Edge",
+    "sizes": [
+      "390x844",
+      "768x1024"
+    ],
+    "synthetic_signup_requests": 1,
+    "synthetic_login_requests": 2,
+    "first_login_intentionally_failed_for_retry": true,
+    "network_retry_recovery": true,
+    "session_survives_browser_reload": true,
+    "logout_to_login": true,
+    "protected_initial_route_denied": true,
+    "guest_access_absent": true,
+    "hosted_Auth_REST_requests": 0,
+    "personal_writes": 0,
+    "page_errors": 0,
+    "screenshots_visually_reviewed": [
+      {
+        "path": "docs/verification/flutter-mandatory-auth-ui/phone-login.png",
+        "width": 390,
+        "height": 844,
+        "sha256": "6d80f3cc09b715b9ea3dad5afc29046e94876489e8954b12239dbfc08a86ea3e"
+      },
+      {
+        "path": "docs/verification/flutter-mandatory-auth-ui/phone-register.png",
+        "width": 390,
+        "height": 844,
+        "sha256": "6b0c84541929500d87fe2efae3a00c18334d535d15262c67954bc5db590b7154"
+      },
+      {
+        "path": "docs/verification/flutter-mandatory-auth-ui/tablet-login.png",
+        "width": 768,
+        "height": 1024,
+        "sha256": "c891780917ebc62a5b575bd229c68181d8628a76a7e9587715b87be8276726fb"
+      },
+      {
+        "path": "docs/verification/flutter-mandatory-auth-ui/tablet-register.png",
+        "width": 768,
+        "height": 1024,
+        "sha256": "526c0edc4af15170be7b06bce42e819441b0368a0b63587cbcbc0ccb77de6369"
+      }
+    ]
+  },
+  "hosted_read_only": {
+    "public_records": 25,
+    "original_records_match": true,
+    "kinds": {
+      "location": 4,
+      "procedure": 4,
+      "faq": 5,
+      "information": 12
+    },
+    "anonymous_private_reads_denied": true,
+    "email_enabled": true,
+    "signup_enabled": true,
+    "email_confirmation_required": true,
+    "hosted_changes": false
+  },
+  "apk": {
+    "path": "build/app/outputs/flutter-apk/app-debug.apk",
+    "bytes": 156148291,
+    "sha256": "3a2bd53b176924cb30a1ac5876f130a62911799305987e5708d884697291b703",
+    "kernel_contains_current_configuration_and_screen_guard_markers": true,
+    "kernel_contains_old_continueAsGuest_symbol": false,
+    "installed_or_runtime_tested": false,
+    "release_distribution_claimed": false
+  },
+  "remaining_not_verified": [
+    "real hosted login: approved Student A/B local credential fields empty",
+    "email callback and hosted A-B authorization",
+    "live cross-platform personal CRUD/synchronization",
+    "native process restart, IME/touch/predictive back and release distribution"
+  ],
+  "nextjs_source_or_shared_schema_changed": false,
+  "new_dependencies": false,
+  "hosted_test_accounts_or_personal_records_created": 0,
+  "publication": "Local commits only; no push/deployment",
+  "security_review": {
+    "candidate_files_scanned": 296,
+    "credential_pattern_findings": 0,
+    "protected_files_checked": 114,
+    "protected_files_changed": 0,
+    "ignore_checks_passed": 14,
+    "populated_configuration_value_matches": 0,
+    "git_author_present": true,
+    "prompt_attachment_matches": true,
+    "flutter_guest_reference_files": 0,
+    "signed_proposal_preserved": true,
+    "source_staged_contents_scanned": 29,
+    "source_staged_findings": 0,
+    "reviewed_obsolete_paths_removed": 2,
+    "guest_widget_deleted": true,
+    "test_renamed_preserving_account_cases": true
+  },
+  "source_commit": {
+    "hash": "133e302687fb973da293fd8e52a794b5192e1f92",
+    "subject": "fix(flutter): configure Supabase launches and require sign-in"
+  }
+}

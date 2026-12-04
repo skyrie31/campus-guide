@@ -18,13 +18,13 @@ The initial workspace contained Flutter only. The approved Next.js/shared backen
 
 The two hosted-configuration commits were subsequently approved and published through `117d708`; public history/source and synchronized local/upstream branches were verified. Authentication/authorization testing is now in progress under separate approval. The remaining hosted definition gaps are closed: seventeen columns, defaults/nullability, complete trigger-function source and non-bypass role flags match the migration. Four guest/validation/error browser checks passed, with no real signup/login performed by those tests. Controlled A/B registration, confirmation, real sessions and authorization results remain pending in [the phase report](docs/AUTHENTICATION_AUTHORIZATION_TESTING.md). New testing-phase commits need separate publication approval.
 
-Flutter now shows the preserved splash, then **Login** for signed-out users or **Home** for a verified confirmed session. Login/Register offer **Continue as Guest** for public browsing; startup never automatically skips Login without a valid session. Next.js retains public Guest Mode startup. See [Flutter authentication review](docs/FLUTTER_AUTHENTICATION_REVIEW.md) and [responsive UI review](docs/FLUTTER_RESPONSIVE_UI_REVIEW.md). Home, map, location search, procedures, FAQs and school information stay public. Favorites and personal notes require an account; restricted actions offer **Sign In**, **Create an Account** and **Continue as Guest**. Guests never load personal rows. Without backend configuration, the web catalog is labeled as a preview and accounts cannot be used. Flutter's legacy device-favorite data is preserved without guest access or silent account upload.
+Flutter now requires a confirmed account for **all seven modules**. Startup shows the preserved splash, validates any restored session, then opens Login or authenticated Home. Logout clears the old route stack and returns to Login. Flutter Guest Mode and device-favorite fallback have been removed; existing device data is preserved without automatic access, upload or deletion. Next.js keeps its existing public Guest Mode. See [mandatory Flutter authentication and configuration](docs/FLUTTER_MANDATORY_AUTH_CONFIGURATION_REVIEW.md) for the actual root cause, launch setup and tests.
 
-Signed-in clients use the same Supabase Auth/project and shared saved records. Web users can select **Refresh saved records**; Flutter also supports refresh/pull-to-refresh and reloads on app resume. Account changes clear private UI and open note editors. Synchronization is refresh/resume based, not realtime. See [Guest Mode changes and actual tests](docs/GUEST_MODE_IMPLEMENTATION.md). Live same-account Flutter/web personal-record acceptance remains unverified. The later Flutter phase passed analysis, 52 local tests, the web release build and a debug APK build; native device execution remains unverified. Dedicated Login/Register, session-gated startup and logout stack reset are implemented locally.
+Signed-in clients use the same Supabase Auth/project and shared saved records. Web users can select **Refresh saved records**; Flutter also supports refresh/pull-to-refresh and reloads on app resume. Account changes clear private UI and open note editors. Synchronization is refresh/resume based, not realtime. See [Guest Mode changes and actual tests](docs/GUEST_MODE_IMPLEMENTATION.md). Live same-account Flutter/web personal-record acceptance remains unverified. The December 4 Flutter phase passed analysis, 52 local tests, the web release build and a debug APK build; native device execution remains unverified. Dedicated Login/Register, session-gated startup and logout stack reset are implemented locally.
 
 ## Technology and structure
 
-- Mobile: Flutter/Dart, Material Design, InteractiveViewer, supabase_flutter; SharedPreferences for legacy device favorites only when no backend is configured.
+- Mobile: Flutter/Dart, Material Design, InteractiveViewer, supabase_flutter; Supabase SDK session persistence; legacy device favorites remain untouched and inaccessible.
 - Web: Next.js 16 App Router, TypeScript, React 19, Tailwind CSS 4, Supabase SSR cookie clients and reusable server/client components.
 - Backend: Supabase Auth, PostgreSQL and owner-only RLS.
 - Tests: Flutter, Node test runner, isolated PostgreSQL through PGlite, Playwright with installed Edge.
@@ -57,7 +57,7 @@ From the workspace root:
 
 ```powershell
 flutter pub get
-flutter run
+flutter run -d edge --dart-define-from-file=.env.flutter.json
 ```
 
 Start the web preview:
@@ -73,7 +73,7 @@ Open `http://127.0.0.1:3000`. Public preview pages work with blank variables. St
 
 ### One Supabase project for both apps
 
-1. Reuse the existing CampusGuide hosted project; do not create a duplicate. The user reports Free plan/Tokyo/Healthy. Obtain the Project URL and publishable key from Connect or Settings â†’ API Keys; keep the database password private.
+1. Reuse the existing CampusGuide hosted project; do not create a duplicate. The user reports Free plan/Tokyo/Healthy. Obtain the Project URL and publishable key from Connect or Settings ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ API Keys; keep the database password private.
 2. The approved `supabase/migrations/202612040001_campusguide.sql` and `supabase/seed.sql` have already been applied to that project. Do not rerun the migration. A fresh environment requires inspection with `supabase/verification/01_preflight.sql`, review and explicit approval before hosted SQL. `02_schema_and_counts.sql` is a read-only metadata/count report. Preserve applied migrations; use a new migration for future schema changes. See [actual hosted results](docs/HOSTED_SUPABASE_CONFIGURATION.md).
 3. Copy the public project URL and **publishable key** into the files below. Never use an `sb_secret_`, service-role key or database password in either app.
 4. Enable email/password Auth. Set its Site URL to your web app and allow `http://127.0.0.1:3000/auth/callback`, your localhost equivalent if used, and the final production HTTPS `/auth/callback` URL. Keep email confirmation enabled; configure email delivery as needed. Confirm web registration on its originating browser for the default PKCE flow. Flutter users can confirm email and return to the app to sign in; automatic mobile deep-link sign-in is not configured.
@@ -87,17 +87,24 @@ Open `http://127.0.0.1:3000`. Public preview pages work with blank variables. St
 | `.env.flutter.json` | `SUPABASE_URL` | Same public HTTPS project URL |
 | `.env.flutter.json` | `SUPABASE_PUBLISHABLE_KEY` | Same public publishable key |
 
-Flutter configuration uses JSON, not dotenv syntax:
+Flutter configuration uses JSON as a compile-time define input. Saving the file alone does not load it. Stop the old run before rebuilding/relaunching; hot reload cannot add missing defines. All supplied VS Code profiles (`CampusGuide: debug (configured)`, `CampusGuide: Edge (configured)`, `CampusGuide: release (configured)`) pass the file using Dart Code's documented [toolArgs](https://dartcode.org/docs/launch-configuration/). The default lib CodeLens profile also carries it. Select an available device, then use the intended profile/F5.
+
+From the project root:
 
 ```powershell
 if (-not (Test-Path .env.flutter.json)) { Copy-Item .env.flutter.example .env.flutter.json }
 # Edit the public values locally.
 flutter run --dart-define-from-file=.env.flutter.json
+# Explicit available browser target:
+flutter run -d edge --dart-define-from-file=.env.flutter.json
+# Keep the same definitions in optimized/debug builds:
+flutter build web --release --dart-define-from-file=.env.flutter.json
+flutter build apk --debug --dart-define-from-file=.env.flutter.json
 ```
 
 Local environment files are ignored; examples have no credentials. Public keys are intentionally compiled into clients. RLS enforces access control.
 
-The hosted report confirms `campus_content` **25**, `favorites` **0**, `personal_notes` **0**, RLS enabled on all three tables and intended owner policies/grants. Both client roles have read-only official-content access. Anonymous private reads were rejected. Auth settings enable email/signup and require email confirmation. The user confirmed Site URL `http://127.0.0.1:3000` and both local `/auth/callback` URLs above. Successful email delivery/login and authenticated A/B isolation remain untested.
+The hosted report confirms `campus_content` **25**, `favorites` **0**, `personal_notes` **0**, RLS enabled on all three tables and intended owner policies/grants. Both client roles have read-only official-content access. Anonymous private reads were rejected. Auth settings enable email/signup and require email confirmation. The user confirmed Site URL `http://127.0.0.1:3000` and both local `/auth/callback` URLs above. Earlier user-reported Student A email/login observations are recorded in `docs/AUTHENTICATION_AUTHORIZATION_TESTING.md`; comprehensive real-session/callback and A/B acceptance remain pending.
 
 ## Testing and builds
 
@@ -169,6 +176,6 @@ Standard Next.js hosting needs no `vercel.json`. No Sites hosting project was re
 - School text is preserved; office hours, room assignments, contacts and requirements need school confirmation.
 - Account notes are online-only; cross-device changes appear after refresh/pull-to-refresh. There is no automatic legacy-favorite migration or real-time sync.
 - GitHub destination/owner, approved publication, upstream tracking and public source/history are verified. Historical collaboration/review evidence, branch protection, Vercel configuration and live deployment remain unverified.
-- Seven authentic task-prompt records are available here. Required lifecycle/tool coverage and evidence of ChatGPT plus Codex/Claude Code still need team verification. Approval/debugging follow-ups are retained with their original record rather than counted separately.
+- Eight authentic task-prompt records are available here. Required lifecycle/tool coverage and evidence of ChatGPT plus Codex/Claude Code still need team verification. Approval/debugging follow-ups are retained with their original record rather than counted separately.
 
 Use `docs/PRESENTATION_CHECKLIST.md` for the required video/submission order, `docs/AI_ASSISTED_DEVELOPMENT.md` for genuine prompt evidence, and `docs/FINAL_PROJECT_AUDIT.md` for the compliance assessment and remaining actions.

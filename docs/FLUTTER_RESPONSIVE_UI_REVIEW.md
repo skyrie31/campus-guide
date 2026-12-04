@@ -1,5 +1,7 @@
 # Flutter responsive UI review
 
+Current Flutter access policy was superseded on December 5: all modules now require authentication and configured launch arguments. This report preserves its earlier observed results. See [the current review](FLUTTER_MANDATORY_AUTH_CONFIGURATION_REVIEW.md); Next.js guest behavior is unchanged.
+
 December 4, 2026 (Asia/Manila). Incremental changes to the existing seven-module Flutter app; green/white theme, logo, original map/catalog, navigation destinations and functionality are preserved. No additional package or unrelated Next.js change was needed.
 
 ## Screen audit and resulting behavior

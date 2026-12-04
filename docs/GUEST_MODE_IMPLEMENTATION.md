@@ -1,5 +1,7 @@
 # Guest Mode implementation and verification
 
+Current Flutter access policy was superseded on December 5: all modules now require authentication and configured launch arguments. This report preserves its earlier observed results. See [the current review](FLUTTER_MANDATORY_AUTH_CONFIGURATION_REVIEW.md); Next.js guest behavior is unchanged.
+
 December 4, 2026 (Asia/Manila). This implements the user's actual Guest Mode request in the existing Flutter and Next.js apps. It continues the existing shared Supabase project and preserves all seven modules, original assets/catalog, navigation and green-and-white branding.
 
 ## Resulting behavior

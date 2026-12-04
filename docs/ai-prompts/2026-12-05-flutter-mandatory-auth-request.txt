@@ -1,0 +1,261 @@
+# CampusGuide — Fix Flutter Supabase Authentication and Remove Guest Mode
+
+Inspect the attached screenshot of the current Flutter Login screen.
+
+The application currently displays:
+- "Account services are unavailable. Check the local configuration or continue as a guest."
+- "Account services are not configured. You can continue as a guest."
+- Disabled Sign In button.
+- Retry connection.
+- Continue as Guest.
+
+Fix the underlying authentication configuration problem and completely remove guest access from the Flutter application.
+
+## 1. Investigate the Supabase configuration issue
+
+Before modifying code, inspect:
+- lib/main.dart.
+- Existing Supabase initialization.
+- Authentication services.
+- Authentication state management.
+- Splash screen.
+- Login and Register screens.
+- Environment configuration files.
+- .vscode/launch.json, if present.
+- Existing Flutter run commands.
+- Build configuration.
+- README.md.
+- AGENTS.md.
+- docs/HOSTED_SUPABASE_CONFIGURATION.md.
+
+The hosted Supabase project was previously configured successfully, and both Flutter and Next.js retrieved the original 25 campus records.
+
+Determine why the current Flutter application reports that account services are not configured.
+
+Investigate:
+- Missing Dart environment definitions.
+- Incorrect environment variable names.
+- Missing --dart-define or --dart-define-from-file arguments.
+- Incorrect configuration file paths.
+- Supabase initialization failures.
+- Debug and release configuration differences.
+- VS Code launch configuration.
+- Authentication service initialization.
+- Network connectivity.
+- Incorrect fallback behavior.
+
+Identify the actual root cause instead of simply hiding the error message.
+
+Use the existing hosted Supabase project. Do not create another project.
+
+## 2. Fix Flutter environment configuration
+
+Ensure the Flutter application receives the correct Supabase project URL and public publishable or supported anon key at runtime.
+
+Use the existing project's environment configuration architecture.
+
+If necessary:
+- Correct the local configuration file.
+- Correct the Flutter launch command.
+- Configure VS Code debugging to load the existing ignored environment file.
+- Provide a reusable launch configuration.
+- Document the exact command for running Flutter.
+- Ensure debug and release builds receive the required configuration.
+
+Do not hardcode credentials into Dart source files.
+
+Never use a service-role key, secret API key, or database password in Flutter.
+
+Ensure populated environment files remain excluded from Git.
+
+## 3. Completely remove guest mode
+
+Guest access is no longer allowed in the Flutter application.
+
+Every student must have an account and authenticate before accessing CampusGuide.
+
+Remove:
+- Continue as Guest button.
+- Guest mode navigation.
+- Guest session state.
+- Guest access to Home.
+- Guest access to campus modules.
+- Guest-only messages.
+- Guest favorites behavior.
+- Any fallback that allows unauthenticated users to bypass Login.
+
+Inspect all references to guest mode throughout the Flutter source code.
+
+Remove or refactor obsolete guest-related logic safely.
+
+Preserve existing campus data and legitimate offline caching where appropriate, but never allow offline or preview mode to bypass authentication.
+
+Do not automatically delete previously stored local guest favorites or notes without approval.
+
+## 4. Enforce mandatory authentication
+
+Implement the following application flow:
+
+First-time user:
+Splash → Login → Register → Email Confirmation → Login → Home.
+
+Returning unauthenticated user:
+Splash → Login → Home after successful authentication.
+
+Returning authenticated user:
+Splash → Validate Session → Home.
+
+Logout:
+Home → Logout → Login.
+
+Missing Supabase configuration:
+Splash → Login or configuration error screen → Retry.
+
+Network or authentication service failure:
+Display an appropriate error and retry option. Never grant guest access.
+
+Use a centralized authentication gate or authentication state listener.
+
+Ensure:
+- Unauthenticated students cannot access Home.
+- Unauthenticated students cannot access any of the seven campus modules.
+- Protected navigation cannot be bypassed.
+- Android back navigation cannot reopen protected screens after logout.
+- Expired or invalid sessions are handled securely.
+- Valid authenticated sessions persist across application restarts.
+
+## 5. Improve the Login screen
+
+Preserve the existing CampusGuide logo and green-and-white branding.
+
+The normal Login screen should contain only:
+- CampusGuide logo.
+- CampusGuide application name.
+- Welcome Back heading.
+- Short sign-in description.
+- Email address field.
+- Password field.
+- Password visibility toggle.
+- Sign In button.
+- "Don't have an account? Register" link.
+
+Remove all guest-related messages and buttons.
+
+Display Retry Connection only when a genuine connection or initialization error occurs.
+
+Do not display redundant configuration error messages.
+
+For connection failures, use a clear message such as:
+
+"Unable to connect to CampusGuide. Please check your internet connection and try again."
+
+For missing local development configuration, provide an accurate developer-facing diagnostic without exposing credentials.
+
+The Sign In button must work when Supabase is initialized and valid form inputs are provided.
+
+## 6. Verify the Register screen
+
+Ensure registration is fully functional using the same hosted Supabase authentication service.
+
+Include:
+- Email address.
+- Password.
+- Confirm password.
+- Password visibility controls.
+- Create Account button.
+- Login navigation.
+- Form validation.
+- Loading states.
+- Success and error feedback.
+
+Keep email confirmation enabled.
+
+After registration, display:
+
+"Check your email to confirm your account, then sign in."
+
+Do not bypass email verification.
+
+## 7. Maintain responsive Flutter layouts
+
+Ensure Splash, Login, Register, and all existing campus screens remain responsive.
+
+Test:
+- Small Android phones.
+- Standard phones.
+- Large phones.
+- Tablets.
+- Landscape orientation.
+- Keyboard-visible layouts.
+- Increased system text scaling.
+
+Prevent overflow, clipped text, overlapping elements, and inaccessible buttons.
+
+Use SafeArea, LayoutBuilder, ConstrainedBox, and scrollable layouts where appropriate.
+
+## 8. Preserve all seven official modules
+
+After successful authentication, students must have access to:
+1. User Authentication.
+2. Home and Navigation.
+3. Campus Map and Location.
+4. Student Procedures.
+5. Ask Campus / FAQ.
+6. School Information.
+7. Favorites and Personal Notes.
+
+Do not remove existing module functionality while removing guest mode.
+
+Preserve campus location expansion and walking directions already implemented or in progress.
+
+## 9. Test the actual fix
+
+Run:
+- dart format.
+- flutter analyze.
+- flutter test.
+- Appropriate Flutter build verification.
+- Hosted Supabase connectivity verification.
+
+Add regression tests for:
+- Missing Supabase configuration.
+- Successful Supabase initialization.
+- Splash-to-Login navigation.
+- Login-to-Register navigation.
+- Mandatory authentication.
+- Rejection of unauthenticated access to Home.
+- Session persistence.
+- Logout.
+- Back-button protection.
+- Removal of guest mode.
+- Responsive authentication layouts.
+
+Verify that no guest-access navigation remains.
+
+Do not create additional hosted test accounts without my approval.
+
+Use existing approved test accounts only with appropriate authorization.
+
+Do not claim successful hosted login unless it was actually tested.
+
+## 10. Documentation and final report
+
+Update the README, completion roadmap, testing documentation, and genuine AI prompt records.
+
+Provide:
+- Actual root cause of the configuration error.
+- How the configuration issue was fixed.
+- Exact Flutter launch command.
+- Environment configuration file path, without exposing values.
+- Files modified.
+- Guest-mode logic removed.
+- Authentication navigation changes.
+- Actual test results.
+- Remaining blockers.
+- Git commits created.
+
+Request approval before pushing new commits.
+
+Do not modify unrelated Next.js functionality, disable RLS, disable email confirmation, or perform unauthorized hosted database changes.
+
+Prioritize fixing the Supabase connection and enforcing mandatory Flutter authentication immediately.

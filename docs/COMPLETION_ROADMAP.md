@@ -1,6 +1,6 @@
 # CampusGuide completion roadmap
 
-Updated December 4, 2026 (Asia/Manila). This roadmap follows the revised proposal and IT415 guidelines. It continues the existing application; no new scaffolding is planned. See `VERSION_CONTROL_REVIEW.md` for the current Git-phase evidence and `FINAL_PROJECT_AUDIT.md` for the earlier application audit.
+Updated December 5, 2026 (Asia/Manila). This roadmap follows the revised proposal and IT415 guidelines. It continues the existing application; no new scaffolding is planned. See `VERSION_CONTROL_REVIEW.md` for the current Git-phase evidence and `FINAL_PROJECT_AUDIT.md` for the earlier application audit.
 
 ## Current checkpoint
 
@@ -16,6 +16,8 @@ Updated December 4, 2026 (Asia/Manila). This roadmap follows the revised proposa
 - Subsequent Guest Mode request implemented: both apps keep public browsing open, offer consistent three-choice prompts for personalized features, refresh shared saved records correctly and clear private state/dialogs on account changes. Flutter analysis/22 local tests, five web/database tests, production web build and 36 browser checks passed; nine browser cases use synthetic authenticated sessions. Existing hosted public data/anonymous-denial checks still pass. See `GUEST_MODE_IMPLEMENTATION.md`; live authenticated cross-platform records remain NOT VERIFIED because the optional local Student A test configuration is empty.
 
 - Later Flutter authentication/responsive request: signed-out startup is now Splash -> Login, confirmed valid sessions open Home, and public browsing requires an explicit guest choice. Separate Login/Register, central stack reset and all-module responsive regressions are implemented. Analysis and 52 local tests passed; Flutter web release and Android debug APK builds passed. This does not complete hosted account/email/CRUD acceptance or native runtime testing. See `FLUTTER_AUTHENTICATION_REVIEW.md` and `FLUTTER_RESPONSIVE_UI_REVIEW.md`.
+
+- December 5 Flutter configuration/mandatory-auth update: the no-define launch reproduced empty compile-time config and unready SDK, while the existing ignored file initialized the real SDK successfully. Three reusable debug/release/Edge launch profiles now pass it. Flutter guest UI/state/navigation/local-favorite fallback were removed; all campus routes and services require authentication. Analysis and 56 local tests passed with two opt-ins skipped; separate SDK configuration and hosted public-read checks passed. Configured web release/debug APK builds and the isolated Edge network-retry/persistence/logout/deep-link checks also passed; new empty-form screenshots were reviewed. Next.js and shared database policies are unchanged. See `FLUTTER_MANDATORY_AUTH_CONFIGURATION_REVIEW.md` for current results and remaining live/native acceptance.
 
 ## 1. GitHub setup
 
@@ -46,7 +48,7 @@ Email provider/signup are enabled and confirmation is required. After separate a
 
 Guest Mode and isolated authenticated UX coverage now pass, including account-switch races/private-editor dismissal and pending-action cancellation. These do not complete the remaining hosted A/B, confirmation-callback or real-session acceptance work.
 
-Source review, read-only complete schema definitions, signed-out guards/callback errors, client validation and mocked loading/error recovery are complete within their recorded limits. The user reports custom SMTP enabled and approved two controlled accounts, one favorite/note each (AÃ¢â€ â€™LOC001, BÃ¢â€ â€™LOC002), and the bounded negative attempts. Registration and real sessions are guided one step at a time. Do not expand fixtures, perform planned cleanup, or infer A/B acceptance from local mocks. See `AUTHENTICATION_AUTHORIZATION_TESTING.md` for the exact approval and actual results.
+Source review, read-only complete schema definitions, signed-out guards/callback errors, client validation and mocked loading/error recovery are complete within their recorded limits. The user reports custom SMTP enabled and approved two controlled accounts, one favorite/note each (AÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢LOC001, BÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢LOC002), and the bounded negative attempts. Registration and real sessions are guided one step at a time. Do not expand fixtures, perform planned cleanup, or infer A/B acceptance from local mocks. See `AUTHENTICATION_AUTHORIZATION_TESTING.md` for the exact approval and actual results.
 
 Use two dedicated accounts A/B and isolated records. Execute registration, email confirmation, login/logout, validation, expired session and protected-route tests. Verify account switching/back navigation clears personal data. Test owner-only visibility, rejected forged ownership, cross-owner relationship constraints and denied student/anonymous official-content writes through real sessions. Follow `MANUAL_TEST_PLAN.md` and retain sanitized actual results.
 
@@ -92,7 +94,7 @@ Fix verified defects incrementally within the seven-module scope, commit each co
 
 **Status: PARTIALLY IMPLEMENTED.**
 
-Seven genuine task-prompt records are now documented, including the Flutter authentication/responsive request and its startup addendum; authorization and debugging follow-ups remain attached to their original record. The count threshold is met. The team must still review phase/lifecycle coverage, explanations/evaluation and evidence of ChatGPT plus Codex or Claude Code; these Codex records alone do not establish ChatGPT use. Never invent missing conversations or split a prompt into multiple records.
+Eight genuine task-prompt records are now documented, including the mandatory Flutter authentication/configuration request; authorization and debugging follow-ups remain attached to their original record. The count threshold is met. The team must still review phase/lifecycle coverage, explanations/evaluation and evidence of ChatGPT plus Codex or Claude Code; these Codex records alone do not establish ChatGPT use. Never invent missing conversations or split a prompt into multiple records.
 
 **Exit evidence:** six or more authentic records with required tool/phase coverage, evaluated and understood by the team.
 
