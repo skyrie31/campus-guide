@@ -33,6 +33,8 @@ export type NavigationGraph = {
   edges: NavEdge[];
   destinations: Record<string, string>;
   markers: Record<string, { x: number; y: number }>;
+  locationLabels?: Record<string, string>;
+  unavailableReasons?: Record<string, string>;
   noRouteAreas?: { label: string; points: { x: number; y: number }[] }[];
 };
 export type RouteStep = {
@@ -135,20 +137,28 @@ function crossesBuilding(
     }
     return result;
   };
-  // Sample at sub-pixel intervals in source-map space. Building outlines are
-  // explicit map-reviewed exclusions, not inferred navigable green space.
-  const count = Math.ceil(
-    Math.hypot((a.x - b.x) * 1024, (a.y - b.y) * 589) * 2,
-  );
-  for (let i = 0; i <= count; i++)
-    if (
-      inside({
-        x: a.x + ((b.x - a.x) * i) / count,
-        y: a.y + ((b.y - a.y) * i) / count,
-      })
-    )
-      return true;
-  return false;
+  // Exact intersections also catch thin outlines between sampled pixels.
+  // No validation cache: freshly supplied closures must always take effect.
+  if (inside(a) || inside(b)) return true;
+  const cross = (u: typeof a, v: typeof a, w: typeof a) =>
+    (v.x - u.x) * (w.y - u.y) - (v.y - u.y) * (w.x - u.x);
+  const onSegment = (u: typeof a, v: typeof a, p: typeof a) =>
+    Math.abs(cross(u, v, p)) < 1e-12 &&
+    p.x >= Math.min(u.x, v.x) - 1e-12 &&
+    p.x <= Math.max(u.x, v.x) + 1e-12 &&
+    p.y >= Math.min(u.y, v.y) - 1e-12 &&
+    p.y <= Math.max(u.y, v.y) + 1e-12;
+  return polygon.some((u, i) => {
+    const v = polygon[(i + 1) % polygon.length];
+    return (
+      (cross(a, b, u) * cross(a, b, v) < 0 &&
+        cross(u, v, a) * cross(u, v, b) < 0) ||
+      onSegment(a, b, u) ||
+      onSegment(a, b, v) ||
+      onSegment(u, v, a) ||
+      onSegment(u, v, b)
+    );
+  });
 }
 
 function vector(a: NavNode, b: NavNode, graph: NavigationGraph) {
@@ -211,8 +221,15 @@ export function walkingRoute(
   const first =
     graph.destinations[from] ??
     (from === graph.defaultStart ? from : undefined);
-  const last = graph.destinations[to];
-  if (!first || !last) return unavailable;
+  const last =
+    graph.destinations[to] ?? (to === graph.defaultStart ? to : undefined);
+  if (!first || !last) {
+    const reason =
+      graph.unavailableReasons?.[from] ?? graph.unavailableReasons?.[to];
+    return reason
+      ? { ...unavailable, message: `${unavailableDirections} ${reason}` }
+      : unavailable;
+  }
   const nodes = new Map(
     graph.nodes.filter((n) => n.enabled).map((n) => [n.id, n]),
   );
@@ -222,8 +239,7 @@ export function walkingRoute(
       ...unavailable,
       status: "same-reference",
       points: [nodes.get(first)!],
-      message:
-        "These destinations share the same mapped building reference. Ask campus staff for the individual office; indoor directions are not verified.",
+      message: `${graph.locationLabels?.[from] ?? from} and ${graph.locationLabels?.[to] ?? to} share a mapped path reference: ${nodes.get(first)!.landmark}. This does not imply the same building. Confirm the individual entrance with campus staff; final approaches are unverified.`,
     };
   const adjacency = new Map<string, { id: string; cost: number }[]>();
   for (const e of graph.edges) {
@@ -299,10 +315,14 @@ export function walkingRoute(
           : action === "around"
             ? "Turn around on the mapped path"
             : `Turn ${action}`;
+    const passed = points
+      .slice(start + 1, end)
+      .filter((point) => /location \d/.test(point.landmark))
+      .map((point) => point.landmark);
     steps.push({
       number: steps.length + 1,
       action,
-      text: `${movement} toward ${points[end].landmark}.`,
+      text: `${movement}${start ? ` at ${points[start].landmark}` : ` from ${graph.locationLabels?.[from] ?? points[0].landmark}`} toward ${points[end].landmark}.${passed.length ? ` Pass ${passed.join("; ")}.` : ""}`,
       landmark: points[end].landmark,
       startIndex: start,
       endIndex: end,
@@ -312,7 +332,7 @@ export function walkingRoute(
   steps.push({
     number: steps.length + 1,
     action: "arrive",
-    text: `Stop at the mapped path reference beside ${destinationName}. Confirm the entrance and current access with campus staff.`,
+    text: `Stop at ${points.at(-1)!.landmark}, the mapped reference for ${graph.locationLabels?.[to] ?? (to === graph.defaultStart ? "the printed YOU ARE HERE point" : destinationName)}. Confirm the entrance and current access with campus staff.`,
     landmark: points.at(-1)!.landmark,
     startIndex: points.length - 1,
     endIndex: points.length - 1,

@@ -1,0 +1,166 @@
+{
+  "date_local": "2026-12-05",
+  "timezone": "Asia/Manila",
+  "scope": "Existing Next.js Campus Locator only; shared graph compatibility retained",
+  "before": {
+    "total": 65,
+    "connected": 25,
+    "distinctPairs": 4160,
+    "available": 592,
+    "sameReference": 8,
+    "covered": 600,
+    "unavailable": 3560
+  },
+  "after": {
+    "total": 65,
+    "connected": 58,
+    "testedPairsIncludingSelf": 4225,
+    "distinctPairs": 4160,
+    "available": 3290,
+    "sameReference": 16,
+    "covered": 3306,
+    "unavailable": 854,
+    "unsupported": [
+      "LOC049",
+      "LOC053",
+      "LOC054",
+      "LOC055",
+      "LOC056",
+      "LOC057",
+      "LOC058"
+    ],
+    "totalSelectableCombinationsIncludingREF": 4356
+  },
+  "graph": {
+    "version": "2026-12-05.2",
+    "nodes": 111,
+    "edges": 118,
+    "building_facility_exclusions": 50,
+    "original_markers_and_image_preserved": true
+  },
+  "checks": [
+    {
+      "command": "npm.cmd test",
+      "cwd": "next-app",
+      "result": "PASS",
+      "passed": 18,
+      "failed": 0,
+      "campus_ordered_pairs_including_self": 4225,
+      "ref_forward_reverse_pairs": 116
+    },
+    {
+      "command": "npm.cmd run lint",
+      "cwd": "next-app",
+      "result": "PASS"
+    },
+    {
+      "command": "npm.cmd run typecheck",
+      "cwd": "next-app",
+      "result": "PASS"
+    },
+    {
+      "command": "npm.cmd run build",
+      "cwd": "next-app",
+      "result": "PASS"
+    },
+    {
+      "command": "npm.cmd run test:e2e -- e2e/locator-completion.spec.ts e2e/public-pages.spec.ts --grep 'western|shared cottage|location search|refreshing map'",
+      "cwd": "next-app",
+      "result": "PASS",
+      "passed": 12,
+      "failed": 0,
+      "widths": [
+        1440,
+        768,
+        390
+      ],
+      "data": "isolated public/closure fixtures; no hosted writes"
+    },
+    {
+      "command": "flutter test --no-pub test/shared_navigation_test.dart --reporter expanded",
+      "result": "PASS",
+      "passed": 4,
+      "scope": "shared graph/data compatibility only; no Flutter application implementation change"
+    },
+    {
+      "command": "node_modules/.bin/tsx.cmd --test tests/locator-coverage.test.ts tests/navigation.test.ts",
+      "cwd": "next-app",
+      "result": "PASS",
+      "passed": 8,
+      "failed": 0,
+      "scope": "final expanded reference/self/unsupported cases and eight-compass-direction turn assertions; 4356 selectable combinations"
+    },
+    {
+      "command": "python scripts/check_source_secrets.py --git-candidates",
+      "result": "PASS",
+      "scanned": 449,
+      "matches": 0,
+      "limitations": "Pattern scan plus manual scoped review; not a general privacy guarantee"
+    }
+  ],
+  "hosted_navigation": {
+    "readOnly": true,
+    "tables": {
+      "campus_nav_nodes": {
+        "status": 404,
+        "code": "PGRST205",
+        "count": null,
+        "returned": null
+      },
+      "campus_nav_edges": {
+        "status": 404,
+        "code": "PGRST205",
+        "count": null,
+        "returned": null
+      },
+      "campus_location_navigation": {
+        "status": 404,
+        "code": "PGRST205",
+        "count": null,
+        "returned": null
+      }
+    },
+    "hostedWrites": false
+  },
+  "actual_configured_website": {
+    "fixtures": false,
+    "checks": [
+      {
+        "width": 1440,
+        "http": 200,
+        "forward": true,
+        "reverse": true,
+        "pageErrors": 0
+      },
+      {
+        "width": 390,
+        "http": 200,
+        "forward": true,
+        "reverse": true,
+        "pageErrors": 0
+      }
+    ],
+    "hostedWrites": false
+  },
+  "visual_inspection": [
+    "Full graph overlaid on original source map",
+    "Enlarged original-map regions",
+    "Desktop and mobile rendered locator screenshots"
+  ],
+  "limitations": [
+    "Map-based guidance - physical verification pending.",
+    "LOC049: hatchery connection would require guessing through Academic Building/service area",
+    "LOC053-LOC058: no drawn connected pedestrian approach from Guard Post 3 path",
+    "Final approaches, entrances, closures and accessibility are unverified",
+    "Prepared navigation SQL regenerated locally only; no hosted migration or push"
+  ],
+  "commit": "Read the actual following local Git commit; no self-referential hash or publication evidence is fabricated.",
+  "final_state": {
+    "branch": "main",
+    "push": false,
+    "hosted_writes": false,
+    "normal_development_server": "http://127.0.0.1:3000",
+    "isolated_test_servers": "stopped",
+    "excluded_preexisting_generated_change": "next-app/next-env.d.ts"
+  }
+}

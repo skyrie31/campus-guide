@@ -44,7 +44,9 @@ export function CampusExplorer({
         : null,
     );
   const item = items.find((x) => x.id === selected),
-    destination = items.find((x) => x.id === to);
+    destination = items.find((x) => x.id === to),
+    destinationLabel =
+      to === "REF" ? "Printed YOU ARE HERE reference" : destination?.title;
   const categories = ["All", ...new Set(items.map((x) => x.category))];
   const visible = useMemo(
     () =>
@@ -53,7 +55,6 @@ export function CampusExplorer({
       ),
     [items, query, category],
   );
-  const starts = items.filter((x) => graph?.destinations[x.id]);
   const select = (id: string) => {
     setSelected(id);
     setTo(id);
@@ -127,9 +128,10 @@ export function CampusExplorer({
               }}
             >
               <option value="REF">Printed YOU ARE HERE reference</option>
-              {starts.map((x) => (
+              {items.map((x) => (
                 <option key={x.id} value={x.id}>
                   {x.title}
+                  {graph?.destinations[x.id] ? "" : " — map position only"}
                 </option>
               ))}
             </select>
@@ -141,12 +143,20 @@ export function CampusExplorer({
                 type="button"
                 className="icon-button"
                 aria-label="Swap starting location and destination"
-                disabled={from === "REF" || !graph?.destinations[to]}
                 onClick={() => {
                   setFrom(to);
                   setTo(from);
                   setSelected(from);
-                  setRoute(null);
+                  setRoute(
+                    route
+                      ? walkingRoute(
+                          graph,
+                          to,
+                          from,
+                          items.find((x) => x.id === from)?.title,
+                        )
+                      : null,
+                  );
                 }}
               >
                 <Icon name="swap" size={17} />
@@ -160,13 +170,14 @@ export function CampusExplorer({
                 select(event.target.value);
               }}
             >
+              <option value="REF">Printed YOU ARE HERE reference</option>
               {items.map((x) => (
                 <option value={x.id} key={x.id}>
                   {x.title}
                 </option>
               ))}
             </select>
-            <button className="route-submit" disabled={!destination}>
+            <button className="route-submit" disabled={!destinationLabel}>
               <Icon name="route" size={18} />
               Get Directions
             </button>
@@ -188,7 +199,7 @@ export function CampusExplorer({
                 {from === "REF"
                   ? "the printed YOU ARE HERE point"
                   : items.find((x) => x.id === from)?.title}{" "}
-                to {destination?.title}
+                to {destinationLabel}
               </p>
               {route.status === "available" ? (
                 <ol className="route-steps">

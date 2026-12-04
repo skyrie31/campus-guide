@@ -52,6 +52,8 @@ void main() {
     expect(route.status, 'available');
     expect(route.points.map((n) => n.id), [
       'REF',
+      'REF_SE',
+      'REF_LOWER',
       'SCJ',
       'SC_E',
       'BEND',
@@ -103,7 +105,11 @@ void main() {
         {'restriction': 'Synthetic closure'},
       ]) {
         final data = graphData();
-        (data['edges'] as List).first.addAll(change);
+        for (final edge in data['edges'] as List) {
+          if (edge['from'] == 'REF' || edge['to'] == 'REF') {
+            edge.addAll(change);
+          }
+        }
         expect(
           CampusGraph(data).route('REF', 'LOC002', 'Library').status,
           'unavailable',

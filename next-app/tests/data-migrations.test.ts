@@ -28,8 +28,8 @@ test("prepared additions/navigation preserve originals and reject student edits"
     assert.deepEqual(after.rows, original.rows);
     for (const [table, expected] of [
       ["campus_content", 147],
-      ["campus_nav_nodes", 39],
-      ["campus_nav_edges", 40],
+      ["campus_nav_nodes", 111],
+      ["campus_nav_edges", 118],
       ["campus_location_navigation", 65],
     ] as const) {
       await db.exec("set role anon");

@@ -1,0 +1,58 @@
+Focus exclusively on completing the existing Campus Locator in Next.js.
+
+
+
+I love the current map design, numbered location markers, route highlighting, and step-by-step walking instructions. Preserve the existing UI.
+
+
+
+The problem is that some starting point and destination combinations display:
+
+
+
+"Walking directions are not yet available for this location. You can view its position on the campus map."
+
+
+
+Fix this by:
+
+- Inspecting the existing navigation graph and original DNSC campus map.
+- Identifying missing nodes, disconnected locations, and incomplete pathway connections.
+- Connecting every numbered campus location to the navigation graph wherever identifiable pathways exist.
+- Using the existing routing algorithm to dynamically generate routes between any connected starting point and destination.
+- Supporting reverse routes and swapping locations.
+- Generating accurate left, right, and straight walking instructions using actual building names, location numbers, and nearby landmarks.
+- Ensuring highlighted routes follow identifiable pathways and remain aligned with the map.
+- Automatically testing every possible starting point and destination combination.
+- Fixing all route failures that can be resolved using the supplied map.
+
+Target 100% navigation coverage wherever supported by the campus map. Do not invent pathways or draw routes through buildings.
+
+
+
+Retain the label "Map-based guidance — physical verification pending."
+
+
+
+Preserve existing location IDs, marker numbers, map controls, and database security.
+
+
+
+Do not redesign other pages, modify authentication, expand FAQs, or refactor unrelated modules. Only modify files necessary for the Campus Locator.
+
+
+
+Request approval if hosted Supabase changes are required.
+
+
+
+After implementation, report only:
+
+- Total campus locations.
+- Connected locations.
+- Route coverage before and after.
+- Remaining unavailable routes and reasons.
+- Test results.
+- Modified files.
+
+Implement the fixes directly. Keep the report concise to minimize token usage.

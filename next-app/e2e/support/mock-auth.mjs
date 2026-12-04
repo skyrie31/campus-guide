@@ -113,7 +113,11 @@ if (process.argv.includes("--serve")) {
       }
       if (url.pathname === "/fixture/close-path") {
         graphFixture = structuredClone(navigation);
-        graphFixture.edges.find((e) => e.from === "REF").enabled = false;
+        graphFixture.edges
+          .filter((e) => e.from === "REF" || e.to === "REF")
+          .forEach((e) => {
+            e.enabled = false;
+          });
         return reply({ ok: true });
       }
       if (url.pathname === "/rest/v1/campus_content" && req.method === "GET")

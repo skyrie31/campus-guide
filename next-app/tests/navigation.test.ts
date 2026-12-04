@@ -42,7 +42,18 @@ test("map route uses reviewed edges and preserves the printed reference", () => 
   assert.equal(route.status, "available");
   assert.deepEqual(
     route.points.map((p) => p.id),
-    ["REF", "SCJ", "SC_E", "BEND", "SPINE", "SP_S", "NAV", "LIRC"],
+    [
+      "REF",
+      "REF_SE",
+      "REF_LOWER",
+      "SCJ",
+      "SC_E",
+      "BEND",
+      "SPINE",
+      "SP_S",
+      "NAV",
+      "LIRC",
+    ],
   );
   assert.equal(route.steps[0].action, "start");
   assert(route.steps[0].text.includes("southeast"));
@@ -74,6 +85,33 @@ test("turns are relative to travel, not the page's left/right", () => {
     turn(n("a", 0.8, 0.5), n("b", 0.5, 0.5), n("c", 0.5, 0.8)),
     "left",
   );
+  // Every compass-facing direction, measured in original map pixels.
+  for (const [dx, dy] of [
+    [0, -20],
+    [20, -20],
+    [20, 0],
+    [20, 20],
+    [0, 20],
+    [-20, 20],
+    [-20, 0],
+    [-20, -20],
+  ]) {
+    const before = n("a", 0.5 - dx / 1024, 0.5 - dy / 589);
+    const at = n("b", 0.5, 0.5);
+    assert.equal(
+      turn(before, at, n("right", 0.5 - dy / 1024, 0.5 + dx / 589)),
+      "right",
+    );
+    assert.equal(
+      turn(before, at, n("left", 0.5 + dy / 1024, 0.5 - dx / 589)),
+      "left",
+    );
+    assert.equal(
+      turn(before, at, n("ahead", 0.5 + dx / 1024, 0.5 + dy / 589)),
+      "straight",
+    );
+    assert.equal(turn(before, at, before), "around");
+  }
 });
 test("closure, restriction, disconnected and same-building routes never guess", () => {
   for (const change of [
@@ -83,10 +121,9 @@ test("closure, restriction, disconnected and same-building routes never guess", 
     { status: "unverified" },
   ]) {
     const closed = structuredClone(graph);
-    Object.assign(
-      closed.edges.find((e) => e.from === "REF")!,
-      change,
-    );
+    closed.edges
+      .filter((e) => e.from === "REF" || e.to === "REF")
+      .forEach((e) => Object.assign(e, change));
     assert.equal(walkingRoute(closed, "REF", "LOC002").status, "unavailable");
   }
   assert.equal(walkingRoute(graph, "REF", "LOC049").status, "unavailable");
@@ -105,12 +142,4 @@ test("closure, restriction, disconnected and same-building routes never guess", 
     bidirectional: true,
   });
   assert.equal(validateGraph(throughBuilding), false);
-  for (const from of Object.keys(graph.destinations))
-    for (const to of Object.keys(graph.destinations)) {
-      assert.notEqual(
-        walkingRoute(graph, from, to).status,
-        "unavailable",
-        `${from} -> ${to}`,
-      );
-    }
 });

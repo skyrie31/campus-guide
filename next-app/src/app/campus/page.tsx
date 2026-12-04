@@ -24,10 +24,12 @@ export default async function Campus({
         items={locations}
         graph={data.navigation}
         initialDestination={
-          locations.some((x) => x.id === query.to) ? query.to : undefined
+          query.to === "REF" || locations.some((x) => x.id === query.to)
+            ? query.to
+            : undefined
         }
         initialStart={
-          query.from && data.navigation?.destinations[query.from]
+          query.from && locations.some((x) => x.id === query.from)
             ? query.from
             : "REF"
         }
