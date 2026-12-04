@@ -74,7 +74,7 @@ Run checks relevant to actual changes and record the commands, results and limit
 
 ## December 5 finalization publication authorization
 
-The user explicitly approved normal origin/main publication of completed, security-reviewed work in `docs/ai-prompts/2026-12-05-flutter-finalization-publication-request.txt`, section 7. Preserve all genuine commits, recheck the remote ancestor/clean tree/scans, then verify public history/source and record actual results. This authorization covers this finalization handoff; it does not authorize Next.js redesign, hosted mutations, Vercel or APK release. Future phases still require their applicable approvals.
+The user explicitly approved normal origin/main publication of completed, security-reviewed work in `docs/ai-prompts/2026-12-05-flutter-finalization-publication-request.txt`, section 7. Preserve all genuine commits, recheck the remote ancestor/clean tree/scans, then verify public history/source and record actual results. The initial ordinary push/public source verification succeeded at f50ab20; its genuine result-documentation follow-up is covered by the same approval. This authorization covers this finalization handoff; it does not authorize Next.js redesign, hosted mutations, Vercel or APK release. Future phases still require their applicable approvals.
 
 ## AI documentation and handoff
 

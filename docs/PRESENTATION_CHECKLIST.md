@@ -24,10 +24,12 @@ Demonstration within that order:
 Submission:
 
 - [ ] Working public deployment link, valid on presentation day.
-- [ ] Real GitHub repository link and visible meaningful history.
-- [ ] At least six authentic AI prompt records; no reconstructed or invented conversations.
+- [x] Real GitHub repository link and visible meaningful history: December 5 approved publication verified; see FLUTTER_FINALIZATION_PUBLICATION.md.
+- [x] At least six authentic AI prompt records: ten genuine task records are preserved. ChatGPT/tool and team-explanation evidence remain separate outstanding requirements.
 - [x] README with problem, users, features, setup and data model.
 - [ ] Pre-recorded video in the order above.
 - [ ] Official Project Scope Submission submitted to the instructor; local approved PDF exists but submission receipt is not verified.
 - [ ] Confirm actual Week 17/18 dates with the instructor; the PDFs do not give calendar dates.
 - [ ] Confirm bonus amount with the instructor; the guidelines contain an unresolved bonus placeholder.
+
+December 5 publication evidence verifies the dedicated public repository and specific genuine subsequent commits. The original implementation predates Git; do not imply recovered historical collaboration or original build history. Vercel/live deployment, real authenticated acceptance, required video and official submission receipt remain unchecked.

@@ -149,7 +149,19 @@
     "no_hosted_accounts_or_mutations": true,
     "signed_original_not_published": true,
     "apk_and_temporary_files_not_published": true,
-    "limitations": "Pattern scan is limited; filenames, text, public campus content, synthetic fixtures and screenshot identity were also reviewed."
+    "limitations": "Pattern scan is limited; filenames, text, public campus content, synthetic fixtures and screenshot identity were also reviewed.",
+    "final_prepublication_history": {
+      "commits_reviewed": 18,
+      "tracked_path_versions_reviewed": 4944,
+      "unique_blobs_reviewed": 511,
+      "credential_or_private_path_findings": [],
+      "tracked_generated_artifacts": [],
+      "populated_local_config_value_matches": 0,
+      "unpublished_commits_reviewed": 12
+    },
+    "prepublication_candidate_files_scanned": 369,
+    "prepublication_staged_files_scanned": 11,
+    "prepublication_staged_findings": 0
   },
   "apk": {
     "path": "build/app/outputs/flutter-apk/app-debug.apk",
@@ -180,9 +192,14 @@
   },
   "publication": {
     "explicit_approval": "Section 7 of the verbatim attached request",
-    "status": "APPROVED, NOT YET PUSHED AT THIS CHECKPOINT",
+    "status": "PASS: initial approved push and public verification completed",
     "push_mode": "ordinary main:main; no force",
-    "followup_receipt": "Record actual GitHub verification after the successful push"
+    "followup_receipt": "This observed-result commit is published under the same approval and reverified after push; final hash/count come from Git.",
+    "verified_initial_publication_head": "f50ab2062c39051e7422b97e6a53e3af4b35b2ba",
+    "verified_initial_publication_commits": 18,
+    "verified_initial_publication_tracked_files": 369,
+    "public_source_files_compared": 32,
+    "receipt": "docs/verification/flutter-publication.json"
   },
   "remaining": [
     "Native Android runtime/IME/touch/back/TalkBack/process restoration",

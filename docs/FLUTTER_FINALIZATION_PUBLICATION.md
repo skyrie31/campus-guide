@@ -62,6 +62,10 @@ GitHub/source-history compliance is assessed within these limits; overall IT415 
 
 ## Publication checkpoint
 
-Explicit approval is already present in section 7 of the exact attached request. Final candidate/index scans and clean main checks precede the ordinary push. Initial publication is APPROVED, NOT YET VERIFIED at this checkpoint. After success, add the actual receipt and update the README/roadmap under the same authorization. The results commit is a genuine observed-result documentation change, not reconstructed development activity. Its final hash/count is obtained from Git after creation.
+**PASS for the approved publication checkpoint.** Ordinary `git push origin main:main` advanced remote main from 117d708 to `f50ab2062c39051e7422b97e6a53e3af4b35b2ba`. No force push or existing-history overwrite occurred. Local main, origin/main and the live remote matched, with 0 ahead/0 behind and a clean working tree. This checkpoint contains 18 genuine commits and 369 tracked files.
+
+Unauthenticated public GitHub/API checks verified the exact complete 18-commit chain and canonical tree, including all 369 path/blob/mode entries. Thirty-two literal public source/documentation files matched committed bytes, including every Flutter screen, theme/configuration/gate files, README and updated reports. The complete tree's path set excludes populated environments, signed proposal, private records, dependencies, APKs and build/temp output. The preceding 18-commit security review covered 4,944 path versions/511 blobs with zero findings; the 369-file candidate and 11-file index checks passed. Configured credentials were not printed or stored in reports.
+
+Actual result receipt: [GitHub publication verification](verification/flutter-publication.json). The follow-up commit containing this result is genuine documentation of the observed push; it is published under the same explicit authorization and independently reverified at handoff. Its own final hash/updated total are obtained from actual Git history after creation, rather than embedded self-referentially.
 
 Evidence: [final verification receipt](verification/flutter-finalization.json), existing [screenshots](verification/flutter-redesign/README.md) and actual Git history. Stop after publication verification. Do not begin Next.js redesign or add an APK download/release/deployment in this phase.

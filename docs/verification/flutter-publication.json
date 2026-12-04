@@ -1,0 +1,289 @@
+{
+  "verified_at": "2026-12-04T18:33:53.364706+00:00",
+  "repository_url": "https://github.com/skyrie31/campus-guide",
+  "owner": "skyrie31",
+  "visibility": "public",
+  "published_branch": "main",
+  "verified_publication_head": "f50ab2062c39051e7422b97e6a53e3af4b35b2ba",
+  "upstream": "origin/main",
+  "remote_head_matches_local": true,
+  "remote_commit_chain_matches_local": true,
+  "published_commits": [
+    {
+      "sha": "f50ab2062c39051e7422b97e6a53e3af4b35b2ba",
+      "subject": "docs: finalize Flutter verification and publication review"
+    },
+    {
+      "sha": "e6b0dd1a7dbba2c7f7f34e761b473cfed1f88404",
+      "subject": "docs: record Flutter redesign verification and screenshot evidence"
+    },
+    {
+      "sha": "6328e50dbcfbe69abab84931e70c275fb70fec4d",
+      "subject": "feat(flutter): redesign campus modules with an adaptive design system"
+    },
+    {
+      "sha": "3499ffaa8e894d933decbab1876731e3cdf79d82",
+      "subject": "docs: record Flutter configuration fix and mandatory-auth checks"
+    },
+    {
+      "sha": "133e302687fb973da293fd8e52a794b5192e1f92",
+      "subject": "fix(flutter): configure Supabase launches and require sign-in"
+    },
+    {
+      "sha": "a783dc183b5a5a71da1b91807895822592e5e274",
+      "subject": "docs: record Flutter authentication and responsive verification"
+    },
+    {
+      "sha": "33e93df79d1bf4ed18b53ca8ddf58c0a945fcc70",
+      "subject": "feat(flutter): gate startup by session and adapt campus screens"
+    },
+    {
+      "sha": "6dc5e39d3001a6d77814e3d86206d381d02eaac4",
+      "subject": "docs: record Guest Mode implementation and verification"
+    },
+    {
+      "sha": "6224cdb57a032ba91a410e74f3171046820726c4",
+      "subject": "feat(web): add guest gates and refresh shared saved records"
+    },
+    {
+      "sha": "96a302fe5da4b8502e08dbb7e77c96870119ceab",
+      "subject": "feat(flutter): add guest prompts and account-safe saved records"
+    },
+    {
+      "sha": "f73f695a2cac37f17afdc531d5daa328e59a9522",
+      "subject": "test(auth): record read-only checks and guided testing checkpoint"
+    },
+    {
+      "sha": "0ed20064388325a1dcaf58e28c830caf9d1a4ab6",
+      "subject": "test(auth): cover guest guards and hosted schema definitions"
+    },
+    {
+      "sha": "117d708c74806bae7f9c78de07021597c1c3e21d",
+      "subject": "chore(supabase): record verified hosted setup and read checks"
+    },
+    {
+      "sha": "de78d2d60d23078ee86378e12264dd66f509f8ea",
+      "subject": "fix(flutter): keep hosted campus content in ascending ID order"
+    },
+    {
+      "sha": "16e7766824f6c83b8e9d132a8322b0dc3c1b3614",
+      "subject": "docs: record verified GitHub publication results"
+    },
+    {
+      "sha": "cfea11b49c8fd1ffc47d120526a9ded979ae2f20",
+      "subject": "docs: prepare verified CampusGuide GitHub publication"
+    },
+    {
+      "sha": "ebc6ef3277c4baf98047513b2df6467ba5ee1eff",
+      "subject": "docs: record Git baseline verification and remote setup guidance"
+    },
+    {
+      "sha": "1e3e897e87fc3563e789428a34cb01073bd1c62b",
+      "subject": "chore: establish current CampusGuide implementation baseline"
+    }
+  ],
+  "canonical_commit_tree_sha": "de66e00cbe8cca35fe161e946d206f906b9c2a11",
+  "public_tree_matches_local": true,
+  "public_tracked_files": 369,
+  "public_source_checks": [
+    {
+      "path": "README.md",
+      "public_content_access": true,
+      "blob_matches_local_commit": true,
+      "html_url": "https://github.com/skyrie31/campus-guide/blob/f50ab2062c39051e7422b97e6a53e3af4b35b2ba/README.md"
+    },
+    {
+      "path": "AGENTS.md",
+      "public_content_access": true,
+      "blob_matches_local_commit": true,
+      "html_url": "https://github.com/skyrie31/campus-guide/blob/f50ab2062c39051e7422b97e6a53e3af4b35b2ba/AGENTS.md"
+    },
+    {
+      "path": "pubspec.yaml",
+      "public_content_access": true,
+      "blob_matches_local_commit": true,
+      "html_url": "https://github.com/skyrie31/campus-guide/blob/f50ab2062c39051e7422b97e6a53e3af4b35b2ba/pubspec.yaml"
+    },
+    {
+      "path": "lib/main.dart",
+      "public_content_access": true,
+      "blob_matches_local_commit": true,
+      "html_url": "https://github.com/skyrie31/campus-guide/blob/f50ab2062c39051e7422b97e6a53e3af4b35b2ba/lib/main.dart"
+    },
+    {
+      "path": "lib/theme/app_colors.dart",
+      "public_content_access": true,
+      "blob_matches_local_commit": true,
+      "html_url": "https://github.com/skyrie31/campus-guide/blob/f50ab2062c39051e7422b97e6a53e3af4b35b2ba/lib/theme/app_colors.dart"
+    },
+    {
+      "path": "lib/theme/app_theme.dart",
+      "public_content_access": true,
+      "blob_matches_local_commit": true,
+      "html_url": "https://github.com/skyrie31/campus-guide/blob/f50ab2062c39051e7422b97e6a53e3af4b35b2ba/lib/theme/app_theme.dart"
+    },
+    {
+      "path": "lib/theme/design_tokens.dart",
+      "public_content_access": true,
+      "blob_matches_local_commit": true,
+      "html_url": "https://github.com/skyrie31/campus-guide/blob/f50ab2062c39051e7422b97e6a53e3af4b35b2ba/lib/theme/design_tokens.dart"
+    },
+    {
+      "path": "lib/widgets/authentication_gate.dart",
+      "public_content_access": true,
+      "blob_matches_local_commit": true,
+      "html_url": "https://github.com/skyrie31/campus-guide/blob/f50ab2062c39051e7422b97e6a53e3af4b35b2ba/lib/widgets/authentication_gate.dart"
+    },
+    {
+      "path": "lib/services/backend_configuration.dart",
+      "public_content_access": true,
+      "blob_matches_local_commit": true,
+      "html_url": "https://github.com/skyrie31/campus-guide/blob/f50ab2062c39051e7422b97e6a53e3af4b35b2ba/lib/services/backend_configuration.dart"
+    },
+    {
+      "path": "lib/services/backend_service.dart",
+      "public_content_access": true,
+      "blob_matches_local_commit": true,
+      "html_url": "https://github.com/skyrie31/campus-guide/blob/f50ab2062c39051e7422b97e6a53e3af4b35b2ba/lib/services/backend_service.dart"
+    },
+    {
+      "path": "docs/MANUAL_TEST_PLAN.md",
+      "public_content_access": true,
+      "blob_matches_local_commit": true,
+      "html_url": "https://github.com/skyrie31/campus-guide/blob/f50ab2062c39051e7422b97e6a53e3af4b35b2ba/docs/MANUAL_TEST_PLAN.md"
+    },
+    {
+      "path": "docs/COMPLETION_ROADMAP.md",
+      "public_content_access": true,
+      "blob_matches_local_commit": true,
+      "html_url": "https://github.com/skyrie31/campus-guide/blob/f50ab2062c39051e7422b97e6a53e3af4b35b2ba/docs/COMPLETION_ROADMAP.md"
+    },
+    {
+      "path": "docs/AI_ASSISTED_DEVELOPMENT.md",
+      "public_content_access": true,
+      "blob_matches_local_commit": true,
+      "html_url": "https://github.com/skyrie31/campus-guide/blob/f50ab2062c39051e7422b97e6a53e3af4b35b2ba/docs/AI_ASSISTED_DEVELOPMENT.md"
+    },
+    {
+      "path": "docs/FLUTTER_FINALIZATION_PUBLICATION.md",
+      "public_content_access": true,
+      "blob_matches_local_commit": true,
+      "html_url": "https://github.com/skyrie31/campus-guide/blob/f50ab2062c39051e7422b97e6a53e3af4b35b2ba/docs/FLUTTER_FINALIZATION_PUBLICATION.md"
+    },
+    {
+      "path": "docs/FLUTTER_UI_REDESIGN.md",
+      "public_content_access": true,
+      "blob_matches_local_commit": true,
+      "html_url": "https://github.com/skyrie31/campus-guide/blob/f50ab2062c39051e7422b97e6a53e3af4b35b2ba/docs/FLUTTER_UI_REDESIGN.md"
+    },
+    {
+      "path": "docs/FLUTTER_RESPONSIVE_VERIFICATION.md",
+      "public_content_access": true,
+      "blob_matches_local_commit": true,
+      "html_url": "https://github.com/skyrie31/campus-guide/blob/f50ab2062c39051e7422b97e6a53e3af4b35b2ba/docs/FLUTTER_RESPONSIVE_VERIFICATION.md"
+    },
+    {
+      "path": "docs/FLUTTER_DESIGN_SYSTEM.md",
+      "public_content_access": true,
+      "blob_matches_local_commit": true,
+      "html_url": "https://github.com/skyrie31/campus-guide/blob/f50ab2062c39051e7422b97e6a53e3af4b35b2ba/docs/FLUTTER_DESIGN_SYSTEM.md"
+    },
+    {
+      "path": "docs/verification/flutter-finalization.json",
+      "public_content_access": true,
+      "blob_matches_local_commit": true,
+      "html_url": "https://github.com/skyrie31/campus-guide/blob/f50ab2062c39051e7422b97e6a53e3af4b35b2ba/docs/verification/flutter-finalization.json"
+    },
+    {
+      "path": "lib/screens/account_screen.dart",
+      "public_content_access": true,
+      "blob_matches_local_commit": true,
+      "html_url": "https://github.com/skyrie31/campus-guide/blob/f50ab2062c39051e7422b97e6a53e3af4b35b2ba/lib/screens/account_screen.dart"
+    },
+    {
+      "path": "lib/screens/campus_screen.dart",
+      "public_content_access": true,
+      "blob_matches_local_commit": true,
+      "html_url": "https://github.com/skyrie31/campus-guide/blob/f50ab2062c39051e7422b97e6a53e3af4b35b2ba/lib/screens/campus_screen.dart"
+    },
+    {
+      "path": "lib/screens/faq_screen.dart",
+      "public_content_access": true,
+      "blob_matches_local_commit": true,
+      "html_url": "https://github.com/skyrie31/campus-guide/blob/f50ab2062c39051e7422b97e6a53e3af4b35b2ba/lib/screens/faq_screen.dart"
+    },
+    {
+      "path": "lib/screens/favorites_screen.dart",
+      "public_content_access": true,
+      "blob_matches_local_commit": true,
+      "html_url": "https://github.com/skyrie31/campus-guide/blob/f50ab2062c39051e7422b97e6a53e3af4b35b2ba/lib/screens/favorites_screen.dart"
+    },
+    {
+      "path": "lib/screens/full_screen_map_screen.dart",
+      "public_content_access": true,
+      "blob_matches_local_commit": true,
+      "html_url": "https://github.com/skyrie31/campus-guide/blob/f50ab2062c39051e7422b97e6a53e3af4b35b2ba/lib/screens/full_screen_map_screen.dart"
+    },
+    {
+      "path": "lib/screens/home_screen.dart",
+      "public_content_access": true,
+      "blob_matches_local_commit": true,
+      "html_url": "https://github.com/skyrie31/campus-guide/blob/f50ab2062c39051e7422b97e6a53e3af4b35b2ba/lib/screens/home_screen.dart"
+    },
+    {
+      "path": "lib/screens/location_detail_screen.dart",
+      "public_content_access": true,
+      "blob_matches_local_commit": true,
+      "html_url": "https://github.com/skyrie31/campus-guide/blob/f50ab2062c39051e7422b97e6a53e3af4b35b2ba/lib/screens/location_detail_screen.dart"
+    },
+    {
+      "path": "lib/screens/main_navigation_screen.dart",
+      "public_content_access": true,
+      "blob_matches_local_commit": true,
+      "html_url": "https://github.com/skyrie31/campus-guide/blob/f50ab2062c39051e7422b97e6a53e3af4b35b2ba/lib/screens/main_navigation_screen.dart"
+    },
+    {
+      "path": "lib/screens/personal_notes_screen.dart",
+      "public_content_access": true,
+      "blob_matches_local_commit": true,
+      "html_url": "https://github.com/skyrie31/campus-guide/blob/f50ab2062c39051e7422b97e6a53e3af4b35b2ba/lib/screens/personal_notes_screen.dart"
+    },
+    {
+      "path": "lib/screens/procedures_screen.dart",
+      "public_content_access": true,
+      "blob_matches_local_commit": true,
+      "html_url": "https://github.com/skyrie31/campus-guide/blob/f50ab2062c39051e7422b97e6a53e3af4b35b2ba/lib/screens/procedures_screen.dart"
+    },
+    {
+      "path": "lib/screens/school_info_detail_screen.dart",
+      "public_content_access": true,
+      "blob_matches_local_commit": true,
+      "html_url": "https://github.com/skyrie31/campus-guide/blob/f50ab2062c39051e7422b97e6a53e3af4b35b2ba/lib/screens/school_info_detail_screen.dart"
+    },
+    {
+      "path": "lib/screens/school_info_screen.dart",
+      "public_content_access": true,
+      "blob_matches_local_commit": true,
+      "html_url": "https://github.com/skyrie31/campus-guide/blob/f50ab2062c39051e7422b97e6a53e3af4b35b2ba/lib/screens/school_info_screen.dart"
+    },
+    {
+      "path": "lib/screens/search_screen.dart",
+      "public_content_access": true,
+      "blob_matches_local_commit": true,
+      "html_url": "https://github.com/skyrie31/campus-guide/blob/f50ab2062c39051e7422b97e6a53e3af4b35b2ba/lib/screens/search_screen.dart"
+    },
+    {
+      "path": "lib/screens/splash_screen.dart",
+      "public_content_access": true,
+      "blob_matches_local_commit": true,
+      "html_url": "https://github.com/skyrie31/campus-guide/blob/f50ab2062c39051e7422b97e6a53e3af4b35b2ba/lib/screens/splash_screen.dart"
+    }
+  ],
+  "public_source_files_compared": 32,
+  "genuine_commit_count": 18,
+  "working_tree_after_push": "clean",
+  "force_push_used": false,
+  "hosted_supabase_changed": false,
+  "vercel_deployed": false,
+  "checkpoint_note": "Observed initial publication at f50ab20 before the follow-up commit containing this receipt. Final follow-up hash/count are read from actual Git history and reverified after its push."
+}

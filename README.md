@@ -4,7 +4,7 @@ CampusGuide helps freshmen, transferees and new DNSC students find campus office
 
 ## Latest Flutter verification and publication checkpoint
 
-December 5, 2026: the existing redesign passed fresh analysis, 61 local tests, configured web/debug Android builds and the 36-capture isolated browser walkthrough. A separate GET-only Flutter SDK test matched all 25 hosted records. Native Android and live authenticated cross-platform acceptance remain unverified. The user approved normal publication of the security-reviewed pending commits; the push result is recorded after execution in [finalization and publication](docs/FLUTTER_FINALIZATION_PUBLICATION.md). The later historical sections describe their original checkpoints. No Next.js redesign, hosted mutation, Vercel deployment or APK release is included.
+December 5, 2026: the existing redesign passed fresh analysis, 61 local tests, configured web/debug Android builds and the 36-capture isolated browser walkthrough. A separate GET-only Flutter SDK test matched all 25 hosted records. Native Android and live authenticated cross-platform acceptance remain unverified. The approved normal GitHub push succeeded at `f50ab20`; public history, all 369 file-tree entries and 32 source/documentation contents matched the local commit. The genuine results-documentation follow-up is published under the same approval and reverified before handoff. See [finalization and publication](docs/FLUTTER_FINALIZATION_PUBLICATION.md). The later historical sections describe their original checkpoints. No Next.js redesign, hosted mutation, Vercel deployment or APK release is included.
 
 ## Official modules
 
@@ -18,7 +18,7 @@ December 5, 2026: the existing redesign passed fresh analysis, 61 local tests, c
 
 ## Configuration status
 
-The initial workspace contained Flutter only. The approved Next.js/shared backend implementation is now published at [skyrie31/campus-guide](https://github.com/skyrie31/campus-guide). The user applied the approved migration and original 25-record seed to the selected hosted Supabase project. Both clients' read-only SDK checks and actual local Next.js public pages reached that catalog. The current phase's new local changes require approval before another GitHub push. No Vercel deployment has occurred.
+The initial workspace contained Flutter only. The approved Next.js/shared backend implementation is now published at [skyrie31/campus-guide](https://github.com/skyrie31/campus-guide). The user applied the approved migration and original 25-record seed to the selected hosted Supabase project. Both clients' read-only SDK checks and actual local Next.js public pages reached that catalog. Later approved publication results are recorded in the latest checkpoint above. No Vercel deployment has occurred.
 
 The two hosted-configuration commits were subsequently approved and published through `117d708`; public history/source and synchronized local/upstream branches were verified. Authentication/authorization testing is now in progress under separate approval. The remaining hosted definition gaps are closed: seventeen columns, defaults/nullability, complete trigger-function source and non-bypass role flags match the migration. Four guest/validation/error browser checks passed, with no real signup/login performed by those tests. Controlled A/B registration, confirmation, real sessions and authorization results remain pending in [the phase report](docs/AUTHENTICATION_AUTHORIZATION_TESTING.md). New testing-phase commits need separate publication approval.
 
