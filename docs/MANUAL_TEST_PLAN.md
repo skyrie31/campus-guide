@@ -2,9 +2,15 @@
 
 ## Guest Mode checks
 
-The Guest Mode implementation and isolated results are documented in `GUEST_MODE_IMPLEMENTATION.md`. Before live personal-record acceptance, verify both apps open public home/map/search/procedures/FAQ/information while signed out; guest save actions and personal screens offer Sign In, Create an Account and Continue as Guest; continuing makes no private write and leaves public browsing usable. Verify both account-mode choices and the route back to public content.
+The Guest Mode implementation and isolated results are documented in `GUEST_MODE_IMPLEMENTATION.md`. Before live personal-record acceptance, verify Flutter first opens Login after the splash and exposes public home/map/search/procedures/FAQ/information only after Continue as Guest; Next.js public startup remains unchanged; guest save actions and personal screens offer Sign In, Create an Account and Continue as Guest; continuing makes no private write and leaves public browsing usable. Verify both account-mode choices and the route back to public content.
 
 With an approved controlled account, verify save/note access, refresh/resume after a change from the other platform, account switching/logout, dismissal of a prior account's open note editor, and cancellation of pending removals after switching. Keep the same Supabase project/account. Use the existing bounded fixture approval only; do not expand hosted records or perform planned cleanup/account deletion without approval. Local synthetic-session tests and SQL mock identities do not establish hosted cross-platform results.
+
+## Flutter startup and responsive acceptance
+
+The automated Flutter suite passed 52 tests (one hosted opt-in skipped). See `FLUTTER_AUTHENTICATION_REVIEW.md` and `FLUTTER_RESPONSIVE_UI_REVIEW.md` for the exact mock/session/layout limits and current build evidence. On an available Android device/emulator, verify a clean launch shows Splash ? Login without automatic Home; Login ? Register ? confirmation instructions ? Login; valid confirmed login removes auth routes; a valid persisted session opens Home after restart; invalid/unconfirmed/expired sessions cannot expose personal records. Logout from Home/account must show Login, and hardware/predictive back must not reopen the prior Home/private stack. Register back returns to Login. Explicit guest browsing keeps all public modules available and personal screens gated.
+
+Test the listed eight viewports/orientations, larger system text, real IME/keyboard submission, long content and note/removal dialogs. The debug APK compilation is not native runtime proof. Keep the shared project, confirmation and RLS enabled; create no further hosted accounts/records or redirect changes without the existing explicit approval scope. A complete password-recovery flow is not implemented.
 
 ## Remaining hosted acceptance
 

@@ -1,0 +1,338 @@
+# CampusGuide — Flutter Authentication and Responsive UI Improvement
+
+Act as a senior Flutter developer, Supabase engineer, and mobile UI/UX designer.
+
+Prioritize the existing Flutter application before making further improvements to Next.js.
+
+## 1. Inspect the existing Flutter application
+
+Before modifying any code, inspect:
+- lib/ directory.
+- main.dart.
+- Existing screens, widgets, services, and models.
+- Authentication implementation.
+- Supabase configuration.
+- Navigation and routing.
+- Theme and branding.
+- Campus map implementation.
+- Existing assets.
+- pubspec.yaml.
+- AGENTS.md.
+- docs/COMPLETION_ROADMAP.md.
+
+Identify existing authentication screens, incomplete functionality, layout problems, hardcoded dimensions, and responsive design issues.
+
+Reuse and improve existing components instead of creating duplicate implementations.
+
+Do not rebuild the application from scratch.
+
+## 2. Create or improve the Login screen
+
+Design a clean, modern, professional Login screen that follows CampusGuide's existing green-and-white branding.
+
+Include:
+- Existing CampusGuide logo.
+- CampusGuide application name.
+- Welcome Back heading.
+- Short welcome description.
+- Email address field.
+- Password field.
+- Show/hide password button.
+- Sign In button.
+- Forgot Password option, if supported by a complete and secure password recovery flow.
+- "Don't have an account? Sign Up" navigation.
+- Loading indicator during authentication.
+- Clear validation and authentication error messages.
+
+Implement functional Supabase authentication using the existing shared backend.
+
+Requirements:
+- Validate email format.
+- Prevent empty fields.
+- Handle incorrect credentials.
+- Handle unconfirmed email addresses.
+- Prevent repeated submissions.
+- Dismiss the keyboard appropriately.
+- Navigate authenticated users to the Home screen.
+- Preserve session persistence.
+- Never store plaintext passwords.
+- Never hardcode credentials.
+
+## 3. Create or improve the Sign Up screen
+
+Create a responsive registration screen consistent with the Login screen.
+
+Include:
+- CampusGuide logo.
+- Create Account heading.
+- Short description for new students.
+- Email address field.
+- Password field.
+- Confirm password field.
+- Show/hide password controls.
+- Create Account button.
+- "Already have an account? Sign In" navigation.
+- Loading indicator.
+- Validation messages.
+- Registration success feedback.
+
+Requirements:
+- Valid email address.
+- Minimum password length of eight characters.
+- Password and confirmation must match.
+- Prevent empty submissions.
+- Handle existing email addresses securely.
+- Handle network and Supabase errors.
+- Prevent repeated registration requests.
+- Keep email confirmation enabled.
+
+After successful registration requiring confirmation, display:
+
+"Check your email to confirm your account, then sign in."
+
+Do not automatically grant authenticated access before email confirmation.
+
+Do not introduce unnecessary profile fields or database tables unless required by the official project scope.
+
+## 4. Authentication navigation and session management
+
+Review and implement the appropriate authentication flow:
+
+Application launch → Check existing session → Login or Home screen.
+
+Ensure:
+- Unauthenticated users can access Login and Sign Up.
+- Authenticated users are directed to Home.
+- Existing valid sessions persist after restarting the application.
+- Logout clears the authenticated session.
+- Protected favorites and personal notes cannot be accessed without authentication.
+- Invalid or expired sessions are handled correctly.
+- Back navigation does not expose protected screens after logout.
+- Authentication state changes are handled correctly.
+- Existing public campus information remains accessible according to the current application design and official requirements.
+
+Use the existing Supabase project shared with Next.js.
+
+Do not create another Supabase project or separate authentication database.
+
+## 5. Make the entire Flutter application responsive
+
+Audit and improve every Flutter screen, not only the authentication screens.
+
+Support:
+- Small Android phones.
+- Standard Android phones.
+- Large Android phones.
+- Tablets.
+- Portrait orientation.
+- Landscape orientation.
+- Flutter web preview where applicable.
+
+Use appropriate Flutter layout tools:
+- LayoutBuilder.
+- MediaQuery.
+- SafeArea.
+- Expanded.
+- Flexible.
+- Wrap.
+- ConstrainedBox.
+- SingleChildScrollView.
+- Adaptive GridView layouts.
+- Responsive padding and spacing.
+
+Avoid:
+- Unnecessary fixed widths and heights.
+- Hardcoded screen dimensions.
+- RenderFlex overflow.
+- Clipped text.
+- Cropped images.
+- Overlapping components.
+- Buttons extending beyond the screen.
+- Unnecessary horizontal scrolling.
+- Content hidden behind the keyboard.
+- Excessively stretched layouts on tablets.
+
+For Login and Sign Up, use a centered, constrained form on larger screens and a comfortable full-width layout on smaller screens.
+
+Ensure the keyboard does not cover important form fields or submission buttons.
+
+Respect system text scaling and accessibility settings.
+
+## 6. Responsive home screen and navigation
+
+Improve the existing Home screen while preserving its content and branding.
+
+Ensure:
+- Responsive quick-access cards.
+- Adaptive grid columns based on available width.
+- Proper card spacing.
+- Readable labels.
+- Consistent icons.
+- Working navigation.
+- No overflowing text.
+- Appropriate bottom navigation or existing navigation patterns.
+- Comfortable touch targets.
+
+All seven official modules must remain accessible.
+
+## 7. Responsive campus map
+
+Review and improve:
+- Campus map image scaling.
+- Original image aspect ratio.
+- Zoom and pan controls.
+- Full-screen map view.
+- Reset controls.
+- Search field.
+- Category filters.
+- Location result cards.
+- Location details.
+- Walking directions.
+- Favorite buttons.
+- Map markers where implemented.
+
+Ensure the complete map can be viewed without unnecessary cropping.
+
+Keep map markers aligned when the screen size, orientation, or zoom level changes.
+
+Preserve any campus location expansion work already completed or in progress.
+
+## 8. Make all remaining modules responsive
+
+Inspect and improve every screen belonging to:
+
+- Student Procedures.
+- Ask Campus / FAQ.
+- School Information.
+- Favorites.
+- Personal Notes.
+- Profile or account settings, if already implemented.
+
+Ensure:
+- Long content scrolls correctly.
+- Procedure steps remain readable.
+- Search results fit smaller screens.
+- Forms remain usable when the keyboard opens.
+- Dialogs fit within available screen space.
+- Empty, loading, success, and error states are consistent.
+- Long titles and descriptions wrap appropriately.
+- Buttons remain visible and accessible.
+
+Do not remove existing working functionality to resolve layout problems.
+
+## 9. Establish a consistent design system
+
+Reuse existing theme files where possible.
+
+Maintain:
+- DNSC-inspired green-and-white branding.
+- Consistent typography.
+- Consistent input decorations.
+- Reusable authentication widgets.
+- Consistent buttons.
+- Consistent border radii.
+- Responsive spacing.
+- Accessible color contrast.
+- Clear visual hierarchy.
+
+Avoid excessive gradients, animations, shadows, and decorative elements.
+
+The application should look professional, modern, simple, and appropriate for a college student assistant.
+
+## 10. Security and backend requirements
+
+Preserve the existing hosted Supabase configuration.
+
+Do not:
+- Disable Row Level Security.
+- Disable email confirmation.
+- Expose credentials.
+- Modify hosted authentication settings without approval.
+- Create additional test accounts without approval.
+- Interrupt pending Student A/B authentication testing.
+- Delete existing campus records.
+- Modify unrelated Next.js functionality.
+
+If password recovery requires additional redirect configuration, document the requirement and request approval before changing hosted settings.
+
+## 11. Testing and verification
+
+Run:
+- flutter pub get, if dependencies require it.
+- dart format on modified Dart files.
+- flutter analyze.
+- flutter test.
+- Appropriate Flutter build verification.
+
+Add or update widget tests for:
+- Login form validation.
+- Sign Up form validation.
+- Password visibility.
+- Password confirmation mismatch.
+- Authentication loading states.
+- Navigation between Login and Sign Up.
+- Authentication error handling.
+- Responsive layouts.
+
+Test representative logical screen sizes:
+- 320 × 568.
+- 360 × 640.
+- 390 × 844.
+- 412 × 915.
+- 600 × 960.
+- 768 × 1024.
+- Landscape phone layouts.
+
+Also test:
+- Keyboard-visible layouts.
+- Increased system text scaling.
+- Long content.
+- Loading and error states.
+- Navigation between modules.
+
+Check for RenderFlex overflow and other layout exceptions.
+
+Use actual emulator, device, or browser verification where available.
+
+Do not claim native Android testing if only Flutter web or widget tests were performed.
+
+## 12. Documentation and Git
+
+Update the relevant project documentation:
+- README.md.
+- docs/COMPLETION_ROADMAP.md.
+- docs/MANUAL_TEST_PLAN.md.
+- AI-assisted development documentation.
+
+Create:
+- docs/FLUTTER_AUTHENTICATION_REVIEW.md
+- docs/FLUTTER_RESPONSIVE_UI_REVIEW.md
+
+Record this genuine AI prompt and document the actual changes, evaluation, and testing results.
+
+Create meaningful Git commits for completed work.
+
+Request approval before pushing new commits to GitHub.
+
+## 13. Final report
+
+Provide:
+1. Existing Flutter authentication findings.
+2. Login screen implementation status.
+3. Sign Up screen implementation status.
+4. Supabase authentication integration status.
+5. Session management status.
+6. Responsive improvements for every screen.
+7. Before-and-after layout issues.
+8. Screen sizes actually tested.
+9. Files created or modified.
+10. Tests executed and actual results.
+11. Git commits created.
+12. Remaining bugs or blockers.
+13. Updated project completion roadmap.
+
+Begin with inspection, then proceed with local implementation and testing.
+
+Prioritize Flutter authentication and responsive design before continuing other development phases.
+
+Do not deploy to Vercel or perform unauthorized hosted database changes.

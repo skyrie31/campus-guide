@@ -12,8 +12,10 @@ Updated December 4, 2026 (Asia/Manila). This roadmap follows the revised proposa
 - After separate approval, the user applied the migration and original 25-record seed to the selected hosted CampusGuide project. Hosted metadata confirms counts 25/0/0, all three tables' RLS enabled and intended keys/checks/indexes/triggers/policies/permissions. Both clients' read-only SDK checks and actual local Next.js public pages passed. Local Auth URLs were separately approved and confirmed. See `HOSTED_SUPABASE_CONFIGURATION.md` and `verification/hosted-supabase-configuration.json` for evidence and limits.
 - Native release/device testing, hosted authenticated acceptance and Vercel deployment remain NOT VERIFIED. Historical development/collaboration, branch protection and review policies are not established by publication alone.
 - The user subsequently approved publishing `de78d2d` and `117d708`; an ordinary push and live public GitHub checks verified synchronization at `117d708`. Comprehensive Auth/authorization preparation is now approved, including the bounded A/B fixture/denial-attempt plan. Report 03 closes column/default/nullability/function-source gaps; five local tests and four guest browser checks passed. Actual controlled registration/delivery/sessions/A/B results remain pending; see `AUTHENTICATION_AUTHORIZATION_TESTING.md`.
-- **Stop after authentication/authorization testing. New testing-phase commits require separate publication approval. Planned fixture/account cleanup, full CRUD/synchronization acceptance, native APK testing and Vercel deployment require separate approval.**
+- **Stop after authentication/authorization testing. New testing-phase commits require separate publication approval. Planned fixture/account cleanup, full CRUD/synchronization acceptance, native release/distribution and Vercel deployment require separate approval. The subsequent Flutter request authorizes the scoped local debug build recorded below.**
 - Subsequent Guest Mode request implemented: both apps keep public browsing open, offer consistent three-choice prompts for personalized features, refresh shared saved records correctly and clear private state/dialogs on account changes. Flutter analysis/22 local tests, five web/database tests, production web build and 36 browser checks passed; nine browser cases use synthetic authenticated sessions. Existing hosted public data/anonymous-denial checks still pass. See `GUEST_MODE_IMPLEMENTATION.md`; live authenticated cross-platform records remain NOT VERIFIED because the optional local Student A test configuration is empty.
+
+- Later Flutter authentication/responsive request: signed-out startup is now Splash -> Login, confirmed valid sessions open Home, and public browsing requires an explicit guest choice. Separate Login/Register, central stack reset and all-module responsive regressions are implemented. Analysis and 52 local tests passed; Flutter web release and Android debug APK builds passed. This does not complete hosted account/email/CRUD acceptance or native runtime testing. See `FLUTTER_AUTHENTICATION_REVIEW.md` and `FLUTTER_RESPONSIVE_UI_REVIEW.md`.
 
 ## 1. GitHub setup
 
@@ -44,7 +46,7 @@ Email provider/signup are enabled and confirmation is required. After separate a
 
 Guest Mode and isolated authenticated UX coverage now pass, including account-switch races/private-editor dismissal and pending-action cancellation. These do not complete the remaining hosted A/B, confirmation-callback or real-session acceptance work.
 
-Source review, read-only complete schema definitions, signed-out guards/callback errors, client validation and mocked loading/error recovery are complete within their recorded limits. The user reports custom SMTP enabled and approved two controlled accounts, one favorite/note each (A→LOC001, B→LOC002), and the bounded negative attempts. Registration and real sessions are guided one step at a time. Do not expand fixtures, perform planned cleanup, or infer A/B acceptance from local mocks. See `AUTHENTICATION_AUTHORIZATION_TESTING.md` for the exact approval and actual results.
+Source review, read-only complete schema definitions, signed-out guards/callback errors, client validation and mocked loading/error recovery are complete within their recorded limits. The user reports custom SMTP enabled and approved two controlled accounts, one favorite/note each (AÃ¢â€ â€™LOC001, BÃ¢â€ â€™LOC002), and the bounded negative attempts. Registration and real sessions are guided one step at a time. Do not expand fixtures, perform planned cleanup, or infer A/B acceptance from local mocks. See `AUTHENTICATION_AUTHORIZATION_TESTING.md` for the exact approval and actual results.
 
 Use two dedicated accounts A/B and isolated records. Execute registration, email confirmation, login/logout, validation, expired session and protected-route tests. Verify account switching/back navigation clears personal data. Test owner-only visibility, rejected forged ownership, cross-owner relationship constraints and denied student/anonymous official-content writes through real sessions. Follow `MANUAL_TEST_PLAN.md` and retain sanitized actual results.
 
@@ -62,7 +64,9 @@ Through the website, create/read/update/delete notes linked to saved locations/p
 
 ## 5. Native Flutter testing and APK build
 
-**Status: NOT VERIFIED.**
+**Status: debug APK compilation PASS; native runtime/release NOT VERIFIED.**
+
+The later Flutter improvement phase built `build/app/outputs/flutter-apk/app-debug.apk` successfully. It was not installed, distributed or presented as a release APK. No Android target was connected.
 
 Check installed Android/Flutter tooling and target device/emulator. Test navigation, all seven modules, real touch pan/pinch/full-screen/back behavior, forms, session restoration and cloud records on native Android. Run analysis/tests relevant to changes and `flutter build apk --release` with approved local public configuration. Keep APKs and signing credentials out of Git. Review the existing debug signing/release setup before claiming a distributable signed release; do not invent signing material or upload artifacts without approval. iOS/macOS testing is separate when the required hardware is available.
 
@@ -88,7 +92,7 @@ Fix verified defects incrementally within the seven-module scope, commit each co
 
 **Status: PARTIALLY IMPLEMENTED.**
 
-Six genuine task-prompt records are now documented, including the Guest Mode request; authorization and debugging follow-ups remain attached to their original record. The count threshold is met. The team must still review phase/lifecycle coverage, explanations/evaluation and evidence of ChatGPT plus Codex or Claude Code; these Codex records alone do not establish ChatGPT use. Never invent missing conversations or split a prompt into multiple records.
+Seven genuine task-prompt records are now documented, including the Flutter authentication/responsive request and its startup addendum; authorization and debugging follow-ups remain attached to their original record. The count threshold is met. The team must still review phase/lifecycle coverage, explanations/evaluation and evidence of ChatGPT plus Codex or Claude Code; these Codex records alone do not establish ChatGPT use. Never invent missing conversations or split a prompt into multiple records.
 
 **Exit evidence:** six or more authentic records with required tool/phase coverage, evaluated and understood by the team.
 

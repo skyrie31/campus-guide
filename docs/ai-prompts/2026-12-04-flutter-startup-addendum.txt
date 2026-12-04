@@ -1,0 +1,192 @@
+Additional mandatory requirement: Update the Flutter application's startup flow and authentication navigation.
+
+
+
+The application must display the Login screen immediately after the existing CampusGuide splash screen when the user is not authenticated.
+
+
+
+Do not navigate directly from the splash screen to the Home screen for unauthenticated users.
+
+
+
+**1. Splash screen**
+
+- Preserve the existing CampusGuide splash screen, logo, branding, and animations.
+- Initialize Supabase correctly.
+- Check whether the user has a valid authenticated session.
+- If no valid session exists, navigate to Login.
+- If a valid session exists, navigate directly to Home.
+- Handle initialization errors with appropriate feedback.
+- Prevent duplicate navigation and unnecessary splash screen delays.
+
+**2. Login screen**
+
+
+
+Create or improve a dedicated, full-screen Login page containing:
+
+- CampusGuide logo and application name.
+- Welcome Back heading.
+- Email field.
+- Password field.
+- Password visibility toggle.
+- Sign In button.
+- Loading indicator.
+- Validation and authentication error messages.
+- "Don't have an account? Register" link.
+
+Connect the form to the existing Supabase authentication service.
+
+
+
+After successful login, navigate to Home and remove authentication screens from the navigation stack.
+
+
+
+**3. Register screen**
+
+
+
+Create a separate, dedicated Register page containing:
+
+- CampusGuide logo.
+- Create Account heading.
+- Email field.
+- Password field.
+- Confirm password field.
+- Password visibility controls.
+- Create Account button.
+- "Already have an account? Login" link.
+- Form validation.
+- Loading, success, and error states.
+
+Keep email confirmation enabled.
+
+
+
+After successful registration, display the email confirmation instructions and allow the student to return to Login.
+
+
+
+Do not allow unconfirmed users to access protected application features.
+
+
+
+**4. Authentication and navigation flow**
+
+
+
+Implement the following required behavior:
+
+
+
+First-time user:\
+Splash Screen → Login → Register → Email Confirmation → Login → Home.
+
+
+
+Existing unauthenticated user:\
+Splash Screen → Login → Home after successful authentication.
+
+
+
+Existing authenticated user:\
+Splash Screen → Home.
+
+
+
+Logout:\
+Home → Logout → Login.
+
+
+
+Ensure the Android back button cannot return a logged-out user to the protected Home screen.
+
+
+
+Protect all authenticated routes and personal information.
+
+
+
+Use a centralized authentication state listener or authentication gate instead of relying only on navigation buttons.
+
+
+
+**5. Responsive authentication screens**
+
+
+
+Make the Splash, Login, and Register screens responsive across:
+
+- Small Android phones.
+- Standard Android phones.
+- Large Android phones.
+- Tablets.
+- Portrait and landscape orientations.
+- Keyboard-visible layouts.
+
+Use SafeArea, LayoutBuilder, ConstrainedBox, flexible spacing, and scrollable content where appropriate.
+
+
+
+Prevent overflow, clipped text, overlapping elements, and hidden submission buttons.
+
+
+
+Maintain the existing green-and-white CampusGuide branding.
+
+
+
+**6. Entire Flutter application responsiveness**
+
+
+
+Continue the responsive improvements requested in the previous prompt for all seven official modules.
+
+
+
+Do not limit responsive improvements to Login and Register.
+
+
+
+**7. Testing**
+
+
+
+Verify:
+
+- Fresh application launch without a session.
+- Splash-to-Login navigation.
+- Login-to-Register navigation.
+- Register-to-Login navigation.
+- Successful authentication navigation.
+- Session persistence.
+- Logout navigation.
+- Protected route access.
+- Android back-button behavior.
+- Small-screen layouts.
+- Keyboard-visible layouts.
+- Landscape and tablet layouts.
+
+Run flutter analyze, flutter test, and appropriate build verification.
+
+
+
+Add regression tests for the authentication startup flow and responsive screens.
+
+
+
+**8. Restrictions**
+
+- Inspect existing source code before implementing changes.
+- Reuse existing authentication services and screens where possible.
+- Do not rebuild the application.
+- Do not create a separate Supabase project.
+- Do not disable RLS or email confirmation.
+- Do not create hosted test accounts without approval.
+- Do not modify unrelated Next.js functionality.
+- Preserve all seven official CampusGuide modules.
+- Request approval before pushing commits to GitHub.
+
+Implement these requirements locally and report the actual changes, affected files, test results, remaining blockers, and screenshots where available.

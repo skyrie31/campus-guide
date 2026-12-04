@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-04",
+  "timezone": "Asia/Manila",
+  "scope": "Flutter authentication startup, session/navigation guards and all seven modules responsiveness",
+  "analysis": "PASS: no issues",
+  "flutter_tests": {
+    "passed": 52,
+    "hosted_opt_in_skipped": 1,
+    "new_auth_cases": 14,
+    "new_responsive_cases": 16,
+    "identities": "synthetic, HTTP mocked; bare client uses implicit flow only in tests"
+  },
+  "web_release_build": "PASS",
+  "android_debug_apk": {
+    "result": "PASS",
+    "path": "build/app/outputs/flutter-apk/app-debug.apk",
+    "bytes": 156148291,
+    "sha256": "d2dec0a3752523f7ac3ac5cd8602c96ecbf1013214ffe251f7e3ebbd6be8f6dc",
+    "installed": false,
+    "runtime_tested": false,
+    "release_distribution_claimed": false
+  },
+  "layout_matrix": [
+    "320x568",
+    "360x640",
+    "390x844",
+    "412x915",
+    "600x960",
+    "768x1024",
+    "844x390",
+    "568x320"
+  ],
+  "text_scaling": {
+    "forms_and_modules": 1.6,
+    "splash": 2,
+    "keyboard_insets": "40 percent of viewport height; forms and note editor"
+  },
+  "browser": {
+    "result": "PASS",
+    "browser": "headless Edge",
+    "viewports": [
+      "390x844",
+      "768x1024"
+    ],
+    "synthetic_signup_requests": 1,
+    "synthetic_login_requests": 1,
+    "sdk_session_survives_browser_reload": true,
+    "logout_to_login": true,
+    "explicit_guest_private_gate": true,
+    "personal_writes": 0,
+    "page_errors": 0,
+    "hosted_requests": 0,
+    "all_Auth_and_REST_traffic_intercepted": true,
+    "screenshots_visually_reviewed": [
+      {
+        "path": "docs/verification/flutter-auth-ui/phone-login.png",
+        "width": 390,
+        "height": 844,
+        "sha256": "c145f421efd2234584574c4120acffefca854fa3dcfb49c1a49019a3460c06cd"
+      },
+      {
+        "path": "docs/verification/flutter-auth-ui/phone-register.png",
+        "width": 390,
+        "height": 844,
+        "sha256": "0b85bf7eb116872179da97083a0675fe55d50c5bdb877d5f20428709bd72a37e"
+      },
+      {
+        "path": "docs/verification/flutter-auth-ui/tablet-login.png",
+        "width": 768,
+        "height": 1024,
+        "sha256": "477566c8ec4954e2d94ea09445a2c67d22f24291d2824b9d514c37e92d2025ff"
+      },
+      {
+        "path": "docs/verification/flutter-auth-ui/tablet-register.png",
+        "width": 768,
+        "height": 1024,
+        "sha256": "7a290c730f768caf3993541f0cb28c05e073e3b041817010dc61e1cb850c7f96"
+      }
+    ]
+  },
+  "hosted_changes": {
+    "accounts_created": 0,
+    "personal_records_mutated": 0,
+    "schema_policy_or_configuration_changes": false,
+    "new_projects": 0
+  },
+  "nextjs_source_changed": false,
+  "new_dependencies": false,
+  "remaining_not_verified": [
+    "native process-restart persistence, predictive back, real IME/touch/device behavior",
+    "real hosted confirmation callback and Auth/JWT A-B authorization",
+    "live Flutter/Next.js personal-record synchronization",
+    "release signing/distribution and deployment"
+  ],
+  "publication": "Local commits only; no push/deployment",
+  "security_review": {
+    "candidate_scan_files": 285,
+    "credential_pattern_findings": 0,
+    "populated_configuration_value_leaks": 0,
+    "preserved_files_checked": 110,
+    "protected_files_changed": 0,
+    "ignore_checks_passed": 14,
+    "git_author_configuration_present": true,
+    "attachment_prompt_bytes_match": true,
+    "source_staged_blobs_scanned": 27,
+    "source_staged_findings": 0
+  },
+  "source_commit": {
+    "hash": "33e93df79d1bf4ed18b53ca8ddf58c0a945fcc70",
+    "subject": "feat(flutter): gate startup by session and adapt campus screens"
+  }
+}
