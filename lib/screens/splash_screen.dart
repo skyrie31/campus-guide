@@ -1,11 +1,9 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 
-import '../main.dart';
-
 class SplashScreen extends StatefulWidget {
-  const SplashScreen({super.key});
+  final VoidCallback? onComplete;
+  final bool waiting;
+  const SplashScreen({super.key, this.onComplete, this.waiting = false});
 
   @override
   State<SplashScreen> createState() => _SplashScreenState();
@@ -14,7 +12,7 @@ class SplashScreen extends StatefulWidget {
 class _SplashScreenState extends State<SplashScreen>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
-  Timer? _navigationTimer;
+  bool _completed = false;
 
   late final Animation<double> _mapScaleAnimation;
   late final Animation<Offset> _mapOffsetAnimation;
@@ -70,35 +68,17 @@ class _SplashScreenState extends State<SplashScreen>
       ),
     );
 
+    _controller.addStatusListener((status) {
+      if (status == AnimationStatus.completed && !_completed) {
+        _completed = true;
+        widget.onComplete?.call();
+      }
+    });
     _controller.forward();
-
-    _navigationTimer = Timer(
-      const Duration(milliseconds: 3500),
-      _openMainScreen,
-    );
-  }
-
-  void _openMainScreen() {
-    if (!mounted) {
-      return;
-    }
-
-    Navigator.of(context).pushReplacement(
-      PageRouteBuilder(
-        pageBuilder: (context, animation, secondaryAnimation) {
-          return const MainNavigationScreen();
-        },
-        transitionsBuilder: (context, animation, secondaryAnimation, child) {
-          return FadeTransition(opacity: animation, child: child);
-        },
-        transitionDuration: const Duration(milliseconds: 600),
-      ),
-    );
   }
 
   @override
   void dispose() {
-    _navigationTimer?.cancel();
     _controller.dispose();
     super.dispose();
   }
@@ -173,64 +153,80 @@ class _SplashScreenState extends State<SplashScreen>
               Positioned(
                 left: 0,
                 right: 0,
-                bottom: size.height * 0.12,
+                top: size.height * 0.42,
+                bottom: 0,
                 child: FadeTransition(
                   opacity: _fadeAnimation,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Container(
-                        height: 80,
-                        width: 80,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: Colors.white,
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withValues(alpha: 0.1),
-                              blurRadius: 15,
-                              offset: const Offset(0, 5),
+                  child: SafeArea(
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Container(
+                            height: 80,
+                            width: 80,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: Colors.white,
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withValues(alpha: 0.1),
+                                  blurRadius: 15,
+                                  offset: const Offset(0, 5),
+                                ),
+                              ],
                             ),
+                            padding: const EdgeInsets.all(12),
+                            child: Image.asset(
+                              'assets/images/campus_guide_logo.png',
+                              fit: BoxFit.contain,
+                              errorBuilder: (context, error, stackTrace) {
+                                return const Icon(
+                                  Icons.school,
+                                  size: 40,
+                                  color: Color(0xFF2E7D32),
+                                );
+                              },
+                            ),
+                          ),
+
+                          const SizedBox(height: 16),
+
+                          const Text(
+                            'CampusGuide',
+                            style: TextStyle(
+                              fontSize: 28,
+                              fontWeight: FontWeight.bold,
+                              color: Color(0xFF1B5E20),
+                              letterSpacing: 0.8,
+                            ),
+                          ),
+
+                          const SizedBox(height: 6),
+
+                          Text(
+                            'Your campus assistant',
+                            style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w500,
+                              color: Colors.grey.shade700,
+                              letterSpacing: 0.3,
+                            ),
+                          ),
+                          if (widget.waiting) ...[
+                            const SizedBox(height: 12),
+                            const SizedBox(
+                              width: 24,
+                              height: 24,
+                              child: CircularProgressIndicator(),
+                            ),
+                            const SizedBox(height: 8),
+                            const Text('Checking your session?'),
                           ],
-                        ),
-                        padding: const EdgeInsets.all(12),
-                        child: Image.asset(
-                          'assets/images/campus_guide_logo.png',
-                          fit: BoxFit.contain,
-                          errorBuilder: (context, error, stackTrace) {
-                            return const Icon(
-                              Icons.school,
-                              size: 40,
-                              color: Color(0xFF2E7D32),
-                            );
-                          },
-                        ),
+                        ],
                       ),
-
-                      const SizedBox(height: 16),
-
-                      const Text(
-                        'CampusGuide',
-                        style: TextStyle(
-                          fontSize: 28,
-                          fontWeight: FontWeight.bold,
-                          color: Color(0xFF1B5E20),
-                          letterSpacing: 0.8,
-                        ),
-                      ),
-
-                      const SizedBox(height: 6),
-
-                      Text(
-                        'Your campus assistant',
-                        style: TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w500,
-                          color: Colors.grey.shade700,
-                          letterSpacing: 0.3,
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
                 ),
               ),

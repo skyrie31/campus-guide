@@ -8,6 +8,7 @@ Future<void> showGuestAccountPrompt(BuildContext context) async {
   final choice = await showDialog<_GuestChoice>(
     context: context,
     builder: (dialogContext) => AlertDialog(
+      scrollable: true,
       title: const Text('Make CampusGuide yours'),
       content: const Text(
         'Sign in or create an account to save favorites and personal notes. '

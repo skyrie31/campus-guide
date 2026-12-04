@@ -1,3 +1,5 @@
+import '../widgets/responsive_content.dart';
+
 import 'package:flutter/material.dart';
 
 import '../models/faq_model.dart';
@@ -172,12 +174,14 @@ class _SearchScreenState extends State<SearchScreen> {
                 fontWeight: FontWeight.w800,
               ),
             ),
-            content: SingleChildScrollView(
-              child: Text(
-                faq.answer,
-                style: const TextStyle(
-                  color: AppColors.textSecondary,
-                  height: 1.5,
+            content: ResponsiveContent(
+              child: SingleChildScrollView(
+                child: Text(
+                  faq.answer,
+                  style: const TextStyle(
+                    color: AppColors.textSecondary,
+                    height: 1.5,
+                  ),
                 ),
               ),
             ),
@@ -242,90 +246,95 @@ class _SearchScreenState extends State<SearchScreen> {
         ),
       ),
 
-      body: Column(
-        children: [
-          // ========================================================
-          // SEARCH FIELD
-          // ========================================================
+      body: ResponsiveContent(
+        child: SingleChildScrollView(
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          child: Column(
+            children: [
+              // ========================================================
+              // SEARCH FIELD
+              // ========================================================
 
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 8, 20, 18),
-            child: TextField(
-              controller: _controller,
-              autofocus: true,
-              textInputAction: TextInputAction.search,
-              onSubmitted: (_) {
-                _performSearch();
-              },
-              decoration: InputDecoration(
-                hintText: 'Search campus resources...',
-                hintStyle: const TextStyle(
-                  color: AppColors.textMuted,
-                  fontSize: 13,
-                ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 8, 20, 18),
+                child: TextField(
+                  controller: _controller,
+                  autofocus: true,
+                  textInputAction: TextInputAction.search,
+                  onSubmitted: (_) {
+                    _performSearch();
+                  },
+                  decoration: InputDecoration(
+                    hintText: 'Search campus resources...',
+                    hintStyle: const TextStyle(
+                      color: AppColors.textMuted,
+                      fontSize: 13,
+                    ),
 
-                prefixIcon: const Icon(
-                  Icons.search_rounded,
-                  color: AppColors.primary,
-                ),
+                    prefixIcon: const Icon(
+                      Icons.search_rounded,
+                      color: AppColors.primary,
+                    ),
 
-                suffixIcon: _controller.text.isEmpty
-                    ? null
-                    : IconButton(
-                        tooltip: 'Clear search',
-                        onPressed: _clearSearch,
-                        icon: const Icon(
-                          Icons.close_rounded,
-                          color: AppColors.textSecondary,
-                        ),
+                    suffixIcon: _controller.text.isEmpty
+                        ? null
+                        : IconButton(
+                            tooltip: 'Clear search',
+                            onPressed: _clearSearch,
+                            icon: const Icon(
+                              Icons.close_rounded,
+                              color: AppColors.textSecondary,
+                            ),
+                          ),
+
+                    filled: true,
+                    fillColor: Colors.white,
+
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 18,
+                      vertical: 17,
+                    ),
+
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(18),
+                      borderSide: BorderSide(color: AppColors.border),
+                    ),
+
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(18),
+                      borderSide: BorderSide(color: AppColors.border),
+                    ),
+
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(18),
+                      borderSide: const BorderSide(
+                        color: AppColors.primary,
+                        width: 1.5,
                       ),
-
-                filled: true,
-                fillColor: Colors.white,
-
-                contentPadding: const EdgeInsets.symmetric(
-                  horizontal: 18,
-                  vertical: 17,
-                ),
-
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(18),
-                  borderSide: BorderSide(color: AppColors.border),
-                ),
-
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(18),
-                  borderSide: BorderSide(color: AppColors.border),
-                ),
-
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(18),
-                  borderSide: const BorderSide(
-                    color: AppColors.primary,
-                    width: 1.5,
+                    ),
                   ),
+                  onChanged: (_) {
+                    _performSearch();
+                  },
                 ),
               ),
-              onChanged: (_) {
-                _performSearch();
-              },
-            ),
+
+              // ========================================================
+              // QUICK SEARCH CATEGORIES
+              // ========================================================
+              if (_controller.text.trim().isEmpty)
+                const Padding(
+                  padding: EdgeInsets.fromLTRB(20, 0, 20, 16),
+                  child: _SearchCategories(),
+                ),
+
+              // ========================================================
+              // RESULTS
+              // ========================================================
+              _buildResults(),
+            ],
           ),
-
-          // ========================================================
-          // QUICK SEARCH CATEGORIES
-          // ========================================================
-          if (_controller.text.trim().isEmpty)
-            const Padding(
-              padding: EdgeInsets.fromLTRB(20, 0, 20, 16),
-              child: _SearchCategories(),
-            ),
-
-          // ========================================================
-          // RESULTS
-          // ========================================================
-          Expanded(child: _buildResults()),
-        ],
+        ),
       ),
     );
   }
@@ -456,7 +465,8 @@ class _SearchScreenState extends State<SearchScreen> {
     // ==========================================================
 
     return ListView.separated(
-      physics: const BouncingScrollPhysics(),
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 30),
       itemCount: _results.length,
       separatorBuilder: (context, index) {

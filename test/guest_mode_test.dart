@@ -102,7 +102,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(AccountScreen), findsOneWidget);
       expect(find.text('Confirm password'), findsOneWidget);
-      await tester.pageBack();
+      await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
       await tester.tap(find.text('Continue as Guest'));
       await tester.pumpAndSettle();

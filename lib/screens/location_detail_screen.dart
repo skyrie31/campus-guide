@@ -1,3 +1,4 @@
+import '../widgets/responsive_content.dart';
 import '../widgets/account_aware_state.dart';
 
 import 'package:flutter/material.dart';
@@ -141,74 +142,79 @@ class _LocationDetailScreenState extends State<LocationDetailScreen>
             ),
         ],
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              width: 64,
-              height: 64,
-              decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.primaryContainer,
-                borderRadius: BorderRadius.circular(18),
+      body: ResponsiveContent(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: 64,
+                height: 64,
+                decoration: BoxDecoration(
+                  color: Theme.of(context).colorScheme.primaryContainer,
+                  borderRadius: BorderRadius.circular(18),
+                ),
+                child: Icon(
+                  Icons.location_on_outlined,
+                  size: 34,
+                  color: Theme.of(context).colorScheme.onPrimaryContainer,
+                ),
               ),
-              child: Icon(
-                Icons.location_on_outlined,
-                size: 34,
-                color: Theme.of(context).colorScheme.onPrimaryContainer,
+
+              const SizedBox(height: 20),
+
+              Text(
+                widget.location.name,
+                style: const TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
-            ),
 
-            const SizedBox(height: 20),
+              const SizedBox(height: 20),
 
-            Text(
-              widget.location.name,
-              style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
-            ),
+              _DetailCard(
+                icon: Icons.business_outlined,
+                title: 'Building',
+                value: widget.location.building,
+              ),
 
-            const SizedBox(height: 20),
+              const SizedBox(height: 12),
 
-            _DetailCard(
-              icon: Icons.business_outlined,
-              title: 'Building',
-              value: widget.location.building,
-            ),
+              _DetailCard(
+                icon: Icons.meeting_room_outlined,
+                title: 'Room',
+                value: widget.location.room,
+              ),
 
-            const SizedBox(height: 12),
+              const SizedBox(height: 12),
 
-            _DetailCard(
-              icon: Icons.meeting_room_outlined,
-              title: 'Room',
-              value: widget.location.room,
-            ),
+              _DetailCard(
+                icon: Icons.description_outlined,
+                title: 'Description',
+                value: widget.location.description,
+              ),
 
-            const SizedBox(height: 12),
+              const SizedBox(height: 12),
 
-            _DetailCard(
-              icon: Icons.description_outlined,
-              title: 'Description',
-              value: widget.location.description,
-            ),
+              _DetailCard(
+                icon: Icons.access_time_outlined,
+                title: 'Office Hours',
+                value: widget.location.officeHours,
+              ),
 
-            const SizedBox(height: 12),
+              const SizedBox(height: 12),
 
-            _DetailCard(
-              icon: Icons.access_time_outlined,
-              title: 'Office Hours',
-              value: widget.location.officeHours,
-            ),
+              _DetailCard(
+                icon: Icons.phone_outlined,
+                title: 'Contact',
+                value: widget.location.contact,
+              ),
 
-            const SizedBox(height: 12),
-
-            _DetailCard(
-              icon: Icons.phone_outlined,
-              title: 'Contact',
-              value: widget.location.contact,
-            ),
-
-            const SizedBox(height: 30),
-          ],
+              const SizedBox(height: 30),
+            ],
+          ),
         ),
       ),
     );

@@ -1,3 +1,4 @@
+import '../widgets/responsive_content.dart';
 import '../widgets/account_aware_state.dart';
 
 import 'package:flutter/material.dart';
@@ -38,179 +39,184 @@ class ProceduresScreen extends StatelessWidget {
 
       body: SafeArea(
         top: false,
-        child: SingleChildScrollView(
-          physics: const BouncingScrollPhysics(),
-          padding: const EdgeInsets.fromLTRB(20, 18, 20, 30),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // ======================================================
-              // HEADER
-              // ======================================================
+        child: ResponsiveContent(
+          child: SingleChildScrollView(
+            physics: const BouncingScrollPhysics(),
+            padding: const EdgeInsets.fromLTRB(20, 18, 20, 30),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // ======================================================
+                // HEADER
+                // ======================================================
 
-              Row(
-                children: [
-                  Container(
-                    width: 46,
-                    height: 46,
-                    decoration: BoxDecoration(
-                      color: AppColors.primary,
-                      borderRadius: BorderRadius.circular(15),
-                    ),
-                    child: const Icon(
-                      Icons.assignment_rounded,
-                      color: Colors.white,
-                      size: 23,
-                    ),
-                  ),
-
-                  const SizedBox(width: 12),
-
-                  const Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Procedures',
-                          style: TextStyle(
-                            color: AppColors.textPrimary,
-                            fontSize: 22,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                        SizedBox(height: 2),
-                        Text(
-                          'Step-by-step student guides',
-                          style: TextStyle(
-                            color: AppColors.textSecondary,
-                            fontSize: 13,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-
-                  // Procedure count
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 11,
-                      vertical: 7,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppColors.mint,
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Text(
-                      '${procedures.length}',
-                      style: const TextStyle(
-                        color: AppColors.primary,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-
-              const SizedBox(height: 24),
-
-              // ======================================================
-              // INTRODUCTION CARD
-              // ======================================================
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(20),
-                decoration: BoxDecoration(
-                  color: AppColors.primary,
-                  borderRadius: BorderRadius.circular(24),
-                ),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                Row(
                   children: [
                     Container(
-                      width: 44,
-                      height: 44,
+                      width: 46,
+                      height: 46,
                       decoration: BoxDecoration(
-                        color: AppColors.accent,
-                        borderRadius: BorderRadius.circular(14),
+                        color: AppColors.primary,
+                        borderRadius: BorderRadius.circular(15),
                       ),
                       child: const Icon(
-                        Icons.format_list_numbered_rounded,
+                        Icons.assignment_rounded,
                         color: Colors.white,
                         size: 23,
                       ),
                     ),
 
-                    const SizedBox(width: 14),
+                    const SizedBox(width: 12),
 
                     const Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Need help with a procedure?',
+                            'Procedures',
                             style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 17,
+                              color: AppColors.textPrimary,
+                              fontSize: 22,
                               fontWeight: FontWeight.w800,
                             ),
                           ),
-
-                          SizedBox(height: 6),
-
+                          SizedBox(height: 2),
                           Text(
-                            'Choose a procedure below to view its requirements, steps, responsible office, and location.',
+                            'Step-by-step student guides',
                             style: TextStyle(
-                              color: Color(0xFFD7E8E1),
+                              color: AppColors.textSecondary,
                               fontSize: 13,
-                              height: 1.45,
                             ),
                           ),
                         ],
                       ),
                     ),
+
+                    // Procedure count
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 11,
+                        vertical: 7,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.mint,
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Text(
+                        '${procedures.length}',
+                        style: const TextStyle(
+                          color: AppColors.primary,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
                   ],
                 ),
-              ),
 
-              const SizedBox(height: 26),
+                const SizedBox(height: 24),
 
-              // ======================================================
-              // SECTION TITLE
-              // ======================================================
-              const Text(
-                'Student Procedures',
-                style: TextStyle(
-                  color: AppColors.textPrimary,
-                  fontSize: 20,
-                  fontWeight: FontWeight.w800,
+                // ======================================================
+                // INTRODUCTION CARD
+                // ======================================================
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(20),
+                  decoration: BoxDecoration(
+                    color: AppColors.primary,
+                    borderRadius: BorderRadius.circular(24),
+                  ),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        width: 44,
+                        height: 44,
+                        decoration: BoxDecoration(
+                          color: AppColors.accent,
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: const Icon(
+                          Icons.format_list_numbered_rounded,
+                          color: Colors.white,
+                          size: 23,
+                        ),
+                      ),
+
+                      const SizedBox(width: 14),
+
+                      const Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Need help with a procedure?',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 17,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+
+                            SizedBox(height: 6),
+
+                            Text(
+                              'Choose a procedure below to view its requirements, steps, responsible office, and location.',
+                              style: TextStyle(
+                                color: Color(0xFFD7E8E1),
+                                fontSize: 13,
+                                height: 1.45,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
 
-              const SizedBox(height: 6),
+                const SizedBox(height: 26),
 
-              const Text(
-                'Select a procedure to view the complete guide.',
-                style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
-              ),
+                // ======================================================
+                // SECTION TITLE
+                // ======================================================
+                const Text(
+                  'Student Procedures',
+                  style: TextStyle(
+                    color: AppColors.textPrimary,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
 
-              const SizedBox(height: 14),
+                const SizedBox(height: 6),
 
-              // ======================================================
-              // PROCEDURE LIST
-              // ======================================================
-              if (procedures.isEmpty)
-                const _NoProcedures()
-              else
-                ...procedures.map((procedure) {
-                  return Padding(
-                    padding: const EdgeInsets.only(bottom: 12),
-                    child: _ProcedureCard(procedure: procedure),
-                  );
-                }),
+                const Text(
+                  'Select a procedure to view the complete guide.',
+                  style: TextStyle(
+                    color: AppColors.textSecondary,
+                    fontSize: 13,
+                  ),
+                ),
 
-              const SizedBox(height: 8),
-            ],
+                const SizedBox(height: 14),
+
+                // ======================================================
+                // PROCEDURE LIST
+                // ======================================================
+                if (procedures.isEmpty)
+                  const _NoProcedures()
+                else
+                  ...procedures.map((procedure) {
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      child: _ProcedureCard(procedure: procedure),
+                    );
+                  }),
+
+                const SizedBox(height: 8),
+              ],
+            ),
           ),
         ),
       ),
@@ -496,184 +502,186 @@ class _ProcedureDetailScreenState extends State<ProcedureDetailScreen>
         ],
       ),
 
-      body: SingleChildScrollView(
-        physics: const BouncingScrollPhysics(),
-        padding: const EdgeInsets.fromLTRB(20, 22, 20, 30),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // ========================================================
-            // TITLE CARD
-            // ========================================================
+      body: ResponsiveContent(
+        child: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
+          padding: const EdgeInsets.fromLTRB(20, 22, 20, 30),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // ========================================================
+              // TITLE CARD
+              // ========================================================
 
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(24),
-                border: Border.all(color: AppColors.border),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    width: 48,
-                    height: 48,
-                    decoration: BoxDecoration(
-                      color: AppColors.mint,
-                      borderRadius: BorderRadius.circular(15),
-                    ),
-                    child: const Icon(
-                      Icons.assignment_rounded,
-                      color: AppColors.primary,
-                      size: 25,
-                    ),
-                  ),
-
-                  const SizedBox(height: 16),
-
-                  Text(
-                    procedure.title,
-                    style: const TextStyle(
-                      color: AppColors.textPrimary,
-                      fontSize: 27,
-                      fontWeight: FontWeight.w800,
-                      height: 1.15,
-                    ),
-                  ),
-
-                  const SizedBox(height: 10),
-
-                  Text(
-                    procedure.description,
-                    style: const TextStyle(
-                      color: AppColors.textSecondary,
-                      fontSize: 14,
-                      height: 1.55,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-
-            const SizedBox(height: 24),
-
-            // ========================================================
-            // REQUIREMENTS
-            // ========================================================
-            const _SectionTitle(
-              icon: Icons.checklist_rounded,
-              title: 'Requirements',
-            ),
-
-            const SizedBox(height: 12),
-
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(17),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: AppColors.border),
-              ),
-              child: Column(
-                children: [
-                  if (procedure.requirements.isEmpty)
-                    const Align(
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        'No requirements listed.',
-                        style: TextStyle(color: AppColors.textSecondary),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(24),
+                  border: Border.all(color: AppColors.border),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      width: 48,
+                      height: 48,
+                      decoration: BoxDecoration(
+                        color: AppColors.mint,
+                        borderRadius: BorderRadius.circular(15),
                       ),
-                    )
-                  else
-                    ...procedure.requirements.map((requirement) {
-                      return _BulletItem(text: requirement);
-                    }),
-                ],
-              ),
-            ),
-
-            const SizedBox(height: 26),
-
-            // ========================================================
-            // STEPS
-            // ========================================================
-            const _SectionTitle(
-              icon: Icons.format_list_numbered_rounded,
-              title: 'Steps',
-            ),
-
-            const SizedBox(height: 12),
-
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(17),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: AppColors.border),
-              ),
-              child: Column(
-                children: [
-                  if (procedure.steps.isEmpty)
-                    const Align(
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        'No steps listed.',
-                        style: TextStyle(color: AppColors.textSecondary),
+                      child: const Icon(
+                        Icons.assignment_rounded,
+                        color: AppColors.primary,
+                        size: 25,
                       ),
-                    )
-                  else
-                    ...List.generate(procedure.steps.length, (index) {
-                      return _StepItem(
-                        number: index + 1,
-                        text: procedure.steps[index],
-                      );
-                    }),
-                ],
+                    ),
+
+                    const SizedBox(height: 16),
+
+                    Text(
+                      procedure.title,
+                      style: const TextStyle(
+                        color: AppColors.textPrimary,
+                        fontSize: 27,
+                        fontWeight: FontWeight.w800,
+                        height: 1.15,
+                      ),
+                    ),
+
+                    const SizedBox(height: 10),
+
+                    Text(
+                      procedure.description,
+                      style: const TextStyle(
+                        color: AppColors.textSecondary,
+                        fontSize: 14,
+                        height: 1.55,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
 
-            const SizedBox(height: 26),
+              const SizedBox(height: 24),
 
-            // ========================================================
-            // RESPONSIBLE OFFICE
-            // ========================================================
-            const _SectionTitle(
-              icon: Icons.business_outlined,
-              title: 'Responsible Office',
-            ),
+              // ========================================================
+              // REQUIREMENTS
+              // ========================================================
+              const _SectionTitle(
+                icon: Icons.checklist_rounded,
+                title: 'Requirements',
+              ),
 
-            const SizedBox(height: 12),
+              const SizedBox(height: 12),
 
-            _InformationCard(
-              icon: Icons.business_rounded,
-              title: 'Office',
-              text: procedure.office,
-            ),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(17),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: AppColors.border),
+                ),
+                child: Column(
+                  children: [
+                    if (procedure.requirements.isEmpty)
+                      const Align(
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          'No requirements listed.',
+                          style: TextStyle(color: AppColors.textSecondary),
+                        ),
+                      )
+                    else
+                      ...procedure.requirements.map((requirement) {
+                        return _BulletItem(text: requirement);
+                      }),
+                  ],
+                ),
+              ),
 
-            const SizedBox(height: 26),
+              const SizedBox(height: 26),
 
-            // ========================================================
-            // LOCATION
-            // ========================================================
-            const _SectionTitle(
-              icon: Icons.location_on_outlined,
-              title: 'Location',
-            ),
+              // ========================================================
+              // STEPS
+              // ========================================================
+              const _SectionTitle(
+                icon: Icons.format_list_numbered_rounded,
+                title: 'Steps',
+              ),
 
-            const SizedBox(height: 12),
+              const SizedBox(height: 12),
 
-            _InformationCard(
-              icon: Icons.location_on_rounded,
-              title: 'Campus Location',
-              text: _getLocationName(procedure.locationId),
-            ),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(17),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: AppColors.border),
+                ),
+                child: Column(
+                  children: [
+                    if (procedure.steps.isEmpty)
+                      const Align(
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          'No steps listed.',
+                          style: TextStyle(color: AppColors.textSecondary),
+                        ),
+                      )
+                    else
+                      ...List.generate(procedure.steps.length, (index) {
+                        return _StepItem(
+                          number: index + 1,
+                          text: procedure.steps[index],
+                        );
+                      }),
+                  ],
+                ),
+              ),
 
-            const SizedBox(height: 10),
-          ],
+              const SizedBox(height: 26),
+
+              // ========================================================
+              // RESPONSIBLE OFFICE
+              // ========================================================
+              const _SectionTitle(
+                icon: Icons.business_outlined,
+                title: 'Responsible Office',
+              ),
+
+              const SizedBox(height: 12),
+
+              _InformationCard(
+                icon: Icons.business_rounded,
+                title: 'Office',
+                text: procedure.office,
+              ),
+
+              const SizedBox(height: 26),
+
+              // ========================================================
+              // LOCATION
+              // ========================================================
+              const _SectionTitle(
+                icon: Icons.location_on_outlined,
+                title: 'Location',
+              ),
+
+              const SizedBox(height: 12),
+
+              _InformationCard(
+                icon: Icons.location_on_rounded,
+                title: 'Campus Location',
+                text: _getLocationName(procedure.locationId),
+              ),
+
+              const SizedBox(height: 10),
+            ],
+          ),
         ),
       ),
     );
@@ -720,12 +728,14 @@ class _SectionTitle extends StatelessWidget {
 
         const SizedBox(width: 10),
 
-        Text(
-          title,
-          style: const TextStyle(
-            color: AppColors.textPrimary,
-            fontSize: 18,
-            fontWeight: FontWeight.w800,
+        Expanded(
+          child: Text(
+            title,
+            style: const TextStyle(
+              color: AppColors.textPrimary,
+              fontSize: 18,
+              fontWeight: FontWeight.w800,
+            ),
           ),
         ),
       ],

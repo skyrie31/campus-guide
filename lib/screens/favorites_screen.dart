@@ -1,3 +1,5 @@
+import '../widgets/responsive_content.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -39,7 +41,7 @@ class _FavoritesScreenState extends State<FavoritesScreen>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _owner = BackendService.currentUser?.id;
-    if (BackendService.configured) {
+    if (BackendService.ready) {
       _authSubscription = BackendService.client.auth.onAuthStateChange.listen(
         (_) {
           if (!mounted) return;
@@ -333,235 +335,237 @@ class _FavoritesScreenState extends State<FavoritesScreen>
           : RefreshIndicator(
               color: AppColors.primary,
               onRefresh: _loadFavorites,
-              child: SingleChildScrollView(
-                physics: const AlwaysScrollableScrollPhysics(
-                  parent: BouncingScrollPhysics(),
-                ),
-                padding: const EdgeInsets.fromLTRB(20, 10, 20, 30),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // ==================================================
-                    // HEADER
-                    // ==================================================
+              child: ResponsiveContent(
+                child: SingleChildScrollView(
+                  physics: const AlwaysScrollableScrollPhysics(
+                    parent: BouncingScrollPhysics(),
+                  ),
+                  padding: const EdgeInsets.fromLTRB(20, 10, 20, 30),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // ==================================================
+                      // HEADER
+                      // ==================================================
 
-                    Row(
-                      children: [
-                        Container(
-                          width: 46,
-                          height: 46,
-                          decoration: BoxDecoration(
-                            color: AppColors.primary,
-                            borderRadius: BorderRadius.circular(15),
-                          ),
-                          child: const Icon(
-                            Icons.star_rounded,
-                            color: Colors.white,
-                            size: 25,
-                          ),
-                        ),
-
-                        const SizedBox(width: 12),
-
-                        const Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                'Your Favorites',
-                                style: TextStyle(
-                                  color: AppColors.textPrimary,
-                                  fontSize: 21,
-                                  fontWeight: FontWeight.w800,
-                                ),
-                              ),
-                              SizedBox(height: 2),
-                              Text(
-                                'Your saved campus resources',
-                                style: TextStyle(
-                                  color: AppColors.textSecondary,
-                                  fontSize: 13,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-
-                        // Total count
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 11,
-                            vertical: 7,
-                          ),
-                          decoration: BoxDecoration(
-                            color: AppColors.mint,
-                            borderRadius: BorderRadius.circular(20),
-                          ),
-                          child: Text(
-                            '${locations.length + procedures.length}',
-                            style: const TextStyle(
-                              color: AppColors.primary,
-                              fontSize: 12,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-
-                    const SizedBox(height: 24),
-
-                    // ==================================================
-                    // INTRO CARD
-                    // ==================================================
-                    Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(20),
-                      decoration: BoxDecoration(
-                        color: AppColors.primary,
-                        borderRadius: BorderRadius.circular(24),
-                      ),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                      Row(
                         children: [
                           Container(
-                            width: 45,
-                            height: 45,
+                            width: 46,
+                            height: 46,
                             decoration: BoxDecoration(
-                              color: AppColors.accent,
-                              borderRadius: BorderRadius.circular(14),
+                              color: AppColors.primary,
+                              borderRadius: BorderRadius.circular(15),
                             ),
                             child: const Icon(
-                              Icons.bookmark_rounded,
+                              Icons.star_rounded,
                               color: Colors.white,
-                              size: 23,
+                              size: 25,
                             ),
                           ),
 
-                          const SizedBox(width: 14),
+                          const SizedBox(width: 12),
 
                           const Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  'Your saved resources',
+                                  'Your Favorites',
                                   style: TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 17,
+                                    color: AppColors.textPrimary,
+                                    fontSize: 21,
                                     fontWeight: FontWeight.w800,
                                   ),
                                 ),
-                                SizedBox(height: 6),
+                                SizedBox(height: 2),
                                 Text(
-                                  'Quickly access the locations and procedures you use most often.',
+                                  'Your saved campus resources',
                                   style: TextStyle(
-                                    color: Color(0xFFD7E8E1),
+                                    color: AppColors.textSecondary,
                                     fontSize: 13,
-                                    height: 1.45,
                                   ),
                                 ),
                               ],
                             ),
                           ),
-                        ],
-                      ),
-                    ),
 
-                    const SizedBox(height: 28),
-
-                    // ==================================================
-                    // LOCATIONS
-                    // ==================================================
-                    if (locations.isNotEmpty) ...[
-                      const _SectionHeader(
-                        icon: Icons.location_on_outlined,
-                        title: 'Saved Locations',
-                      ),
-
-                      const SizedBox(height: 12),
-
-                      ...locations.map((location) {
-                        return Padding(
-                          padding: const EdgeInsets.only(bottom: 12),
-                          child: _FavoriteLocationCard(
-                            location: location,
-                            onTap: () {
-                              _openLocation(location);
-                            },
-                            onRemove: () {
-                              _removeLocation(location);
-                            },
-                          ),
-                        );
-                      }),
-                    ],
-
-                    // ==================================================
-                    // PROCEDURES
-                    // ==================================================
-                    if (procedures.isNotEmpty) ...[
-                      const SizedBox(height: 12),
-
-                      const _SectionHeader(
-                        icon: Icons.assignment_outlined,
-                        title: 'Saved Procedures',
-                      ),
-
-                      const SizedBox(height: 12),
-
-                      ...procedures.map((procedure) {
-                        return Padding(
-                          padding: const EdgeInsets.only(bottom: 12),
-                          child: _FavoriteProcedureCard(
-                            procedure: procedure,
-                            onTap: () {
-                              _openProcedure(procedure);
-                            },
-                            onRemove: () {
-                              _removeProcedure(procedure);
-                            },
-                          ),
-                        );
-                      }),
-                    ],
-
-                    const SizedBox(height: 8),
-
-                    // ==================================================
-                    // TIP
-                    // ==================================================
-                    Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        color: AppColors.mintLight,
-                        borderRadius: BorderRadius.circular(18),
-                        border: Border.all(color: AppColors.borderLight),
-                      ),
-                      child: const Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Icon(
-                            Icons.lightbulb_outline_rounded,
-                            color: AppColors.primary,
-                            size: 21,
-                          ),
-                          SizedBox(width: 10),
-                          Expanded(
+                          // Total count
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 11,
+                              vertical: 7,
+                            ),
+                            decoration: BoxDecoration(
+                              color: AppColors.mint,
+                              borderRadius: BorderRadius.circular(20),
+                            ),
                             child: Text(
-                              'Tip: Tap the star icon on a location or procedure to save it here for quick access.',
-                              style: TextStyle(
-                                color: AppColors.textSecondary,
+                              '${locations.length + procedures.length}',
+                              style: const TextStyle(
+                                color: AppColors.primary,
                                 fontSize: 12,
-                                height: 1.45,
+                                fontWeight: FontWeight.w800,
                               ),
                             ),
                           ),
                         ],
                       ),
-                    ),
-                  ],
+
+                      const SizedBox(height: 24),
+
+                      // ==================================================
+                      // INTRO CARD
+                      // ==================================================
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(20),
+                        decoration: BoxDecoration(
+                          color: AppColors.primary,
+                          borderRadius: BorderRadius.circular(24),
+                        ),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Container(
+                              width: 45,
+                              height: 45,
+                              decoration: BoxDecoration(
+                                color: AppColors.accent,
+                                borderRadius: BorderRadius.circular(14),
+                              ),
+                              child: const Icon(
+                                Icons.bookmark_rounded,
+                                color: Colors.white,
+                                size: 23,
+                              ),
+                            ),
+
+                            const SizedBox(width: 14),
+
+                            const Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'Your saved resources',
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 17,
+                                      fontWeight: FontWeight.w800,
+                                    ),
+                                  ),
+                                  SizedBox(height: 6),
+                                  Text(
+                                    'Quickly access the locations and procedures you use most often.',
+                                    style: TextStyle(
+                                      color: Color(0xFFD7E8E1),
+                                      fontSize: 13,
+                                      height: 1.45,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+
+                      const SizedBox(height: 28),
+
+                      // ==================================================
+                      // LOCATIONS
+                      // ==================================================
+                      if (locations.isNotEmpty) ...[
+                        const _SectionHeader(
+                          icon: Icons.location_on_outlined,
+                          title: 'Saved Locations',
+                        ),
+
+                        const SizedBox(height: 12),
+
+                        ...locations.map((location) {
+                          return Padding(
+                            padding: const EdgeInsets.only(bottom: 12),
+                            child: _FavoriteLocationCard(
+                              location: location,
+                              onTap: () {
+                                _openLocation(location);
+                              },
+                              onRemove: () {
+                                _removeLocation(location);
+                              },
+                            ),
+                          );
+                        }),
+                      ],
+
+                      // ==================================================
+                      // PROCEDURES
+                      // ==================================================
+                      if (procedures.isNotEmpty) ...[
+                        const SizedBox(height: 12),
+
+                        const _SectionHeader(
+                          icon: Icons.assignment_outlined,
+                          title: 'Saved Procedures',
+                        ),
+
+                        const SizedBox(height: 12),
+
+                        ...procedures.map((procedure) {
+                          return Padding(
+                            padding: const EdgeInsets.only(bottom: 12),
+                            child: _FavoriteProcedureCard(
+                              procedure: procedure,
+                              onTap: () {
+                                _openProcedure(procedure);
+                              },
+                              onRemove: () {
+                                _removeProcedure(procedure);
+                              },
+                            ),
+                          );
+                        }),
+                      ],
+
+                      const SizedBox(height: 8),
+
+                      // ==================================================
+                      // TIP
+                      // ==================================================
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(16),
+                        decoration: BoxDecoration(
+                          color: AppColors.mintLight,
+                          borderRadius: BorderRadius.circular(18),
+                          border: Border.all(color: AppColors.borderLight),
+                        ),
+                        child: const Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Icon(
+                              Icons.lightbulb_outline_rounded,
+                              color: AppColors.primary,
+                              size: 21,
+                            ),
+                            SizedBox(width: 10),
+                            Expanded(
+                              child: Text(
+                                'Tip: Tap the star icon on a location or procedure to save it here for quick access.',
+                                style: TextStyle(
+                                  color: AppColors.textSecondary,
+                                  fontSize: 12,
+                                  height: 1.45,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -595,12 +599,14 @@ class _SectionHeader extends StatelessWidget {
 
         const SizedBox(width: 10),
 
-        Text(
-          title,
-          style: const TextStyle(
-            color: AppColors.textPrimary,
-            fontSize: 18,
-            fontWeight: FontWeight.w800,
+        Expanded(
+          child: Text(
+            title,
+            style: const TextStyle(
+              color: AppColors.textPrimary,
+              fontSize: 18,
+              fontWeight: FontWeight.w800,
+            ),
           ),
         ),
       ],
@@ -811,64 +817,66 @@ class _EmptyFavorites extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      physics: const BouncingScrollPhysics(),
-      padding: const EdgeInsets.fromLTRB(20, 20, 20, 30),
-      child: Column(
-        children: [
-          const SizedBox(height: 25),
+    return ResponsiveContent(
+      child: SingleChildScrollView(
+        physics: const BouncingScrollPhysics(),
+        padding: const EdgeInsets.fromLTRB(20, 20, 20, 30),
+        child: Column(
+          children: [
+            const SizedBox(height: 25),
 
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(28),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(24),
-              border: Border.all(color: AppColors.border),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(28),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(24),
+                border: Border.all(color: AppColors.border),
+              ),
+              child: Column(
+                children: [
+                  Container(
+                    width: 76,
+                    height: 76,
+                    decoration: BoxDecoration(
+                      color: AppColors.mint,
+                      borderRadius: BorderRadius.circular(24),
+                    ),
+                    child: const Icon(
+                      Icons.star_border_rounded,
+                      size: 42,
+                      color: AppColors.primary,
+                    ),
+                  ),
+
+                  const SizedBox(height: 20),
+
+                  const Text(
+                    'No Favorites Yet',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: AppColors.textPrimary,
+                      fontSize: 22,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+
+                  const SizedBox(height: 9),
+
+                  const Text(
+                    'Save useful locations and procedures by tapping the star icon. They will appear here for quick access.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: AppColors.textSecondary,
+                      fontSize: 13,
+                      height: 1.5,
+                    ),
+                  ),
+                ],
+              ),
             ),
-            child: Column(
-              children: [
-                Container(
-                  width: 76,
-                  height: 76,
-                  decoration: BoxDecoration(
-                    color: AppColors.mint,
-                    borderRadius: BorderRadius.circular(24),
-                  ),
-                  child: const Icon(
-                    Icons.star_border_rounded,
-                    size: 42,
-                    color: AppColors.primary,
-                  ),
-                ),
-
-                const SizedBox(height: 20),
-
-                const Text(
-                  'No Favorites Yet',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: AppColors.textPrimary,
-                    fontSize: 22,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-
-                const SizedBox(height: 9),
-
-                const Text(
-                  'Save useful locations and procedures by tapping the star icon. They will appear here for quick access.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: AppColors.textSecondary,
-                    fontSize: 13,
-                    height: 1.5,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

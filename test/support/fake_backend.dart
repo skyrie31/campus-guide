@@ -12,6 +12,12 @@ class FakeBackend {
   static const b = '00000000-0000-0000-0000-000000000002';
   late final SupabaseClient client;
   int reads = 0, writes = 0;
+  int loginRequests = 0, signupRequests = 0;
+  bool rejectLogin = false, rejectUser = false;
+  bool sessionConfirmed = true, sessionExpired = false;
+  bool signupReturnsSession = false;
+  Completer<void>? pauseLogin;
+
   final trace = <String>[];
   Completer<void>? pauseNotesForA;
   final favorites = <String, Set<String>>{
@@ -42,7 +48,10 @@ class FakeBackend {
       'https://campusguide-test.invalid',
       'public-test-key',
       httpClient: MockClient(_request),
-      authOptions: const AuthClientOptions(autoRefreshToken: false),
+      authOptions: const AuthClientOptions(
+        autoRefreshToken: false,
+        authFlowType: AuthFlowType.implicit,
+      ),
     );
     BackendService.clientForTesting = client;
   }
@@ -50,16 +59,17 @@ class FakeBackend {
   Future<void> signIn([String owner = a]) => client.auth.setInitialSession(
     jsonEncode({
       'access_token':
-          '${_encode({'alg': 'HS256'})}.${_encode({'sub': owner, 'exp': DateTime.now().millisecondsSinceEpoch ~/ 1000 + 3600})}.test',
+          '${_encode({'alg': 'HS256'})}.${_encode({'sub': owner, 'exp': DateTime.now().millisecondsSinceEpoch ~/ 1000 + (sessionExpired ? -60 : 3600)})}.test',
       'refresh_token': 'test',
       'token_type': 'bearer',
-      'expires_in': 3600,
+      'expires_in': sessionExpired ? -60 : 3600,
       'user': {
         'id': owner,
         'aud': 'authenticated',
         'app_metadata': <String, dynamic>{},
         'user_metadata': <String, dynamic>{},
         'created_at': '2026-12-04T00:00:00Z',
+        'email_confirmed_at': sessionConfirmed ? '2026-12-04T00:00:00Z' : null,
         'email': owner == a ? 'a@example.invalid' : 'b@example.invalid',
       },
     }),
@@ -74,7 +84,46 @@ class FakeBackend {
       request: request,
       headers: {'content-type': 'application/json'},
     );
+    if (request.url.path == '/auth/v1/user') {
+      return rejectUser
+          ? respond({'msg': 'Invalid JWT', 'code': 'bad_jwt'}, 401)
+          : respond(client.auth.currentUser!.toJson());
+    }
+    if (request.url.path == '/auth/v1/signup') {
+      signupRequests++;
+      if (signupReturnsSession) {
+        await signIn();
+        return respond(client.auth.currentSession!.toJson());
+      }
+      return respond({
+        'user': {
+          'id': a,
+          'aud': 'authenticated',
+          'app_metadata': {},
+          'user_metadata': {},
+          'created_at': '2026-12-04T00:00:00Z',
+        },
+      });
+    }
+    if (request.url.path == '/auth/v1/token') {
+      loginRequests++;
+      if (pauseLogin != null) await pauseLogin!.future;
+      if (rejectLogin) {
+        return respond({
+          'msg': 'Invalid login credentials',
+          'code': 'invalid_credentials',
+        }, 400);
+      }
+      sessionExpired = false;
+      await signIn();
+      return respond(client.auth.currentSession!.toJson());
+    }
     if (request.url.path.startsWith('/auth/v1/')) return respond({});
+    if (request.url.path.endsWith('/campus_content')) {
+      // No hosted traffic or model replacement during app startup widgets.
+      return respond([], 400);
+    }
+
     final token =
         request.headers['Authorization'] ??
         request.headers['authorization'] ??

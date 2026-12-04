@@ -15,7 +15,7 @@ mixin AccountAwareState<T extends StatefulWidget> on State<T> {
   void initState() {
     super.initState();
     _owner = BackendService.currentUser?.id;
-    if (BackendService.configured) {
+    if (BackendService.ready) {
       _accountSubscription = BackendService.client.auth.onAuthStateChange
           .listen(
             (_) {

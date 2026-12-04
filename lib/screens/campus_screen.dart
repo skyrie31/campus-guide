@@ -1,3 +1,4 @@
+import '../widgets/responsive_content.dart';
 import '../widgets/account_aware_state.dart';
 
 import 'package:flutter/material.dart';
@@ -155,314 +156,329 @@ class _CampusScreenState extends State<CampusScreen> {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      child: SingleChildScrollView(
-        physics: const BouncingScrollPhysics(),
-        padding: const EdgeInsets.fromLTRB(20, 18, 20, 30),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // ========================================================
-            // HEADER
-            // ========================================================
+      child: ResponsiveContent(
+        child: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
+          padding: const EdgeInsets.fromLTRB(20, 18, 20, 30),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // ========================================================
+              // HEADER
+              // ========================================================
 
-            Row(
-              children: [
-                Container(
-                  width: 46,
-                  height: 46,
-                  decoration: BoxDecoration(
-                    color: AppColors.primary,
-                    borderRadius: BorderRadius.circular(15),
+              Row(
+                children: [
+                  Container(
+                    width: 46,
+                    height: 46,
+                    decoration: BoxDecoration(
+                      color: AppColors.primary,
+                      borderRadius: BorderRadius.circular(15),
+                    ),
+                    child: const Icon(
+                      Icons.map_rounded,
+                      color: Colors.white,
+                      size: 23,
+                    ),
                   ),
-                  child: const Icon(
-                    Icons.map_rounded,
-                    color: Colors.white,
-                    size: 23,
+
+                  const SizedBox(width: 12),
+
+                  const Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Explore Campus',
+                          style: TextStyle(
+                            color: AppColors.textPrimary,
+                            fontSize: 21,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        SizedBox(height: 2),
+                        Text(
+                          'Find places around campus',
+                          style: TextStyle(
+                            color: AppColors.textSecondary,
+                            fontSize: 13,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
+                ],
+              ),
+
+              const SizedBox(height: 22),
+
+              // ========================================================
+              // SEARCH
+              // ========================================================
+              TextField(
+                controller: _searchController,
+                textInputAction: TextInputAction.search,
+                decoration: InputDecoration(
+                  hintText: 'Search a building, office, or room...',
+                  prefixIcon: const Icon(Icons.search_rounded),
+                  suffixIcon: _searchController.text.isNotEmpty
+                      ? IconButton(
+                          onPressed: _clearSearch,
+                          icon: const Icon(Icons.clear_rounded),
+                        )
+                      : null,
                 ),
+              ),
 
-                const SizedBox(width: 12),
+              const SizedBox(height: 14),
 
-                const Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+              // ========================================================
+              // FILTER CHIPS
+              // ========================================================
+              SizedBox(
+                height:
+                    48 +
+                    20 *
+                        (MediaQuery.textScalerOf(context).scale(1) - 1).clamp(
+                          0,
+                          2,
+                        ),
+                child: ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  itemCount: _filters.length,
+                  separatorBuilder: (context, index) {
+                    return const SizedBox(width: 8);
+                  },
+                  itemBuilder: (context, index) {
+                    final filter = _filters[index];
+
+                    final selected = filter == _selectedFilter;
+
+                    return ChoiceChip(
+                      label: Text(filter),
+                      selected: selected,
+                      onSelected: (_) {
+                        _selectFilter(filter);
+                      },
+                      selectedColor: AppColors.primary,
+                      backgroundColor: Colors.white,
+                      side: BorderSide(
+                        color: selected ? AppColors.primary : AppColors.border,
+                      ),
+                      labelStyle: TextStyle(
+                        color: selected ? Colors.white : AppColors.textPrimary,
+                        fontWeight: selected
+                            ? FontWeight.w700
+                            : FontWeight.w500,
+                        fontSize: 12,
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(30),
+                      ),
+                    );
+                  },
+                ),
+              ),
+
+              const SizedBox(height: 24),
+
+              // ========================================================
+              // MAP HEADER
+              // ========================================================
+              Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 12,
+                runSpacing: 8,
+                children: [
+                  const Text(
+                    'Campus Map',
+                    style: TextStyle(
+                      color: AppColors.textPrimary,
+                      fontSize: 20,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+
+                  Wrap(
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: 8,
+                    runSpacing: 8,
                     children: [
-                      Text(
-                        'Explore Campus',
-                        style: TextStyle(
-                          color: AppColors.textPrimary,
-                          fontSize: 21,
-                          fontWeight: FontWeight.w800,
+                      // ==================================================
+                      // PINCH TO ZOOM
+                      // ==================================================
+
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 6,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.mint,
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: const Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.zoom_in_rounded,
+                              size: 15,
+                              color: AppColors.primary,
+                            ),
+                            SizedBox(width: 4),
+                            Text(
+                              'Pinch to zoom',
+                              style: TextStyle(
+                                color: AppColors.primary,
+                                fontSize: 11,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
-                      SizedBox(height: 2),
-                      Text(
-                        'Find places around campus',
-                        style: TextStyle(
-                          color: AppColors.textSecondary,
-                          fontSize: 13,
+
+                      const SizedBox(width: 8),
+
+                      // ==================================================
+                      // FULL SCREEN / EXPAND BUTTON
+                      // ==================================================
+                      Material(
+                        color: AppColors.primary,
+                        borderRadius: BorderRadius.circular(14),
+                        child: InkWell(
+                          onTap: _openFullScreenMap,
+                          borderRadius: BorderRadius.circular(14),
+                          child: const SizedBox(
+                            width: 42,
+                            height: 42,
+                            child: Icon(
+                              Icons.fullscreen_rounded,
+                              color: Colors.white,
+                              size: 24,
+                            ),
+                          ),
                         ),
                       ),
                     ],
                   ),
-                ),
-              ],
-            ),
-
-            const SizedBox(height: 22),
-
-            // ========================================================
-            // SEARCH
-            // ========================================================
-            TextField(
-              controller: _searchController,
-              textInputAction: TextInputAction.search,
-              decoration: InputDecoration(
-                hintText: 'Search a building, office, or room...',
-                prefixIcon: const Icon(Icons.search_rounded),
-                suffixIcon: _searchController.text.isNotEmpty
-                    ? IconButton(
-                        onPressed: _clearSearch,
-                        icon: const Icon(Icons.clear_rounded),
-                      )
-                    : null,
+                ],
               ),
-            ),
 
-            const SizedBox(height: 14),
+              const SizedBox(height: 10),
 
-            // ========================================================
-            // FILTER CHIPS
-            // ========================================================
-            SizedBox(
-              height: 42,
-              child: ListView.separated(
-                scrollDirection: Axis.horizontal,
-                itemCount: _filters.length,
-                separatorBuilder: (context, index) {
-                  return const SizedBox(width: 8);
-                },
-                itemBuilder: (context, index) {
-                  final filter = _filters[index];
-
-                  final selected = filter == _selectedFilter;
-
-                  return ChoiceChip(
-                    label: Text(filter),
-                    selected: selected,
-                    onSelected: (_) {
-                      _selectFilter(filter);
-                    },
-                    selectedColor: AppColors.primary,
-                    backgroundColor: Colors.white,
-                    side: BorderSide(
-                      color: selected ? AppColors.primary : AppColors.border,
-                    ),
-                    labelStyle: TextStyle(
-                      color: selected ? Colors.white : AppColors.textPrimary,
-                      fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                      fontSize: 12,
-                    ),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(30),
-                    ),
-                  );
-                },
-              ),
-            ),
-
-            const SizedBox(height: 24),
-
-            // ========================================================
-            // MAP HEADER
-            // ========================================================
-            Wrap(
-              alignment: WrapAlignment.spaceBetween,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              spacing: 12,
-              runSpacing: 8,
-              children: [
-                const Text(
-                  'Campus Map',
-                  style: TextStyle(
-                    color: AppColors.textPrimary,
-                    fontSize: 20,
-                    fontWeight: FontWeight.w800,
-                  ),
+              // ========================================================
+              // DNSC CAMPUS MAP
+              // ========================================================
+              Container(
+                width: double.infinity,
+                height: 300,
+                decoration: BoxDecoration(
+                  color: AppColors.mapBackground,
+                  borderRadius: BorderRadius.circular(24),
+                  border: Border.all(color: AppColors.border),
                 ),
-
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    // ==================================================
-                    // PINCH TO ZOOM
-                    // ==================================================
-
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 6,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColors.mint,
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: const Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            Icons.zoom_in_rounded,
-                            size: 15,
-                            color: AppColors.primary,
-                          ),
-                          SizedBox(width: 4),
-                          Text(
-                            'Pinch to zoom',
-                            style: TextStyle(
-                              color: AppColors.primary,
-                              fontSize: 11,
-                              fontWeight: FontWeight.w700,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(24),
+                  child: InteractiveViewer(
+                    minScale: 1,
+                    maxScale: 4,
+                    boundaryMargin: const EdgeInsets.all(50),
+                    panEnabled: true,
+                    scaleEnabled: true,
+                    child: Image.asset(
+                      'assets/images/DNSC_MAP.jpg',
+                      fit: BoxFit.contain,
+                      errorBuilder: (context, error, stackTrace) {
+                        return const Center(
+                          child: Padding(
+                            padding: EdgeInsets.all(20),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Icon(
+                                  Icons.broken_image_outlined,
+                                  size: 48,
+                                  color: AppColors.textMuted,
+                                ),
+                                SizedBox(height: 10),
+                                Text(
+                                  'Campus map could not be loaded.',
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(fontWeight: FontWeight.w700),
+                                ),
+                                SizedBox(height: 5),
+                                Text(
+                                  'Check the map asset.',
+                                  style: TextStyle(
+                                    color: AppColors.textSecondary,
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
-                        ],
-                      ),
+                        );
+                      },
                     ),
-
-                    const SizedBox(width: 8),
-
-                    // ==================================================
-                    // FULL SCREEN / EXPAND BUTTON
-                    // ==================================================
-                    Material(
-                      color: AppColors.primary,
-                      borderRadius: BorderRadius.circular(14),
-                      child: InkWell(
-                        onTap: _openFullScreenMap,
-                        borderRadius: BorderRadius.circular(14),
-                        child: const SizedBox(
-                          width: 42,
-                          height: 42,
-                          child: Icon(
-                            Icons.fullscreen_rounded,
-                            color: Colors.white,
-                            size: 24,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-
-            const SizedBox(height: 10),
-
-            // ========================================================
-            // DNSC CAMPUS MAP
-            // ========================================================
-            Container(
-              width: double.infinity,
-              height: 300,
-              decoration: BoxDecoration(
-                color: AppColors.mapBackground,
-                borderRadius: BorderRadius.circular(24),
-                border: Border.all(color: AppColors.border),
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(24),
-                child: InteractiveViewer(
-                  minScale: 1,
-                  maxScale: 4,
-                  boundaryMargin: const EdgeInsets.all(50),
-                  panEnabled: true,
-                  scaleEnabled: true,
-                  child: Image.asset(
-                    'assets/images/DNSC_MAP.jpg',
-                    fit: BoxFit.contain,
-                    errorBuilder: (context, error, stackTrace) {
-                      return const Center(
-                        child: Padding(
-                          padding: EdgeInsets.all(20),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Icon(
-                                Icons.broken_image_outlined,
-                                size: 48,
-                                color: AppColors.textMuted,
-                              ),
-                              SizedBox(height: 10),
-                              Text(
-                                'Campus map could not be loaded.',
-                                textAlign: TextAlign.center,
-                                style: TextStyle(fontWeight: FontWeight.w700),
-                              ),
-                              SizedBox(height: 5),
-                              Text(
-                                'Check the map asset.',
-                                style: TextStyle(
-                                  color: AppColors.textSecondary,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      );
-                    },
                   ),
                 ),
               ),
-            ),
 
-            const SizedBox(height: 26),
+              const SizedBox(height: 26),
 
-            // ========================================================
-            // LOCATION HEADER
-            // ========================================================
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                const Text(
-                  'Locations',
-                  style: TextStyle(
-                    color: AppColors.textPrimary,
-                    fontSize: 20,
-                    fontWeight: FontWeight.w800,
+              // ========================================================
+              // LOCATION HEADER
+              // ========================================================
+              Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 16,
+                runSpacing: 8,
+                children: [
+                  const Text(
+                    'Locations',
+                    style: TextStyle(
+                      color: AppColors.textPrimary,
+                      fontSize: 20,
+                      fontWeight: FontWeight.w800,
+                    ),
                   ),
-                ),
 
-                Text(
-                  '${_filteredLocations.length} found',
-                  style: const TextStyle(
-                    color: AppColors.textMuted,
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
+                  Text(
+                    '${_filteredLocations.length} found',
+                    style: const TextStyle(
+                      color: AppColors.textMuted,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
-                ),
-              ],
-            ),
+                ],
+              ),
 
-            const SizedBox(height: 12),
+              const SizedBox(height: 12),
 
-            // ========================================================
-            // LOCATION RESULTS
-            // ========================================================
-            if (_filteredLocations.isEmpty)
-              const _NoLocationFound()
-            else
-              ..._filteredLocations.map((location) {
-                return Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: _LocationCard(
-                    key: ValueKey('${location.id}:$_favoriteRevision'),
-                    location: location,
-                    onTap: () {
-                      _openLocation(location);
-                    },
-                  ),
-                );
-              }),
-          ],
+              // ========================================================
+              // LOCATION RESULTS
+              // ========================================================
+              if (_filteredLocations.isEmpty)
+                const _NoLocationFound()
+              else
+                ..._filteredLocations.map((location) {
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: _LocationCard(
+                      key: ValueKey('${location.id}:$_favoriteRevision'),
+                      location: location,
+                      onTap: () {
+                        _openLocation(location);
+                      },
+                    ),
+                  );
+                }),
+            ],
+          ),
         ),
       ),
     );

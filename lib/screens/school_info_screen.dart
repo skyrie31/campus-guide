@@ -1,3 +1,5 @@
+import '../widgets/responsive_content.dart';
+
 import 'package:flutter/material.dart';
 
 import '../models/school_info_model.dart';
@@ -12,9 +14,7 @@ class SchoolInfoScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final infos = SampleDataService.schoolInformation;
 
-    final aboutInfos = infos
-        .where((info) => info.category == 'About')
-        .toList();
+    final aboutInfos = infos.where((info) => info.category == 'About').toList();
 
     final identityInfos = infos
         .where((info) => info.category == 'Institutional Identity')
@@ -35,107 +35,51 @@ class SchoolInfoScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
-        child: SingleChildScrollView(
-          physics: const BouncingScrollPhysics(),
-          padding: const EdgeInsets.fromLTRB(20, 18, 20, 30),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // ========================================================
-              // HEADER
-              // ========================================================
+        child: ResponsiveContent(
+          child: SingleChildScrollView(
+            physics: const BouncingScrollPhysics(),
+            padding: const EdgeInsets.fromLTRB(20, 18, 20, 30),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // ========================================================
+                // HEADER
+                // ========================================================
 
-              Row(
-                children: [
-                  Container(
-                    width: 46,
-                    height: 46,
-                    decoration: BoxDecoration(
-                      color: AppColors.primary,
-                      borderRadius: BorderRadius.circular(15),
-                    ),
-                    child: const Icon(
-                      Icons.school_rounded,
-                      color: Colors.white,
-                      size: 24,
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  const Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'School Information',
-                          style: TextStyle(
-                            color: AppColors.textPrimary,
-                            fontSize: 21,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                        SizedBox(height: 2),
-                        Text(
-                          'Davao del Norte State College',
-                          style: TextStyle(
-                            color: AppColors.textSecondary,
-                            fontSize: 13,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-
-              const SizedBox(height: 24),
-
-              // ========================================================
-              // HERO CARD
-              // ========================================================
-
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(20),
-                decoration: BoxDecoration(
-                  color: AppColors.primary,
-                  borderRadius: BorderRadius.circular(24),
-                ),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                Row(
                   children: [
                     Container(
-                      width: 45,
-                      height: 45,
+                      width: 46,
+                      height: 46,
                       decoration: BoxDecoration(
-                        color: AppColors.accent,
-                        borderRadius: BorderRadius.circular(14),
+                        color: AppColors.primary,
+                        borderRadius: BorderRadius.circular(15),
                       ),
                       child: const Icon(
-                        Icons.info_rounded,
+                        Icons.school_rounded,
                         color: Colors.white,
                         size: 24,
                       ),
                     ),
-                    const SizedBox(width: 14),
+                    const SizedBox(width: 12),
                     const Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Know your school',
+                            'School Information',
                             style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 18,
+                              color: AppColors.textPrimary,
+                              fontSize: 21,
                               fontWeight: FontWeight.w800,
                             ),
                           ),
-                          SizedBox(height: 6),
+                          SizedBox(height: 2),
                           Text(
-                            'Find important information about DNSC, its institutes, programs, and campus.',
+                            'Davao del Norte State College',
                             style: TextStyle(
-                              color: Color(0xFFD7E8E1),
+                              color: AppColors.textSecondary,
                               fontSize: 13,
-                              height: 1.45,
                             ),
                           ),
                         ],
@@ -143,156 +87,190 @@ class SchoolInfoScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-              ),
 
-              const SizedBox(height: 26),
+                const SizedBox(height: 24),
 
-              // ========================================================
-              // INFORMATION CENTER
-              // ========================================================
-
-              const Text(
-                'Information Center',
-                style: TextStyle(
-                  color: AppColors.textPrimary,
-                  fontSize: 20,
-                  fontWeight: FontWeight.w800,
+                // ========================================================
+                // HERO CARD
+                // ========================================================
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(20),
+                  decoration: BoxDecoration(
+                    color: AppColors.primary,
+                    borderRadius: BorderRadius.circular(24),
+                  ),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        width: 45,
+                        height: 45,
+                        decoration: BoxDecoration(
+                          color: AppColors.accent,
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: const Icon(
+                          Icons.info_rounded,
+                          color: Colors.white,
+                          size: 24,
+                        ),
+                      ),
+                      const SizedBox(width: 14),
+                      const Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Know your school',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 18,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                            SizedBox(height: 6),
+                            Text(
+                              'Find important information about DNSC, its institutes, programs, and campus.',
+                              style: TextStyle(
+                                color: Color(0xFFD7E8E1),
+                                fontSize: 13,
+                                height: 1.45,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
 
-              const SizedBox(height: 6),
+                const SizedBox(height: 26),
 
-              const Text(
-                'Browse important information for students.',
-                style: TextStyle(
-                  color: AppColors.textSecondary,
-                  fontSize: 13,
+                // ========================================================
+                // INFORMATION CENTER
+                // ========================================================
+                const Text(
+                  'Information Center',
+                  style: TextStyle(
+                    color: AppColors.textPrimary,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
-              ),
 
-              const SizedBox(height: 20),
+                const SizedBox(height: 6),
 
-              if (infos.isEmpty)
-                const _NoSchoolInfo()
-              else ...[
-                // ======================================================
-                // ABOUT
-                // ======================================================
+                const Text(
+                  'Browse important information for students.',
+                  style: TextStyle(
+                    color: AppColors.textSecondary,
+                    fontSize: 13,
+                  ),
+                ),
 
-                if (aboutInfos.isNotEmpty) ...[
-                  const _SectionTitle(title: 'About the School'),
-                  const SizedBox(height: 10),
-                  ...aboutInfos.map(
-                    (info) => Padding(
-                      padding: const EdgeInsets.only(bottom: 12),
-                      child: _SchoolInfoCard(
-                        information: info,
+                const SizedBox(height: 20),
+
+                if (infos.isEmpty)
+                  const _NoSchoolInfo()
+                else ...[
+                  // ======================================================
+                  // ABOUT
+                  // ======================================================
+
+                  if (aboutInfos.isNotEmpty) ...[
+                    const _SectionTitle(title: 'About the School'),
+                    const SizedBox(height: 10),
+                    ...aboutInfos.map(
+                      (info) => Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: _SchoolInfoCard(information: info),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                ],
+                    const SizedBox(height: 8),
+                  ],
 
-                // ======================================================
-                // VISION, MISSION, CORE VALUES
-                // ONE SECTION ONLY
-                // ======================================================
+                  // ======================================================
+                  // VISION, MISSION, CORE VALUES
+                  // ONE SECTION ONLY
+                  // ======================================================
+                  if (identityInfos.isNotEmpty) ...[
+                    const _SectionTitle(title: 'Vision, Mission & Core Values'),
+                    const SizedBox(height: 10),
 
-                if (identityInfos.isNotEmpty) ...[
-                  const _SectionTitle(
-                    title: 'Vision, Mission & Core Values',
-                  ),
-                  const SizedBox(height: 10),
-
-                  // Vision appears once
-                  ..._uniqueByTitle(identityInfos, 'Vision').map(
-                    (info) => Padding(
-                      padding: const EdgeInsets.only(bottom: 12),
-                      child: _SchoolInfoCard(
-                        information: info,
+                    // Vision appears once
+                    ..._uniqueByTitle(identityInfos, 'Vision').map(
+                      (info) => Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: _SchoolInfoCard(information: info),
                       ),
                     ),
-                  ),
 
-                  // Mission appears once
-                  ..._uniqueByTitle(identityInfos, 'Mission').map(
-                    (info) => Padding(
-                      padding: const EdgeInsets.only(bottom: 12),
-                      child: _SchoolInfoCard(
-                        information: info,
+                    // Mission appears once
+                    ..._uniqueByTitle(identityInfos, 'Mission').map(
+                      (info) => Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: _SchoolInfoCard(information: info),
                       ),
                     ),
-                  ),
 
-                  // Core Values appears once
-                  ..._uniqueByTitle(identityInfos, 'Core Values').map(
-                    (info) => Padding(
-                      padding: const EdgeInsets.only(bottom: 12),
-                      child: _SchoolInfoCard(
-                        information: info,
+                    // Core Values appears once
+                    ..._uniqueByTitle(identityInfos, 'Core Values').map(
+                      (info) => Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: _SchoolInfoCard(information: info),
                       ),
                     ),
-                  ),
 
-                  const SizedBox(height: 8),
-                ],
+                    const SizedBox(height: 8),
+                  ],
 
-                // ======================================================
-                // COLLEGE DEPARTMENTS
-                // ======================================================
-
-                if (departmentInfos.isNotEmpty) ...[
-                  const _SectionTitle(
-                    title: 'College Departments',
-                  ),
-                  const SizedBox(height: 10),
-                  ..._uniqueByTitleList(departmentInfos).map(
-                    (info) => Padding(
-                      padding: const EdgeInsets.only(bottom: 12),
-                      child: _SchoolInfoCard(
-                        information: info,
+                  // ======================================================
+                  // COLLEGE DEPARTMENTS
+                  // ======================================================
+                  if (departmentInfos.isNotEmpty) ...[
+                    const _SectionTitle(title: 'College Departments'),
+                    const SizedBox(height: 10),
+                    ..._uniqueByTitleList(departmentInfos).map(
+                      (info) => Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: _SchoolInfoCard(information: info),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                ],
+                    const SizedBox(height: 8),
+                  ],
 
-                // ======================================================
-                // CAMPUS
-                // ======================================================
-
-                if (campusInfos.isNotEmpty) ...[
-                  const _SectionTitle(title: 'Campus'),
-                  const SizedBox(height: 10),
-                  ..._uniqueByTitleList(campusInfos).map(
-                    (info) => Padding(
-                      padding: const EdgeInsets.only(bottom: 12),
-                      child: _SchoolInfoCard(
-                        information: info,
+                  // ======================================================
+                  // CAMPUS
+                  // ======================================================
+                  if (campusInfos.isNotEmpty) ...[
+                    const _SectionTitle(title: 'Campus'),
+                    const SizedBox(height: 10),
+                    ..._uniqueByTitleList(campusInfos).map(
+                      (info) => Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: _SchoolInfoCard(information: info),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                ],
+                    const SizedBox(height: 8),
+                  ],
 
-                // ======================================================
-                // CONTACT
-                // ======================================================
-
-                if (contactInfos.isNotEmpty) ...[
-                  const _SectionTitle(title: 'Contact'),
-                  const SizedBox(height: 10),
-                  ..._uniqueByTitleList(contactInfos).map(
-                    (info) => Padding(
-                      padding: const EdgeInsets.only(bottom: 12),
-                      child: _SchoolInfoCard(
-                        information: info,
+                  // ======================================================
+                  // CONTACT
+                  // ======================================================
+                  if (contactInfos.isNotEmpty) ...[
+                    const _SectionTitle(title: 'Contact'),
+                    const SizedBox(height: 10),
+                    ..._uniqueByTitleList(contactInfos).map(
+                      (info) => Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: _SchoolInfoCard(information: info),
                       ),
                     ),
-                  ),
+                  ],
                 ],
               ],
-            ],
+            ),
           ),
         ),
       ),
@@ -323,9 +301,7 @@ class SchoolInfoScreen extends StatelessWidget {
   // REMOVE DUPLICATE TITLES FROM OTHER SECTIONS
   // ================================================================
 
-  static List<SchoolInfoModel> _uniqueByTitleList(
-    List<SchoolInfoModel> items,
-  ) {
+  static List<SchoolInfoModel> _uniqueByTitleList(List<SchoolInfoModel> items) {
     final result = <SchoolInfoModel>[];
     final seen = <String>{};
 
@@ -346,9 +322,7 @@ class SchoolInfoScreen extends StatelessWidget {
 class _SectionTitle extends StatelessWidget {
   final String title;
 
-  const _SectionTitle({
-    required this.title,
-  });
+  const _SectionTitle({required this.title});
 
   @override
   Widget build(BuildContext context) {
@@ -370,9 +344,7 @@ class _SectionTitle extends StatelessWidget {
 class _SchoolInfoCard extends StatelessWidget {
   final SchoolInfoModel information;
 
-  const _SchoolInfoCard({
-    required this.information,
-  });
+  const _SchoolInfoCard({required this.information});
 
   @override
   Widget build(BuildContext context) {
@@ -386,9 +358,7 @@ class _SchoolInfoCard extends StatelessWidget {
             context,
             MaterialPageRoute(
               builder: (context) {
-                return SchoolInfoDetailScreen(
-                  information: information,
-                );
+                return SchoolInfoDetailScreen(information: information);
               },
             ),
           );
@@ -397,9 +367,7 @@ class _SchoolInfoCard extends StatelessWidget {
           padding: const EdgeInsets.all(15),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(21),
-            border: Border.all(
-              color: AppColors.border,
-            ),
+            border: Border.all(color: AppColors.border),
           ),
           child: Row(
             children: [
@@ -426,7 +394,6 @@ class _SchoolInfoCard extends StatelessWidget {
               // ======================================================
               // CONTENT
               // ======================================================
-
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -477,7 +444,6 @@ class _SchoolInfoCard extends StatelessWidget {
               // ======================================================
               // ARROW
               // ======================================================
-
               Container(
                 width: 32,
                 height: 32,
@@ -549,9 +515,7 @@ class _NoSchoolInfo extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: AppColors.border,
-        ),
+        border: Border.all(color: AppColors.border),
       ),
       child: const Column(
         children: [
@@ -574,10 +538,7 @@ class _NoSchoolInfo extends StatelessWidget {
           Text(
             'Information will appear here when available.',
             textAlign: TextAlign.center,
-            style: TextStyle(
-              color: AppColors.textSecondary,
-              fontSize: 12,
-            ),
+            style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
           ),
         ],
       ),

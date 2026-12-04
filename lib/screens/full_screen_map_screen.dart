@@ -211,8 +211,8 @@ class _FullScreenMapScreenState extends State<FullScreenMapScreen> {
                   // ==================================================
                   Positioned(
                     top: 12,
-                    left: 0,
-                    right: 0,
+                    left: 76,
+                    right: 76,
                     child: Center(
                       child: Container(
                         padding: const EdgeInsets.symmetric(
@@ -239,12 +239,14 @@ class _FullScreenMapScreenState extends State<FullScreenMapScreen> {
                               size: 18,
                             ),
                             SizedBox(width: 7),
-                            Text(
-                              'Campus Map',
-                              style: TextStyle(
-                                color: Color(0xFF064D3B),
-                                fontSize: 14,
-                                fontWeight: FontWeight.w800,
+                            Flexible(
+                              child: Text(
+                                'Campus Map',
+                                style: TextStyle(
+                                  color: Color(0xFF064D3B),
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w800,
+                                ),
                               ),
                             ),
                           ],
@@ -321,12 +323,14 @@ class _FullScreenMapScreenState extends State<FullScreenMapScreen> {
                               size: 15,
                             ),
                             SizedBox(width: 7),
-                            Text(
-                              'Swipe to explore • Pinch to zoom',
-                              style: TextStyle(
-                                color: Color(0xFF36574A),
-                                fontSize: 11,
-                                fontWeight: FontWeight.w600,
+                            Flexible(
+                              child: Text(
+                                'Swipe to explore • Pinch to zoom',
+                                style: TextStyle(
+                                  color: Color(0xFF36574A),
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
                             ),
                           ],

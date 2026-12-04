@@ -1,3 +1,5 @@
+import '../widgets/responsive_content.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -31,7 +33,7 @@ class _PersonalNotesScreenState extends State<PersonalNotesScreen>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _owner = BackendService.currentUser?.id;
-    if (BackendService.configured) {
+    if (BackendService.ready) {
       _authSubscription = BackendService.client.auth.onAuthStateChange.listen(
         (_) {
           if (!mounted) return;
@@ -151,6 +153,7 @@ class _PersonalNotesScreenState extends State<PersonalNotesScreen>
       builder: (context) {
         _personalDialogContext = context;
         return AlertDialog(
+          scrollable: true,
           title: Text(
             note == null ? 'Add personal note' : 'Edit personal note',
           ),
@@ -257,6 +260,7 @@ class _PersonalNotesScreenState extends State<PersonalNotesScreen>
       builder: (context) {
         _personalDialogContext = context;
         return AlertDialog(
+          scrollable: true,
           title: const Text('Delete this note?'),
           actions: [
             TextButton(
@@ -315,48 +319,50 @@ class _PersonalNotesScreenState extends State<PersonalNotesScreen>
           )
         : RefreshIndicator(
             onRefresh: _load,
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 100),
-              physics: const AlwaysScrollableScrollPhysics(),
-              children: [
-                if (_notes.isEmpty)
-                  Text(
-                    _saved.isEmpty
-                        ? 'Save a campus location or procedure first, then add your own notes.'
-                        : 'No notes yet. Add a reminder to one of your saved items.',
-                  ),
-                for (final note in _notes)
-                  Card(
-                    child: Padding(
-                      padding: const EdgeInsets.all(16),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            _saved[note.contentId] ?? note.contentId,
-                            style: Theme.of(context).textTheme.titleMedium,
-                          ),
-                          const SizedBox(height: 8),
-                          Text(note.body),
-                          Wrap(
-                            children: [
-                              TextButton(
-                                onPressed: _busy
-                                    ? null
-                                    : () => _edit(note: note),
-                                child: const Text('Edit'),
-                              ),
-                              TextButton(
-                                onPressed: _busy ? null : () => _delete(note),
-                                child: const Text('Delete'),
-                              ),
-                            ],
-                          ),
-                        ],
+            child: ResponsiveContent(
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(20, 12, 20, 100),
+                physics: const AlwaysScrollableScrollPhysics(),
+                children: [
+                  if (_notes.isEmpty)
+                    Text(
+                      _saved.isEmpty
+                          ? 'Save a campus location or procedure first, then add your own notes.'
+                          : 'No notes yet. Add a reminder to one of your saved items.',
+                    ),
+                  for (final note in _notes)
+                    Card(
+                      child: Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              _saved[note.contentId] ?? note.contentId,
+                              style: Theme.of(context).textTheme.titleMedium,
+                            ),
+                            const SizedBox(height: 8),
+                            Text(note.body),
+                            Wrap(
+                              children: [
+                                TextButton(
+                                  onPressed: _busy
+                                      ? null
+                                      : () => _edit(note: note),
+                                  child: const Text('Edit'),
+                                ),
+                                TextButton(
+                                  onPressed: _busy ? null : () => _delete(note),
+                                  child: const Text('Delete'),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-              ],
+                ],
+              ),
             ),
           ),
   );

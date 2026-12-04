@@ -4,6 +4,7 @@ Future<bool> confirmFavoriteRemoval(BuildContext context) async =>
     await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
+        scrollable: true,
         title: const Text('Remove favorite?'),
         content: const Text(
           'Removing this favorite also deletes its associated personal notes.',
