@@ -2,6 +2,8 @@
 
 **Date:** December 4, 2026, Asia/Manila. **Scope:** the actual `campus_guide` workspace and the two provided project PDFs. Status vocabulary: PASS, FAIL, PARTIALLY IMPLEMENTED, NOT IMPLEMENTED, NOT VERIFIED.
 
+**Later Git-phase checkpoint:** This application audit preserves its original findings/results below. After explicit approval, local `main` initialization and current-state baseline `1e3e897e87fc3563e789428a34cb01073bd1c62b` were completed, with 238 tracked files and the signed proposal excluded while retained locally. There are now two authentic prompt records (the approval is a continuation of record 2). No GitHub remote, push, hosted Supabase configuration or deployment has been performed. See `VERSION_CONTROL_REVIEW.md` and `COMPLETION_ROADMAP.md` for the current repository status; the original rubric estimate is not a newly recalculated grade.
+
 ## Executive summary
 
 CampusGuide now has a locally implemented Next.js frontend, a shared Supabase integration in both clients, a reviewable relational schema/RLS migration, favorites and personal-note CRUD code, targeted Flutter fixes, tests and setup documentation. The original Flutter application, green-and-white branding, logo, map and school text are retained. All 25 original content records are preserved; explicit location categories were added to correct inaccurate filters.

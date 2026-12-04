@@ -122,7 +122,20 @@ With the production server running, execute `npm run test:e2e` in another termin
 
 ## GitHub and Vercel
 
-No repository or public deployment URL has been verified. Find the team's original GitHub repository/history if it exists before initializing a new repository. Preserve real commits, and create genuine incremental commits going forward. Do not fabricate or backdate history. Pushing requires approval.
+Local version control is initialized on `main`. The honest current-state baseline is `1e3e897e87fc3563e789428a34cb01073bd1c62b` (`chore: establish current CampusGuide implementation baseline`), created after the user's explicit approval. This records the existing implementation rather than reconstructing earlier development history. The configured author/committer identities were verified, and no dates or identities were overridden. Future completed features, fixes, configuration changes and test improvements require specific commits under `AGENTS.md`.
+
+No GitHub remote or public deployment URL has been configured or verified. No push has occurred. Preserve any authentic original history recovered later and inspect it before integrating or replacing anything. See `docs/VERSION_CONTROL_REVIEW.md` for the actual local checks and exclusions.
+
+To connect a remote later, provide the exact GitHub owner/repository URL and intended visibility. Verify an existing repository's history first; if creating a new empty repository, avoid initializing a separate README/.gitignore/license history. After the destination is confirmed, the local commands are:
+
+```powershell
+git remote add origin https://github.com/OWNER/REPOSITORY.git
+git remote -v
+```
+
+Replace the placeholders with the verified destination; never put a token/password in the URL. These instructions have not been executed. If `origin` already exists, inspect it instead of blindly replacing it. Authenticate locally as needed, inspect/fetch any existing remote history before integration, and obtain separate approval before pushing. No push command is executed or authorized in this phase.
+
+The signed academic proposal remains in its original local path and is excluded from Git, along with private student-record folders, populated environment files, signing material, dependencies and generated outputs. Keep it locally for reference; the official module scope remains documented in this README and `AGENTS.md` for fresh checkouts. The unsigned guidelines and reviewed public-app screenshots remain versioned.
 
 After approval for deployment, import the real GitHub repository into Vercel with:
 

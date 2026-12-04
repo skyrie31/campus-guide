@@ -1,5 +1,5 @@
 {
-  "scope": "Actual Git candidates reviewed before the authorized baseline; signed/private/local/build paths excluded.",
+  "scope": "Current reviewed tracked-file snapshot after baseline verification documentation; signed/private/local/build paths excluded.",
   "files": [
     {
       "path": ".env.flutter.example",
@@ -34,8 +34,8 @@
     {
       "path": "README.md",
       "kind": "text-source-config-document",
-      "bytes": 9371,
-      "sha256": "92dcba2ec7b4f73095bba8783b957ca7f3c91683da603281c1c5beab94ceaee7"
+      "bytes": 11165,
+      "sha256": "0480800805924651b6b79cf20d96dab44f20616a2760172ff3db1be20b5a9447"
     },
     {
       "path": "analysis_options.yaml",
@@ -172,20 +172,20 @@
     {
       "path": "docs/AI_ASSISTED_DEVELOPMENT.md",
       "kind": "text-source-config-document",
-      "bytes": 5487,
-      "sha256": "ad25a2af6a4977db2ded92e7511b231b4438891c256d806b7888bfbdc0c650ef"
+      "bytes": 5747,
+      "sha256": "20e0326d258dc013dcc5e37b632fd805a0885f8bfec8f8b3768430d23634b825"
     },
     {
       "path": "docs/COMPLETION_ROADMAP.md",
       "kind": "text-source-config-document",
-      "bytes": 8623,
-      "sha256": "9940b7a2b27c5e8068800b0a8e37705c1981811b4ef2359a2cdbdc646270c95d"
+      "bytes": 8782,
+      "sha256": "6cc338723eb9b318089326874be5dae1cc372c08a37486a0e9e73a87f4090e59"
     },
     {
       "path": "docs/FINAL_PROJECT_AUDIT.md",
       "kind": "text-source-config-document",
-      "bytes": 27603,
-      "sha256": "f030c8ddcf716a103610809a58b2c5ab7f0142317f2751aeb57f0f9b7e6bb410"
+      "bytes": 28261,
+      "sha256": "cf53b13486c5dd01912450af12d99180de27b9d030cd082d059b2064fc17879d"
     },
     {
       "path": "docs/IMPLEMENTATION_PLAN.md",
@@ -208,8 +208,8 @@
     {
       "path": "docs/VERSION_CONTROL_REVIEW.md",
       "kind": "text-source-config-document",
-      "bytes": 8441,
-      "sha256": "a522017c6ad157ec527f097a4f5e7340feab30faf1f5b0546cd987d9e6c11886"
+      "bytes": 10354,
+      "sha256": "25f3a9e3b4107d20a3a3fd9a21de04d2008ae306ad922aec4265486d05edab04"
     },
     {
       "path": "docs/ai-prompts/2026-12-04-audit-request.txt",
@@ -256,8 +256,8 @@
     {
       "path": "docs/verification/git-security.json",
       "kind": "text-source-config-document",
-      "bytes": 6432,
-      "sha256": "47ef48e93ac6f90a73e5841619cf26f45985c2b2e68b705166e4a3025a71d7c9"
+      "bytes": 7194,
+      "sha256": "2c2553caddf04d5fc8bb99c1dab420f6b2c1a20130d7b527baad87027a88cb16"
     },
     {
       "path": "docs/verification/mobile-home.png",

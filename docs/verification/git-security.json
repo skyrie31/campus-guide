@@ -256,5 +256,18 @@
   "pushed": false,
   "hosted_supabase_changed": false,
   "deployed": false,
-  "limitations": "Limited credential patterns plus manual path/content review; no claim of all-format PII detection or exhaustive external-history recovery."
+  "limitations": "Limited credential patterns plus manual path/content review; no claim of all-format PII detection or exhaustive external-history recovery.",
+  "baseline_commit": "1e3e897e87fc3563e789428a34cb01073bd1c62b",
+  "baseline_subject": "chore: establish current CampusGuide implementation baseline",
+  "baseline_author_and_committer_timestamp": "2026-12-04T19:38:25+08:00",
+  "baseline_tracked_files": 238,
+  "baseline_staged_credential_scan": {
+    "blobs": 238,
+    "matching_patterns": 0
+  },
+  "baseline_staged_whitespace_check": "PASS after removal of one extra final blank line in .gitignore",
+  "baseline_index_matches_reviewed_manifest": true,
+  "baseline_staged_original_map_and_logo_byte_identical": true,
+  "baseline_post_commit_status": "clean main",
+  "follow_up": "Documentation-only commit records observed baseline results and remote instructions; no remote command was executed."
 }

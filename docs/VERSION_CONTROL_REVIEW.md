@@ -4,7 +4,7 @@ Date: December 4, 2026 (Asia/Manila). Scope: local recovery investigation, repos
 
 ## History and repository findings
 
-**Original finding:** this workspace was not a Git repository. No original `.git` directory/pointer, bare project repository, nested repository or ancestor repository was found. No Git directory/work-tree/index override was set in the inspected process environment. **Approved follow-up:** the user authorized initialization, and `git init -b main` created the local repository successfully. The baseline is being prepared; no remote work is authorized.
+**Original finding:** this workspace was not a Git repository. No original `.git` directory/pointer, bare project repository, nested repository or ancestor repository was found. No Git directory/work-tree/index override was set in the inspected process environment. **Approved follow-up:** `git init -b main` succeeded, followed by the honest current-state baseline `1e3e897e87fc3563e789428a34cb01073bd1c62b` with 238 tracked files. Its author/committer timestamp is December 4, 2026, 19:38:25 +08:00, using the configured identity with no date/identity overrides. No remote work is authorized.
 
 A bounded, read-only search inspected 536 directories to depth four in Desktop, Documents, Downloads and their usual OneDrive counterparts. It found one additional CampusGuide logo image and no matching original checkout/history. Three directories were inaccessible. The search was not exhaustive and did not inspect a signed-in GitHub account, unknown external disks/cloud backups or arbitrarily named repositories. The user may still supply an original checkout/bundle/repository URL.
 
@@ -30,7 +30,9 @@ Both environment examples contain empty public configuration only. No populated 
 
 ## Commit plan and approval gate
 
-The local `main` branch has been initialized with the user's explicit approval. The authorized next action is an honest **current implementation baseline**, using the verified configured author identity and current timestamps. This snapshot includes the already developed application plus repository preparation performed now. It cannot establish prior development dates or collaboration. The baseline will be followed only by genuine completed verification/documentation changes, if needed to record its actual hash and results.
+The user explicitly approved local initialization and an honest **current implementation baseline**. Commit `1e3e897e87fc3563e789428a34cb01073bd1c62b` is that baseline, with subject `chore: establish current CampusGuide implementation baseline`. It contains the already developed application plus reviewed repository hygiene, instructions, roadmap and evidence prepared in this phase. It does not establish earlier development dates or collaboration.
+
+After observing the baseline hash/result, a separate documentation-only change records it in README, this review, roadmap, AI record and the audit checkpoint, with refreshed evidence. Its subject is `docs: record Git baseline verification and remote setup guidance`; find its actual hash with `git log --oneline -2`. This is genuine follow-up verification/documentation work in the same phase, not fabricated historical feature activity. A commit cannot embed its own final hash in its contents.
 
 If a genuinely independent completed follow-up is committed separately, its message and timestamp will describe the actual work done in this phase. Do not divide existing application features into fictional earlier development commits. Future completed features, configuration changes, tests and fixes require specific local commits under `AGENTS.md`.
 
@@ -55,17 +57,32 @@ Initialization and the local baseline are now explicitly approved. There is no a
 | `python scripts/test_source_secrets.py` | PASS: four tests |
 | Pre-initialization candidate credential scan | PASS: zero matching credential patterns or populated examples in the reviewed candidate set |
 | Ignore rules against real Git | PASS for checked proposal/private/environment/signing/dependency/build paths using `git check-ignore` |
-| Actual index scan / staged diff / staged whitespace | NOT VERIFIED: nothing staged |
-| Baseline commit | Authorized; preparation in progress |
+| Actual baseline index scan | PASS: 238 actual staged blobs, zero matching credential/private-path patterns |
+| Staged path inventory and whitespace | PASS: exact reviewed 238-file path set; whitespace check clean after removing one extra final blank line in `.gitignore` |
+| Preservation | PASS: 211 application/reference file hashes unchanged; signed proposal intact locally and absent from index; staged map/logo byte-identical |
+| Baseline commit | PASS: `1e3e897e87fc3563e789428a34cb01073bd1c62b`, current timestamps and verified configured author; clean `main` immediately after commit |
 | GitHub remote, push and collaboration | NOT VERIFIED; no push authorized |
 | Application test/build reruns | Not performed for this repository/documentation phase; earlier audit results retained separately |
 
 ## Exact manual actions
 
-1. Initialization/baseline permission has been supplied; no author details are missing. Review the final local commit report when it is provided.
+1. Local initialization and baseline are complete; no author details are missing. Review the actual commit report and keep the signed proposal/private records locally.
 2. For GitHub publication later, provide the exact owner/repository URL and visibility, and explicitly approve the remote write/push. Existing remote history must be inspected first. Authenticate locally if required; do not paste a PAT/password here.
 3. Separately approve the hosted Supabase phase when ready. This Git phase will stop without starting it.
 
 ## Completion checkpoint
 
-Local application implementation remains PARTIALLY IMPLEMENTED overall, as in the application audit. Git hygiene/instructions/roadmap are prepared and the local repository is initialized; baseline verification is in progress. GitHub publication, hosted Auth/RLS/UI CRUD, native testing and deployment remain NOT VERIFIED. Two authentic AI prompt records, including the real approval follow-up, are documented; at least four additional genuine lifecycle records and required tool/phase coverage remain outstanding.
+Local Git initialization and the reviewed baseline are PASS. Local application implementation remains PARTIALLY IMPLEMENTED overall, as in the application audit. GitHub publication, hosted Auth/RLS/UI CRUD, native testing and deployment remain NOT VERIFIED. Two authentic AI prompt records, including the real approval follow-up, are documented; at least four additional genuine lifecycle records and required tool/phase coverage remain outstanding. Stop here until the user separately authorizes a remote push, hosted Supabase setup or deployment.
+
+## Connecting GitHub later (instructions only)
+
+Supply and verify the exact owner/repository URL and visibility. If it is an existing repository, inspect its actual history before integrating. If creating an empty one, leave automatic README/.gitignore/license initialization off to avoid unrelated root history. Authenticate locally; never embed a token/password in a URL or paste it into documentation.
+
+After the destination is confirmed:
+
+```powershell
+git remote add origin https://github.com/OWNER/REPOSITORY.git
+git remote -v
+```
+
+These placeholder commands were not executed. If `origin` already exists, inspect it rather than replace it automatically. Inspect/fetch any remote history before integration; obtain approval for any push. No push, hosted Supabase configuration or Vercel action is authorized by the local-baseline approval.

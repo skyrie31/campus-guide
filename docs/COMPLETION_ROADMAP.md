@@ -6,13 +6,13 @@ Updated December 4, 2026 (Asia/Manila). This roadmap follows the revised proposa
 
 - Local Flutter/Next.js/Supabase code, migration/seed, tests and audit documentation exist.
 - The prior phase recorded 14 Flutter tests, five web/database tests and nine browser checks passing, plus successful local builds. Those are historical local results; this Git phase does not claim fresh hosted or native tests.
-- No original project Git metadata was recovered in the bounded search; three folders were inaccessible. The user explicitly approved a new local repository, and initialization on `main` succeeded. Baseline verification is in progress. Signed academic originals/private records are excluded from Git but preserved locally.
+- No original project Git metadata was recovered in the bounded search; three folders were inaccessible. After explicit approval, local initialization on `main` and the reviewed 238-file baseline succeeded: `1e3e897e87fc3563e789428a34cb01073bd1c62b`. Signed academic originals/private records are excluded from Git but preserved locally. Staged credential/whitespace checks and 40 ignore checks passed; no remote is configured.
 - Hosted Supabase, remote GitHub publication, native release/device testing and Vercel deployment are NOT VERIFIED.
 - **Stop after the local Git phase. Do not configure hosted Supabase until the user explicitly approves that next phase.**
 
 ## 1. GitHub setup
 
-**Status: PARTIALLY IMPLEMENTED.** Repository instructions/ignore rules are prepared, initialization on `main` is approved and complete, and the local baseline is being verified. No push is approved.
+**Status: PARTIALLY IMPLEMENTED.** Local repository setup and baseline are complete. GitHub destination, authentication, publication/collaboration and a push remain NOT VERIFIED and unauthorized. See `VERSION_CONTROL_REVIEW.md` for exact local evidence.
 
 1. Locate any original checkout, backup, Git bundle or GitHub repository supplied by the team; preserve authentic history if recovered.
 2. If no history is available, obtain confirmation for `git init -b main` and one clearly labeled baseline of the existing implementation. Use the configured author; no invented historical commits.
