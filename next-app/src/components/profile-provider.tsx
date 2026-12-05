@@ -10,6 +10,7 @@ import {
 } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { browserClient } from "@/lib/supabase/client";
+import { configured } from "@/lib/supabase/config";
 import {
   avatarBucket,
   ownAvatar,
@@ -146,9 +147,10 @@ export function ProfileProvider({
       }
     }
   }, [revoke]);
-  const initialId = initialUser?.id;
   useEffect(() => {
-    if (!initialId) return;
+    // A signed-out root layout is retained during client navigation too.
+    // It must observe later sign-ins and resumed tabs, not just sign-outs.
+    if (!configured) return;
     queueMicrotask(() => void refresh());
     const {
       data: { subscription },
@@ -162,7 +164,9 @@ export function ProfileProvider({
           profile: null,
           avatar: null,
           error: "",
-          loading: false,
+          // Auth.getUser still verifies the new identity before private UI is
+          // shown. Do not redirect while that verification is in flight.
+          loading: !!session,
         });
         queueMicrotask(() => router.refresh());
       }
@@ -180,7 +184,7 @@ export function ProfileProvider({
       document.removeEventListener("visibilitychange", resumed);
       revoke();
     };
-  }, [initialId, refresh, revoke, router]);
+  }, [refresh, revoke, router]);
   useEffect(() => {
     if (
       !state.user &&

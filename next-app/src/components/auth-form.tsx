@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { browserClient } from "@/lib/supabase/client";
 import { Icon } from "./icon";
 export function AuthForm() {
@@ -10,17 +10,17 @@ export function AuthForm() {
     [failed, setFailed] = useState(false),
     [visible, setVisible] = useState(false),
     [confirmVisible, setConfirmVisible] = useState(false);
-  const router = useRouter();
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (busy) return;
     const element = event.currentTarget;
-    setBusy(true);
-    setMessage("");
-    setFailed(false);
     const form = new FormData(element),
       email = String(form.get("email") ?? "").trim(),
       password = String(form.get("password") ?? "");
+    let navigating = false;
+    setBusy(true);
+    setMessage("");
+    setFailed(false);
     try {
       const client = browserClient();
       if (signup && password !== form.get("confirm"))
@@ -47,8 +47,11 @@ export function AuthForm() {
             "Confirm your email before signing in. Check your inbox for the confirmation link.",
           );
         }
-        router.replace("/dashboard");
-        router.refresh();
+        // The SDK has persisted its session cookie before resolving. Start a
+        // fresh server request so a retained signed-out layout/route cache
+        // cannot race this transition back to /auth.
+        window.location.replace("/dashboard");
+        navigating = true;
       }
     } catch (error) {
       setFailed(true);
@@ -58,7 +61,7 @@ export function AuthForm() {
           : "Account request failed. Please try again.",
       );
     } finally {
-      setBusy(false);
+      if (!navigating) setBusy(false);
     }
   }
   return (

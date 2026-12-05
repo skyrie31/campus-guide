@@ -1,0 +1,48 @@
+Fix the Next.js authentication issue.
+
+When I enter my credentials and click Log in, the browser displays its Save Password popup, but the application remains on the Login page and clears the input fields instead of opening the student dashboard.
+
+Investigate the actual root cause.
+
+Check:
+
+- Supabase signInWithPassword response.
+- Authentication session creation and persistence.
+- Browser and server Supabase client configuration.
+- Session cookies.
+- Authentication middleware or proxy.
+- Protected route guards.
+- Login redirect logic.
+- Recent Account and Profile implementation changes.
+- Whether profile loading errors incorrectly redirect authenticated users to Login.
+
+Ensure that:
+
+- Successful login redirects to the student dashboard.
+- The authenticated session persists after refreshing.
+- Incorrect credentials display a clear error notification.
+- Failed login attempts do not unnecessarily clear the email field.
+- The login button displays a loading state during authentication.
+- Missing profile records do not incorrectly invalidate a valid authentication session.
+- Logout confirmation continues working correctly.
+- Protected pages remain secure.
+
+The browser's Save Password popup is normal browser behavior. Do not attempt to disable the browser password manager.
+
+Preserve the current Login and Register design.
+
+Do not disable RLS, bypass authentication, restore guest access, or modify unrelated modules.
+
+Test the actual login flow in the browser and verify successful dashboard redirection.
+
+Focus only on fixing authentication. Keep the final report concise.
+
+---
+Genuine diagnostic follow-ups, same task:
+- User confirmed failing URL: http://127.0.0.1:3000/auth
+- User entered credentials only in a dedicated local browser and replied "attempted".
+- After the initial client-state/redirect change, user reported "Still returns to Login".
+- User repeated one credential-free diagnostic attempt and replied "attempted".
+- After restarting the server with network access, user confirmed "Dashboard opens and remains after refresh".
+
+Blank-line spacing normalized; request wording preserved. No credentials or confirmation links are recorded.

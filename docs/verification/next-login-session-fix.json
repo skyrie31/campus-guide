@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-05",
+  "timezone": "Asia/Manila",
+  "root_cause": "Restricted Next.js process could not contact Supabase for server-side Auth verification, although browser Auth and cookies succeeded.",
+  "actual_measurements": {
+    "real_password_grant": {
+      "status": 200,
+      "session_returned": true,
+      "email_confirmed": true
+    },
+    "real_incorrect_attempt": {
+      "status": 400,
+      "code": "invalid_credentials"
+    },
+    "real_browser_get_user": {
+      "status": 200,
+      "confirmed": true
+    },
+    "loopback_cookie": {
+      "present": true,
+      "path": "/",
+      "secure": false
+    },
+    "jwt_expiry_delta_seconds": 3600,
+    "server_verification_restricted": {
+      "cookie_received": true,
+      "verified": false,
+      "transport_status": 0
+    },
+    "anonymous_profile_transport_comparison": {
+      "restricted_status": 0,
+      "network_enabled_status": 401,
+      "network_enabled_code": "42501"
+    }
+  },
+  "remedy": "Restarted normal npm run dev with approved network access; no fixture preload on normal port 3000.",
+  "real_final_acceptance": {
+    "source": "User observation after server restart",
+    "dashboard_opens": true,
+    "persists_after_refresh": true,
+    "verbatim": "Dashboard opens and remains after refresh",
+    "automated_live_dashboard_claim": false
+  },
+  "secondary_fix": {
+    "description": "Initially signed-out profile provider skipped Auth/resume listeners. Subscribe regardless of initial identity; keep verification pending; use a fresh dashboard document request after successful login.",
+    "two_tab_regression_before": "FAIL",
+    "two_tab_development_regression_after": "PASS"
+  },
+  "tests": {
+    "lint": "PASS",
+    "typecheck": "PASS",
+    "unit": {
+      "passed": 21,
+      "failed": 0
+    },
+    "production_build": "PASS",
+    "new_development_browser_cases": {
+      "passed": 4,
+      "failed": 0
+    },
+    "production_browser_selection": {
+      "passed": 73,
+      "skipped": 2,
+      "failed": 0,
+      "projects": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ],
+      "backend": "isolated Auth/Profile fixtures"
+    },
+    "visual_inspection": "Existing rendered Login capture inspected; UI/design unchanged"
+  },
+  "browser_command": "npm run test:e2e -- e2e/auth-session.spec.ts e2e/account-profile.spec.ts e2e/auth-polish.spec.ts e2e/auth-guest.spec.ts e2e/auth-signed-in.spec.ts",
+  "preserved": [
+    "Supabase project/public client configuration",
+    "server-verified confirmed-user guards",
+    "RLS and email confirmation",
+    "Login/Register design",
+    "logout confirmation",
+    "browser password manager",
+    "Flutter and unrelated modules"
+  ],
+  "temporary_server_diagnostics_removed": true,
+  "credential_values_recorded": false,
+  "hosted_schema_or_configuration_changes": false,
+  "hosted_personal_crud": false,
+  "pushed": false,
+  "deployed": false
+}

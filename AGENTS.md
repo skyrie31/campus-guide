@@ -57,6 +57,7 @@ Run checks relevant to actual changes and record the commands, results and limit
 
 - Flutter source changes: `flutter analyze` and `flutter test`; build affected platforms when appropriate. Use meaningful regressions for fixed defects. Web compilation is not proof of native Android/iOS behavior.
 - Web source changes, from `next-app`: `npm run lint`, `npm run typecheck`, `npm test`, and `npm run build` when application/build behavior changes. For interactive/layout/routing changes, run `npm run test:e2e` against the correct local server and inspect relevant screenshots.
+- The Next.js server process needs network access to Supabase for proxy/server Auth verification. If browser login succeeds but server checks fail with transport status 0, restore the server process's network access; never bypass guards or change RLS. Keep profile-query errors separate from session validity and observe Auth changes in initially signed-out layouts too.
 - Schema/security changes: run the isolated database tests and, after separate authorization, hosted A/B account tests from `docs/MANUAL_TEST_PLAN.md`. PGlite mock identities are not hosted Supabase Auth/JWT evidence.
 - Native release work: test on the intended device/emulator and build the APK with real commands. Do not claim successful builds, signatures or device tests before observing their results.
 - Git/configuration/documentation changes: review candidate/staged files, validate ignore rules, scan content for credentials, inspect diff/whitespace and confirm preservation of application/data/assets. Do not invent application retest results.
@@ -93,6 +94,6 @@ The subsequent user request explicitly authorizes local Next.js redesign, review
 
 ## AI documentation and handoff
 
-Preserve actual prompts verbatim in `docs/ai-prompts/`; update `docs/AI_ASSISTED_DEVELOPMENT.md` with purpose, tool, actual results, evaluation and modifications. Do not split one prompt into several records or manufacture past prompts, outputs, screenshots, commits or tests. Fifteen genuine task records are now preserved; the team must still verify required lifecycle/tool coverage, including evidence of ChatGPT plus Codex/Claude Code. These Codex records alone do not establish ChatGPT use.
+Preserve actual prompts verbatim in `docs/ai-prompts/`; update `docs/AI_ASSISTED_DEVELOPMENT.md` with purpose, tool, actual results, evaluation and modifications. Do not split one prompt into several records or manufacture past prompts, outputs, screenshots, commits or tests. Sixteen genuine task records are now preserved; the team must still verify required lifecycle/tool coverage, including evidence of ChatGPT plus Codex/Claude Code. These Codex records alone do not establish ChatGPT use.
 
 Keep the roadmap and status evidence current. Present the final video in the required order: title; description; official modules; frontend/backend technologies; GitHub integration/history, then the actual live deployment.
