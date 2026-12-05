@@ -1,0 +1,184 @@
+.account-page {
+  width: min(100%, 960px);
+  margin: auto;
+}
+.auth-main:has(.account-page) {
+  display: block;
+}
+.account-heading,
+.account-profile-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  justify-content: space-between;
+}
+.account-heading {
+  margin-bottom: 28px;
+}
+.account-profile-header,
+.account-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+  margin-bottom: 20px;
+}
+.account-profile-header > div {
+  flex: 1;
+  min-width: 0;
+}
+.account-profile-header h2 {
+  font-size: 1.8rem;
+  overflow-wrap: anywhere;
+}
+.account-profile-header p,
+.account-section p {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  font-size: 0.88rem;
+}
+.profile-avatar {
+  display: inline-flex;
+  width: 80px;
+  height: 80px;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--mint);
+  color: var(--green);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+.profile-avatar.small {
+  width: 34px;
+  height: 34px;
+  font-size: 0.75rem;
+}
+.profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.profile-identity {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.profile-identity > span:last-child {
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dashboard-account {
+  margin-bottom: 20px;
+}
+.account-section h2 {
+  font-size: 1.6rem;
+  margin-bottom: 16px;
+}
+.account-section dl {
+  display: grid;
+  gap: 20px;
+  margin: 0;
+}
+.account-section dt {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.account-section dd {
+  margin: 4px 0 0;
+  overflow-wrap: anywhere;
+}
+.account-section .actions {
+  margin-top: 20px;
+}
+.account-editor fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.account-edit-avatar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.account-edit-avatar > img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.account-edit-avatar > div {
+  flex: 1;
+  min-width: 0;
+}
+.account-editor input[type="file"] {
+  padding: 10px;
+  font-size: 0.8rem;
+}
+.account-editor .auth-password-field button {
+  top: 5px;
+}
+.account-logout {
+  color: var(--error) !important;
+}
+.account-dialog {
+  width: min(480px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 28px;
+  color: var(--ink);
+}
+.account-dialog::backdrop {
+  background: #0b382866;
+}
+.account-dialog h2 {
+  font-size: 1.7rem;
+  margin-bottom: 16px;
+}
+.account-dialog .actions {
+  margin-top: 24px;
+  justify-content: flex-end;
+}
+@media (max-width: 700px) {
+  .account-heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .account-heading h1 {
+    font-size: 2.2rem;
+  }
+  .account-profile-header {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .account-profile-header > div {
+    flex-basis: calc(100% - 100px);
+  }
+  .account-profile-header > button {
+    width: 100%;
+  }
+  .account-profile-header,
+  .account-section {
+    padding: 20px;
+  }
+  .account-edit-avatar {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .account-edit-avatar > div {
+    flex-basis: 100%;
+  }
+  .profile-identity > span:last-child {
+    max-width: 125px;
+  }
+}

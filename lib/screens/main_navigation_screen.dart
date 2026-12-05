@@ -14,6 +14,8 @@ import 'faq_screen.dart';
 import 'home_screen.dart';
 import 'school_info_screen.dart';
 import 'account_screen.dart';
+import '../services/profile_service.dart';
+import '../widgets/profile_identity.dart';
 import 'personal_notes_screen.dart';
 
 // ============================================================
@@ -34,6 +36,8 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
   @override
   void initState() {
     super.initState();
+    ProfileService.bind();
+    unawaited(Future.microtask(ProfileService.refresh));
     CatalogState.unavailable.addListener(_catalogChanged);
     if (BackendService.ready) {
       _authSubscription = BackendService.client.auth.onAuthStateChange.listen(
@@ -126,7 +130,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
                 );
                 if (mounted) setState(() {});
               },
-              icon: const Icon(Icons.person_outline_rounded),
+              icon: ProfileIdentity(compact: true, showName: wide),
             ),
             const SizedBox(width: 8),
           ],

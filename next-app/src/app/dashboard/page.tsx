@@ -4,6 +4,7 @@ import { PageHeading } from "@/components/page-heading";
 import { redirect } from "next/navigation";
 import { Icon } from "@/components/icon";
 import Image from "next/image";
+import { ProfileIdentity } from "@/components/profile-provider";
 export const dynamic = "force-dynamic";
 export default async function Dashboard() {
   const client = await serverClient(),
@@ -15,6 +16,9 @@ export default async function Dashboard() {
     .eq("user_id", user.id);
   return (
     <>
+      <div className="dashboard-account">
+        <ProfileIdentity />
+      </div>
       <PageHeading
         eyebrow="Your CampusGuide"
         title="Welcome back, student."

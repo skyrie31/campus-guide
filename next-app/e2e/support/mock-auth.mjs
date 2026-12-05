@@ -76,9 +76,26 @@ if (process.argv.includes("--serve")) {
   ).records;
   let favorites,
     notes,
+    profiles,
+    avatars,
+    pendingEmails,
+    accountEmails,
+    profileRevision = 0,
     unconfirmed = false,
     graphFixture = null;
   function reset() {
+    profileRevision = 0;
+    profiles = users.map((id, i) => ({
+      user_id: id,
+      full_name: `Student ${i ? "B" : "A"}`,
+      display_name: i ? "Bea" : "Alex",
+      avatar_path: null,
+      created_at: "2026-12-05T00:00:00Z",
+      updated_at: "2026-12-05T00:00:00Z",
+    }));
+    avatars = new Map();
+    pendingEmails = {};
+    accountEmails = users.map((_, i) => session(i).user.email);
     unconfirmed = false;
     graphFixture = null;
     favorites = users.map((id, i) => ({
@@ -101,9 +118,14 @@ if (process.argv.includes("--serve")) {
     };
     try {
       const url = new URL(req.url, fixtureUrl);
-      let body = "";
-      for await (const chunk of req) body += chunk;
-      const data = body ? JSON.parse(body) : {};
+      const chunks = [];
+      for await (const chunk of req) chunks.push(chunk);
+      const raw = Buffer.concat(chunks),
+        body = raw.toString();
+      const data =
+        body && req.headers["content-type"]?.includes("application/json")
+          ? JSON.parse(body)
+          : {};
       if (url.pathname === "/fixture/reset") {
         reset();
         return reply({ ok: true });
@@ -111,6 +133,35 @@ if (process.argv.includes("--serve")) {
       if (url.pathname === "/fixture/unconfirmed") {
         unconfirmed = true;
         return reply({ ok: true });
+      }
+      if (url.pathname === "/fixture/profile-change") {
+        profiles[0] = {
+          ...profiles[0],
+          display_name: "Changed on another platform",
+          updated_at: new Date(
+            Date.UTC(2026, 11, 5, 0, 0, ++profileRevision),
+          ).toISOString(),
+        };
+        return reply({ ok: true });
+      }
+      if (url.pathname === "/fixture/confirm-email") {
+        if (pendingEmails[0]) {
+          accountEmails[0] = pendingEmails[0];
+          delete pendingEmails[0];
+        }
+        return reply({ ok: true });
+      }
+      if (
+        url.pathname === "/auth/v1/token" &&
+        url.searchParams.get("grant_type") === "password"
+      ) {
+        const i = users.findIndex((_, i) => data.email === accountEmails[i]);
+        if (i < 0 || !data.password || data.password === "incorrect")
+          return reply(
+            { msg: "Invalid login credentials", code: "invalid_credentials" },
+            400,
+          );
+        return reply(session(i));
       }
       if (
         url.pathname === "/auth/v1/token" &&
@@ -187,8 +238,95 @@ if (process.argv.includes("--serve")) {
       if (url.pathname === "/auth/v1/user")
         return reply({
           ...session(index).user,
+          email: accountEmails[index],
+          ...(req.method === "PUT" && data.email
+            ? ((pendingEmails[index] = data.email), { new_email: data.email })
+            : pendingEmails[index]
+              ? { new_email: pendingEmails[index] }
+              : {}),
           ...(unconfirmed ? { email_confirmed_at: null } : {}),
         });
+      if (url.pathname === "/auth/v1/reauthenticate") return reply({});
+      if (url.pathname === "/rest/v1/profiles") {
+        if (
+          url.searchParams.get("user_id") &&
+          url.searchParams.get("user_id") !== `eq.${owner}`
+        )
+          return reply({ code: "42501" }, 403);
+        if (req.method === "GET")
+          return reply(
+            req.headers.accept?.includes("vnd.pgrst.object")
+              ? profiles[index]
+              : [profiles[index]],
+          );
+        if (req.method === "PATCH" || req.method === "POST") {
+          if (data.user_id && data.user_id !== owner)
+            return reply({ code: "42501" }, 403);
+          if (data.avatar_path && !data.avatar_path.startsWith(owner + "/"))
+            return reply({ code: "23514" }, 400);
+          const expected = url.searchParams.get("updated_at");
+          if (expected && expected !== `eq.${profiles[index].updated_at}`)
+            return reply({ code: "PGRST116" }, 406);
+          profiles[index] = {
+            ...profiles[index],
+            ...data,
+            updated_at: new Date(
+              Date.UTC(2026, 11, 5, 0, 0, ++profileRevision),
+            ).toISOString(),
+          };
+          return reply(
+            req.headers.accept?.includes("vnd.pgrst.object")
+              ? profiles[index]
+              : [profiles[index]],
+          );
+        }
+      }
+      if (url.pathname.startsWith("/storage/v1/object/")) {
+        const rest = url.pathname
+          .slice("/storage/v1/object/".length)
+          .replace(/^authenticated\//, "");
+        if (!rest.startsWith("campus-profile-avatars"))
+          return reply({ message: "Unknown bucket" }, 404);
+        const file = decodeURIComponent(
+          rest.slice("campus-profile-avatars/".length),
+        );
+        if (req.method === "DELETE") {
+          if (!data.prefixes?.every((p) => p.startsWith(owner + "/")))
+            return reply({ message: "Owner mismatch" }, 403);
+          for (const p of data.prefixes) avatars.delete(p);
+          return reply(data.prefixes.map((name) => ({ name })));
+        }
+        if (!file.startsWith(owner + "/"))
+          return reply({ message: "Owner mismatch" }, 403);
+        if (req.method === "POST") {
+          let bytes = raw;
+          const boundary =
+            req.headers["content-type"]?.match(/boundary=(.+)/)?.[1];
+          if (boundary) {
+            const text = raw.toString("latin1"),
+              start = text.search(/Content-Type: image\//i);
+            if (start < 0) return reply({ message: "Invalid upload" }, 400);
+            const offset = text.indexOf("\r\n\r\n", start) + 4,
+              end = text.indexOf("\r\n--" + boundary, offset);
+            bytes = raw.subarray(offset, end);
+          }
+          if (avatars.has(file)) return reply({ message: "Duplicate" }, 409);
+          avatars.set(file, bytes);
+          return reply({ Key: "campus-profile-avatars/" + file });
+        }
+        if (req.method === "GET") {
+          const bytes = avatars.get(file);
+          if (!bytes) return reply({ message: "Not found" }, 404);
+          res.writeHead(200, {
+            "content-type": file.endsWith(".png")
+              ? "image/png"
+              : file.endsWith(".webp")
+                ? "image/webp"
+                : "image/jpeg",
+          });
+          return res.end(bytes);
+        }
+      }
       if (url.pathname === "/auth/v1/logout") return reply({});
       const table = url.pathname.split("/").at(-1);
       if (table === "campus_content" && req.method === "GET")

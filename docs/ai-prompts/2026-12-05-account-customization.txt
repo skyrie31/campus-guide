@@ -1,0 +1,148 @@
+# CampusGuide — Account Customization and Logout Confirmation
+
+Focus exclusively on improving the Account and Profile module in both the Next.js web application and Flutter mobile application.
+
+Preserve the existing professional minimalist design, green-and-white branding, authentication system, and shared Supabase backend.
+
+## 1. Redesign the Account page
+
+Create a professional and organized account page containing:
+
+- Profile picture or default avatar with user initials.
+- Full name.
+- Email address.
+- Edit Profile button.
+- Personal Information section.
+- Account Security section.
+- Logout button.
+
+Display the actual authenticated user's information instead of placeholder data.
+
+## 2. Implement account customization
+
+Allow authenticated students to:
+
+- Change their profile picture.
+- Remove their profile picture.
+- Edit their full name.
+- Update their preferred display name.
+- Change their password securely.
+- Update their email address through the appropriate Supabase verification flow.
+
+Provide Save Changes and Cancel buttons.
+
+Include proper input validation, loading states, success messages, and error handling.
+
+If there are unsaved changes when leaving the editing screen, display a confirmation dialog.
+
+## 3. Synchronize account information
+
+Use the same Supabase account and profile information for Flutter and Next.js.
+
+Inspect the existing database before making changes.
+
+If a profiles table is necessary, prepare an additive migration with:
+
+- User ID referencing auth.users.
+- Full name.
+- Display name.
+- Avatar path.
+- Created timestamp.
+- Updated timestamp.
+
+Use Supabase Storage for profile pictures if required.
+
+Validate image file types and sizes.
+
+Implement secure RLS and storage policies so students can only access and modify their own private profile records and profile pictures.
+
+Do not expose private account information to other students.
+
+Profile changes made on one platform should appear on the other platform after refreshing or reopening the account page.
+
+Update the displayed name and avatar in the dashboard and navigation components.
+
+Request approval before applying hosted database or storage changes.
+
+## 4. Implement logout confirmation
+
+Whenever the student clicks or taps Logout, display a confirmation dialog before signing out.
+
+Dialog title:
+Log out of CampusGuide?
+
+Dialog message:
+Are you sure you want to log out? Your saved locations, procedures, and personal notes will remain in your account.
+
+Buttons:
+
+- Cancel
+- Log out
+
+Cancel must close the dialog without ending the session.
+
+Log out must:
+
+- Execute the actual Supabase sign-out operation.
+- Clear the current authenticated session and private cached data.
+- Preserve saved favorites, notes, and profile information in Supabase.
+- Redirect the student to the Login page.
+- Prevent access to protected pages using the back button.
+
+Do not restore guest access.
+
+If logout fails, display an appropriate error message.
+
+Apply confirmation to every logout entry point in both applications.
+
+## 5. Maintain responsive and consistent design
+
+For Next.js:
+
+- Use a clean profile header.
+- Organize account settings into well-spaced sections.
+- Support desktop, tablet, and mobile layouts.
+- Use accessible confirmation dialogs.
+
+For Flutter:
+
+- Preserve the existing Material 3 design system.
+- Use a professional profile header and settings sections.
+- Use a styled confirmation dialog.
+- Prevent keyboard overflow and layout issues.
+
+Both platforms must have consistent terminology, colors, icons, and functionality.
+
+## 6. Test the implementation
+
+Verify:
+
+- Profile information loads correctly.
+- Profile editing and saving.
+- Profile picture upload and removal.
+- Password change.
+- Email update verification.
+- Cross-platform profile synchronization.
+- Unauthorized profile access prevention.
+- Logout cancellation.
+- Successful confirmed logout.
+- Protected route enforcement after logout.
+- Responsive layouts.
+
+Run relevant automated tests and inspect the actual rendered interfaces.
+
+Only modify files necessary for account management, profile display, and logout confirmation.
+
+Do not redesign unrelated modules.
+
+Provide a concise report containing modified files, implemented features, actual testing results, and remaining blockers.
+
+Implement the changes directly and minimize unnecessary token usage.
+
+---
+Genuine follow-ups, same task (not additional AI records):
+- Hosted profile migration approval: "Approve hosted profile migration"
+- User migration execution result: "Success. No rows returned"
+- User saved the requested read-only profile_verification JSON to tmp/profile-phase/verification.json: "saved"
+
+Formatting note: blank-line spacing is normalized; request wording is preserved.

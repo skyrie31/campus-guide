@@ -1,0 +1,242 @@
+﻿{
+	"storage_rls": true,
+	"profiles_rls": true,
+	"avatar_bucket": {
+		"id": "campus-profile-avatars",
+		"private": true,
+		"max_bytes": 2097152,
+		"mime_types": [
+			"image/jpeg",
+			"image/png",
+			"image/webp"
+		]
+	},
+	"profile_count": 0,
+	"avatar_objects": 0,
+	"avatar_policies": [
+		{
+			"mode": "RESTRICTIVE",
+			"name": "avatar_anonymous_fence",
+			"check": "(bucket_id <> 'campus-profile-avatars'::text)",
+			"roles": [
+				"anon"
+			],
+			"using": "(bucket_id <> 'campus-profile-avatars'::text)",
+			"command": "ALL"
+		},
+		{
+			"mode": "RESTRICTIVE",
+			"name": "avatar_authenticated_fence",
+			"check": "((bucket_id <> 'campus-profile-avatars'::text) OR ((owner_id = (( SELECT auth.uid() AS uid))::text) AND ((storage.foldername(name))[1] = (( SELECT auth.uid() AS uid))::text) AND (name ~ '^[0-9a-f-]{36}/[0-9a-f-]{36}\\.(jpg|png|webp)$'::text)))",
+			"roles": [
+				"authenticated"
+			],
+			"using": "((bucket_id <> 'campus-profile-avatars'::text) OR ((owner_id = (( SELECT auth.uid() AS uid))::text) AND ((storage.foldername(name))[1] = (( SELECT auth.uid() AS uid))::text)))",
+			"command": "ALL"
+		},
+		{
+			"mode": "PERMISSIVE",
+			"name": "avatar_delete_own",
+			"check": null,
+			"roles": [
+				"authenticated"
+			],
+			"using": "((bucket_id = 'campus-profile-avatars'::text) AND (owner_id = (( SELECT auth.uid() AS uid))::text) AND ((storage.foldername(name))[1] = (( SELECT auth.uid() AS uid))::text))",
+			"command": "DELETE"
+		},
+		{
+			"mode": "PERMISSIVE",
+			"name": "avatar_insert_own",
+			"check": "((bucket_id = 'campus-profile-avatars'::text) AND (owner_id = (( SELECT auth.uid() AS uid))::text) AND ((storage.foldername(name))[1] = (( SELECT auth.uid() AS uid))::text))",
+			"roles": [
+				"authenticated"
+			],
+			"using": null,
+			"command": "INSERT"
+		},
+		{
+			"mode": "RESTRICTIVE",
+			"name": "avatar_no_overwrite",
+			"check": "(bucket_id <> 'campus-profile-avatars'::text)",
+			"roles": [
+				"authenticated"
+			],
+			"using": "(bucket_id <> 'campus-profile-avatars'::text)",
+			"command": "UPDATE"
+		},
+		{
+			"mode": "PERMISSIVE",
+			"name": "avatar_read_own",
+			"check": null,
+			"roles": [
+				"authenticated"
+			],
+			"using": "((bucket_id = 'campus-profile-avatars'::text) AND (owner_id = (( SELECT auth.uid() AS uid))::text) AND ((storage.foldername(name))[1] = (( SELECT auth.uid() AS uid))::text))",
+			"command": "SELECT"
+		}
+	],
+	"profile_columns": [
+		{
+			"name": "user_id",
+			"type": "uuid",
+			"nullable": "NO"
+		},
+		{
+			"name": "full_name",
+			"type": "text",
+			"nullable": "NO"
+		},
+		{
+			"name": "display_name",
+			"type": "text",
+			"nullable": "NO"
+		},
+		{
+			"name": "avatar_path",
+			"type": "text",
+			"nullable": "YES"
+		},
+		{
+			"name": "created_at",
+			"type": "timestamp with time zone",
+			"nullable": "NO"
+		},
+		{
+			"name": "updated_at",
+			"type": "timestamp with time zone",
+			"nullable": "NO"
+		}
+	],
+	"profile_policies": [
+		{
+			"name": "profile_insert_own",
+			"check": "(( SELECT auth.uid() AS uid) = user_id)",
+			"roles": [
+				"authenticated"
+			],
+			"using": null,
+			"command": "INSERT"
+		},
+		{
+			"name": "profile_read_own",
+			"check": null,
+			"roles": [
+				"authenticated"
+			],
+			"using": "(( SELECT auth.uid() AS uid) = user_id)",
+			"command": "SELECT"
+		},
+		{
+			"name": "profile_update_own",
+			"check": "(( SELECT auth.uid() AS uid) = user_id)",
+			"roles": [
+				"authenticated"
+			],
+			"using": "(( SELECT auth.uid() AS uid) = user_id)",
+			"command": "UPDATE"
+		}
+	],
+	"profile_triggers": [
+		"CREATE TRIGGER private_profile_updated BEFORE UPDATE ON public.profiles FOR EACH ROW EXECUTE FUNCTION touch_private_profile()"
+	],
+	"profile_constraints": [
+		{
+			"name": "profiles_check",
+			"type": "c",
+			"definition": "CHECK (((avatar_path IS NULL) OR ((split_part(avatar_path, '/'::text, 1) = (user_id)::text) AND (avatar_path ~ '^[0-9a-f-]{36}/[0-9a-f-]{36}\\.(jpg|png|webp)$'::text))))"
+		},
+		{
+			"name": "profiles_display_name_check",
+			"type": "c",
+			"definition": "CHECK (((display_name = btrim(display_name)) AND (length(display_name) <= 100)))"
+		},
+		{
+			"name": "profiles_full_name_check",
+			"type": "c",
+			"definition": "CHECK (((full_name = btrim(full_name)) AND (length(full_name) <= 100)))"
+		},
+		{
+			"name": "profiles_pkey",
+			"type": "p",
+			"definition": "PRIMARY KEY (user_id)"
+		},
+		{
+			"name": "profiles_user_id_fkey",
+			"type": "f",
+			"definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+		}
+	],
+	"profile_table_grants": [
+		{
+			"role": "authenticated",
+			"privilege": "SELECT"
+		}
+	],
+	"profile_column_grants": [
+		{
+			"role": "authenticated",
+			"column": "avatar_path",
+			"privilege": "INSERT"
+		},
+		{
+			"role": "authenticated",
+			"column": "avatar_path",
+			"privilege": "SELECT"
+		},
+		{
+			"role": "authenticated",
+			"column": "avatar_path",
+			"privilege": "UPDATE"
+		},
+		{
+			"role": "authenticated",
+			"column": "created_at",
+			"privilege": "SELECT"
+		},
+		{
+			"role": "authenticated",
+			"column": "display_name",
+			"privilege": "INSERT"
+		},
+		{
+			"role": "authenticated",
+			"column": "display_name",
+			"privilege": "SELECT"
+		},
+		{
+			"role": "authenticated",
+			"column": "display_name",
+			"privilege": "UPDATE"
+		},
+		{
+			"role": "authenticated",
+			"column": "full_name",
+			"privilege": "INSERT"
+		},
+		{
+			"role": "authenticated",
+			"column": "full_name",
+			"privilege": "SELECT"
+		},
+		{
+			"role": "authenticated",
+			"column": "full_name",
+			"privilege": "UPDATE"
+		},
+		{
+			"role": "authenticated",
+			"column": "updated_at",
+			"privilege": "SELECT"
+		},
+		{
+			"role": "authenticated",
+			"column": "user_id",
+			"privilege": "INSERT"
+		},
+		{
+			"role": "authenticated",
+			"column": "user_id",
+			"privilege": "SELECT"
+		}
+	]
+}

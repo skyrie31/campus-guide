@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Icon } from "./icon";
+import { ProfileIdentity, useProfile } from "./profile-provider";
 
 const modules = [
   ["/dashboard", "Your dashboard", "home"],
@@ -33,11 +34,13 @@ export function Brand({ compact = false }: { compact?: boolean }) {
 }
 export function SiteShell({
   children,
-  signedIn,
+  signedIn: initialSignedIn,
 }: {
   children: ReactNode;
   signedIn: boolean;
 }) {
+  const account = useProfile();
+  const signedIn = initialSignedIn && !!account.user;
   const path = usePathname(),
     [menu, setMenu] = useState(false),
     [moduleMenu, setModuleMenu] = useState(false),
@@ -81,7 +84,7 @@ export function SiteShell({
           </nav>
           <div className="header-actions">
             <Link className="sign-in" href={signedIn ? "/dashboard" : "/auth"}>
-              {signedIn ? "Student portal" : "Sign In"}
+              {signedIn ? <ProfileIdentity compact /> : "Sign In"}
               <Icon name="arrow" size={16} />
             </Link>
             <Link className="button small header-download" href="/download">

@@ -4,6 +4,21 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter/foundation.dart';
 
 class BackendService {
+  static final logoutNotice = ValueNotifier<String?>(null);
+  static Future<void> logout() async {
+    logoutNotice.value = null;
+    try {
+      await client.auth.signOut(scope: SignOutScope.local);
+    } catch (_) {
+      // The installed Dart SDK clears this device before revoking remotely.
+      // Never restore a cleared session just to display a network error.
+      logoutNotice.value = client.auth.currentSession == null
+          ? 'You are signed out on this device, but remote sign-out could not be confirmed. Check your connection before signing in again.'
+          : 'Unable to log out. Check your connection and try again.';
+      rethrow;
+    }
+  }
+
   static const url = String.fromEnvironment('SUPABASE_URL');
   static const publicKey = String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY');
   static SupabaseClient? _testClient;

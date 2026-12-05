@@ -198,7 +198,9 @@ void main() {
       await launch(tester);
       await tester.tap(find.byTooltip('Student account'));
       await tester.pumpAndSettle();
-      await tap(tester, 'Logout');
+      await tap(tester, 'Log out');
+      await tester.tap(find.widgetWithText(FilledButton, 'Log out'));
+      await tester.pumpAndSettle();
       expect(find.byType(LoginScreen), findsOneWidget);
       expect(BackendService.client.auth.currentSession, isNull);
       await tester.binding.handlePopRoute();

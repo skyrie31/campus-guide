@@ -1,10 +1,12 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:campus_guide/services/backend_service.dart';
+import 'package:campus_guide/services/profile_service.dart';
 
 // Isolated HTTP/session simulation, never a hosted Supabase account or JWT.
 class FakeBackend {
@@ -12,6 +14,28 @@ class FakeBackend {
   static const b = '00000000-0000-0000-0000-000000000002';
   late final SupabaseClient client;
   int reads = 0, writes = 0;
+  bool rejectLogout = false, rejectProfileSave = false;
+  final avatars = <String, Uint8List>{};
+  int logoutRequests = 0;
+  final profiles = <String, Map<String, dynamic>>{
+    a: {
+      'user_id': a,
+      'full_name': 'Student A',
+      'display_name': 'Alex',
+      'avatar_path': null,
+      'updated_at': '2026-12-05T00:00:00Z',
+    },
+    b: {
+      'user_id': b,
+      'full_name': 'Student B',
+      'display_name': 'Bea',
+      'avatar_path': null,
+      'updated_at': '2026-12-05T00:00:00Z',
+    },
+  };
+  int profileWrites = 0, securityWrites = 0;
+  Map<String, dynamic>? lastSecurityUpdate;
+
   int loginRequests = 0, signupRequests = 0;
   bool rejectLogin = false, rejectUser = false;
   bool sessionConfirmed = true, sessionExpired = false;
@@ -84,6 +108,17 @@ class FakeBackend {
       request: request,
       headers: {'content-type': 'application/json'},
     );
+    if (request.url.path == '/auth/v1/logout') {
+      logoutRequests++;
+      return rejectLogout
+          ? respond({'msg': 'Temporary failure'}, 500)
+          : respond({});
+    }
+    if (request.url.path == '/auth/v1/user' && request.method == 'PUT') {
+      securityWrites++;
+      lastSecurityUpdate = jsonDecode(request.body) as Map<String, dynamic>;
+      return respond(client.auth.currentUser!.toJson());
+    }
     if (request.url.path == '/auth/v1/user') {
       return rejectUser
           ? respond({'msg': 'Invalid JWT', 'code': 'bad_jwt'}, 401)
@@ -144,6 +179,100 @@ class FakeBackend {
       return respond({'message': 'Owner mismatch', 'code': '42501'}, 403);
     }
     final table = request.url.path.split('/').last;
+    if (request.url.path.startsWith('/storage/v1/object/')) {
+      final rest = request.url.path
+          .substring('/storage/v1/object/'.length)
+          .replaceFirst(RegExp(r'^authenticated/'), '');
+      final file = Uri.decodeComponent(
+        rest.substring('campus-profile-avatars/'.length.clamp(0, rest.length)),
+      );
+      if (request.method == 'DELETE') {
+        final data = jsonDecode(request.body) as Map;
+        final paths = List<String>.from(data['prefixes']);
+        if (paths.any((p) => !p.startsWith('$owner/'))) {
+          return respond({'message': 'Owner mismatch'}, 403);
+        }
+        for (final p in paths) {
+          avatars.remove(p);
+        }
+        return respond([
+          for (final p in paths) {'name': p},
+        ]);
+      }
+      if (!file.startsWith('$owner/')) {
+        return respond({'message': 'Owner mismatch'}, 403);
+      }
+      if (request.method == 'POST') {
+        var bytes = request.bodyBytes;
+        final boundary = request.headers['content-type']
+            ?.split('boundary=')
+            .last;
+        if (request.headers['content-type']?.contains('multipart') == true &&
+            boundary != null) {
+          final text = latin1.decode(bytes),
+              start = text.toLowerCase().indexOf('content-type: image/'),
+              offset = text.indexOf('\r\n\r\n', start) + 4,
+              end = text.indexOf('\r\n--$boundary', offset);
+          bytes = Uint8List.fromList(bytes.sublist(offset, end));
+        }
+        avatars[file] = bytes;
+        return respond({'Key': 'campus-profile-avatars/$file'});
+      }
+      if (request.method == 'GET') {
+        final bytes = avatars[file];
+        return bytes == null
+            ? respond({'message': 'Missing'}, 404)
+            : http.Response.bytes(
+                bytes,
+                200,
+                headers: {'content-type': 'image/png'},
+              );
+      }
+    }
+    if (table == 'profiles') {
+      if (request.method == 'GET') {
+        return respond(
+          request.headers.entries.any(
+                (e) =>
+                    e.key.toLowerCase() == 'accept' &&
+                    e.value.contains('vnd.pgrst.object'),
+              )
+              ? profiles[owner]!
+              : [profiles[owner]],
+        );
+      }
+      if (rejectProfileSave) {
+        return respond({
+          'message': 'Synthetic save failure',
+          'code': 'XX000',
+        }, 500);
+      }
+      final data = jsonDecode(request.body) as Map<String, dynamic>;
+      if (data['user_id'] != null && data['user_id'] != owner) {
+        return respond({'code': '42501', 'message': 'Owner mismatch'}, 403);
+      }
+      if (query['updated_at'] != null &&
+          query['updated_at'] != 'eq.${profiles[owner]!['updated_at']}') {
+        return respond({'code': 'PGRST116', 'message': 'Conflict'}, 406);
+      }
+      profileWrites++;
+      profiles[owner] = {
+        ...profiles[owner]!,
+        ...data,
+        'updated_at':
+            '2026-12-05T00:00:${profileWrites.toString().padLeft(2, '0')}Z',
+      };
+      return respond(
+        request.headers.entries.any(
+              (e) =>
+                  e.key.toLowerCase() == 'accept' &&
+                  e.value.contains('vnd.pgrst.object'),
+            )
+            ? profiles[owner]!
+            : [profiles[owner]],
+      );
+    }
+
     trace.add(
       '${request.method} $table owner=${owner == a ? "A" : "B"} kind=${query['campus_content.kind']}',
     );
@@ -198,6 +327,8 @@ class FakeBackend {
   }
 
   Future<void> dispose() async {
+    ProfileService.clear();
+    BackendService.logoutNotice.value = null;
     BackendService.clientForTesting = null;
     await client.dispose();
   }

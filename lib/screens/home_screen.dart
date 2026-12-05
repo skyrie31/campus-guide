@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../widgets/authenticated_content.dart';
+import '../widgets/profile_identity.dart';
 import '../widgets/campus_ui.dart';
 import '../widgets/campus_map_panel.dart';
 import '../theme/app_colors.dart';
@@ -21,6 +22,8 @@ class HomeScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          const ProfileIdentity(),
+          const SizedBox(height: 20),
           const PageIntro(
             eyebrow: 'Your student companion',
             title: 'A little guidance. A confident start.',

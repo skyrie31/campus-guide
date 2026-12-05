@@ -67,7 +67,12 @@ test("switching accounts and signing out clears the prior personal UI", async ({
   await expect(page.getByLabel("Edit note")).toHaveValue("Private reminder B");
   await page.goto("/auth");
   await page.getByRole("button", { name: "Log out" }).click();
+  await page
+    .getByRole("dialog", { name: "Log out of CampusGuide?" })
+    .getByRole("button", { name: "Log out", exact: true })
+    .click();
   await expect(page).toHaveURL(appUrl + "/auth");
+  await expect(page.getByRole("heading", { name: "Welcome back." })).toBeVisible();
   await page.goto("/favorites");
   await expect(
     page.locator("main").getByRole("link", { name: "Sign up", exact: true }),

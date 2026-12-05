@@ -203,7 +203,12 @@ test("successful login loads dashboard; logout and direct portal requests requir
     expect(requests).toBe(1);
     await page.goto("/auth");
     await page.getByRole("button", { name: "Log out", exact: true }).click();
+    await page
+      .getByRole("dialog", { name: "Log out of CampusGuide?" })
+      .getByRole("button", { name: "Log out", exact: true })
+      .click();
     await expect(page).toHaveURL(/\/auth$/);
+    await expect(page.getByRole("heading", { name: "Welcome back." })).toBeVisible();
     for (const path of ["/dashboard", "/favorites"]) {
       await page.goto(path);
       await expect(page).toHaveURL(/\/auth$/);

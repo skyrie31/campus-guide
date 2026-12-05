@@ -1,13 +1,10 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../services/backend_service.dart';
 import '../widgets/campus_ui.dart';
 import '../theme/app_colors.dart';
-import 'favorites_screen.dart';
-import 'personal_notes_screen.dart';
+import 'profile_screen.dart';
 
 /// Existing account entry point remains compatible with all current links.
 class AccountScreen extends StatelessWidget {
@@ -15,7 +12,7 @@ class AccountScreen extends StatelessWidget {
   const AccountScreen({super.key, this.createAccount = false});
   @override
   Widget build(BuildContext context) => BackendService.signedIn
-      ? const _SignedInAccount()
+      ? const ProfileScreen()
       : createAccount
       ? const RegisterScreen()
       : const LoginScreen();
@@ -26,11 +23,14 @@ class LoginScreen extends StatelessWidget {
   final VoidCallback? onRetry;
   const LoginScreen({super.key, this.message, this.onRetry});
   @override
-  Widget build(BuildContext context) => _AuthenticationForm(
-    key: const ValueKey('login'),
-    register: false,
-    message: message,
-    onRetry: onRetry,
+  Widget build(BuildContext context) => ValueListenableBuilder<String?>(
+    valueListenable: BackendService.logoutNotice,
+    builder: (context, notice, _) => _AuthenticationForm(
+      key: const ValueKey('login'),
+      register: false,
+      message: message ?? notice,
+      onRetry: onRetry,
+    ),
   );
 }
 
@@ -105,6 +105,7 @@ class _AuthenticationFormState extends State<_AuthenticationForm> {
     if (_busy || !_form.currentState!.validate()) return;
     FocusManager.instance.primaryFocus?.unfocus();
     if (!BackendService.ready) return;
+    BackendService.logoutNotice.value = null;
     setState(() {
       _busy = true;
       _message = null;
@@ -404,147 +405,4 @@ class _AuthenticationFormState extends State<_AuthenticationForm> {
       ),
     ),
   );
-}
-
-class _SignedInAccount extends StatefulWidget {
-  const _SignedInAccount();
-  @override
-  State<_SignedInAccount> createState() => _SignedInAccountState();
-}
-
-class _SignedInAccountState extends State<_SignedInAccount> {
-  StreamSubscription<dynamic>? _subscription;
-  @override
-  void initState() {
-    super.initState();
-    _subscription = BackendService.client.auth.onAuthStateChange.listen(
-      (_) {
-        if (mounted) setState(() {});
-      },
-      onError: (Object _) {
-        if (mounted) setState(() {});
-      },
-    );
-  }
-
-  @override
-  void dispose() {
-    _subscription?.cancel();
-    super.dispose();
-  }
-
-  bool _busy = false;
-  String? _error;
-  Future<void> _logout() async {
-    if (_busy) return;
-    setState(() {
-      _busy = true;
-      _error = null;
-    });
-    try {
-      // End this device's session; the same account stays usable on other devices.
-      await BackendService.client.auth.signOut(scope: SignOutScope.local);
-    } catch (_) {
-      if (mounted) {
-        setState(
-          () => _error = 'Unable to sign out. Check your connection and retry.',
-        );
-      }
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) => !BackendService.signedIn
-      ? const LoginScreen()
-      : Scaffold(
-          appBar: AppBar(title: const Text('Student account')),
-          body: CampusPage(
-            maxWidth: 720,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const PageIntro(
-                  eyebrow: 'You are signed in',
-                  title: 'Your CampusGuide account',
-                  description:
-                      'One account for the campus information you keep.',
-                ),
-                const SizedBox(height: 28),
-                CampusSurface(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Icon(
-                        Icons.person_outline_rounded,
-                        size: 32,
-                        color: AppColors.primary,
-                      ),
-                      const SizedBox(height: 20),
-                      Text(
-                        'Email address',
-                        style: Theme.of(context).textTheme.labelMedium
-                            ?.copyWith(color: AppColors.textMuted),
-                      ),
-                      const SizedBox(height: 8),
-                      SelectableText(
-                        BackendService.currentUser?.email ??
-                            'Email unavailable',
-                        style: Theme.of(context).textTheme.titleMedium,
-                      ),
-                      const SizedBox(height: 20),
-                      const Divider(),
-                      const SizedBox(height: 20),
-                      Text(
-                        'Use this same account on your other CampusGuide devices. Refresh saved records to see your latest changes.',
-                        style: Theme.of(context).textTheme.bodyMedium,
-                      ),
-                    ],
-                  ),
-                ),
-                const SectionHeading('Your saved information'),
-                ResourceList(
-                  children: [
-                    ResourceTile(
-                      title: 'Favorites',
-                      subtitle: 'Places and procedures you have saved.',
-                      icon: Icons.star_outline_rounded,
-                      onTap: () => Navigator.push(
-                        context,
-                        MaterialPageRoute<void>(
-                          builder: (_) => const FavoritesScreen(),
-                        ),
-                      ),
-                    ),
-                    ResourceTile(
-                      title: 'Personal notes',
-                      subtitle: 'Private reminders linked to saved items.',
-                      icon: Icons.edit_note_outlined,
-                      onTap: () => Navigator.push(
-                        context,
-                        MaterialPageRoute<void>(
-                          builder: (_) => const PersonalNotesScreen(),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 32),
-                OutlinedButton.icon(
-                  onPressed: _busy ? null : _logout,
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: AppColors.error,
-                  ),
-                  icon: const Icon(Icons.logout_rounded, size: 20),
-                  label: Text(_busy ? 'Signing out...' : 'Logout'),
-                ),
-                if (_error != null) ...[
-                  const SizedBox(height: 16),
-                  CampusNotice(_error!, error: true),
-                ],
-              ],
-            ),
-          ),
-        );
 }

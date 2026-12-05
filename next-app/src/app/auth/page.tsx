@@ -1,6 +1,7 @@
 import { serverClient } from "@/lib/supabase/server";
 import { AuthForm } from "@/components/auth-form";
 import Image from "next/image";
+import { AccountPanel } from "@/components/account-panel";
 export const dynamic = "force-dynamic";
 export default async function Auth({
   searchParams,
@@ -10,6 +11,7 @@ export default async function Auth({
   const client = await serverClient(),
     { error } = await searchParams;
   const user = client ? (await client.auth.getUser()).data.user : null;
+  if (user?.email_confirmed_at) return <AccountPanel key={user.id} />;
   return (
     <div className="auth-layout">
       <aside className="auth-editorial">
@@ -41,8 +43,9 @@ export default async function Auth({
         <p className="eyebrow">Your CampusGuide</p>
         {error && (
           <p className="notice error" role="alert">
-            The confirmation link could not be verified. Request a new link or
-            try signing in.
+            {error === "logout"
+              ? "You are signed out on this device, but remote sign-out could not be confirmed. Check your connection before signing in again."
+              : "The confirmation link could not be verified. Request a new link or try signing in."}
           </p>
         )}
         {user && !user.email_confirmed_at && (
@@ -61,11 +64,7 @@ export default async function Auth({
           </>
         ) : (
           <>
-            <AuthForm
-              key={user?.id ?? "signed-out"}
-              signedIn={!!user?.email_confirmed_at}
-              accountLabel={user?.email}
-            />
+            <AuthForm key={user?.id ?? "signed-out"} />
           </>
         )}
       </section>

@@ -66,6 +66,8 @@ Email provider/signup are enabled and confirmation is required. After separate a
 
 ## 3. Authentication and security testing
 
+December 5 account update: private Account customization and confirmed logout are locally implemented in both clients. The separately approved profile migration was user-applied and its read-only metadata verified (profiles=0, avatars=0). Isolated owner/security tests and rendered cross-platform name/avatar refresh passed. Real hosted profile/password/email/Storage acceptance and native gallery tests remain open; see [account implementation evidence](ACCOUNT_PROFILE_IMPLEMENTATION.md). No push or deployment occurred.
+
 **Status: IN PROGRESS; authenticated hosted behavior remains NOT VERIFIED.**
 
 Guest Mode and isolated authenticated UX coverage now pass, including account-switch races/private-editor dismissal and pending-action cancellation. These do not complete the remaining hosted A/B, confirmation-callback or real-session acceptance work.

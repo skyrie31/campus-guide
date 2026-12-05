@@ -84,7 +84,7 @@ void main() {
       await backend.signIn();
       await tester.pumpWidget(const MaterialApp(home: AccountScreen()));
       await tester.pumpAndSettle();
-      expect(find.text('a@example.invalid'), findsOneWidget);
+      expect(find.text('a@example.invalid'), findsWidgets);
       await backend.client.auth.signOut();
       await tester.pumpAndSettle();
       expect(find.text('a@example.invalid'), findsNothing);

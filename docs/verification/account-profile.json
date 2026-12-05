@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-05",
+  "timezone": "Asia/Manila",
+  "scope": "Shared private account management and confirmed logout",
+  "hosted_migration": {
+    "file": "supabase/migrations/202612050003_private_profiles.sql",
+    "approval": "User explicitly approved hosted profile migration",
+    "execution": "User reported Success. No rows returned",
+    "sha256": "54b5685233e81b5cea33235651373d4962a845deda98439f43545615b268b190",
+    "verification": "User-transferred read-only report reviewed; schema, ownership policies, grants, triggers and private bucket match",
+    "profiles": 0,
+    "avatar_objects": 0,
+    "anonymous_profile_get": {
+      "status": 401,
+      "code": "42501"
+    }
+  },
+  "flutter": {
+    "analysis": "PASS: flutter analyze --no-pub lib test",
+    "full_suite": {
+      "passed": 73,
+      "skipped": 2
+    },
+    "final_account_suite": {
+      "passed": 7,
+      "failed": 0
+    },
+    "android_debug_build": "PASS",
+    "render_harness_web_build": "PASS",
+    "native_runtime": "NOT VERIFIED",
+    "ios_build": "NOT VERIFIED"
+  },
+  "next": {
+    "lint": "PASS",
+    "typecheck": "PASS",
+    "production_build": "PASS",
+    "unit_tests": {
+      "passed": 21,
+      "failed": 0
+    },
+    "selected_browser_tests": {
+      "passed": 64,
+      "skipped": 2,
+      "failed": 0,
+      "projects": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ],
+      "backend": "isolated fixtures"
+    },
+    "new_account_browser_cases": 18
+  },
+  "cross_platform": {
+    "backend": "isolated loopback fixture",
+    "webToFlutter": true,
+    "flutterToWeb": true,
+    "fullName": true,
+    "privateAvatarSameBytes": true,
+    "avatarRemovalFlutterToWeb": true,
+    "renderedFlutterViewports": [
+      390,
+      768,
+      844
+    ],
+    "logoutCancel": true,
+    "pageErrors": [],
+    "hostedWrites": false
+  },
+  "preservation": {
+    "matching_client_configuration": true,
+    "hosted_original_records": 25,
+    "original_content_exact_match": true,
+    "anonymous_favorites_and_notes_reads_denied": true
+  },
+  "security": "Candidate scan passed (472 files); staged credential scan passed (43 blobs); staged whitespace check passed. No credential values or private student records included.",
+  "remaining": [
+    "Real hosted authenticated profile/Storage/password/email acceptance",
+    "Native gallery permissions, keyboard/system Back and device acceptance",
+    "iOS build/runtime",
+    "Team evaluation and separately approved publication"
+  ],
+  "agent_hosted_personal_writes": false,
+  "pushed": false,
+  "deployed": false
+}
