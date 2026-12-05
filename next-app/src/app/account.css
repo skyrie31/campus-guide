@@ -127,16 +127,28 @@
 .account-logout {
   color: var(--error) !important;
 }
+.account-dialog-overlay {
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  background: transparent;
+}
+.account-dialog-overlay:not([open]) {
+  display: none;
+}
 .account-dialog {
-  width: min(480px, calc(100% - 32px));
   max-height: calc(100dvh - 32px);
   overflow: auto;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 28px;
   color: var(--ink);
 }
-.account-dialog::backdrop {
+.account-dialog-overlay::backdrop {
   background: #0b382866;
 }
 .account-dialog h2 {

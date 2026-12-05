@@ -30,39 +30,49 @@ function Confirm({
     cancel = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     const element = dialog.current;
+    const rootOverflow = document.documentElement.style.overflow;
+    const bodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
     element?.showModal();
     cancel.current?.focus();
-    return () => element?.close();
+    return () => {
+      element?.close();
+      document.documentElement.style.overflow = rootOverflow;
+      document.body.style.overflow = bodyOverflow;
+    };
   }, []);
   return (
     <dialog
       ref={dialog}
-      className="account-dialog"
+      className="account-dialog-overlay fixed inset-0 z-[600] flex items-center justify-center p-4"
       aria-labelledby="account-dialog-title"
       onCancel={(e) => {
         e.preventDefault();
         if (!busy) onCancel();
       }}
     >
-      <h2 id="account-dialog-title">{title}</h2>
-      <div>{children}</div>
-      <div className="actions">
-        <button
-          ref={cancel}
-          type="button"
-          className="secondary"
-          disabled={busy}
-          onClick={onCancel}
-        >
-          Cancel
-        </button>
-        <button type="button" disabled={busy} onClick={onConfirm}>
-          {busy
-            ? "Please wait…"
-            : title === logoutTitle
-              ? "Log out"
-              : "Discard changes"}
-        </button>
+      <div className="account-dialog w-full max-w-md">
+        <h2 id="account-dialog-title">{title}</h2>
+        <div>{children}</div>
+        <div className="actions">
+          <button
+            ref={cancel}
+            type="button"
+            className="secondary"
+            disabled={busy}
+            onClick={onCancel}
+          >
+            Cancel
+          </button>
+          <button type="button" disabled={busy} onClick={onConfirm}>
+            {busy
+              ? "Please wait…"
+              : title === logoutTitle
+                ? "Log out"
+                : "Discard changes"}
+          </button>
+        </div>
       </div>
     </dialog>
   );

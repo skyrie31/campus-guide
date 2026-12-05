@@ -1,0 +1,18 @@
+Fix the logout confirmation dialog positioning in Next.js.
+
+Currently, the dialog appears in the top-left corner instead of the center of the screen.
+
+- Center the dialog horizontally and vertically within the viewport.
+- Use a fixed, full-screen overlay with `fixed inset-0 flex items-center justify-center`.
+- Ensure the overlay has an appropriate z-index above the navigation header.
+- Preserve the existing dimmed background.
+- Use a responsive dialog width with `w-full max-w-md` and sufficient screen-edge spacing.
+- Prevent background scrolling while the dialog is open.
+- Preserve the existing Cancel and Log out functionality.
+- Check whether other Account dialogs have the same positioning issue and fix them if necessary.
+
+Keep the existing minimalist design, typography, colors, and authentication logic unchanged.
+
+Only fix dialog positioning and responsiveness. Verify the actual rendered result and keep the report concise.
+
+The user also supplied a screenshot showing the existing Account confirmation at the viewport's top-left corner. The screenshot is not reproduced here because it contains private account information.

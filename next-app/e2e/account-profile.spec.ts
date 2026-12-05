@@ -1,9 +1,5 @@
 import { test, expect } from "@playwright/test";
-import {
-  cookie,
-  fixtureUrl,
-  projectUrl,
-} from "./support/mock-auth.mjs";
+import { cookie, fixtureUrl, projectUrl } from "./support/mock-auth.mjs";
 test.skip(
   process.env.RUN_AUTH_SIMULATION !== "true",
   "Requires isolated profile/Auth/storage fixtures; never hosted users.",
@@ -22,6 +18,71 @@ const png = Buffer.from(
   "iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAEUlEQVQImWMQCbHGihiGlgQA4ukoweuvbKMAAAAASUVORK5CYII=",
   "base64",
 );
+
+test("Account confirmations stay centered after scrolling, fit short screens and lock background scrolling", async ({
+  page,
+}, info) => {
+  await page.goto("/auth");
+  await expect(
+    page.getByRole("button", { name: "Edit Profile", exact: true }),
+  ).toBeEnabled();
+  const viewport = page.viewportSize()!;
+  const sizes =
+    info.project.name === "desktop"
+      ? [viewport, { width: 320, height: 360 }, { width: 844, height: 390 }]
+      : [viewport];
+  const assertPanel = async () => {
+    const box = (await page.locator(".account-dialog").boundingBox())!;
+    const size = page.viewportSize()!;
+    expect(Math.abs(box.x + box.width / 2 - size.width / 2)).toBeLessThan(2);
+    expect(Math.abs(box.y + box.height / 2 - size.height / 2)).toBeLessThan(2);
+    expect(box.x).toBeGreaterThanOrEqual(16);
+    expect(box.y).toBeGreaterThanOrEqual(16);
+    expect(box.x + box.width).toBeLessThanOrEqual(size.width - 16);
+    expect(box.y + box.height).toBeLessThanOrEqual(size.height - 16);
+  };
+  for (const size of sizes) {
+    await page.setViewportSize(size);
+    await page.getByRole("button", { name: "Log out", exact: true }).click();
+    const dialog = page.getByRole("dialog", {
+      name: "Log out of CampusGuide?",
+    });
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toHaveCSS("position", "fixed");
+    await expect(dialog).toHaveCSS("z-index", "600");
+    await assertPanel();
+    await expect(page.locator("body")).toHaveCSS("overflow", "hidden");
+    const top = await page.evaluate(() => scrollY);
+    await page.mouse.move(5, 5);
+    await page.mouse.wheel(0, -500);
+    await page.evaluate(() => new Promise(requestAnimationFrame));
+    expect(await page.evaluate(() => scrollY)).toBe(top);
+    await page.screenshot({
+      path: `test-results/${info.project.name}-logout-centered-${size.width}.png`,
+    });
+    await dialog.getByRole("button", { name: "Cancel", exact: true }).click();
+    await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
+  }
+  await page.setViewportSize(viewport);
+  await page.getByRole("button", { name: "Edit Profile", exact: true }).click();
+  await page.getByLabel("Full name", { exact: true }).fill("Unsaved fixture");
+  await page.getByRole("button", { name: "Cancel", exact: true }).click();
+  const discard = page.getByRole("dialog", {
+    name: "Discard unsaved changes?",
+  });
+  await expect(discard).toBeVisible();
+  await assertPanel();
+  await expect(page.locator("body")).toHaveCSS("overflow", "hidden");
+  await page.screenshot({
+    path: `test-results/${info.project.name}-discard-centered.png`,
+  });
+  await page.keyboard.press("Escape");
+  await expect(discard).not.toBeVisible();
+  await expect(page.getByLabel("Full name", { exact: true })).toHaveValue(
+    "Unsaved fixture",
+  );
+  await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
+});
 
 test("actual user profile, edit/save and refresh synchronize dashboard/navigation display", async ({
   page,
