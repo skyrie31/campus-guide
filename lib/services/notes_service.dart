@@ -4,15 +4,18 @@ class PersonalNote {
   final String id;
   final String contentId;
   final String body;
+  final DateTime? updatedAt;
   const PersonalNote({
     required this.id,
     required this.contentId,
     required this.body,
+    this.updatedAt,
   });
   factory PersonalNote.fromJson(Map<String, dynamic> json) => PersonalNote(
     id: json['id'] as String,
     contentId: json['content_id'] as String,
     body: json['body'] as String,
+    updatedAt: DateTime.tryParse(json['updated_at'] as String? ?? ''),
   );
 }
 
@@ -21,7 +24,7 @@ class NotesService {
     final user = BackendService.requireUser();
     final data = await BackendService.client
         .from('personal_notes')
-        .select('id,content_id,body')
+        .select('id,content_id,body,updated_at')
         .eq('user_id', user)
         .order('created_at');
     return data.map(PersonalNote.fromJson).toList();

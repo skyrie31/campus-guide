@@ -984,6 +984,82 @@ form {
 .note .actions {
   margin-top: 12px;
 }
+.personal-note-card {
+  min-width: 0;
+  margin: 16px 0;
+  padding: 20px;
+  background: #faf7eb;
+  border: 1px solid #e6dec3;
+  border-left: 3px solid #b5a16a;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+.personal-note-header,
+.personal-note-label,
+.personal-note-actions,
+.personal-note-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.personal-note-header {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.personal-note-label {
+  color: #78602a;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.personal-note-card svg {
+  flex-shrink: 0;
+}
+.personal-note-actions {
+  flex-wrap: wrap;
+}
+.personal-note-actions button {
+  min-height: 44px;
+  padding: 8px 10px;
+  background: transparent;
+  color: var(--green);
+  border: 0;
+}
+.personal-note-actions button:last-child {
+  color: var(--error);
+}
+.personal-note-item {
+  align-items: flex-start;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.personal-note-item svg {
+  margin-top: 4px;
+}
+.personal-note-card .personal-note-body {
+  margin: 18px 0;
+  color: var(--ink);
+  font-size: 1rem;
+  white-space: pre-wrap;
+  line-height: 1.75;
+}
+.personal-note-updated {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid #e6dec3;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.personal-note-card .actions {
+  margin-top: 12px;
+}
+.personal-notes-empty {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
 .lead {
   font-size: 1rem;
   color: var(--muted);

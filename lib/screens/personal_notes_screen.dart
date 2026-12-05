@@ -223,7 +223,7 @@ class _PersonalNotesScreenState extends State<PersonalNotesScreen>
         owner == BackendService.currentUser?.id) {
       await _change(
         () => NotesService.save(contentId, body, id: note?.id),
-        'Note saved.',
+        note == null ? 'Note added.' : 'Note updated.',
       );
     }
   }
@@ -238,7 +238,8 @@ class _PersonalNotesScreenState extends State<PersonalNotesScreen>
       await _load();
       if (mounted && owner == BackendService.currentUser?.id) {
         ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(success)));
+          ..hideCurrentSnackBar()
+          ..showSnackBar(SnackBar(content: Text(success)));
       }
     } catch (_) {
       if (mounted && owner == BackendService.currentUser?.id) {
@@ -290,6 +291,13 @@ class _PersonalNotesScreenState extends State<PersonalNotesScreen>
         owner == BackendService.currentUser?.id) {
       await _change(() => NotesService.delete(note.id), 'Note deleted.');
     }
+  }
+
+  String _updatedLabel(DateTime? updatedAt) {
+    if (updatedAt == null) return 'Updated time unavailable';
+    final value = updatedAt.toUtc();
+    final localizations = MaterialLocalizations.of(context);
+    return 'Updated ${localizations.formatShortDate(value)} · ${localizations.formatTimeOfDay(TimeOfDay.fromDateTime(value))} UTC';
   }
 
   @override
@@ -349,9 +357,28 @@ class _PersonalNotesScreenState extends State<PersonalNotesScreen>
                   Padding(
                     padding: const EdgeInsets.only(bottom: 16),
                     child: CampusSurface(
+                      color: const Color(0xFFFAF7EB),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          Row(
+                            children: [
+                              const Icon(
+                                Icons.menu_book_outlined,
+                                size: 18,
+                                color: AppColors.warning,
+                              ),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Text(
+                                  'Personal Note',
+                                  style: Theme.of(context).textTheme.labelLarge
+                                      ?.copyWith(color: AppColors.warning),
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 16),
                           Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -373,7 +400,14 @@ class _PersonalNotesScreenState extends State<PersonalNotesScreen>
                           const SizedBox(height: 16),
                           Text(
                             note.body,
-                            style: Theme.of(context).textTheme.bodyLarge,
+                            style: Theme.of(context).textTheme.bodyLarge
+                                ?.copyWith(height: 1.65),
+                          ),
+                          const SizedBox(height: 16),
+                          Text(
+                            _updatedLabel(note.updatedAt),
+                            style: Theme.of(context).textTheme.bodySmall
+                                ?.copyWith(color: AppColors.textMuted),
                           ),
                           const Padding(
                             padding: EdgeInsets.only(top: 16, bottom: 4),
@@ -383,6 +417,9 @@ class _PersonalNotesScreenState extends State<PersonalNotesScreen>
                             spacing: 8,
                             children: [
                               TextButton.icon(
+                                style: TextButton.styleFrom(
+                                  minimumSize: const Size(48, 48),
+                                ),
                                 onPressed: _busy
                                     ? null
                                     : () => _edit(note: note),
@@ -393,6 +430,7 @@ class _PersonalNotesScreenState extends State<PersonalNotesScreen>
                                 onPressed: _busy ? null : () => _delete(note),
                                 style: TextButton.styleFrom(
                                   foregroundColor: AppColors.error,
+                                  minimumSize: const Size(48, 48),
                                 ),
                                 icon: const Icon(
                                   Icons.delete_outline_rounded,

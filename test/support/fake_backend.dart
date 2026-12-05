@@ -14,6 +14,7 @@ class FakeBackend {
   static const b = '00000000-0000-0000-0000-000000000002';
   late final SupabaseClient client;
   int reads = 0, writes = 0;
+  int noteRevision = 0;
   bool rejectLogout = false, rejectProfileSave = false;
   final avatars = <String, Uint8List>{};
   int logoutRequests = 0;
@@ -55,6 +56,7 @@ class FakeBackend {
         'user_id': a,
         'content_id': 'LOC001',
         'body': 'Test reminder A',
+        'updated_at': '2026-12-05T00:00:00Z',
       },
     ],
     b: [
@@ -63,6 +65,7 @@ class FakeBackend {
         'user_id': b,
         'content_id': 'LOC002',
         'body': 'Test reminder B',
+        'updated_at': '2026-12-05T00:00:00Z',
       },
     ],
   };
@@ -302,6 +305,51 @@ class FakeBackend {
       }
     }
     writes++;
+    if (table == 'personal_notes') {
+      final owned = notes.putIfAbsent(owner, () => []);
+      final id = query['id']?.replaceFirst('eq.', '');
+      final found = owned.where((note) => note['id'] == id).firstOrNull;
+      if (request.method == 'DELETE') {
+        if (found == null) return respond({'code': 'PGRST116'}, 406);
+        owned.remove(found);
+        return respond({'id': id});
+      }
+      final body = jsonDecode(request.body) as Map;
+      final contentId = body['content_id'] ?? found?['content_id'];
+      if ((request.method == 'POST' && body['user_id'] != owner) ||
+          !(favorites[owner]?.contains(contentId) ?? false) ||
+          body['body'] is! String ||
+          (body['body'] as String).trim().isEmpty ||
+          (body['body'] as String).length > 2000) {
+        return respond({'code': '42501'}, 403);
+      }
+      final updated = DateTime.utc(
+        2026,
+        12,
+        5,
+        0,
+        1,
+        ++noteRevision,
+      ).toIso8601String();
+      if (request.method == 'POST') {
+        owned.add({
+          'id': 'added-$noteRevision',
+          'user_id': owner,
+          'content_id': contentId,
+          'body': body['body'],
+          'updated_at': updated,
+        });
+        return respond([]);
+      }
+      if (request.method == 'PATCH' &&
+          found != null &&
+          query['content_id'] == 'eq.$contentId') {
+        found['body'] = body['body'];
+        found['updated_at'] = updated;
+        return respond({'id': id});
+      }
+      return respond({'code': 'PGRST116'}, 406);
+    }
     if (table == 'favorites' && request.method == 'DELETE') {
       final id = query['content_id']?.replaceFirst('eq.', '');
       favorites[owner]?.remove(id);

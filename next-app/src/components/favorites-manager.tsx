@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { browserClient } from "@/lib/supabase/client";
 import type { Content, Note } from "@/lib/types";
+import { Icon } from "./icon";
 export function FavoritesManager({
   initialItems,
   initialNotes,
@@ -17,7 +18,8 @@ export function FavoritesManager({
     [notes, setNotes] = useState(initialNotes),
     [busy, setBusy] = useState(false),
     [message, setMessage] = useState(""),
-    [failed, setFailed] = useState(false);
+    [failed, setFailed] = useState(false),
+    [editingNote, setEditingNote] = useState<string | null>(null);
   const router = useRouter();
   const activeOwner = useRef<string | null>(ownerId);
   const [refreshing, startRefresh] = useTransition();
@@ -29,6 +31,7 @@ export function FavoritesManager({
       if (session?.user.id !== ownerId) {
         setItems([]);
         setNotes([]);
+        setEditingNote(null);
         router.replace("/favorites");
         router.refresh();
       }
@@ -92,6 +95,7 @@ export function FavoritesManager({
           result.data as Note,
         ]);
         if (!note) form.reset();
+        else setEditingNote(null);
       },
       note ? "Note updated." : "Note added.",
     );
@@ -183,40 +187,90 @@ export function FavoritesManager({
                 Remove favorite
               </button>
               <h3>Personal notes</h3>
+              {!notes.some((note) => note.content_id === item.id) && (
+                <p className="personal-notes-empty">
+                  No personal notes yet. Add a reminder below.
+                </p>
+              )}
               {notes
                 .filter((n) => n.content_id === item.id)
                 .map((note) => (
-                  <div className="note" key={note.id}>
-                    <form onSubmit={(e) => void saveNote(e, item.id, note)}>
-                      <label htmlFor={`note-${note.id}`}>Edit note</label>
-                      <textarea
-                        id={`note-${note.id}`}
-                        name="body"
-                        defaultValue={note.body}
-                        required
-                        maxLength={2000}
-                      />
-                      <p className="muted">
-                        Updated{" "}
-                        {new Date(note.updated_at)
-                          .toISOString()
-                          .replace("T", " ")
-                          .slice(0, 16)}{" "}
-                        UTC
-                      </p>
-                      <div className="actions">
-                        <button disabled={busy}>Save changes</button>
+                  <article
+                    className="personal-note-card"
+                    key={note.id}
+                    aria-label={`Personal Note: ${item.title}`}
+                  >
+                    <div className="personal-note-header">
+                      <span className="personal-note-label">
+                        <Icon name="notes" size={17} />
+                        Personal Note
+                      </span>
+                      <div className="personal-note-actions">
                         <button
                           type="button"
                           disabled={busy}
-                          className="danger"
+                          aria-label="Edit personal note"
+                          onClick={() => setEditingNote(note.id)}
+                        >
+                          Edit
+                        </button>
+                        <button
+                          type="button"
+                          disabled={busy}
+                          aria-label="Delete note"
                           onClick={() => removeNote(note)}
                         >
-                          Delete note
+                          Delete
                         </button>
                       </div>
-                    </form>
-                  </div>
+                    </div>
+                    <Link
+                      className="personal-note-item"
+                      href={`/content/${item.id}`}
+                    >
+                      <Icon
+                        name={item.kind === "location" ? "pin" : "book"}
+                        size={16}
+                      />
+                      {item.title}
+                    </Link>
+                    {editingNote === note.id ? (
+                      <form onSubmit={(e) => void saveNote(e, item.id, note)}>
+                        <label htmlFor={`note-${note.id}`}>Edit note</label>
+                        <textarea
+                          id={`note-${note.id}`}
+                          name="body"
+                          defaultValue={note.body}
+                          required
+                          maxLength={2000}
+                        />
+                        <div className="actions">
+                          <button disabled={busy}>Save changes</button>
+                          <button
+                            type="button"
+                            disabled={busy}
+                            className="secondary"
+                            onClick={() => setEditingNote(null)}
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      </form>
+                    ) : (
+                      <p className="personal-note-body">{note.body}</p>
+                    )}
+                    <footer className="personal-note-updated">
+                      Updated{" "}
+                      <time dateTime={note.updated_at}>
+                        {new Intl.DateTimeFormat("en", {
+                          dateStyle: "medium",
+                          timeStyle: "short",
+                          timeZone: "UTC",
+                        }).format(new Date(note.updated_at))}{" "}
+                        UTC
+                      </time>
+                    </footer>
+                  </article>
                 ))}
               <form
                 className="note"

@@ -1,0 +1,36 @@
+Improve only the layout and visual presentation of saved personal notes in both Next.js and Flutter.
+
+Once a student adds a note, it should appear in a distinct, professional, and easily recognizable note card rather than blending into the surrounding content.
+
+Requirements:
+
+- Use a subtle cream or soft sage background to distinguish personal notes.
+- Add a small notebook icon and a "Personal Note" label.
+- Display the associated campus location or procedure.
+- Present note content with comfortable spacing and readable typography.
+- Preserve multiline text and line breaks.
+- Display the last updated date and time using existing data.
+- Provide clearly identifiable Edit and Delete actions.
+- Keep multiple notes visually separated and organized.
+- Handle long notes without clipping or layout overflow.
+- Display a clean empty state when no notes exist.
+- Show success notifications after adding, editing, or deleting a note.
+- Preserve delete confirmation.
+
+For Next.js, use responsive note cards that match the existing minimalist website.
+
+For Flutter, use the existing Material 3 design system with consistent note cards and appropriate touch targets.
+
+Inspect and reuse existing components wherever possible.
+
+Do not change the database schema, Supabase integration, RLS policies, note relationships, or existing CRUD logic unless an actual bug requires correction.
+
+Do not redesign the entire Favorites page or modify unrelated modules.
+
+Make minimal, targeted changes to the existing note presentation components.
+
+Test adding, displaying, editing, and deleting notes. Verify the layout with short, long, and multiple notes.
+
+Keep the implementation and final report concise to minimize token usage.
+
+The user also supplied a screenshot of the current Favorites page and a suggested cream-card appearance. The current-page screenshot contains private account information and is not published.
