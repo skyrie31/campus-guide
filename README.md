@@ -2,11 +2,19 @@
 
 CampusGuide helps freshmen, transferees and new DNSC students find campus offices, understand procedures and access school information. The original Flutter app is retained alongside a new Next.js web frontend and shared Supabase integration.
 
-## Current local web, shared data and walking-directions phase
+## Latest reviewed publication checkpoint
+
+December 5, 2026: the 10 completed local commits through `858b05d` were normally published to [the existing GitHub repository](https://github.com/skyrie31/campus-guide). The public 29-commit source history and complete 479-file tree matched locally; 11 public source files were compared byte-for-byte. This documentation follow-up records that result; see [publication review and remaining requirements](docs/GITHUB_PUBLICATION_UPDATE.md) and Git history for the current tip.
+
+Both apps now have private account customization, avatar management, verified account-security flows, logout confirmation and distinct personal-note cards. Account confirmations are centered and responsive. Login/session handling preserves protected routes; Next.js server-side verification requires network access to Supabase. The separately approved profile/private-avatar migration was user-applied and its configuration verified; the campus-addition/navigation migrations remain prepared only. Comprehensive hosted acceptance is still separate from isolated tests.
+
+Fresh publication checks: **75 Flutter tests passed (2 opt-ins skipped), 21 web unit/database tests passed, 79 browser tests passed (2 duplicate-viewport skips)**; analysis, lint, typecheck and production web build passed. No APK, populated configuration, signing key, private student data or raw temporary test output is published. Native-device/release-signing, comprehensive hosted A/B acceptance and Vercel remain pending. Both apps use the existing shared Supabase backend; no new hosted changes occurred during publication.
+
+## Earlier web, shared data and walking-directions checkpoint
 
 December 5, 2026: the local implementation now includes the redesigned public website/student dashboard, structured Ask Campus, owner-only private search and shared map-based walking directions. The reviewed local catalog contains **147 records: 65 locations, 6 procedures, 60 FAQs and 16 information entries**. All 25 original IDs/bodies are preserved. The 122 additions and three related read-only navigation tables are **prepared migrations, not hosted changes**. New entries cannot be saved until their shared IDs are published. Routes state **“Map-based guidance — physical verification pending.”** Unreliable pathway connections show map positions without speculative directions.
 
-See [web completion report](docs/WEB_UI_REDESIGN.md), [data inventory](docs/CAMPUS_DATA_INVENTORY.md), [source review](docs/CAMPUS_DATA_VERIFICATION.md), [shared navigation](docs/CAMPUS_NAVIGATION_GRAPH.md), [module parity](docs/MODULE_PARITY_AUDIT.md) and the [actual verification receipt](docs/verification/web-expansion/results.json). This phase's local commits require separate push approval. Hosted migrations, APK publication and Vercel deployment have not been authorized or performed.
+See [web completion report](docs/WEB_UI_REDESIGN.md), [data inventory](docs/CAMPUS_DATA_INVENTORY.md), [source review](docs/CAMPUS_DATA_VERIFICATION.md), [shared navigation](docs/CAMPUS_NAVIGATION_GRAPH.md), [module parity](docs/MODULE_PARITY_AUDIT.md) and the [actual verification receipt](docs/verification/web-expansion/results.json). These source commits were subsequently approved and published as recorded above. Hosted campus additions/navigation, APK publication and Vercel deployment remain separate approval gates.
 
 Flutter remains mandatory-login; Next.js public browsing remains available to guests. Both use the existing shared Supabase account/backend. Private synchronization remains refresh/resume based. Actual hosted A/B synchronization and native Android runtime acceptance are still outstanding.
 

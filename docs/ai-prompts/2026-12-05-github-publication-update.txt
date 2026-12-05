@@ -1,0 +1,170 @@
+Commit and push the latest CampusGuide changes to the existing GitHub repository:
+
+[https://github.com/skyrie31/campus-guide](https://github.com/skyrie31/campus-guide)
+
+Inspect the current Git status, modified files, untracked files, unpublished commits, and existing commit history.
+
+Organize the actual completed changes into meaningful, separate commits, particularly:
+
+- Account and profile customization.
+- Supabase profile and storage migrations.
+- Profile update notifications.
+- Authentication fixes.
+- Flutter Supabase configuration fixes.
+- CampusGuide application icons.
+- Logout confirmation.
+- Centered confirmation dialogs.
+- Personal notes layout improvements.
+- Relevant tests and documentation.
+
+Only include changes that have actually been implemented and have not already been committed.
+
+Follow the official IT415 requirements:
+
+- Real, incremental development history.
+- Clear and specific commit messages.
+- Separate logical features and fixes.
+- No fabricated history, empty commits, backdating, or force-pushing.
+
+Run relevant tests before committing.
+
+Verify that credentials, populated environment files, signing keystores, passwords, tokens, private student information, temporary verification files, and APK binaries are excluded.
+
+Update the README, development roadmap, and genuine AI prompt documentation where necessary.
+
+I approve pushing the completed and security-reviewed changes to origin/main.
+
+After pushing, verify that local main and origin/main match and that the working tree is clean, or report any intentionally excluded changes.
+
+Do not implement additional features or redesign any interfaces during this task.
+
+Report only:
+
+- Commit hashes and messages.
+- Test results.
+- Total repository commits.
+- Security verification.
+- GitHub push status.
+- Remaining
+
+|   |
+| - |
+
+Changes
+
+|   |
+| - |
+
+Commit message
+
+|   |
+| - |
+
+Profile customization
+
+|   |
+| - |
+
+`feat(account): add cross-platform profile customization`
+
+|   |
+| - |
+
+Database security
+
+|   |
+| - |
+
+`feat(database): add profile and avatar storage policies`
+
+|   |
+| - |
+
+Notifications
+
+|   |
+| - |
+
+`feat(account): add profile update notifications`
+
+|   |
+| - |
+
+Login fixes
+
+|   |
+| - |
+
+`fix(auth): resolve login session and redirect issues`
+
+|   |
+| - |
+
+Flutter configuration
+
+|   |
+| - |
+
+`fix(flutter): resolve Supabase launch configuration`
+
+|   |
+| - |
+
+Application icons
+
+|   |
+| - |
+
+`fix(branding): replace default Flutter application icons`
+
+|   |
+| - |
+
+Logout confirmation
+
+|   |
+| - |
+
+`feat(auth): require logout confirmation`
+
+|   |
+| - |
+
+Dialog positioning
+
+|   |
+| - |
+
+`fix(web): center account confirmation dialogs`
+
+|   |
+| - |
+
+Personal notes
+
+|   |
+| - |
+
+`style(notes): improve saved note card presentation`
+
+|   |
+| - |
+
+Testing
+
+|   |
+| - |
+
+`test(account): verify profile and logout functionality`
+
+|   |
+| - |
+
+Documentation
+
+|   |
+| - |
+
+`docs: update development progress and AI prompt records`
+
+Formatting note: blank-line spacing normalized; the supplied table fragments and example commit messages are retained. Examples were not substituted for real existing commit subjects.

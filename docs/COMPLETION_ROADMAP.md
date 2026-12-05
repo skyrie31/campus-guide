@@ -1,19 +1,25 @@
 # CampusGuide completion roadmap
 
+## Latest GitHub/account/authentication checkpoint
+
+December 5, 2026: the user explicitly approved publication of completed reviewed work. An ordinary push published all 10 pending source commits through 858b05d; public GitHub history, the complete 479-file tree and 11 source contents matched locally (29 commits at that source checkpoint). This results-documentation follow-up is covered by the same approval and its final remote refs/history/tree are rechecked at handoff. See [publication evidence and exact commits](GITHUB_PUBLICATION_UPDATE.md). No history was rewritten or fabricated.
+
+Private cross-platform profiles/avatar policies, account feedback, confirmed logout, authentication fixes, centered Account dialogs and note cards are implemented and locally verified. The profile migration was already approved/user-applied; no hosted changes occurred in this publication phase. Fresh checks passed: Flutter analysis and 75 tests (2 opt-ins skipped); web build/lint/types, 21 unit/security tests and 79 browser tests (2 duplicate-viewport skips). Native runtime, comprehensive hosted A/B/profile/email/CRUD synchronization and Vercel remain open. Nineteen genuine AI task records are retained; required authentic ChatGPT/team evaluation evidence remains pending. The empty root package-lock.json is intentionally excluded and preserved locally.
+
 ## December 5 local web/data/navigation update
 
 **Local implementation complete; final verification details: [phase report](WEB_UI_REDESIGN.md) and [receipt](verification/web-expansion/results.json).** Public web redesign, authenticated dashboard, shared 147-entry reference catalog, structured Ask Campus, private global search and shared map-based walking guidance are implemented. Original 25 records/assets remain preserved. New content and graph migrations are prepared only; new-record saving is gated until hosted publication. Routes remain physically unverified. Android 1.1.0+2 is a debug-signed local evaluation candidate; no public release exists.
 
 | Remaining phase | Current status / next action |
 | --- | --- |
-| GitHub setup/publication update | Existing remote preserved; review and approve this phase's actual local commits before normal push |
+| GitHub setup/publication update | PASS for source publication through 858b05d under explicit approval; results documentation published/rechecked at handoff; no force push |
 | Hosted Supabase | Original approved setup retained; separately approve/review 122 content additions then three graph tables; run read-only conflict checks first |
 | Authentication/security testing | Local isolated regressions; complete controlled real A/B email/session/ownership acceptance under bounded approval |
 | Cross-platform CRUD/synchronization | Shared services/refresh retained; real same-account Flutter/Next.js acceptance pending |
 | Native Flutter testing/APK | Configured local builds; debug signature verified; Android device install/touch/IME/back/resume and dedicated release key/application ID review pending |
 | Vercel deployment | Not performed; separate approval and local/production Auth URL review required |
 | Final system improvements | Campus walkthrough/closure/accessibility review, conflicting map/institute labels and dynamic procedure confirmation |
-| AI documentation | Eleven genuine Codex task records; team evaluation and authentic required ChatGPT evidence still pending |
+| AI documentation | Nineteen genuine task records; team evaluation and authentic required ChatGPT evidence still pending |
 | Presentation/submission | Team explanation, required video order, actual deployed URL and submission checklist still pending; no fabricated deployment evidence |
 
 The older checkpoints below are historical observations, not evidence that the newly prepared schema/content is already hosted or that the Android APK is publicly released.
