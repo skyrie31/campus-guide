@@ -9,6 +9,7 @@ import '../screens/splash_screen.dart';
 import '../services/backend_configuration.dart';
 import '../services/backend_service.dart';
 import '../services/catalog_state.dart';
+import '../services/auth_callback_service.dart';
 
 /// Owns and replaces the full route stack. Only authentication screens are
 /// available until a confirmed, valid Supabase session has been established.
@@ -26,12 +27,14 @@ class _AuthenticationGateState extends State<AuthenticationGate> {
       _retrying = false,
       _canRetry = false;
   String? _owner, _message;
+  bool _confirmationSuccess = false;
   int _validation = 0;
   static const _connectionError = BackendService.connectionMessage;
 
   @override
   void initState() {
     super.initState();
+    BackendService.authCallbacks.state.addListener(_callbackChanged);
     _initialize();
   }
 
@@ -49,6 +52,7 @@ class _AuthenticationGateState extends State<AuthenticationGate> {
         _authChanged,
         onError: (Object _) => _loseSession(_connectionError),
       );
+      await BackendService.startAuthCallbacks();
       if (BackendService.client.auth.currentSession != null) {
         if (BackendService.client.auth.currentSession!.isExpired) {
           await BackendService.client.auth.refreshSession().timeout(
@@ -88,7 +92,9 @@ class _AuthenticationGateState extends State<AuthenticationGate> {
           _owner = failure == null && BackendService.signedIn
               ? BackendService.currentUser!.id
               : null;
-          _message = failure;
+          final confirmation = BackendService.authCallbacks.state.value;
+          _message = failure ?? confirmation.message;
+          _confirmationSuccess = failure == null && confirmation.positive;
           _canRetry = canRetry;
           _ready = true;
           _navigator = GlobalKey<NavigatorState>();
@@ -101,6 +107,7 @@ class _AuthenticationGateState extends State<AuthenticationGate> {
 
   void _authChanged(AuthState state) {
     if (!mounted || !_ready) return;
+    if (BackendService.authCallbacks.blocksAccess) return;
     final owner = BackendService.signedIn ? state.session?.user.id : null;
     if (owner == _owner) return;
     setState(() {
@@ -109,9 +116,27 @@ class _AuthenticationGateState extends State<AuthenticationGate> {
           ? 'Confirm your email, then sign in.'
           : null;
       _canRetry = false;
+      _confirmationSuccess = false;
       _navigator = GlobalKey<NavigatorState>();
     });
     if (owner != null) unawaited(CatalogState.load());
+  }
+
+  void _callbackChanged() {
+    if (!mounted || !_ready) return;
+    final confirmation = BackendService.authCallbacks.state.value;
+    setState(() {
+      _owner =
+          confirmation.phase == ConfirmationPhase.authenticated &&
+              BackendService.signedIn
+          ? BackendService.currentUser!.id
+          : null;
+      _message = confirmation.message;
+      _confirmationSuccess = confirmation.positive;
+      _canRetry = false;
+      _navigator = GlobalKey<NavigatorState>();
+    });
+    if (_owner != null) unawaited(CatalogState.load());
   }
 
   void _loseSession(String message) {
@@ -146,13 +171,16 @@ class _AuthenticationGateState extends State<AuthenticationGate> {
   @override
   void dispose() {
     _validation++;
+    BackendService.authCallbacks.state.removeListener(_callbackChanged);
     _subscription?.cancel();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    if (!_animationDone || !_ready) {
+    if (!_animationDone ||
+        !_ready ||
+        BackendService.authCallbacks.state.value.processing) {
       return SplashScreen(
         waiting: _animationDone && !_ready,
         onComplete: () {
@@ -169,6 +197,7 @@ class _AuthenticationGateState extends State<AuthenticationGate> {
               ? const MainNavigationScreen()
               : LoginScreen(
                   message: _message,
+                  messageIsSuccess: _confirmationSuccess,
                   onRetry: _canRetry ? _retry : null,
                 ),
         ),

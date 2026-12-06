@@ -24,7 +24,7 @@ Actual checks passed: Flutter analysis, 66 tests (two opt-ins skipped), configur
 
 ```powershell
 # From the repository root, using the existing ignored public client config:
-flutter run -d edge --dart-define-from-file=.env.flutter.json
+flutter run -d edge --web-hostname=127.0.0.1 --web-port=4300 --dart-define-from-file=.env.flutter.json
 # Or, with a connected Android device:
 flutter run --dart-define-from-file=.env.flutter.json
 
@@ -103,7 +103,7 @@ From the workspace root:
 
 ```powershell
 flutter pub get
-flutter run -d edge --dart-define-from-file=.env.flutter.json
+flutter run -d edge --web-hostname=127.0.0.1 --web-port=4300 --dart-define-from-file=.env.flutter.json
 ```
 
 Start the web preview:
@@ -122,7 +122,7 @@ Open `http://127.0.0.1:3000`. Public preview pages work with blank variables. St
 1. Reuse the existing CampusGuide hosted project; do not create a duplicate. The user reports Free plan/Tokyo/Healthy. Obtain the Project URL and publishable key from Connect or Settings ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ API Keys; keep the database password private.
 2. The approved `supabase/migrations/202612040001_campusguide.sql` and `supabase/seed.sql` have already been applied to that project. Do not rerun the migration. A fresh environment requires inspection with `supabase/verification/01_preflight.sql`, review and explicit approval before hosted SQL. `02_schema_and_counts.sql` is a read-only metadata/count report. Preserve applied migrations; use a new migration for future schema changes. See [actual hosted results](docs/HOSTED_SUPABASE_CONFIGURATION.md).
 3. Copy the public project URL and **publishable key** into the files below. Never use an `sb_secret_`, service-role key or database password in either app.
-4. Enable email/password Auth. Set its Site URL to your web app and allow `http://127.0.0.1:3000/auth/callback`, your localhost equivalent if used, and the final production HTTPS `/auth/callback` URL. Keep email confirmation enabled; configure email delivery as needed. Confirm web registration on its originating browser for the default PKCE flow. Flutter users can confirm email and return to the app to sign in; automatic mobile deep-link sign-in is not configured.
+4. Keep email/password confirmation enabled and preserve the current Site URL/web `/auth/callback` entries. Flutter implements a separate Android PKCE callback `com.campusguide.app://auth/callback` and a browser-origin callback such as `http://127.0.0.1:4300/?campusguide_auth=callback`. **The two redirect additions were explicitly approved and user-reported saved; actual email/native acceptance is recorded separately** in [the callback setup and evidence](docs/FLUTTER_CONFIRMATION_REDIRECTS.md). Both Edge launch profiles use this fixed preview port. No hosted settings were changed automatically.
 5. Restart Next.js after changing `.env.local`; rebuild/restart Flutter after changing its compile-time defines. Use the **same account** on both platforms.
 6. Complete `docs/MANUAL_TEST_PLAN.md` with two dedicated test accounts before claiming hosted security or synchronization is verified.
 

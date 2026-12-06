@@ -1,0 +1,105 @@
+Focus exclusively on the Walking Directions / Campus Locator module in both Flutter and Next.js.
+
+Update the starting location, destination, and Clear Route behavior.
+
+**1. Default selection**
+
+- Starting location must be empty by default and display "Select starting location".
+- Destination must be empty by default and display "Select destination".
+- Do not automatically select the printed YOU ARE HERE reference or any campus building.
+- Keep the YOU ARE HERE reference available as a selectable option.
+- Display the complete campus map at its original default zoom and position.
+- Do not display walking instructions or highlighted routes initially.
+
+**2. Get Directions**
+
+- Disable the Get Directions button until both locations are selected.
+- Prevent selecting the same location as both the starting point and destination.
+- Generate walking directions only when the user clicks Get Directions.
+
+**3. Clear Route**\
+When the user clicks Clear Route, completely restore the initial default state:
+
+- Reset starting location to empty.
+- Reset destination to empty.
+- Remove highlighted route lines.
+- Remove route-specific numbered step markers.
+- Remove generated walking instructions.
+- Clear previous route errors and messages.
+- Reset map zoom and position.
+- Disable the Get Directions button again.
+
+Preserve permanent campus location markers.
+
+**4. Cross-platform consistency**\
+Apply identical behavior to both Flutter and Next.js.
+
+Preserve the existing map design, navigation graph, location data, walking direction accuracy, responsive layouts, and Supabase integration.
+
+Do not redesign the interface or modify unrelated modules.
+
+Test the initial state, location selection, route generation, location swapping, and Clear Route behavior on both platforms.
+
+Implement the changes directly and keep the final report concise.
+
+after you are that with that proceed here
+
+Implement only the following two improvements in CampusGuide.
+
+## 1. Remove the profile display from the Flutter Home screen
+
+Remove the profile avatar and username row displaying "skyrie.dev" above the "YOUR STUDENT COMPANION" heading.
+
+- Remove only that visible UI section.
+- Remove the unnecessary space left behind.
+- Preserve the small account avatar in the top-right navigation header.
+- Preserve the Account page and profile customization functionality.
+- Do not delete user information or modify profile-loading logic.
+- Do not change any authentication behavior for this UI adjustment.
+- Keep the remaining Home screen layout and design unchanged.
+
+## 2. Fix Flutter email confirmation redirects
+
+Currently, when a student registers through Flutter and clicks the confirmation link in their email, they are redirected to the Next.js website.
+
+I want students who register through the installed Flutter application to return directly to the Flutter application after confirming their email.
+
+Required behavior:
+
+**Flutter registration:**\
+Register in Flutter → Receive confirmation email → Click confirmation link → Open CampusGuide Flutter app → Complete authentication callback → Home if a valid session exists, otherwise Login with a confirmation success message.
+
+**Next.js registration:**\
+Register on website → Receive confirmation email → Click confirmation link → Return to Next.js → Complete authentication callback.
+
+Implement platform-specific authentication redirect URLs.
+
+- Inspect the existing Supabase authentication and callback implementation.
+- Configure secure Flutter deep linking for the installed Android application.
+- Configure the appropriate Android intent filters and app-link handling.
+- Handle callbacks when Flutter is running, in the background, or completely closed.
+- Use the correct emailRedirectTo value based on the originating platform.
+- Preserve the existing Next.js authentication callback.
+- Handle expired or invalid confirmation links gracefully.
+- Prevent duplicate navigation and callback processing.
+- Never expose authentication tokens in logs.
+- Keep email confirmation enabled.
+- Only grant access when Supabase provides a valid authenticated session.
+
+For Flutter web previews, use an appropriate browser callback rather than attempting to open an installed Android application.
+
+Guide me through any required Supabase Redirect URL configuration and request approval before changing hosted settings.
+
+Verify the actual confirmation flow on both platforms. Test the installed Android APK where available, and report native testing as pending if no device is available.
+
+Do not redesign unrelated screens, modify database tables, disable RLS, or restore guest access.
+
+Implement only these two improvements and provide a concise report containing modified files, test results, and required manual actions.&#x20;
+
+--- Actual guided authorization replies for this same objective ---
+
+Question: The Flutter callback code and local APK are built and tested. May the existing Supabase project's Redirect URLs be extended with exactly `com.campusguide.app://auth/callback` and `http://127.0.0.1:4300/?campusguide_auth=callback`, keeping the Site URL, existing Next.js callbacks and email confirmation unchanged? Your AGENTS.md and this request require approval before hosted settings change. The exact setup is in `docs/FLUTTER_CONFIRMATION_REDIRECTS.md`; I’ll guide the dashboard step after approval.
+Answer: Approve these two redirect entries
+
+Question: Step 1: In your existing Supabase project, open Authentication → URL Configuration → Redirect URLs. Add `com.campusguide.app://auth/callback` and `http://127.0.0.1:4300/?campusguide_auth=callback`, then save. Preserve the Site URL and existing entries. Have both new entries been saved?
+Answer: Saved both entries

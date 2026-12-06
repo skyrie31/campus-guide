@@ -1,9 +1,12 @@
 import 'backend_configuration.dart';
+import 'auth_callback_service.dart';
+import 'auth_redirect_configuration.dart';
 
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter/foundation.dart';
 
 class BackendService {
+  static final authCallbacks = AuthCallbackService(() => client);
   static const connectionMessage = 'Unable to connect. Please try again.';
   static final logoutNotice = ValueNotifier<String?>(null);
   static Future<void> logout() async {
@@ -33,10 +36,19 @@ class BackendService {
       : configuration.userMessage;
   static SupabaseClient get client => _testClient ?? Supabase.instance.client;
   static bool get ready => _testClient != null || _initialized;
+  static Future<void> startAuthCallbacks() async {
+    if (_testClient == null) {
+      await authCallbacks.start(
+        webUri: AuthRedirectConfiguration.initialBrowserUri,
+      );
+    }
+  }
+
   static User? get currentUser => ready ? client.auth.currentUser : null;
   static bool get signedIn =>
       ready &&
       !_registering &&
+      !authCallbacks.blocksAccess &&
       client.auth.currentSession != null &&
       !client.auth.currentSession!.isExpired &&
       currentUser?.emailConfirmedAt != null;
@@ -59,6 +71,10 @@ class BackendService {
           url: url,
           publishableKey: publicKey,
           debug: false,
+          authOptions: const FlutterAuthClientOptions(
+            authFlowType: AuthFlowType.pkce,
+            detectSessionInUri: false,
+          ),
         ).then<void>((_) {
           _initialized = true;
         });
@@ -73,7 +89,11 @@ class BackendService {
   static Future<void> register(String email, String password) async {
     _registering = true;
     try {
-      await client.auth.signUp(email: email, password: password);
+      await client.auth.signUp(
+        email: email,
+        password: password,
+        emailRedirectTo: AuthRedirectConfiguration.registrationRedirect,
+      );
       // Never enter Home through signup, even if confirmation was accidentally
       // disabled in a hosted project's settings. Do not change those settings.
       if (client.auth.currentSession != null) {

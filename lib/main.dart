@@ -5,9 +5,13 @@ import 'package:flutter/foundation.dart';
 import 'theme/app_theme.dart';
 import 'widgets/authentication_gate.dart';
 import 'services/shared_campus_assets.dart';
+import 'services/auth_redirect_configuration.dart';
 export 'screens/main_navigation_screen.dart';
 
 Future<void> main() async {
+  // Capture before Flutter's hash-route startup can normalize error fragments.
+  // The callback controller consumes this once; no URL is printed or persisted.
+  AuthRedirectConfiguration.captureInitialUri();
   WidgetsFlutterBinding.ensureInitialized();
   try {
     await SharedCampusAssets.load();

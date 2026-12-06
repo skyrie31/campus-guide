@@ -38,6 +38,10 @@ class FakeBackend {
   Map<String, dynamic>? lastSecurityUpdate;
 
   int loginRequests = 0, signupRequests = 0;
+  int callbackRequests = 0;
+  String? lastSignupRedirect;
+  bool signupUsedPkce = false, rejectCallback = false;
+  Completer<void>? pauseCallback;
   bool connectionDown = false;
   bool rejectLogin = false, rejectUser = false;
   bool sessionConfirmed = true, sessionExpired = false;
@@ -72,14 +76,17 @@ class FakeBackend {
     ],
   };
 
-  FakeBackend() {
+  FakeBackend({GotrueAsyncStorage? pkceStorage}) {
     client = SupabaseClient(
       'https://campusguide-test.invalid',
       'public-test-key',
       httpClient: MockClient(_request),
-      authOptions: const AuthClientOptions(
+      authOptions: AuthClientOptions(
         autoRefreshToken: false,
-        authFlowType: AuthFlowType.implicit,
+        authFlowType: pkceStorage == null
+            ? AuthFlowType.implicit
+            : AuthFlowType.pkce,
+        pkceAsyncStorage: pkceStorage,
       ),
     );
     BackendService.clientForTesting = client;
@@ -137,6 +144,11 @@ class FakeBackend {
     }
     if (request.url.path == '/auth/v1/signup') {
       signupRequests++;
+      lastSignupRedirect = request.url.queryParameters['redirect_to'];
+      final body = jsonDecode(request.body) as Map;
+      signupUsedPkce =
+          body['code_challenge_method'] == 's256' &&
+          body['code_challenge'] != null;
       if (signupReturnsSession) {
         await signIn();
         return respond(client.auth.currentSession!.toJson());
@@ -152,6 +164,18 @@ class FakeBackend {
       });
     }
     if (request.url.path == '/auth/v1/token') {
+      if (request.url.queryParameters['grant_type'] == 'pkce') {
+        callbackRequests++;
+        if (pauseCallback != null) await pauseCallback!.future;
+        if (rejectCallback) {
+          return respond({
+            'msg': 'Expired confirmation',
+            'code': 'flow_state_expired',
+          }, 400);
+        }
+        await signIn();
+        return respond(client.auth.currentSession!.toJson());
+      }
       loginRequests++;
       if (pauseLogin != null) await pauseLogin!.future;
       if (rejectLogin) {
@@ -391,6 +415,7 @@ class FakeBackend {
   }
 
   Future<void> dispose() async {
+    await BackendService.authCallbacks.resetForTesting();
     ProfileService.clear();
     BackendService.logoutNotice.value = null;
     BackendService.clientForTesting = null;

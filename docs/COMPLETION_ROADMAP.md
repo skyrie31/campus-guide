@@ -1,5 +1,11 @@
 # CampusGuide completion roadmap
 
+## December 7 route controls, Home and confirmation callbacks
+
+Only the requested changes were implemented. Route controls/reset are committed as `70929dc`; Home's duplicate body identity/gap removal is `b3c9adc`. Header avatar, Account/profile loading, map/graph/data and mandatory Auth remain. Platform-specific Flutter PKCE callback and Android intent handling are locally implemented; Next.js's callback is preserved. [Callback evidence/manual steps](FLUTTER_CONFIRMATION_REDIRECTS.md) and [route evidence](ROUTE_SELECTION_RESET.md) separate actual browser/widget/SDK/APK checks from native and real email acceptance.
+
+Final local checks: Flutter analysis and 91 tests (4 expected skips), web lint/types/build and 26 unit/database tests, 24 route browser cases, seven-width matrix and six existing web Auth callback cases PASS. The compiled Flutter browser regression passes PKCE/URL cleanup/Home/restart/default-clear/expired errors with isolated HTTP. Native evaluation APK is rebuilt and verified, not published. No Android device/emulator is available. The user approved and reports saving the two exact Supabase Redirect URL additions; one controlled real email attempt and actual native confirmation remain pending. Twenty-three genuine objective records include this combined request. No push, deployment, schema/RLS/content mutation or account cleanup occurred.
+
 ## December 6 original-scope completion follow-up
 
 Current result supersedes the earlier 2/7 assessment: **4/7 ACHIEVED, 3 PARTIALLY ACHIEVED**. Home/Navigation and Map are preserved; original keyword FAQ and School Information requirements are now verified without treating optional language/program/alias expansion as mandatory. See [current module matrix](MODULE_COMPLETION_REPORT.md) and [official content review](PROCEDURE_SOURCE_REVIEW.md).

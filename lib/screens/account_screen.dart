@@ -20,8 +20,14 @@ class AccountScreen extends StatelessWidget {
 
 class LoginScreen extends StatelessWidget {
   final String? message;
+  final bool messageIsSuccess;
   final VoidCallback? onRetry;
-  const LoginScreen({super.key, this.message, this.onRetry});
+  const LoginScreen({
+    super.key,
+    this.message,
+    this.messageIsSuccess = false,
+    this.onRetry,
+  });
   @override
   Widget build(BuildContext context) => ValueListenableBuilder<String?>(
     valueListenable: BackendService.logoutNotice,
@@ -29,6 +35,7 @@ class LoginScreen extends StatelessWidget {
       key: const ValueKey('login'),
       register: false,
       message: message ?? notice,
+      messageIsSuccess: message != null && messageIsSuccess,
       onRetry: onRetry,
     ),
   );
@@ -49,12 +56,14 @@ class _AuthenticationForm extends StatefulWidget {
   final bool register;
   final bool loginBelow;
   final String? message;
+  final bool messageIsSuccess;
   final VoidCallback? onRetry;
   const _AuthenticationForm({
     super.key,
     required this.register,
     this.loginBelow = false,
     this.message,
+    this.messageIsSuccess = false,
     this.onRetry,
   });
   @override
@@ -273,7 +282,7 @@ class _AuthenticationFormState extends State<_AuthenticationForm> {
             CampusNotice(
               _message ?? widget.message ?? BackendService.setupDiagnostic!,
               key: const ValueKey('auth-message'),
-              error: !_success,
+              error: _message != null ? !_success : !widget.messageIsSuccess,
             ),
           ],
           const SizedBox(height: 28),
