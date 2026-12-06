@@ -198,6 +198,24 @@ origins, production-signed APK installation and download acceptance remain
 facts/correction and confirmed-account Auth/private records are not fixed by
 hosting. No database/RLS/content changes are part of this phase.
 
+### Approved deployment execution checkpoint
+
+The user approved source push and both deployments. The four commits through
+`8a8a0d0` were normally pushed and the remote ref matched. Both exact projects
+were then created: Next.js uses root `next-app`, Node 24.x, the two public values
+for Production/Preview and shared-source access; Flutter uses independent prebuilt
+static output. No Supabase settings or APK release was changed.
+
+Flutter deployment is READY at `https://campus-guide-mobile.vercel.app`; a fresh
+public browser session passed the framed/synthetic callback suite, including
+touch landscape. Actual hosted Auth is still not verified. Next.js's first cloud
+build failed before compilation because a bare ignore pattern also removed its
+tracked lockfile. The correction anchors `/package-lock.json` to the unused root
+file, preserves `next-app/package-lock.json`, and excludes native build caches,
+SDK sources and academic documents from Next.js deployment inputs. The actual
+Vercel dry-run lists 200 upload entries with no credential/privacy findings.
+Next.js publication is pending the corrected source and a successful cloud build.
+
 References: [Vercel prebuilt deployment](https://vercel.com/docs/cli/deploy),
 [Build Output API](https://vercel.com/docs/build-output-api/configuration),
 [Flutter web deployment](https://docs.flutter.dev/deployment/web).

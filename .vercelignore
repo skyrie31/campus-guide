@@ -10,6 +10,7 @@
 .audit-tools
 .dart_tool
 .gradle
+**/.kotlin
 .aws
 .azure
 .gcloud
@@ -33,8 +34,25 @@ out
 **/*.keystore
 **/*.pem
 **/*.key
+**/*.p12
+**/*.pfx
+**/.npmrc
+**/.netrc
+**/.git-credentials
 **/key.properties
 **/local.properties
 **/*service-account*.json
 lib/services/docs/FINAL_TERM_PROJECTPROPOSAL.pdf
-package-lock.json
+/package-lock.json
+# Native sources, local SDK work and academic docs are not Next.js inputs.
+/android
+/ios
+/linux
+/macos
+/windows
+/web
+/lib/services/docs
+/docs
+/scripts
+/test
+/integration_test
