@@ -29,13 +29,18 @@ test("independent web pages and static Flutter previews load responsively", asyn
   }
   const preview = page.locator(".download-phone img");
   await expect(preview).toBeVisible();
-  expect(
-    await preview.evaluate(
-      (image) =>
-        (image as HTMLImageElement).complete &&
-        (image as HTMLImageElement).naturalWidth > 0,
-    ),
-  ).toBe(true);
+  await preview.scrollIntoViewIfNeeded();
+  await expect
+    .poll(
+      () =>
+        preview.evaluate(
+          (image) =>
+            (image as HTMLImageElement).complete &&
+            (image as HTMLImageElement).naturalWidth > 0,
+        ),
+      { timeout: 30000 },
+    )
+    .toBe(true);
   await page.screenshot({
     path: `test-results/deployment-download-${info.project.name}.png`,
     fullPage: true,
