@@ -2,6 +2,15 @@
 
 ## Independent deployment acceptance — December 7
 
+Actual public [Next.js](https://campus-guide-beryl.vercel.app) browser selection:
+9 PASS with no local server; Flutter at `https://campus-guide-mobile.vercel.app`
+passes exact-byte/header and framed synthetic acceptance. Real dedicated Flutter
+login is blocked by `email_not_confirmed`. One approved hosted Register request
+received 200/correct redirect; email delivery is unverified and user reports none.
+Production URL changes were approved/user-saved, but Custom SMTP is disabled.
+Provider/sender setup is guided before separately approving SMTP changes/another
+email attempt. Do not set acceptance flags from an accepted signup request alone.
+
 Use [deployment preparation](INDEPENDENT_DEPLOYMENTS.md) for commands/approval gates.
 Local production public-read browser checks pass 9/9; compiled Flutter frame/
 callback checks pass with synthetic HTTP. Neither proves real confirmed accounts.

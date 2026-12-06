@@ -1,0 +1,43 @@
+Same independent-deployment objective: genuine user setup/publication follow-ups.
+These are not additional objective records.
+
+Vercel project clarification:
+My Vercel account is ready and connected to GitHub.
+Next.js:
+- Project name: campus-guide
+- Repository: [https://github.com/skyrie31/campus-guide](https://github.com/skyrie31/campus-guide)
+- Branch: main
+- Root directory: next-app
+- Framework preset: Next.js
+- Environment variables: entered for Production and Preview
+- Status: configuration prepared; deployment not yet confirmed.
+Flutter Web:
+- Proposed project name: campus-guide-mobile
+- Status: not yet created or deployed.
+- Must be deployed independently with the interactive smartphone frame.
+I do not have verified public deployment URLs yet.
+Please continue using the existing Next.js project configuration and guide me through the remaining deployment steps. Avoid creating duplicate projects.
+Both applications must use the existing hosted Supabase backend.
+
+Initial publication/deployment approval:
+Approve source push and both deployments
+
+Corrective push/deployment approval:
+I approve pushing corrective commit 4aedd44 and continuing the Next.js deployment.
+My Vercel New Project / Import configuration page is still open, but I have not clicked Create Project.
+Please handle the deployment using the authenticated Vercel CLI and avoid creating duplicate projects.
+Verify the successful production deployment and provide the actual public URL.
+Preserve the existing Supabase configuration and application functionality. Let me know if any manual action is required.
+
+Production URL approval and save report:
+Approve these production URL settings
+Saved production URLs.
+
+Controlled email attempt approval:
+Approve one confirmation-email attempt
+
+SMTP follow-up:
+No, I do not currently have an SMTP provider or an approved sender address.
+Please recommend a free or low-cost SMTP provider suitable for our academic project and guide me through the setup one step at a time.
+Keep email confirmation enabled and preserve the existing Supabase security settings.
+Do not modify hosted settings without my approval.

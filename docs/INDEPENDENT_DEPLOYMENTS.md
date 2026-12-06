@@ -1,6 +1,7 @@
 # Independent frontend deployment and Android distribution
 
-December 7, 2026, Asia/Manila. **Local preparation PASS; public deployments NOT VERIFIED.**
+December 7, 2026, Asia/Manila. **Both public frontends PASS for observed public/
+signed-out checks; confirmed Auth, private CRUD and native release remain pending.**
 The previous source publication is complete: read-only `git ls-remote` matched
 `4e8e78ffa8c4b443899581220106dad5bea8dadc`. This phase changes deployment files
 only; it does not repeat previous commits or certify all seven hosted modules.
@@ -9,18 +10,21 @@ only; it does not repeat previous commits or certify all seven hosted modules.
 
 | Target | Actual state |
 | --- | --- |
-| Next.js `campus-guide` | User prepared GitHub `main`, root `next-app`, Next.js preset and Production/Preview public variables on the Import screen. CLI inspection confirms it is **not created yet**. |
-| Flutter `campus-guide-mobile` | Proposed separate static Vercel project; not created. Real release web app and responsive phone wrapper prepared locally. |
-| Public frontend URLs | Not assigned/verified. Project names are not evidence that a domain is available. |
+| Next.js `campus-guide` | Created/deployed by authenticated CLI/API after approval; GitHub `main`, root `next-app`, Next.js preset and both public variables for Production/Preview. READY. |
+| Flutter `campus-guide-mobile` | Separate actual prebuilt Flutter app with responsive phone wrapper. READY; no remote Flutter SDK required. |
+| Public frontend URLs | [Next.js](https://campus-guide-beryl.vercel.app), [Flutter](https://campus-guide-mobile.vercel.app). Verified in fresh Edge sessions after stopping local servers. |
 | Android | Existing `1.1.1+3` is debug-signed evaluation only. Private release signing absent; no connected Android device or emulator. No public release asset. |
 
-Vercel CLI 68.6.0 sign-in succeeded. Its available workspace listed only the
-unrelated existing portfolio project; nothing was changed there. Do not create
-a duplicate CampusGuide project if an import is completed separately.
+Vercel CLI 68.6.0 sign-in succeeded. Before creation its workspace listed only the
+unrelated portfolio; the user confirmed CampusGuide was still on Import. Approval
+then covered the two exact projects. The portfolio is untouched. Do not complete
+the old Import form and accidentally create another project.
 
-Request approval for exact project creation/public deployments and source push
-after reviewing local changes. Request separate approval for final GitHub Release
-publication and exact Supabase URL changes. Preserve confirmation, RLS, accounts
+The initial four deployment commits and corrective `4aedd44` were pushed with
+their explicit approvals. Additional local runtime/test/result commits require
+fresh push approval. Project creation/public deployment is approved/completed.
+Production Supabase URLs were separately approved and user-reported saved.
+Final GitHub Release publication remains separately gated. Preserve confirmation, RLS, accounts
 and all existing redirect entries. Do not deploy the entire working folder using
 an unreviewed upload manifest.
 
@@ -108,20 +112,21 @@ hash routing survives refresh. All static responses use `no-store` to avoid stal
 unhashed Dart/bootstrap/assets; missing assets remain 404. Same-origin framing
 is permitted while unrelated framing is denied.
 
-## Exact production authentication URL pattern
+## Exact production authentication URLs
 
-No production origins exist yet. Substitute **the actual verified HTTPS origins**
-after deployment; the following are patterns, not claimed live links:
+The user explicitly approved these settings and reports saving them in the
+existing Supabase project. This is user-operated evidence, not independent
+administrative dashboard inspection:
 
-- Site URL: the Next.js production origin, after explicit approval to replace the
-  existing local Site URL.
-- Next.js Redirect URL: `<actual-next-origin>/auth/callback`.
-- Flutter Web Redirect URL: `<actual-flutter-origin>/app/?campusguide_auth=callback`.
+- Site URL: `https://campus-guide-beryl.vercel.app`.
+- Next.js Redirect URL: `https://campus-guide-beryl.vercel.app/auth/callback`.
+- Flutter Web Redirect URL: `https://campus-guide-mobile.vercel.app/app/?campusguide_auth=callback`.
 - Preserve already approved Android: `com.campusguide.app://auth/callback`.
 - Preserve local previews and existing web callback entries, including
   `http://127.0.0.1:4300/?campusguide_auth=callback`.
 
-Do not add wildcard production redirects. Stable production aliases are the
+Use these canonical origins for registration and instructor links. Other Vercel
+aliases are not automatically approved Auth callbacks. Do not add wildcard production redirects. Stable production aliases are the
 instructor links; ephemeral Preview origins need their own reviewed callbacks if
 confirmation is to be tested there. Login itself needs no added redirect variable.
 The Android custom scheme uses the existing PKCE implementation; it is not a
@@ -192,9 +197,10 @@ either independently deployed browser application.
 - Candidate source secret scan: PASS, no findings. No secrets, keystores, APKs,
   private records or populated environment files are staged.
 
-Public deployments, actual email confirmation/login/personal CRUD across deployed
-origins, production-signed APK installation and download acceptance remain
-**NOT VERIFIED**. The current module report remains **4/7 achieved**; procedures
+Actual email confirmation/login/personal CRUD across deployed origins,
+production-signed APK installation and download acceptance remain
+**NOT VERIFIED**. Public frontends and public/signed-out acceptance now PASS.
+The current module report remains **4/7 achieved**; procedures
 facts/correction and confirmed-account Auth/private records are not fixed by
 hosting. No database/RLS/content changes are part of this phase.
 
@@ -214,7 +220,44 @@ tracked lockfile. The correction anchors `/package-lock.json` to the unused root
 file, preserves `next-app/package-lock.json`, and excludes native build caches,
 SDK sources and academic documents from Next.js deployment inputs. The actual
 Vercel dry-run lists 200 upload entries with no credential/privacy findings.
-Next.js publication is pending the corrected source and a successful cloud build.
+Corrective `4aedd44` was separately approved/pushed. Git integration built it
+successfully; deployment `dpl_GX6bUAJ3EMY7JReb7xB7WpBCKBQT` is READY and serves
+`https://campus-guide-beryl.vercel.app`. All nine browser checks pass at that
+primary public origin with local servers stopped. A mobile lazy-image check
+initially raced loading; polling image readiness corrected the test, not the app.
+The original broad Node engine range selected Node 26 despite project Node 24.
+Local commit `254fd0c` pins the tested Node 24 in package/lock metadata; `npm ci
+--dry-run` passes without dependency changes. Publication of this runtime pin and
+test commit `dbb015f` remains pending approval; the current live build uses Node 26.
+
+### Actual hosted authentication and email delivery
+
+The deployed Flutter Login form reached real Supabase and received HTTP 400
+`email_not_confirmed` for the existing dedicated account. The user then approved
+one controlled Register attempt using that same account. Actual deployed Flutter
+received HTTP 200, requested the exact Flutter production redirect and displayed
+the confirmation notice. Only one signup request was sent; no new dedicated
+account was authorized and no private records were written. An accepted request
+is not proof of delivery or confirmation.
+
+The user reports the correct inbox/Spam contains no email and Custom SMTP is
+disabled. No further email was sent. Production delivery is a blocker; the exact
+missing-message disposition has not been established from Auth/provider logs.
+Supabase's default SMTP restricts recipients and is not intended for public
+student registration. Email confirmation remains enabled, with no Auth bypass.
+
+Brevo Free is recommended for its current 300/day allowance and SMTP support.
+The user confirms control/authorization of a sender domain. Provider setup is
+guided separately; account/sender/domain verification and explicit hosted SMTP
+approval are still pending. SMTP credentials belong only in Supabase's hosted
+settings, never Vercel variables, Flutter defines, source or chat. After verified
+sender setup, request approval for the exact SMTP host/port/sender change, then
+one controlled confirmation test. Never resend automatically or manually confirm
+a user through an admin bypass.
+
+Sources checked December 7: [Supabase SMTP restrictions](https://supabase.com/docs/guides/auth/auth-smtp),
+[Brevo plans](https://help.brevo.com/hc/en-us/articles/208589409-About-Brevo-s-pricing-plans),
+[sender-domain authentication](https://help.brevo.com/hc/en-us/articles/12163873383186-Authenticate-your-domain-with-Brevo-Brevo-code-DKIM-DMARC).
 
 References: [Vercel prebuilt deployment](https://vercel.com/docs/cli/deploy),
 [Build Output API](https://vercel.com/docs/build-output-api/configuration),

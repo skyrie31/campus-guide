@@ -2,20 +2,30 @@
 
 CampusGuide helps freshmen, transferees and new DNSC students find campus offices, understand procedures and access school information. The original Flutter app is retained alongside a new Next.js web frontend and shared Supabase integration.
 
-## Independent deployment preparation — December 7
+## Independent public deployments — December 7
 
-Previous source publication is verified at `4e8e78f`. See the
+Deployment source through `4aedd44` is published. See the
 [deployment guide and actual acceptance limits](docs/INDEPENDENT_DEPLOYMENTS.md).
-Neither public frontend URL nor a production APK download is verified yet.
-New deployment commits require fresh approval before push/public deployment.
+Both frontends are public and independently tested with local servers stopped:
+
+- [Next.js website](https://campus-guide-beryl.vercel.app).
+- [Actual Flutter application](https://campus-guide-mobile.vercel.app).
+- [GitHub source](https://github.com/skyrie31/campus-guide) and
+  [genuine commit history](https://github.com/skyrie31/campus-guide/commits/main).
+
+No verified production APK download is published. Additional local runtime/test/
+result commits require fresh push approval; existing deployment approvals were
+used for the two exact projects and reviewed source commits.
 
 Next.js: Vercel project `campus-guide`, root `next-app`, Next.js preset, Node 24.x;
 Production/Preview need only `NEXT_PUBLIC_SUPABASE_URL` and
 `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, matching the reviewed public backend.
-The user is still on Import; the project has not been created. Local build,
-lint/types, 28 unit/security tests and nine production public-read browser checks pass.
+The CLI created the approved project; do not complete the old Import screen and
+create a duplicate. Build/lint/types, 28 unit/security tests and nine public
+production browser checks pass. Node 24 is pinned locally; the current cloud
+build still uses Node 26 until that additional commit is approved/pushed.
 
-Flutter Web is packaged independently for proposed project `campus-guide-mobile`:
+Flutter Web is deployed independently as `campus-guide-mobile`:
 
 ```powershell
 python scripts/build_flutter_site.py
@@ -35,8 +45,11 @@ For Android, run `python scripts/create_android_signing.py` yourself locally
 APK is not a production release. Actual native/Auth acceptance and publication
 approval are required before release preparation/public download activation.
 The website accepts only verified versioned GitHub asset metadata; no placeholder
-download is enabled. Exact production origins/Supabase callbacks will be recorded
-after approved deployment. Keep email confirmation and RLS enabled. Original
+download is enabled. Exact production Supabase URLs were separately approved and
+user-reported saved. Real Flutter Login still receives `email_not_confirmed`.
+One approved Register request received 200/correct redirect, but no email arrived.
+Custom SMTP is disabled; verified sender/provider setup is the next guided step.
+SMTP secrets belong only in hosted Supabase settings. Keep confirmation and RLS enabled. Original
 module acceptance remains 4/7; hosting does not resolve its remaining evidence/facts.
 
 ## Latest reviewed publication checkpoint

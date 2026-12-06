@@ -1,5 +1,31 @@
 # CampusGuide completion roadmap
 
+## December 7 actual public frontend result
+
+Both approved independent Vercel projects are READY. [Next.js](https://campus-guide-beryl.vercel.app)
+passes nine fresh-browser public/signed-out/invalid-callback/download-unavailable
+checks across three sizes. [Flutter](https://campus-guide-mobile.vercel.app) serves
+the exact verified static bytes with correct cache/security headers; framed
+synthetic PKCE/restart/default-clear/expired-link checks and touch landscape pass.
+Local servers were stopped before public acceptance. No native/hosted account
+success was inferred from these checks. Deployment source through `4aedd44` was
+approved/pushed; the lockfile upload exclusion was fixed after the first cloud
+build failed. Actual deployment/status details are in [the deployment guide](INDEPENDENT_DEPLOYMENTS.md).
+
+Production Auth URLs were approved and user-reported saved. A real dedicated
+Flutter login receives `email_not_confirmed`; one separately approved Register
+request received 200/correct production redirect. User checked the correct inbox/
+Spam with no delivery; Custom SMTP is disabled and no provider exists yet. Brevo
+Free and a controlled sender domain are the chosen setup path, guided one step at
+a time. No SMTP change or extra email is authorized yet. Keep confirmation/RLS.
+
+Additional local Node-24 pin, image-wait test and result documentation require
+push approval; the current successful cloud build selected Node 26 from the old
+broad engine range. Private Android signing/helper remains unexecuted; no native
+target exists, so production APK and GitHub asset stay pending. Module acceptance
+remains 4/7 with the same procedure/hosted-private-data gaps. Public links alone
+do not establish complete instructor submission readiness.
+
 ## December 7 independent deployment preparation
 
 Previous source publication independently matches `4e8e78f`. Local work packages
