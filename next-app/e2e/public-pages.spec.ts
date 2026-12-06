@@ -103,6 +103,21 @@ test("location search, categories, route geometry, zoom, pan, reset and fullscre
     .getByRole("button", { name: "Full-screen map", exact: true })
     .click();
   await expect(map).toHaveClass(/fullscreen/);
+  expect(
+    await map.evaluate((element) => {
+      const bounds = element.getBoundingClientRect();
+      return [0.1, 0.5, 0.9].every((x) =>
+        [24, bounds.height * 0.5, bounds.height * 0.95].every((y) => {
+          const top = document.elementFromPoint(
+            bounds.x + bounds.width * x,
+            bounds.y + y,
+          );
+          return top !== null && element.contains(top);
+        }),
+      );
+    }),
+    "Expanded map must cover the header and outside route instructions",
+  ).toBe(true);
   await page.screenshot({ path: `test-results/${info.project.name}-map.png` });
   await page.keyboard.press("Escape");
   await expect(map).not.toHaveClass(/fullscreen/);

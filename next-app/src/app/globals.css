@@ -1482,6 +1482,11 @@ form {
   top: 115px;
   min-width: 0;
 }
+/* Sticky columns create a stacking context. Raise it only while its map is
+   expanded so page navigation and route steps cannot paint over the map. */
+.campus-map-column:has(.map.fullscreen) {
+  z-index: 700;
+}
 .map {
   background: #fff;
   border: 1px solid var(--border);
