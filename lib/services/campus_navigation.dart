@@ -166,7 +166,7 @@ class CampusGraph {
     if (!valid) return unavailable();
     final first =
             destinations[from] ?? (from == data['defaultStart'] ? from : null),
-        last = destinations[to];
+        last = destinations[to] ?? (to == data['defaultStart'] ? to : null);
     final active = {for (final n in nodes.where((n) => n.enabled)) n.id: n};
     if (first == null ||
         last == null ||

@@ -46,6 +46,7 @@ class FakeBackend {
 
   final trace = <String>[];
   Completer<void>? pauseNotesForA;
+  Completer<void>? pauseNavigation;
   final favorites = <String, Set<String>>{
     a: {'LOC001'},
     b: {'LOC002'},
@@ -167,6 +168,14 @@ class FakeBackend {
     if (request.url.path.endsWith('/campus_content')) {
       // No hosted traffic or model replacement during app startup widgets.
       return respond([], 400);
+    }
+    if (request.url.path.contains('/campus_nav_') ||
+        request.url.path.endsWith('/campus_location_navigation')) {
+      if (pauseNavigation != null) await pauseNavigation!.future;
+      return respond({
+        'code': 'PGRST205',
+        'message': 'Isolated missing relation',
+      }, 404);
     }
 
     final token =

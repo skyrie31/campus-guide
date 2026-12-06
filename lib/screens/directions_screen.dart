@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import 'dart:async';
-
 import '../services/backend_service.dart';
 import '../services/catalog_state.dart';
 
@@ -18,8 +16,8 @@ class DirectionsScreen extends StatefulWidget {
   final String destinationId, startId;
   const DirectionsScreen({
     super.key,
-    this.destinationId = 'LOC002',
-    this.startId = 'REF',
+    this.destinationId = '',
+    this.startId = '',
   });
   @override
   State<DirectionsScreen> createState() => _DirectionsScreenState();
@@ -29,21 +27,37 @@ class _DirectionsScreenState extends State<DirectionsScreen> {
   late String from = widget.startId, to = widget.destinationId;
   CampusRoute? route;
   bool refreshing = false;
+  int request = 0, mapRevision = 0;
+  bool get canRoute => from.isNotEmpty && to.isNotEmpty && from != to;
   @override
   void initState() {
     super.initState();
-    if (BackendService.signedIn) unawaited(refreshRoute());
+    bool known(String id) =>
+        id == 'REF' || SampleDataService.locations.any((x) => x.id == id);
+    if (!known(from)) from = '';
+    if (!known(to) || from == to) to = '';
+  }
+
+  void invalidateRoute() {
+    request++;
+    refreshing = false;
+    route = null;
   }
 
   Future<void> refreshRoute() async {
-    if (refreshing) return;
+    if (refreshing || !canRoute) return;
     final owner = BackendService.requireUser();
+    final version = ++request;
     setState(() {
       refreshing = true;
       route = null;
     });
     await CatalogState.refreshNavigation();
-    if (!mounted || owner != BackendService.currentUser?.id) return;
+    if (!mounted ||
+        version != request ||
+        owner != BackendService.currentUser?.id) {
+      return;
+    }
     setState(() {
       refreshing = false;
       getRoute();
@@ -57,21 +71,16 @@ class _DirectionsScreenState extends State<DirectionsScreen> {
     route = CampusNavigation.route(
       from,
       to,
-      location?.name ?? 'your destination',
+      to == 'REF'
+          ? 'Printed YOU ARE HERE reference'
+          : location?.name ?? 'your destination',
     );
   }
 
   @override
   Widget build(BuildContext context) => AuthenticatedContent(
     builder: (context) {
-      final locations = SampleDataService.locations,
-          starts = locations
-              .where(
-                (x) =>
-                    CampusNavigation.current?.destinations.containsKey(x.id) ??
-                    false,
-              )
-              .toList();
+      final locations = SampleDataService.locations;
       final destination = locations.where((x) => x.id == to).firstOrNull;
       return Scaffold(
         appBar: AppBar(title: const Text('Walking directions')),
@@ -87,62 +96,69 @@ class _DirectionsScreenState extends State<DirectionsScreen> {
               const SizedBox(height: 24),
               DropdownButtonFormField<String>(
                 key: ValueKey('start-$from'),
-                initialValue: starts.any((x) => x.id == from) ? from : 'REF',
+                initialValue: from.isEmpty ? null : from,
+                hint: const Text('Select starting location'),
                 isExpanded: true,
                 decoration: const InputDecoration(
                   labelText: 'Starting location',
                 ),
                 items: [
-                  const DropdownMenuItem(
+                  DropdownMenuItem(
                     value: 'REF',
-                    child: Text('Printed YOU ARE HERE reference'),
+                    enabled: to != 'REF',
+                    child: const Text('Printed YOU ARE HERE reference'),
                   ),
-                  for (final x in starts)
+                  for (final x in locations)
                     DropdownMenuItem(
                       value: x.id,
+                      enabled: x.id != to,
                       child: Text(x.name, overflow: TextOverflow.ellipsis),
                     ),
                 ],
                 onChanged: (value) => setState(() {
-                  from = value!;
-                  route = null;
+                  if (value == null || value == to) return;
+                  from = value;
+                  invalidateRoute();
                 }),
               ),
               Align(
                 alignment: Alignment.centerRight,
                 child: IconButton(
                   tooltip: 'Swap start and destination',
-                  onPressed:
-                      from == 'REF' ||
-                          !(CampusNavigation.current?.destinations.containsKey(
-                                to,
-                              ) ??
-                              false)
+                  onPressed: !canRoute
                       ? null
                       : () => setState(() {
                           final previous = from;
                           from = to;
                           to = previous;
-                          route = null;
+                          invalidateRoute();
                         }),
                   icon: const Icon(Icons.swap_vert),
                 ),
               ),
               DropdownButtonFormField<String>(
                 key: ValueKey('destination-$to'),
-                initialValue: to,
+                initialValue: to.isEmpty ? null : to,
+                hint: const Text('Select destination'),
                 isExpanded: true,
                 decoration: const InputDecoration(labelText: 'Destination'),
                 items: [
+                  DropdownMenuItem(
+                    value: 'REF',
+                    enabled: from != 'REF',
+                    child: const Text('Printed YOU ARE HERE reference'),
+                  ),
                   for (final x in locations)
                     DropdownMenuItem(
                       value: x.id,
+                      enabled: x.id != from,
                       child: Text(x.name, overflow: TextOverflow.ellipsis),
                     ),
                 ],
                 onChanged: (value) => setState(() {
-                  to = value!;
-                  route = null;
+                  if (value == null || value == from) return;
+                  to = value;
+                  invalidateRoute();
                 }),
               ),
               const SizedBox(height: 16),
@@ -151,14 +167,19 @@ class _DirectionsScreenState extends State<DirectionsScreen> {
                 runSpacing: 10,
                 children: [
                   FilledButton.icon(
-                    onPressed: refreshing ? null : refreshRoute,
+                    onPressed: refreshing || !canRoute ? null : refreshRoute,
                     icon: const Icon(Icons.directions_walk),
                     label: Text(
                       refreshing ? 'Refreshing paths…' : 'Get Directions',
                     ),
                   ),
                   OutlinedButton(
-                    onPressed: () => setState(() => route = null),
+                    onPressed: () => setState(() {
+                      from = '';
+                      to = '';
+                      invalidateRoute();
+                      mapRevision++;
+                    }),
                     child: const Text('Clear Route'),
                   ),
                 ],
@@ -167,17 +188,19 @@ class _DirectionsScreenState extends State<DirectionsScreen> {
               CampusSurface(
                 padding: EdgeInsets.zero,
                 child: NavigationMap(
-                  key: ValueKey('$from:$to:${route?.status}'),
+                  key: ValueKey('$mapRevision:$from:$to:${route?.status}'),
                   route: route,
-                  selectedId: to,
+                  selectedId: to.isEmpty ? null : to,
                 ),
               ),
               TextButton.icon(
                 onPressed: () => Navigator.push(
                   context,
                   MaterialPageRoute<void>(
-                    builder: (_) =>
-                        FullScreenMapScreen(route: route, selectedId: to),
+                    builder: (_) => FullScreenMapScreen(
+                      route: route,
+                      selectedId: to.isEmpty ? null : to,
+                    ),
                   ),
                 ),
                 icon: const Icon(Icons.fullscreen),

@@ -348,7 +348,11 @@ export function CampusMap({
               route.steps.map((step) => {
                 const p = route.points[step.startIndex];
                 return (
-                  <g key={step.number} pointerEvents="none">
+                  <g
+                    key={step.number}
+                    data-route-step={step.number}
+                    pointerEvents="none"
+                  >
                     <circle
                       cx={p.x * 1024}
                       cy={p.y * 589}

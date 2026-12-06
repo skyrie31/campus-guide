@@ -29,11 +29,10 @@ export default async function Campus({
             : undefined
         }
         initialStart={
-          query.from && locations.some((x) => x.id === query.from)
+          query.from === "REF" || locations.some((x) => x.id === query.from)
             ? query.from
-            : "REF"
+            : undefined
         }
-        autoRoute={!!query.to}
       />
     </>
   );

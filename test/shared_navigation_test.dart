@@ -49,6 +49,16 @@ void main() {
     final graph = CampusNavigation.current!;
     expect(graph.valid, true);
     final route = graph.route('REF', 'LOC002', 'Library / LIRC');
+    final reverse = graph.route(
+      'LOC002',
+      'REF',
+      'Printed YOU ARE HERE reference',
+    );
+    expect(reverse.status, 'available');
+    expect(
+      reverse.points.map((n) => n.id),
+      route.points.reversed.map((n) => n.id),
+    );
     expect(route.status, 'available');
     expect(route.points.map((n) => n.id), [
       'REF',

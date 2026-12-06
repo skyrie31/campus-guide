@@ -15,7 +15,7 @@ test("all seven required web widths have loaded media, aligned routes and usable
     "The test explicitly controls all seven sizes.",
   );
   test.setTimeout(240000);
-  const out = resolve("../docs/verification/web-expansion");
+  const out = resolve("test-results/layout-matrix");
   mkdirSync(out, { recursive: true });
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
@@ -64,6 +64,12 @@ test("all seven required web widths have loaded media, aligned routes and usable
         `${name} missing image`,
       ).toBe(true);
       if (name === "campus") {
+        await page
+          .getByLabel("Starting location", { exact: true })
+          .selectOption("REF");
+        await page
+          .getByRole("button", { name: "Get Directions", exact: true })
+          .click();
         await expect(page.locator("[data-testid=walking-route]")).toBeVisible();
         expect(
           await page.locator(".map-stage").evaluate((el) => {

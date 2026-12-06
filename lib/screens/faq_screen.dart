@@ -186,7 +186,7 @@ class _FaqScreenState extends State<FaqScreen> {
                         MaterialPageRoute<void>(
                           builder: (_) => DirectionsScreen(
                             destinationId: _structured!.locationId!,
-                            startId: _structured!.startId ?? 'REF',
+                            startId: _structured!.startId ?? '',
                           ),
                         ),
                       ),

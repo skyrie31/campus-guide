@@ -13,7 +13,7 @@ test.beforeEach(async ({ page, request }) => {
   });
 });
 
-test("western, southern and northern routes, live swapping, reference reversal and map alignment", async ({
+test("western, southern and northern routes, explicit swapping, reference reversal and map alignment", async ({
   page,
 }, info) => {
   const errors: string[] = [];
@@ -41,6 +41,10 @@ test("western, southern and northern routes, live swapping, reference reversal a
       .click();
     await expect(start).toHaveValue(to);
     await expect(destination).toHaveValue(from);
+    await expect(page.getByTestId("walking-route")).toHaveCount(0);
+    await page
+      .getByRole("button", { name: "Get Directions", exact: true })
+      .click();
     await expect(page.getByTestId("walking-route")).toBeVisible();
     await expect(page.locator(".route-steps li").last()).toContainText(
       `location ${Number(from.slice(3))}`,
@@ -48,6 +52,10 @@ test("western, southern and northern routes, live swapping, reference reversal a
   }
   await page.goto("/campus?from=LOC064&to=REF");
   await expect(destination).toHaveValue("REF");
+  await expect(page.getByTestId("walking-route")).toHaveCount(0);
+  await page
+    .getByRole("button", { name: "Get Directions", exact: true })
+    .click();
   await expect(page.getByTestId("walking-route")).toBeVisible();
   await expect(page.locator(".route-steps li").last()).toContainText(
     "printed YOU ARE HERE",
@@ -57,6 +65,10 @@ test("western, southern and northern routes, live swapping, reference reversal a
     .click();
   await expect(start).toHaveValue("REF");
   await expect(destination).toHaveValue("LOC064");
+  await expect(page.getByTestId("walking-route")).toHaveCount(0);
+  await page
+    .getByRole("button", { name: "Get Directions", exact: true })
+    .click();
   await expect(page.getByTestId("walking-route")).toBeVisible();
   await page.getByRole("button", { name: "Reset map", exact: true }).click();
   const aligned = await page.getByTestId("map-stage").evaluate((stage) => {
@@ -76,11 +88,9 @@ test("western, southern and northern routes, live swapping, reference reversal a
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   ).toBe(true);
-  await page
-    .locator(".campus-layout")
-    .screenshot({
-      path: `test-results/${info.project.name}-locator-completion.png`,
-    });
+  await page.locator(".campus-layout").screenshot({
+    path: `test-results/${info.project.name}-locator-completion.png`,
+  });
   expect(errors).toEqual([]);
 });
 
@@ -88,6 +98,9 @@ test("shared cottage lanes and all seven unmarked approaches give honest positio
   page,
 }) => {
   await page.goto("/campus?from=LOC033&to=LOC038");
+  await page
+    .getByRole("button", { name: "Get Directions", exact: true })
+    .click();
   await expect(page.locator(".route-results")).toContainText(
     "does not imply the same building",
   );

@@ -74,6 +74,10 @@ test("location search, categories, route geometry, zoom, pan, reset and fullscre
   await page.getByRole("button", { name: "All", exact: true }).click();
   await expect(page.locator(".location-row")).toHaveCount(65);
   await page
+    .getByLabel("Starting location", { exact: true })
+    .selectOption("REF");
+  await page.getByLabel("Destination", { exact: true }).selectOption("LOC002");
+  await page
     .getByRole("button", { name: "Get Directions", exact: true })
     .click();
   await expect(page.locator("[data-testid=walking-route]")).toBeVisible();
@@ -186,10 +190,26 @@ test("refreshing map data honors a newly published synthetic path closure", asyn
 }) => {
   await request.post(fixtureUrl + "/fixture/reset");
   await page.goto("/campus?to=LOC002");
+  await page
+    .getByLabel("Starting location", { exact: true })
+    .selectOption("REF");
+  await page
+    .getByRole("button", { name: "Get Directions", exact: true })
+    .click();
   await expect(page.locator("[data-testid=walking-route]")).toBeVisible();
   await request.post(fixtureUrl + "/fixture/close-path");
   await page
     .getByRole("button", { name: "Refresh map data", exact: true })
+    .click();
+  await expect(
+    page.getByRole("button", { name: "Refresh map data", exact: true }),
+  ).toBeEnabled();
+  await expect(page.locator("[data-testid=walking-route]")).toHaveCount(0);
+  await page
+    .getByLabel("Starting location", { exact: true })
+    .selectOption("REF");
+  await page
+    .getByRole("button", { name: "Get Directions", exact: true })
     .click();
   await expect(page.locator(".route-results")).toContainText(
     "Walking directions are not yet available",

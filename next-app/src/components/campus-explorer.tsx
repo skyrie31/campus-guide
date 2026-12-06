@@ -16,15 +16,13 @@ import { SourceInfo } from "./source-info";
 export function CampusExplorer({
   items,
   graph,
-  initialDestination = "LOC002",
-  initialStart = "REF",
-  autoRoute = false,
+  initialDestination = "",
+  initialStart = "",
 }: {
   items: Content[];
   graph: NavigationGraph | null;
   initialDestination?: string;
   initialStart?: string;
-  autoRoute?: boolean;
 }) {
   const router = useRouter(),
     [refreshing, startRefresh] = useTransition();
@@ -32,17 +30,12 @@ export function CampusExplorer({
     [category, setCategory] = useState("All"),
     [selected, setSelected] = useState(initialDestination),
     [from, setFrom] = useState(initialStart),
-    [to, setTo] = useState(initialDestination),
-    [route, setRoute] = useState<WalkingRoute | null>(() =>
-      autoRoute
-        ? walkingRoute(
-            graph,
-            initialStart,
-            initialDestination,
-            items.find((x) => x.id === initialDestination)?.title,
-          )
-        : null,
-    );
+    [to, setTo] = useState(
+      initialDestination === initialStart ? "" : initialDestination,
+    ),
+    [route, setRoute] = useState<WalkingRoute | null>(null),
+    [mapRevision, setMapRevision] = useState(0);
+  const canRoute = !!from && !!to && from !== to;
   const item = items.find((x) => x.id === selected),
     destination = items.find((x) => x.id === to),
     destinationLabel =
@@ -56,9 +49,22 @@ export function CampusExplorer({
     [items, query, category],
   );
   const select = (id: string) => {
+    if (id === from) return;
     setSelected(id);
     setTo(id);
     setRoute(null);
+  };
+  const clearRoute = () => {
+    setFrom("");
+    setTo("");
+    setSelected("");
+    setRoute(null);
+    setMapRevision((value) => value + 1);
+    // Do not let a later map-data refresh restore a cleared contextual link.
+    const url = new URL(window.location.href);
+    url.searchParams.delete("from");
+    url.searchParams.delete("to");
+    window.history.replaceState(null, "", url);
   };
   return (
     <>
@@ -82,9 +88,7 @@ export function CampusExplorer({
       <div className="campus-layout">
         <div className="campus-map-column">
           <CampusMap
-            key={
-              route ? `${route.from}:${route.to}:${route.status}` : "explore"
-            }
+            key={`${mapRevision}:${route ? `${route.from}:${route.to}:${route.status}` : "explore"}`}
             locations={items}
             graph={graph}
             route={route}
@@ -114,6 +118,7 @@ export function CampusExplorer({
           <form
             onSubmit={(event) => {
               event.preventDefault();
+              if (!canRoute) return;
               setSelected(to);
               setRoute(walkingRoute(graph, from, to, destination?.title));
             }}
@@ -123,13 +128,17 @@ export function CampusExplorer({
               id="route-start"
               value={from}
               onChange={(event) => {
+                if (event.target.value === to) return;
                 setFrom(event.target.value);
                 setRoute(null);
               }}
             >
-              <option value="REF">Printed YOU ARE HERE reference</option>
+              <option value="">Select starting location</option>
+              <option value="REF" disabled={to === "REF"}>
+                Printed YOU ARE HERE reference
+              </option>
               {items.map((x) => (
-                <option key={x.id} value={x.id}>
+                <option key={x.id} value={x.id} disabled={x.id === to}>
                   {x.title}
                   {graph?.destinations[x.id] ? "" : " — map position only"}
                 </option>
@@ -143,20 +152,12 @@ export function CampusExplorer({
                 type="button"
                 className="icon-button"
                 aria-label="Swap starting location and destination"
+                disabled={!canRoute}
                 onClick={() => {
                   setFrom(to);
                   setTo(from);
                   setSelected(from);
-                  setRoute(
-                    route
-                      ? walkingRoute(
-                          graph,
-                          to,
-                          from,
-                          items.find((x) => x.id === from)?.title,
-                        )
-                      : null,
-                  );
+                  setRoute(null);
                 }}
               >
                 <Icon name="swap" size={17} />
@@ -170,16 +171,22 @@ export function CampusExplorer({
                 select(event.target.value);
               }}
             >
-              <option value="REF">Printed YOU ARE HERE reference</option>
+              <option value="">Select destination</option>
+              <option value="REF" disabled={from === "REF"}>
+                Printed YOU ARE HERE reference
+              </option>
               {items.map((x) => (
-                <option value={x.id} key={x.id}>
+                <option value={x.id} key={x.id} disabled={x.id === from}>
                   {x.title}
                 </option>
               ))}
             </select>
-            <button className="route-submit" disabled={!destinationLabel}>
+            <button className="route-submit" disabled={!canRoute}>
               <Icon name="route" size={18} />
               Get Directions
+            </button>
+            <button type="button" className="text-button" onClick={clearRoute}>
+              Clear Route
             </button>
           </form>
           {route && (
@@ -190,9 +197,6 @@ export function CampusExplorer({
                     ? "Your walking guide"
                     : "Map reference"}
                 </h3>
-                <button className="text-button" onClick={() => setRoute(null)}>
-                  Clear Route
-                </button>
               </div>
               <p className="fine-print">
                 From{" "}
