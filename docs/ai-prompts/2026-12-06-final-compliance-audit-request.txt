@@ -1,0 +1,234 @@
+# CampusGuide — Final Project Compliance Audit and Completion Assessment
+
+Act as a senior software engineer, quality assurance specialist, and academic project evaluator.
+
+Determine whether our existing CampusGuide project has fully achieved the requirements of our approved project proposal and IT415 Final Project Guidelines.
+
+Use these documents as the primary basis for evaluation:
+- FINAL_TERM_PROJECTPROPOSAL.pdf
+- IT415-Final Project Guidelines.pdf
+- Official Project Scope Submission, if available
+- AGENTS.md
+- docs/COMPLETION_ROADMAP.md
+- Existing testing and AI-assisted development documentation
+
+Do not immediately implement new features or redesign the application. Perform a complete audit first.
+
+## 1. Inspect the entire system
+
+Review:
+- Flutter mobile application.
+- Next.js web application.
+- Hosted Supabase database.
+- Authentication and authorization.
+- Database relationships and RLS policies.
+- Existing campus data.
+- GitHub repository and commit history.
+- Vercel deployment configuration.
+- Android release APK.
+- README and project documentation.
+- AI-assisted development records.
+- Existing automated and manual testing evidence.
+
+## 2. Verify all seven official system modules
+
+Evaluate each module in both Flutter and Next.js:
+
+1. User Authentication Module.
+2. Home and Navigation Module.
+3. Campus Map and Location Module.
+4. Student Procedures Module.
+5. Ask Campus / FAQ Module.
+6. School Information Module.
+7. Favorites and Personal Notes Module.
+
+Verify actual functionality, not merely the existence of source code.
+
+Include existing enhancements such as campus walking directions, numbered location markers, account customization, logout confirmation, profile notifications, and personal notes presentation.
+
+## 3. Verify the official technical requirements
+
+Check whether CampusGuide satisfies every requirement in the IT415 guidelines:
+
+- Working registration, login, and logout.
+- Authentication and authorization.
+- At least three related database tables with foreign keys.
+- Secure Row Level Security or equivalent access control.
+- Complete Create, Read, Update, and Delete operations through the frontend.
+- All approved project modules present and working.
+- Organized, responsive, and usable interfaces.
+- Clear success, loading, empty, and error feedback.
+- Working public deployment.
+- Correct production environment configuration.
+- GitHub integration.
+- README containing project description, local setup instructions, and required environment variables.
+
+Verify that Flutter and Next.js use the same Supabase backend.
+
+Verify that the recurring Flutter Supabase configuration error is resolved in the actual release APK, not merely hidden from the interface.
+
+## 4. Evaluate against the official grading rubric
+
+Use the following eight criteria from Section IX of the IT415 Final Project Guidelines:
+
+- Overall Functionality and Requirements — 20 points.
+- Next.js Application Development — 15 points.
+- Supabase Integration and Data Management — 15 points.
+- GitHub Collaboration and Version Control — 10 points.
+- Vercel Deployment and Configuration — 10 points.
+- AI-Assisted Development and Prompt Quality — 10 points.
+- Code Quality, Testing, and Debugging — 10 points.
+- Presentation and Technical Demonstration — 10 points.
+
+For each criterion, provide:
+- Official requirement.
+- Current implementation.
+- Actual supporting evidence.
+- Completion status.
+- Remaining deficiencies.
+- Necessary improvements.
+
+Provide an evidence-based estimated rubric score out of 100, clearly identified as a self-assessment rather than an official instructor grade.
+
+Do not invent the Next.js and Supabase bonus amount.
+
+## 5. Verify GitHub requirements
+
+Inspect the actual commit history.
+
+Confirm:
+- Real incremental development progress.
+- Clear and specific commit messages.
+- Meaningful setup, feature, fix, testing, and documentation commits.
+- Evidence of actual team collaboration where applicable.
+- No exposed credentials or private files.
+- Working repository link.
+- Latest completed changes published.
+
+Do not fabricate commits or rewrite existing history.
+
+## 6. Verify AI-assisted development documentation
+
+Confirm that at least six genuine AI prompt records exist.
+
+Ensure the records cover:
+- Initial project or page scaffolding.
+- Frontend implementation.
+- Backend/database implementation.
+- Debugging or refactoring.
+
+Each record must contain:
+- Actual prompt.
+- Purpose.
+- AI tool used.
+- Evaluation of the response.
+- Reason for the evaluation.
+- Actual modifications made before using the output.
+
+Verify that ChatGPT and OpenAI Codex usage are documented honestly.
+
+Identify missing records or incomplete evaluations without fabricating evidence.
+
+## 7. Verify production readiness
+
+Check:
+- Actual public Next.js deployment.
+- Production authentication.
+- Hosted Supabase connectivity.
+- Environment variables.
+- Protected routes.
+- Frontend CRUD operations.
+- Responsive desktop and mobile layouts.
+- Android release APK configuration.
+- APK signing and installation status.
+- Functional Download App button.
+- Cross-platform account and saved-record synchronization.
+
+Clearly distinguish verified production functionality from local, simulated, or untested functionality.
+
+Do not claim successful Android installation if only an APK build was performed.
+
+Do not claim physical campus route verification if directions were generated only from the map.
+
+## 8. Verify Week 17 deliverables
+
+Check the availability and completeness of:
+- Live deployment link.
+- GitHub repository link.
+- AI-assisted development documentation.
+- Brief project documentation or README.
+- Official Project Scope Submission.
+- Pre-recorded presentation video.
+
+Prepare a presentation outline following the exact order required by Section X:
+
+1. Title.
+2. Description.
+3. Official Modules Covered in Our System.
+4. Technologies Used — Front End and Back End.
+5. GitHub Integration and Deployment.
+
+Identify deliverables requiring manual action from our team.
+
+## 9. Classify all requirements
+
+Use these statuses:
+
+- PASSED — Implemented and verified with actual evidence.
+- PARTIAL — Implemented but incomplete or insufficiently verified.
+- FAILED — Missing or not working.
+- BLOCKED — Requires manual action, approval, or unavailable resources.
+- NOT REQUIRED — Optional enhancement outside the approved requirements.
+
+Create a compliance matrix showing every requirement, its status, supporting evidence, and required action.
+
+## 10. Final completion decision
+
+After completing the audit, provide one of these conclusions:
+
+A. COMPLETE AND READY FOR SUBMISSION
+
+All mandatory technical requirements and submission deliverables have been verified. No further development is necessary.
+
+B. DEVELOPMENT COMPLETE — SUBMISSION PREPARATION REMAINING
+
+The application satisfies its technical requirements, but deployment verification, documentation, presentation, or other submission activities remain.
+
+C. NOT YET COMPLETE
+
+Mandatory functionality or technical requirements remain missing, broken, or unverified.
+
+If the project is complete, stop adding features and recommend final submission preparation.
+
+If the project is incomplete, provide a prioritized list of only the necessary improvements:
+
+- Critical: prevents submission or core functionality.
+- High: required by the official guidelines.
+- Medium: affects reliability or usability.
+- Optional: not necessary for submission.
+
+Do not recommend unnecessary redesigns or unrelated features.
+
+## 11. Final report
+
+Create docs/FINAL_PROJECT_COMPLIANCE_AUDIT.md containing:
+- Overall completion decision.
+- Official requirements compliance matrix.
+- Seven-module verification matrix.
+- Estimated rubric assessment.
+- Actual testing evidence.
+- GitHub verification.
+- Deployment verification.
+- AI documentation verification.
+- Submission deliverables checklist.
+- Remaining blockers.
+- Minimum necessary improvements.
+- Recommended next action.
+
+Do not fabricate results, test evidence, deployment links, commit history, or completed functionality.
+
+Perform the audit first and wait for my approval before implementing additional improvements.
+
+Keep the final response concise and focus on whether CampusGuide is ready for final submission.
+
+Our goal is to finish the project successfully, not continuously expand its scope.

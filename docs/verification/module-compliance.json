@@ -1,0 +1,823 @@
+{
+  "auditDate": "2026-12-06",
+  "timezone": "Asia/Manila",
+  "sourceCommit": "8ca4dd2c5938850788aa433bea331c9406b1c51b",
+  "freshChecks": {
+    "flutterAnalyze": "PASSED",
+    "flutterTests": {
+      "passed": 76,
+      "skipped": 4
+    },
+    "flutterSdkAndHostedRead": {
+      "passed": 5,
+      "skipped": 1
+    },
+    "webLint": "PASSED",
+    "webTypecheck": "PASSED",
+    "webBuild": "PASSED",
+    "webUnitDatabaseTests": {
+      "passed": 24,
+      "failed": 0
+    },
+    "isolatedBrowserTests": {
+      "passed": 97,
+      "skipped": 2,
+      "failed": 0,
+      "viewports": [
+        "1440x1000",
+        "768x1024",
+        "390x664"
+      ],
+      "cases": [
+        {
+          "project": "desktop",
+          "title": "Account confirmations stay centered after scrolling, fit short screens and lock background scrolling",
+          "status": "passed"
+        },
+        {
+          "project": "tablet",
+          "title": "Account confirmations stay centered after scrolling, fit short screens and lock background scrolling",
+          "status": "passed"
+        },
+        {
+          "project": "mobile",
+          "title": "Account confirmations stay centered after scrolling, fit short screens and lock background scrolling",
+          "status": "passed"
+        },
+        {
+          "project": "desktop",
+          "title": "actual user profile, edit/save and refresh synchronize dashboard/navigation display",
+          "status": "passed"
+        },
+        {
+          "project": "tablet",
+          "title": "actual user profile, edit/save and refresh synchronize dashboard/navigation display",
+          "status": "passed"
+        },
+        {
+          "project": "mobile",
+          "title": "actual user profile, edit/save and refresh synchronize dashboard/navigation display",
+          "status": "passed"
+        },
+        {
+          "project": "desktop",
+          "title": "unsaved edits require confirmation for Cancel, navigation and browser Back",
+          "status": "passed"
+        },
+        {
+          "project": "tablet",
+          "title": "unsaved edits require confirmation for Cancel, navigation and browser Back",
+          "status": "passed"
+        },
+        {
+          "project": "mobile",
+          "title": "unsaved edits require confirmation for Cancel, navigation and browser Back",
+          "status": "passed"
+        },
+        {
+          "project": "desktop",
+          "title": "private avatar upload/removal and invalid image validation",
+          "status": "passed"
+        },
+        {
+          "project": "tablet",
+          "title": "private avatar upload/removal and invalid image validation",
+          "status": "passed"
+        },
+        {
+          "project": "mobile",
+          "title": "private avatar upload/removal and invalid image validation",
+          "status": "passed"
+        },
+        {
+          "project": "desktop",
+          "title": "secure password and email updates require current credentials and preserve pending verification",
+          "status": "passed"
+        },
+        {
+          "project": "tablet",
+          "title": "secure password and email updates require current credentials and preserve pending verification",
+          "status": "passed"
+        },
+        {
+          "project": "mobile",
+          "title": "secure password and email updates require current credentials and preserve pending verification",
+          "status": "passed"
+        },
+        {
+          "project": "desktop",
+          "title": "logout Cancel keeps session; confirmation clears private UI and prevents protected Back access",
+          "status": "passed"
+        },
+        {
+          "project": "tablet",
+          "title": "logout Cancel keeps session; confirmation clears private UI and prevents protected Back access",
+          "status": "passed"
+        },
+        {
+          "project": "mobile",
+          "title": "logout Cancel keeps session; confirmation clears private UI and prevents protected Back access",
+          "status": "passed"
+        },
+        {
+          "project": "desktop",
+          "title": "failed logout reports a readable error and switching owners clears private profile",
+          "status": "passed"
+        },
+        {
+          "project": "tablet",
+          "title": "failed logout reports a readable error and switching owners clears private profile",
+          "status": "passed"
+        },
+        {
+          "project": "mobile",
+          "title": "failed logout reports a readable error and switching owners clears private profile",
+          "status": "passed"
+        },
+        {
+          "project": "desktop",
+          "title": "protected personal records require authentication without guest entry",
+          "status": "passed"
+        },
+        {
+          "project": "tablet",
+          "title": "protected personal records require authentication without guest entry",
+          "status": "passed"
+        },
+        {
+          "project": "mobile",
+          "title": "protected personal records require authentication without guest entry",
+          "status": "passed"
+        },
+        {
+          "project": "desktop",
+          "title": "guest save prompt keeps browsing and opens the selected account mode",
+          "status": "passed"
+        },
+        {
+          "project": "tablet",
+          "title": "guest save prompt keeps browsing and opens the selected account mode",
+          "status": "passed"
+        },
+        {
+          "project": "mobile",
+          "title": "guest save prompt keeps browsing and opens the selected account mode",
+          "status": "passed"
+        },
+        {
+          "project": "desktop",
+          "title": "account mode links switch forms without offering a guest bypass",
+          "status": "passed"
+        },
+        {
+          "project": "tablet",
+          "title": "account mode links switch forms without offering a guest bypass",
+          "status": "passed"
+        },
+        {
+          "project": "mobile",
+          "title": "account mode links switch forms without offering a guest bypass",
+          "status": "passed"
+        },
+        {
+          "project": "desktop",
+          "title": "missing or invalid confirmation codes produce a safe error",
+          "status": "passed"
+        },
+        {
+          "project": "tablet",
+          "title": "missing or invalid confirmation codes produce a safe error",
+          "status": "passed"
+        },
+        {
+          "project": "mobile",
+          "title": "missing or invalid confirmation codes produce a safe error",
+          "status": "passed"
+        },
+        {
+          "project": "desktop",
+          "title": "invalid registration inputs make no signup request",
+          "status": "passed"
+        },
+        {
+          "project": "tablet",
+          "title": "invalid registration inputs make no signup request",
+          "status": "passed"
+        },
+        {
+          "project": "mobile",
+          "title": "invalid registration inputs make no signup request",
+          "status": "passed"
+        },
+        {
+          "project": "desktop",
+          "title": "mocked login rejection releases the loading state",
+          "status": "passed"
+        },
+        {
+          "project": "tablet",
+          "title": "mocked login rejection releases the loading state",
+          "status": "passed"
+        },
+        {
+          "project": "mobile",
+          "title": "mocked login rejection releases the loading state",
+          "status": "passed"
+        },
+        {
+          "project": "desktop",
+          "title": "balanced centered forms, in-field independent eye controls and full-width actions",
+          "status": "passed"
+        },
+        {
+          "project": "tablet",
+          "title": "balanced centered forms, in-field independent eye controls and full-width actions",
+          "status": "passed"
+        },
+        {
+          "project": "mobile",
+          "title": "balanced centered forms, in-field independent eye controls and full-width actions",
+          "status": "passed"
+        },
+        {
+          "project": "desktop",
+          "title": "small phones, short keyboard viewports and landscape keep submission reachable",
+          "status": "passed"
+        },
+        {
+          "project": "tablet",
+          "title": "small phones, short keyboard viewports and landscape keep submission reachable",
+          "status": "skipped"
+        },
+        {
+          "project": "mobile",
+          "title": "small phones, short keyboard viewports and landscape keep submission reachable",
+          "status": "skipped"
+        },
+        {
+          "project": "desktop",
+          "title": "mock registration preserves email confirmation then confirmed callback reaches dashboard",
+          "status": "passed"
+        },
+        {
+          "project": "tablet",
+          "title": "mock registration preserves email confirmation then confirmed callback reaches dashboard",
+          "status": "passed"
+        },
+        {
+          "project": "mobile",
+          "title": "mock registration preserves email confirmation then confirmed callback reaches dashboard",
+          "status": "passed"
+        },
+        {
+          "project": "desktop",
+          "title": "successful login loads dashboard; logout and direct portal requests require authentication",
+          "status": "passed"
+        },
+        {
+          "project": "tablet",
+          "title": "successful login loads dashboard; logout and direct portal requests require authentication",
+          "status": "passed"
+        },
+        {
+          "project": "mobile",
+          "title": "successful login loads dashboard; logout and direct portal requests require authentication",
+          "status": "passed"
+        },
+        {
+          "project": "desktop",
+          "title": "unconfirmed sessions are rejected by login and by protected server routes",
+          "status": "passed"
+        },
+        {
+          "project": "tablet",
+          "title": "unconfirmed sessions are rejected by login and by protected server routes",
+          "status": "passed"
+        },
+        {
+          "project": "mobile",
+          "title": "unconfirmed sessions are rejected by login and by protected server routes",
+          "status": "passed"
+        },
+        {
+          "project": "desktop",
+          "title": "login survives a delayed root-layout refresh and persists the cookie through a reload",
+          "status": "passed"
+        },
+        {
+          "project": "tablet",
+          "title": "login survives a delayed root-layout refresh and persists the cookie through a reload",
+          "status": "passed"
+        },
+        {
+          "project": "mobile",
+          "title": "login survives a delayed root-layout refresh and persists the cookie through a reload",
+          "status": "passed"
+        },
+        {
+          "project": "desktop",
+          "title": "valid Auth remains signed in when a profile is absent or its query fails",
+          "status": "passed"
+        },
+        {
+          "project": "tablet",
+          "title": "valid Auth remains signed in when a profile is absent or its query fails",
+          "status": "passed"
+        },
+        {
+          "project": "mobile",
+          "title": "valid Auth remains signed in when a profile is absent or its query fails",
+          "status": "passed"
+        },
+        {
+          "project": "desktop",
+          "title": "rejected credentials retain email and release the loading state",
+          "status": "passed"
+        },
+        {
+          "project": "tablet",
+          "title": "rejected credentials retain email and release the loading state",
+          "status": "passed"
+        },
+        {
+          "project": "mobile",
+          "title": "rejected credentials retain email and release the loading state",
+          "status": "passed"
+        },
+        {
+          "project": "desktop",
+          "title": "a signed-out layout observes login from another tab before client navigation",
+          "status": "passed"
+        },
+        {
+          "project": "tablet",
+          "title": "a signed-out layout observes login from another tab before client navigation",
+          "status": "passed"
+        },
+        {
+          "project": "mobile",
+          "title": "a signed-out layout observes login from another tab before client navigation",
+          "status": "passed"
+        },
+        {
+          "project": "desktop",
+          "title": "signed-in students save directly and see their own personal records",
+          "status": "passed"
+        },
+        {
+          "project": "tablet",
+          "title": "signed-in students save directly and see their own personal records",
+          "status": "passed"
+        },
+        {
+          "project": "mobile",
+          "title": "signed-in students save directly and see their own personal records",
+          "status": "passed"
+        },
+        {
+          "project": "desktop",
+          "title": "refresh replaces saved records changed by another client",
+          "status": "passed"
+        },
+        {
+          "project": "tablet",
+          "title": "refresh replaces saved records changed by another client",
+          "status": "passed"
+        },
+        {
+          "project": "mobile",
+          "title": "refresh replaces saved records changed by another client",
+          "status": "passed"
+        },
+        {
+          "project": "desktop",
+          "title": "switching accounts and signing out clears the prior personal UI",
+          "status": "passed"
+        },
+        {
+          "project": "tablet",
+          "title": "switching accounts and signing out clears the prior personal UI",
+          "status": "passed"
+        },
+        {
+          "project": "mobile",
+          "title": "switching accounts and signing out clears the prior personal UI",
+          "status": "passed"
+        },
+        {
+          "project": "desktop",
+          "title": "synthetic notes CRUD, cascading favorite removal and private global search",
+          "status": "passed"
+        },
+        {
+          "project": "tablet",
+          "title": "synthetic notes CRUD, cascading favorite removal and private global search",
+          "status": "passed"
+        },
+        {
+          "project": "mobile",
+          "title": "synthetic notes CRUD, cascading favorite removal and private global search",
+          "status": "passed"
+        },
+        {
+          "project": "desktop",
+          "title": "saved note cards preserve multiline/long content, timestamps, empty state and delete cancellation",
+          "status": "passed"
+        },
+        {
+          "project": "tablet",
+          "title": "saved note cards preserve multiline/long content, timestamps, empty state and delete cancellation",
+          "status": "passed"
+        },
+        {
+          "project": "mobile",
+          "title": "saved note cards preserve multiline/long content, timestamps, empty state and delete cancellation",
+          "status": "passed"
+        },
+        {
+          "project": "desktop",
+          "title": "western, southern and northern routes, live swapping, reference reversal and map alignment",
+          "status": "passed"
+        },
+        {
+          "project": "tablet",
+          "title": "western, southern and northern routes, live swapping, reference reversal and map alignment",
+          "status": "passed"
+        },
+        {
+          "project": "mobile",
+          "title": "western, southern and northern routes, live swapping, reference reversal and map alignment",
+          "status": "passed"
+        },
+        {
+          "project": "desktop",
+          "title": "shared cottage lanes and all seven unmarked approaches give honest position-only guidance",
+          "status": "passed"
+        },
+        {
+          "project": "tablet",
+          "title": "shared cottage lanes and all seven unmarked approaches give honest position-only guidance",
+          "status": "passed"
+        },
+        {
+          "project": "mobile",
+          "title": "shared cottage lanes and all seven unmarked approaches give honest position-only guidance",
+          "status": "passed"
+        },
+        {
+          "project": "desktop",
+          "title": "public routes, all catalog detail links, assets, responsive layout and errors",
+          "status": "passed"
+        },
+        {
+          "project": "tablet",
+          "title": "public routes, all catalog detail links, assets, responsive layout and errors",
+          "status": "passed"
+        },
+        {
+          "project": "mobile",
+          "title": "public routes, all catalog detail links, assets, responsive layout and errors",
+          "status": "passed"
+        },
+        {
+          "project": "desktop",
+          "title": "location search, categories, route geometry, zoom, pan, reset and fullscreen",
+          "status": "passed"
+        },
+        {
+          "project": "tablet",
+          "title": "location search, categories, route geometry, zoom, pan, reset and fullscreen",
+          "status": "passed"
+        },
+        {
+          "project": "mobile",
+          "title": "location search, categories, route geometry, zoom, pan, reset and fullscreen",
+          "status": "passed"
+        },
+        {
+          "project": "desktop",
+          "title": "conversational questions, context, ID, ambiguity and unknown resources",
+          "status": "passed"
+        },
+        {
+          "project": "tablet",
+          "title": "conversational questions, context, ID, ambiguity and unknown resources",
+          "status": "passed"
+        },
+        {
+          "project": "mobile",
+          "title": "conversational questions, context, ID, ambiguity and unknown resources",
+          "status": "passed"
+        },
+        {
+          "project": "desktop",
+          "title": "refreshing map data honors a newly published synthetic path closure",
+          "status": "passed"
+        },
+        {
+          "project": "tablet",
+          "title": "refreshing map data honors a newly published synthetic path closure",
+          "status": "passed"
+        },
+        {
+          "project": "mobile",
+          "title": "refreshing map data honors a newly published synthetic path closure",
+          "status": "passed"
+        }
+      ]
+    },
+    "credentialCandidateScan": {
+      "files": 501,
+      "findings": 0
+    },
+    "credentialScannerRegressions": 4,
+    "apkReverification": "PASSED",
+    "nativeInstallation": "BLOCKED: no Android device or emulator available"
+  },
+  "hostedReadonly": {
+    "auth": {
+      "status": 200,
+      "emailProviderEnabled": true,
+      "signupDisabled": false,
+      "emailConfirmationRequired": true
+    },
+    "/rest/v1/profiles": {
+      "status": 401,
+      "code": "42501"
+    },
+    "/rest/v1/campus_nav_nodes": {
+      "status": 404,
+      "code": "PGRST205"
+    },
+    "/rest/v1/campus_nav_edges": {
+      "status": 404,
+      "code": "PGRST205"
+    },
+    "/rest/v1/campus_location_navigation": {
+      "status": 404,
+      "code": "PGRST205"
+    }
+  },
+  "data": {
+    "hostedOriginals": 25,
+    "bundledCombined": 147,
+    "unpublishedAdditions": 122,
+    "graphNodes": 111,
+    "graphEdges": 118,
+    "graphLocationReferences": 65,
+    "routableReferences": 58,
+    "physicalRouteVerification": false
+  },
+  "confirmedVisualDefect": {
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "mapZIndex": "200",
+    "stepsZIndex": "auto",
+    "stepsPosition": "static",
+    "stepsBounds": {
+      "x": 1001.1875,
+      "y": 874.515625,
+      "width": 370.625,
+      "height": 631.34375
+    },
+    "outsideMapStepsOccludeFullscreen": true,
+    "topElement": ""
+  },
+  "apk": {
+    "buildMode": "release",
+    "version": "1.1.1+3",
+    "minSdk": 24,
+    "productionSigned": false,
+    "signatureVerified": true,
+    "configurationVerified": true,
+    "verifiedAbis": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86_64"
+    ],
+    "bytes": 56245085,
+    "sha256": "f1cb6ff4576e2141a0cdd6eaf328b5630bec8ed49357006dac906a331a06671d",
+    "hostedConnectivityVerified": true,
+    "nativeInstallationVerified": false,
+    "published": false
+  },
+  "noChanges": {
+    "applicationSource": false,
+    "hostedDatabaseOrSettings": true,
+    "hostedPersonalRecords": true,
+    "newAccounts": true,
+    "pushOrDeployment": true,
+    "flutterSource": true,
+    "campusDataAndMapAssets": true
+  },
+  "limits": [
+    "Browser/DB identities are synthetic; not hosted JWT or production acceptance",
+    "No access to Vercel account/environment configuration",
+    "Latest observed dedicated-account Flutter login was email_not_confirmed in prior same-day testing; no new login/registration/cleanup during audit",
+    "Security pattern scans cannot prove privacy clearance or absence of every secret format"
+  ],
+  "scope": "Seven official modules; the follow-up supersedes the broad grading/deliverable assessment.",
+  "decision": "PARTIALLY ACHIEVED: two modules meet the tested local functional acceptance; five retain content/hosted acceptance gaps.",
+  "achievedModules": 2,
+  "moduleStatuses": {
+    "User Authentication": "PARTIALLY ACHIEVED",
+    "Home and Navigation": "ACHIEVED",
+    "Campus Map and Location": "ACHIEVED",
+    "Student Procedures": "PARTIALLY ACHIEVED",
+    "Ask Campus / FAQ": "PARTIALLY ACHIEVED",
+    "School Information": "PARTIALLY ACHIEVED",
+    "Favorites and Personal Notes": "PARTIALLY ACHIEVED"
+  },
+  "scopeLimits": "ACHIEVED refers to actual widget/browser functional checks described in MODULE_COMPLIANCE_REPORT.md, not native installation or public-production certification.",
+  "mapFix": {
+    "sourceFiles": [
+      "next-app/src/app/globals.css",
+      "next-app/e2e/public-pages.spec.ts"
+    ],
+    "rootCause": "Sticky map column isolated the expanded map below outside header/route content",
+    "baselineRegression": "FAILED at map hit-test assertion",
+    "postFixRegression": {
+      "passed": 3,
+      "failed": 0,
+      "projects": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    "webLint": "PASSED",
+    "webTypecheck": "PASSED",
+    "webUnitTests": 24,
+    "webBuild": "PASSED",
+    "designCoordinatesDataUnchanged": true
+  },
+  "questionChecks": {
+    "flutter": [
+      {
+        "question": "Where is the library?",
+        "record": "LOC002",
+        "title": "Library / LIRC",
+        "candidates": 0
+      },
+      {
+        "question": "Asa dapit ang library?",
+        "record": "LOC002",
+        "title": "Library / LIRC",
+        "candidates": 0
+      },
+      {
+        "question": "Where is the registrar?",
+        "record": "LOC001",
+        "title": "Registrar's Office",
+        "candidates": 0
+      },
+      {
+        "question": "What are the requirements for student ID?",
+        "record": "PROC002",
+        "title": "Student ID Application",
+        "candidates": 0
+      },
+      {
+        "question": "How do I enroll?",
+        "record": "PROC001",
+        "title": "Enrollment",
+        "candidates": 0
+      },
+      {
+        "question": "What documents do I need for clearance?",
+        "record": null,
+        "title": "Which procedure do you mean?",
+        "candidates": 2
+      },
+      {
+        "question": "What is DNSC's mission?",
+        "record": "FAQ034",
+        "title": "What is the mission of DNSC?",
+        "candidates": 0
+      },
+      {
+        "question": "Where can I see the core values?",
+        "record": "INFO005",
+        "title": "Core Values",
+        "candidates": 0
+      },
+      {
+        "question": "What is the official DNSC website?",
+        "record": "FAQ037",
+        "title": "What is the official DNSC website?",
+        "candidates": 0
+      },
+      {
+        "question": "grid",
+        "record": null,
+        "title": "No matching information found.",
+        "candidates": 0
+      },
+      {
+        "question": "Where is IAAS?",
+        "record": null,
+        "title": "Which institute building?",
+        "candidates": 5
+      }
+    ],
+    "next": [
+      {
+        "question": "Where is the library?",
+        "record": "LOC002",
+        "title": "Library / LIRC",
+        "status": "answered",
+        "candidates": 0
+      },
+      {
+        "question": "Asa dapit ang library?",
+        "record": "LOC002",
+        "title": "Library / LIRC",
+        "status": "answered",
+        "candidates": 0
+      },
+      {
+        "question": "Where is the registrar?",
+        "record": "LOC001",
+        "title": "Registrar's Office",
+        "status": "answered",
+        "candidates": 0
+      },
+      {
+        "question": "What are the requirements for student ID?",
+        "record": "PROC002",
+        "title": "Student ID Application",
+        "status": "answered",
+        "candidates": 0
+      },
+      {
+        "question": "How do I enroll?",
+        "record": "PROC001",
+        "title": "Enrollment",
+        "status": "answered",
+        "candidates": 0
+      },
+      {
+        "question": "What documents do I need for clearance?",
+        "record": null,
+        "title": "Which place or procedure do you mean?",
+        "status": "clarify",
+        "candidates": 2
+      },
+      {
+        "question": "What is DNSC's mission?",
+        "record": "FAQ034",
+        "title": "What is the mission of DNSC?",
+        "status": "answered",
+        "candidates": 0
+      },
+      {
+        "question": "Where can I see the core values?",
+        "record": "FAQ035",
+        "title": "What are the core values of DNSC?",
+        "status": "answered",
+        "candidates": 0
+      },
+      {
+        "question": "What is the official DNSC website?",
+        "record": "FAQ037",
+        "title": "What is the official DNSC website?",
+        "status": "answered",
+        "candidates": 0
+      },
+      {
+        "question": "grid",
+        "record": null,
+        "title": "No matching information found.",
+        "status": "unavailable",
+        "candidates": 0
+      },
+      {
+        "question": "Where is IAAS?",
+        "record": null,
+        "title": "Which place or procedure do you mean?",
+        "status": "clarify",
+        "candidates": 5
+      }
+    ],
+    "isolatedPublicContentOnly": true
+  },
+  "officialReferenceURLs": [
+    "https://dnsc.edu.ph/admission-requirements/",
+    "https://dnsc.edu.ph/college-registrar/",
+    "https://dnsc.edu.ph/osds/",
+    "https://dnsc.edu.ph/college-profile/",
+    "https://dnsc.edu.ph/dnsc-milestone/",
+    "https://dnsc.edu.ph/vision-mission-core-values/",
+    "https://dnsc.edu.ph/program-offerings/"
+  ],
+  "sourceAfterLocalFix": "311dfb4",
+  "falsePositiveResolved": {
+    "finding": "Apparent malformed school-information bullets",
+    "cause": "Audit read UTF-8 catalog with default Windows text encoding",
+    "verifiedUtf8AndBrowserCorrect": true,
+    "unnecessaryDisplayEditsRemoved": true,
+    "flutterSourceAndApkSourceHashesRestored": true
+  }
+}

@@ -1,0 +1,192 @@
+# CampusGuide — Final Official System Modules Verification
+
+Focus exclusively on verifying whether CampusGuide has achieved the seven official system modules specified in FINAL_TERM_PROJECTPROPOSAL.pdf and the IT415 Final Project Guidelines.
+
+Inspect both the existing Flutter application and Next.js web application, including their shared Supabase integration.
+
+Evaluate the system against these exact approved module descriptions.
+
+## 1. User Authentication Module
+
+Official requirement:
+Allows students to register, log in, and log out to securely access their personal saved information.
+
+Verify:
+- Functional student registration.
+- Successful login using valid credentials.
+- Proper handling of invalid credentials.
+- Logout with confirmation.
+- Session persistence.
+- Secure access to personal saved information.
+- Mandatory authentication without guest bypass.
+- Shared student accounts across Flutter and Next.js.
+
+## 2. Home and Navigation Module
+
+Official requirement:
+Provides students with quick access to the major features and sections of CampusGuide.
+
+Verify:
+- Functional home screen or student dashboard.
+- Quick access to all official modules.
+- Working navigation buttons and links.
+- Clear and consistent navigation.
+- Responsive and usable layouts.
+- No broken or inaccessible pages.
+
+## 3. Campus Map and Location Module
+
+Official requirement:
+Allows students to explore the interactive campus map, search and filter locations, and view detailed campus location information.
+
+Verify:
+- Interactive campus map.
+- Zooming and panning.
+- Full-screen map viewing.
+- Location search.
+- Category filters.
+- Accurate numbered location markers.
+- Detailed campus location information.
+- Nearby landmarks.
+- Starting point and destination selection.
+- Highlighted walking routes.
+- Step-by-step walking directions.
+
+Preserve the current map design and distinguish the original required features from additional navigation enhancements.
+
+Do not fabricate routes or claim physical verification when directions are based only on the supplied map.
+
+## 4. Student Procedures Module
+
+Official requirement:
+Provides students with step-by-step guides, requirements, and responsible offices for common school transactions.
+
+Verify the four required procedures:
+- Enrollment.
+- Student ID Application.
+- Document Request.
+- Clearance.
+
+Ensure each procedure contains:
+- Clear description.
+- Requirements.
+- Numbered steps.
+- Responsible office.
+- Related campus location where verified.
+- Favorite functionality.
+
+Check the accuracy and completeness of existing information.
+
+Do not invent school requirements, fees, processing times, or policies.
+
+## 5. Ask Campus / FAQ Module
+
+Official requirement:
+Provides students with answers to commonly asked campus-related questions through keyword-based search.
+
+Verify:
+- Existing FAQ knowledge base.
+- Predefined questions.
+- Functional question input.
+- Keyword-based search.
+- Natural-language question matching.
+- Relevant and accurate answers.
+- Alternative question phrasings.
+- Campus location questions.
+- Student procedure questions.
+- School information questions.
+- Prevention of false-positive matches.
+- Appropriate no-result feedback.
+
+Test actual student questions and confirm that the system returns useful answers based on verified stored information.
+
+Preserve the existing rule-based SearchMatcher. Do not introduce an external AI chatbot.
+
+## 6. School Information Module
+
+Official requirement:
+Provides students with information about DNSC, including its history, vision, mission, core values, institutes, and contact information.
+
+Verify the availability, accuracy, and presentation of:
+- DNSC history.
+- Vision.
+- Mission.
+- Core values.
+- Institutes.
+- Contact information.
+- Campus overview.
+- Official website.
+
+Use existing verified information and official DNSC references.
+
+Ensure both applications display consistent school information.
+
+## 7. Favorites and Personal Notes Module
+
+Official requirement:
+Allows students to save, view, update, and remove personal notes and saved campus locations or procedures.
+
+Verify:
+- Save campus locations.
+- Save student procedures.
+- View saved favorites.
+- Remove saved favorites.
+- Prevent duplicate favorites.
+- Create personal notes.
+- Read personal notes.
+- Update personal notes.
+- Delete personal notes.
+- Associate notes with saved locations or procedures.
+- Confirmation before deletion.
+- Success and error notifications.
+- Persistence after restarting the application.
+- Cross-platform synchronization.
+- Secure ownership through Supabase RLS.
+
+Verify complete CRUD operations through the actual frontend.
+
+## Verification requirements
+
+For every module:
+- Inspect the actual implementation.
+- Test existing functionality.
+- Verify Flutter and Next.js separately.
+- Verify hosted Supabase integration where applicable.
+- Identify missing, broken, or incomplete functionality.
+- Distinguish actual test results from simulated tests.
+- Do not mark a module complete merely because its source code exists.
+
+Use these statuses:
+- ACHIEVED — All official module requirements are implemented and verified.
+- PARTIALLY ACHIEVED — Some requirements remain incomplete or unverified.
+- NOT ACHIEVED — Required functionality is missing or broken.
+- BLOCKED — Verification requires manual action or unavailable resources.
+
+## Final assessment
+
+Provide a concise module compliance matrix containing:
+- Official module name.
+- Flutter status.
+- Next.js status.
+- Actual supporting evidence.
+- Missing requirements.
+- Necessary improvements.
+- Overall module status.
+
+Report how many of the seven official modules have been fully achieved.
+
+If all seven modules are achieved, declare the official functional scope complete and stop adding unnecessary features.
+
+If any module is incomplete, identify and improve only the missing or broken requirements necessary to satisfy the approved proposal.
+
+Do not perform another major UI redesign, introduce unrelated features, or unnecessarily expand the project scope.
+
+Preserve existing working functionality, branding, database security, and Git history.
+
+Request approval before hosted database changes or additional hosted test-account operations.
+
+Update docs/MODULE_COMPLIANCE_REPORT.md and docs/COMPLETION_ROADMAP.md with actual findings and testing evidence.
+
+Keep the final report concise to minimize token usage.
+
+Our objective is to complete the seven approved system modules, not continuously add new features.

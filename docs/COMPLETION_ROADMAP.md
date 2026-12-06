@@ -1,5 +1,13 @@
 # CampusGuide completion roadmap
 
+## December 6 official module verification
+
+Latest request narrows the earlier general audit to the seven approved modules. [Module compliance report](MODULE_COMPLIANCE_REPORT.md): **2/7 ACHIEVED in the tested local functional scope (Home/Navigation and original Map/Location); 5 PARTIALLY ACHIEVED**. All seven implementations exist; this is not a native/hosted-production certification. Real confirmed-account Auth/CRUD/restart/cross-platform refresh and hosted A/B ownership remain unverified; procedure completeness and inconsistent institute terminology need authoritative review.
+
+Fresh results: Flutter analysis and 76 tests passed (4 expected skips); real SDK/public catalog checks passed; web lint/types/build and 24 unit/security tests passed; isolated all-module browser selection passed 97 with 2 deliberate skips. Found and fixed the web fullscreen-map stacking bug in local commit `311dfb4`, preserving the design/data/coordinates; the new hit-test failed before the repair and passed at all three browser sizes afterward. School bullet corruption was a Windows audit-decoding false positive; unnecessary display edits were removed and stored data/Flutter/APK source hashes remain unchanged. No additional hosted account operations, private writes, database/configuration changes, push or deployment occurred.
+
+Next work is bounded acceptance/content review, not new modules or redesign. Obtain approval before additional hosted account operations or data changes; use a real Android target for native acceptance. Optional route enhancements/per-location number badges do not expand the original scope. Twenty-one genuine objective records now include this review and its same-objective focusing attachment.
+
 ## December 6 Flutter configuration checkpoint
 
 The recurring missing-define fault is fixed locally: bundled reviewed public configuration, optional paired overrides, no technical instructions on Login/Register, debug-only safe diagnostics and exact simple connection errors. Flutter was fully restarted without defines; actual debug/release web forms were checked. Analysis, 76 Flutter tests, explicit invalid-configuration/SDK/catalog checks and release/download regressions passed. The configured release-mode APK `1.1.1+3` is rebuilt and verified across three ABIs; it remains explicitly debug-signed because no private distribution signer or Android target is available. Production website downloads are blocked until publication/signing/native/Auth acceptance. See [exact commands, APK receipt and limits](FLUTTER_CONFIGURATION_RELEASE_FIX.md).
