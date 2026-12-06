@@ -1,5 +1,7 @@
 # CampusGuide official module compliance
 
+**Superseded count:** the [original-scope completion follow-up](MODULE_COMPLETION_REPORT.md) now records **4/7 ACHIEVED and 3 PARTIALLY ACHIEVED**, with new official-source and test evidence. The report below preserves the earlier 2/7 audit as historical evidence.
+
 December 6, 2026 (Asia/Manila). The latest module-only request narrows the earlier general grading audit. This report evaluates the seven approved modules, not additional features, deployment scoring or presentation deliverables.
 
 **Result: 2 of 7 modules ACHIEVED in the verified local functional scope; 5 PARTIALLY ACHIEVED. All seven are implemented. The complete official functional scope cannot yet be declared achieved.** No claim of installed Android acceptance or successful hosted cross-platform personal CRUD is made.

@@ -1,0 +1,147 @@
+{
+  "reviewDate": "2026-12-06",
+  "timezone": "Asia/Manila",
+  "baseCommit": "5c482df24b14163497406041c0ba64542a0c98c6",
+  "scope": "Original proposal section IV; native/production/optional expansion acceptance separate",
+  "beforeAchieved": 2,
+  "afterAchieved": 4,
+  "moduleStatuses": {
+    "User Authentication": "PARTIALLY ACHIEVED",
+    "Home and Navigation": "ACHIEVED",
+    "Campus Map and Location": "ACHIEVED",
+    "Student Procedures": "PARTIALLY ACHIEVED",
+    "Ask Campus / FAQ": "ACHIEVED",
+    "School Information": "ACHIEVED",
+    "Favorites and Personal Notes": "PARTIALLY ACHIEVED"
+  },
+  "freshChecks": {
+    "flutterAnalyze": "PASS",
+    "flutterTests": {
+      "passed": 79,
+      "skipped": 4,
+      "command": "flutter test --no-pub --reporter expanded",
+      "isolatedSessions": true
+    },
+    "flutterSdkHostedPublicRead": {
+      "passed": 5,
+      "skipped": 1,
+      "command": "flutter test --no-pub test/backend_initialization_test.dart test/hosted_connectivity_test.dart --dart-define=RUN_SUPABASE_INITIALIZATION=true --dart-define=RUN_HOSTED_CONNECTIVITY=true --reporter expanded"
+    },
+    "webLint": "PASS",
+    "webTypecheck": "PASS",
+    "webUnitAndIsolatedDatabase": {
+      "passed": 26,
+      "failed": 0,
+      "command": "npm test"
+    },
+    "actualPublicBrowser": {
+      "environment": "actual Next.js production build on loopback, real hosted public catalog; no request mocks or Auth mutations",
+      "viewports": [
+        "1440x1000",
+        "768x1024",
+        "390x844"
+      ],
+      "checks": [
+        "25 exact public hosted originals",
+        "12 school, 4 procedure and 5 predefined FAQ detail pages at each viewport",
+        "procedure requirements, numbered list, office and related link",
+        "predefined question activation",
+        "all five FAQ library links",
+        "five relevant keyword/topic answers",
+        "ID whole-word rejection for grid",
+        "unrelated question no-result"
+      ],
+      "hostedOriginalsMatched": 25,
+      "status": "PASS"
+    },
+    "actualFlutterSignedOutStartup": {
+      "startup": "PASS",
+      "viewports": [
+        "390x844",
+        "844x390",
+        "768x1024"
+      ],
+      "bundledConfigurationNoDefines": true,
+      "actualSignedOutProtectedRoutes": "PASS",
+      "result": "PASS"
+    },
+    "actualNextSignedOutGuards": {
+      "status": "PASS",
+      "routes": [
+        "/dashboard",
+        "/favorites"
+      ],
+      "requestMocks": false
+    },
+    "dedicatedHostedLogin": {
+      "status": 400,
+      "code": "email_not_confirmed",
+      "successfulSession": false,
+      "method": "ordinary public Supabase JS client, dedicated ignored credential file; no values printed"
+    }
+  },
+  "officialSources": [
+    "https://dnsc.edu.ph/",
+    "https://dnsc.edu.ph/college-profile/",
+    "https://dnsc.edu.ph/dnsc-milestone/",
+    "https://dnsc.edu.ph/vision-mission-core-values/",
+    "https://dnsc.edu.ph/program-offerings/",
+    "https://dnsc.edu.ph/admission-requirements/",
+    "https://dnsc.edu.ph/college-registrar/",
+    "https://dnsc.edu.ph/osds/"
+  ],
+  "charter": {
+    "url": "https://drive.google.com/file/d/14YW22T52FaJrYgP0xL7abYvY1RRbGpct/view",
+    "edition": "2026 first edition",
+    "pages": 138,
+    "sha256": "132ee248d1a86c2a0fb6c15e3c89b11aee53b9c1bfce839ff5368913339fd0de",
+    "reviewedSections": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      67,
+      68,
+      70,
+      84,
+      85
+    ],
+    "visuallyInspectedPages": [
+      18,
+      67,
+      84
+    ]
+  },
+  "preparedProcedureCorrection": {
+    "status": "PREPARED ONLY - NOT APPLIED",
+    "ids": [
+      "PROC001",
+      "PROC003",
+      "PROC004"
+    ],
+    "fields": "details only",
+    "PROC002": "Initial school-ID issuance remains unverified",
+    "localTests": "PASS: originals/private records/RLS preserved, idempotent, student execution denied, late conflict rolls back all corrections"
+  },
+  "harnessCorrections": [
+    "Scoped public-page error selector to .notice.error rather than Next empty route-announcer alert",
+    "Typed new local PostgreSQL query result after initial typecheck failure"
+  ],
+  "hostedMutations": {
+    "newAccounts": 0,
+    "confirmationResends": 0,
+    "privateRecordWrites": 0,
+    "contentUpdates": 0,
+    "configurationOrSchemaChanges": 0
+  },
+  "limits": [
+    "No successful confirmed hosted login/logout/restart in this review",
+    "No actual hosted personal CRUD/A-B JWT/cross-client synchronization",
+    "Only public browser reads are hosted; local DB/widget identities are simulated",
+    "No native installation, new APK build, public release, deployment or push",
+    "Published school references verified; phone/email delivery not tested",
+    "Account/fixture deletion requires separate approval"
+  ],
+  "nextUserStep": "Pending approval for one fresh confirmation email to the exact locally stored dedicated account; no resend yet"
+}

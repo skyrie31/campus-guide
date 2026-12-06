@@ -4,6 +4,25 @@ import raw from "../src/data/catalog.json";
 import { search, tokens } from "../src/lib/search";
 import type { Content } from "../src/lib/types";
 const items = raw as Content[];
+test("each original predefined FAQ and keyword returns its own stored answer", () => {
+  const faqs = items.filter((item) => item.kind === "faq");
+  const keywords: Record<string, string> = {
+    FAQ001: "registrar",
+    FAQ002: "library",
+    FAQ003: "accounting",
+    FAQ004: "student ID",
+    FAQ005: "enroll",
+  };
+  assert.equal(faqs.length, 5);
+  for (const faq of faqs) {
+    for (const query of [faq.title, keywords[faq.id]]) {
+      const result = search(faqs, query)[0];
+      assert.equal(result?.id, faq.id, query);
+      assert.equal(result.body, faq.body, query);
+      assert.ok(result.body.trim());
+    }
+  }
+});
 test("ID remains a searchable campus keyword", () => {
   assert.deepEqual([...tokens("Where is my ID?")], ["id"]);
   assert.ok(search(items, "ID").some((x) => x.id === "FAQ004"));

@@ -1,0 +1,39 @@
+Focus exclusively on completing the remaining five partially achieved official CampusGuide modules.
+
+Your latest report states that all seven modules are implemented, but only two are fully achieved.
+
+For each partially achieved module, identify the exact reason it was not marked as achieved.
+
+Clearly distinguish:
+
+- Missing functionality.
+- Actual bugs.
+- Missing testing evidence.
+- Unverified official campus information.
+- Optional enhancements beyond the approved proposal.
+
+Complete the remaining mandatory requirements for:
+
+1. User Authentication — verify actual hosted registration, login, logout, session persistence, and secure access.
+2. Student Procedures — verify the existing requirements, numbered steps, and responsible offices against authoritative DNSC sources.
+3. Ask Campus / FAQ — test keyword-based search, predefined questions, relevant answers, and no-result handling.
+4. School Information — verify DNSC history, vision, mission, core values, institutes, and contact information using official sources, including [https://dnsc.edu.ph/](https://dnsc.edu.ph/).
+5. Favorites and Personal Notes — verify actual hosted create, read, update, and delete operations, ownership restrictions, persistence, and cross-platform synchronization.
+
+Evaluate the modules primarily against their original approved descriptions in FINAL_TERM_PROJECTPROPOSAL.pdf.
+
+Do not classify an original module as incomplete solely because an optional enhancement remains unverified. Report optional enhancements and native Android acceptance separately where appropriate.
+
+Fix actual implementation defects and perform all available tests.
+
+If manual testing, email confirmation, official data verification, or hosted operations require my involvement, guide me through them one step at a time.
+
+Do not fabricate evidence or mark untested functionality as verified.
+
+Preserve the two already achieved modules, existing UI, Supabase security, and working features.
+
+Do not introduce new features or redesign unrelated interfaces.
+
+Our goal is to achieve all seven official modules, not expand the project scope.
+
+Provide a concise before-and-after module compliance report and identify only the remaining necessary actions.

@@ -1,5 +1,13 @@
 # CampusGuide completion roadmap
 
+## December 6 original-scope completion follow-up
+
+Current result supersedes the earlier 2/7 assessment: **4/7 ACHIEVED, 3 PARTIALLY ACHIEVED**. Home/Navigation and Map are preserved; original keyword FAQ and School Information requirements are now verified without treating optional language/program/alias expansion as mandatory. See [current module matrix](MODULE_COMPLETION_REPORT.md) and [official content review](PROCEDURE_SOURCE_REVIEW.md).
+
+Authentication and personal records lack successful confirmed-account hosted evidence: fresh login still receives `email_not_confirmed`; one resend approval is pending. Procedures has three source-backed, conflict-protected detail corrections prepared and isolated-tested, not applied; only the initial school-ID checklist still needs OSDS facts. Obtain it and approval for the final hosted correction, then finish actual two-client Auth/CRUD/refresh/A-B tests with dedicated accounts and separately approved cleanup. Native installation and publication remain separate gates.
+
+Actual checks: Flutter analysis, 79 tests (4 expected skips), real SDK/public catalog opt-ins (5 passed, 1 expected skip), web lint/types and 26 unit/isolated-database tests passed. The unchanged Next.js production build rendered real hosted public originals/FAQ behavior at three sizes without mocks. No hosted data/settings, UI, original bodies, map/logo, private records or applied migration changed. Twenty-two genuine objective records include this follow-up. No push/deployment occurred.
+
 ## December 6 official module verification
 
 Latest request narrows the earlier general audit to the seven approved modules. [Module compliance report](MODULE_COMPLIANCE_REPORT.md): **2/7 ACHIEVED in the tested local functional scope (Home/Navigation and original Map/Location); 5 PARTIALLY ACHIEVED**. All seven implementations exist; this is not a native/hosted-production certification. Real confirmed-account Auth/CRUD/restart/cross-platform refresh and hosted A/B ownership remain unverified; procedure completeness and inconsistent institute terminology need authoritative review.

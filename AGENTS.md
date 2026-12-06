@@ -94,6 +94,6 @@ The subsequent user request explicitly authorizes local Next.js redesign, review
 
 ## AI documentation and handoff
 
-Preserve actual prompts verbatim in `docs/ai-prompts/`; update `docs/AI_ASSISTED_DEVELOPMENT.md` with purpose, tool, actual results, evaluation and modifications. Do not split one prompt into several records or manufacture past prompts, outputs, screenshots, commits or tests. Twenty-one genuine task records are now preserved; the team must still verify required lifecycle/tool coverage, including evidence of ChatGPT plus Codex/Claude Code. These Codex records alone do not establish ChatGPT use.
+Preserve actual prompts verbatim in `docs/ai-prompts/`; update `docs/AI_ASSISTED_DEVELOPMENT.md` with purpose, tool, actual results, evaluation and modifications. Do not split one prompt into several records or manufacture past prompts, outputs, screenshots, commits or tests. Twenty-two genuine task records are now preserved; the team must still verify required lifecycle/tool coverage, including evidence of ChatGPT plus Codex/Claude Code. These Codex records alone do not establish ChatGPT use.
 
 Keep the roadmap and status evidence current. Present the final video in the required order: title; description; official modules; frontend/backend technologies; GitHub integration/history, then the actual live deployment.
