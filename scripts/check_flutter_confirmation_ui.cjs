@@ -17,8 +17,12 @@ const config = {
 const catalog = JSON.parse(
   fs.readFileSync("next-app/src/data/catalog.json", "utf8"),
 );
-const base = "http://127.0.0.1:4300";
-const out = path.resolve("tmp/confirmation-routing");
+const base = process.env.FLUTTER_SITE_URL || "http://127.0.0.1:4300";
+const framed = process.env.FLUTTER_FRAMED === "true";
+const callbackBase = base + (framed ? "/app" : "");
+const out = path.resolve(
+  framed ? "tmp/deployment/flutter-browser" : "tmp/confirmation-routing",
+);
 const receipt = {
   mode: "real compiled Flutter UI; isolated Auth/catalog HTTP only",
   hostedWrites: 0,
@@ -29,6 +33,7 @@ const receipt = {
 let browser,
   latestPage,
   phase = "startup";
+const surface = (page) => (framed ? page.frameLocator("#campusguide") : page);
 const encode = (x) => Buffer.from(JSON.stringify(x)).toString("base64url");
 function session() {
   const exp = Math.floor(Date.now() / 1000) + 3600;
@@ -51,14 +56,16 @@ function session() {
   };
 }
 async function enable(page) {
-  await page
+  await surface(page)
     .locator("flutter-view")
     .waitFor({ state: "attached", timeout: 60000 });
-  const control = page.getByRole("button", { name: "Enable accessibility" });
+  const control = surface(page).getByRole("button", {
+    name: "Enable accessibility",
+  });
   if (await control.count()) await control.dispatchEvent("click");
 }
 async function enter(page, label, value) {
-  const input = page.getByLabel(label, { exact: true });
+  const input = surface(page).getByLabel(label, { exact: true });
   await input.click();
   await expect(input).toBeFocused();
   await page.waitForTimeout(150);
@@ -98,7 +105,7 @@ async function enter(page, label, value) {
     if (url.pathname === "/auth/v1/signup") {
       receipt.signup++;
       expect(url.searchParams.get("redirect_to")).toBe(
-        base + "/?campusguide_auth=callback",
+        callbackBase + "/?campusguide_auth=callback",
       );
       expect(request.postDataJSON().code_challenge_method).toBe("s256");
       body = { user: { ...session().user, email_confirmed_at: null } };
@@ -143,7 +150,53 @@ async function enter(page, label, value) {
   latestPage = page;
   await page.goto(base);
   await enable(page);
-  await page
+  if (framed) {
+    phase = "phone-frame";
+    for (const [width, height] of [
+      [1440, 1000],
+      [768, 1024],
+      [390, 844],
+      [844, 390],
+    ]) {
+      await page.setViewportSize({ width, height });
+      await page.waitForTimeout(200);
+      const dimensions = await page
+        .locator("#campusguide")
+        .evaluate((element) => {
+          const box = element.getBoundingClientRect();
+          return {
+            width: box.width,
+            height: box.height,
+            radius: getComputedStyle(element).borderRadius,
+            innerWidth: element.contentWindow.innerWidth,
+            innerHeight: element.contentWindow.innerHeight,
+            outerWidth: innerWidth,
+            outerHeight: innerHeight,
+          };
+        });
+      expect(dimensions.width).toBeLessThanOrEqual(width);
+      expect(dimensions.height).toBeLessThanOrEqual(height);
+      if (width <= 600) {
+        expect(dimensions.radius).toBe("0px");
+        expect(dimensions.width).toBe(width);
+        expect(dimensions.height).toBe(height);
+      } else {
+        expect(dimensions.innerWidth).toBe(390);
+        expect(dimensions.innerHeight).toBe(844);
+        expect(dimensions.radius).toBe("37px");
+      }
+      await expect(
+        surface(page).getByRole("button", { name: "Sign In", exact: true }),
+      ).toBeVisible();
+      await page.screenshot({
+        path: path.join(out, `frame-${width}x${height}.png`),
+      });
+    }
+    receipt.frameMatrix =
+      "PASS: desktop/tablet/mobile/landscape; actual Flutter login";
+    await page.setViewportSize({ width: 1440, height: 1000 });
+  }
+  await surface(page)
     .getByRole("button", {
       name: "Don't have an account? Register",
       exact: true,
@@ -153,11 +206,11 @@ async function enter(page, label, value) {
   await enter(page, "Password", "x".repeat(12));
   await enter(page, "Confirm password", "x".repeat(12));
   phase = "signup";
-  await page
+  await surface(page)
     .getByRole("button", { name: "Create Account", exact: true })
     .click();
   await expect(
-    page
+    surface(page)
       .getByText("Check your email to confirm your account, then sign in.", {
         exact: true,
       })
@@ -165,45 +218,55 @@ async function enter(page, label, value) {
   ).toBeVisible({ timeout: 15000 });
   phase = "callback";
   await page.goto(
-    base + "/?campusguide_auth=callback&code=confirmed-ui-test-code",
+    callbackBase + "/?campusguide_auth=callback&code=confirmed-ui-test-code",
   );
   await enable(page);
   await expect(
-    page.getByText("What can we help you find today?", { exact: true }),
+    surface(page).getByText("What can we help you find today?", {
+      exact: true,
+    }),
   ).toBeVisible({ timeout: 60000 });
   await expect(page).toHaveURL(base + "/");
   expect(receipt.exchange).toBe(1);
   await expect(
-    page.getByRole("button", { name: /^Student account/ }),
+    surface(page).getByRole("button", { name: /^Student account/ }),
   ).toBeVisible();
-  await expect(page.getByText("Alex", { exact: true })).toHaveCount(0);
+  await expect(surface(page).getByText("Alex", { exact: true })).toHaveCount(0);
   await page.screenshot({ path: path.join(out, "home-390.png") });
   phase = "restart";
   await page.reload();
   await enable(page);
   await expect(
-    page.getByText("What can we help you find today?", { exact: true }),
+    surface(page).getByText("What can we help you find today?", {
+      exact: true,
+    }),
   ).toBeVisible({ timeout: 60000 });
   expect(receipt.exchange).toBe(1);
   phase = "routes";
-  await page.getByRole("tab", { name: /Campus/ }).click();
-  await page
+  await surface(page)
+    .getByRole("tab", { name: /Campus/ })
+    .click();
+  await surface(page)
     .getByRole("button", { name: "Walking directions", exact: true })
     .click();
-  const start = page.getByRole("button", { name: /^Starting location / }),
-    destination = page.getByRole("button", { name: /^Destination / });
+  const start = surface(page).getByRole("button", {
+      name: /^Starting location /,
+    }),
+    destination = surface(page).getByRole("button", { name: /^Destination / });
   await expect(start).toHaveAccessibleName(
     "Starting location Select starting location",
   );
   await expect(destination).toHaveAccessibleName(
     "Destination Select destination",
   );
-  const generate = page.getByRole("button", {
+  const generate = surface(page).getByRole("button", {
     name: "Get Directions",
     exact: true,
   });
   await expect(generate).toBeDisabled();
-  await page.getByRole("button", { name: "Clear Route", exact: true }).click();
+  await surface(page)
+    .getByRole("button", { name: "Clear Route", exact: true })
+    .click();
   await expect(start).toHaveAccessibleName(
     "Starting location Select starting location",
   );
@@ -212,19 +275,19 @@ async function enter(page, label, value) {
   );
   await expect(generate).toBeDisabled();
   await expect(
-    page.getByText("Step-by-step walking guide", { exact: true }),
+    surface(page).getByText("Step-by-step walking guide", { exact: true }),
   ).toHaveCount(0);
   await page.screenshot({ path: path.join(out, "routes-cleared-390.png") });
   phase = "expired";
   await context.clearCookies();
   await page.evaluate(() => localStorage.clear());
   await page.goto(
-    base +
+    callbackBase +
       "/?campusguide_auth=callback#error=access_denied&error_code=otp_expired",
   );
   await enable(page);
   await expect(
-    page
+    surface(page)
       .getByText(
         "This confirmation link is invalid or has expired. Please sign in or request a new confirmation email.",
         { exact: true },
@@ -238,6 +301,36 @@ async function enter(page, label, value) {
   receipt.callbackAndRestart = true;
   receipt.routeInitialAndClear = true;
   receipt.expiredLink = true;
+  if (framed) {
+    phase = "touch-landscape";
+    const mobile = await browser.newContext({
+      viewport: { width: 844, height: 390 },
+      isMobile: true,
+      hasTouch: true,
+    });
+    await mobile.route(config.SUPABASE_URL + "/**", (route) => route.abort());
+    const mobilePage = await mobile.newPage();
+    latestPage = mobilePage;
+    await mobilePage.goto(base);
+    await enable(mobilePage);
+    const dimensions = await mobilePage
+      .locator("#campusguide")
+      .evaluate((element) => ({
+        width: element.getBoundingClientRect().width,
+        height: element.getBoundingClientRect().height,
+        radius: getComputedStyle(element).borderRadius,
+      }));
+    expect(dimensions).toEqual({ width: 844, height: 390, radius: "0px" });
+    await expect(
+      surface(mobilePage).getByRole("button", { name: "Sign In", exact: true }),
+    ).toBeVisible();
+    await mobilePage.screenshot({
+      path: path.join(out, "touch-landscape-844x390.png"),
+    });
+    receipt.touchLandscape = "PASS: no decorative frame";
+    await mobile.close();
+    latestPage = page;
+  }
 })()
   .catch(async (error) => {
     if (latestPage && !latestPage.isClosed())
