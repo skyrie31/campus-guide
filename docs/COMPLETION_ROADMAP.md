@@ -1,5 +1,9 @@
 # CampusGuide completion roadmap
 
+## December 7 approved source-publication handoff
+
+The user explicitly approved normal `origin/main` publication of completed, security-reviewed work and stopping afterward. [Prepublication checkpoint](GITHUB_FINALIZATION_PREFLIGHT.md) preserves the seven genuine pending commits and their existing messages; already published account customization is not duplicated. Fresh Flutter analysis/91 tests (4 expected skips), web lint/26 tests/build/types, scanner regressions and compiled Flutter synthetic callback checks PASS. Full source history, private-value exclusions, 16 ignore/index probes and new public-map image candidates were reviewed. This paragraph records the preflight; actual final push/ref/history/tree/source results are checked after its commit and reported in the handoff. Twenty-four genuine objective records are preserved. Hosted email/native acceptance, prepared SQL execution, release signing and deployment remain separate; none is resumed by this publication-only instruction.
+
 ## December 7 route controls, Home and confirmation callbacks
 
 Only the requested changes were implemented. Route controls/reset are committed as `70929dc`; Home's duplicate body identity/gap removal is `b3c9adc`. Header avatar, Account/profile loading, map/graph/data and mandatory Auth remain. Platform-specific Flutter PKCE callback and Android intent handling are locally implemented; Next.js's callback is preserved. [Callback evidence/manual steps](FLUTTER_CONFIRMATION_REDIRECTS.md) and [route evidence](ROUTE_SELECTION_RESET.md) separate actual browser/widget/SDK/APK checks from native and real email acceptance.

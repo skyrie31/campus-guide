@@ -1,0 +1,31 @@
+Finalize, commit, and push all current completed CampusGuide changes to:
+
+[https://github.com/skyrie31/campus-guide](https://github.com/skyrie31/campus-guide)
+
+Inspect the actual Git status and existing commit history.
+
+Organize completed changes into meaningful commits, including applicable changes to:
+
+- Flutter Home screen profile display.
+- Flutter email confirmation deep linking.
+- Authentication improvements.
+- Campus Locator default selection and Clear Route behavior.
+- Account customization.
+- Module compliance improvements.
+- Testing and documentation.
+
+Only commit actual changes that have not already been committed.
+
+Follow the IT415 requirements for genuine incremental development and clear, specific commit messages.
+
+Run relevant tests and verify that credentials, populated environment files, test-account passwords, signing keystores, private records, and build outputs remain excluded.
+
+I approve pushing the completed and security-reviewed changes to origin/main.
+
+Verify that local and remote histories match.
+
+Do not fabricate commits, backdate history, or force-push.
+
+Report commit hashes, messages, test results, and publication status concisely.
+
+Stop after GitHub publication.

@@ -1,6 +1,14 @@
 # AI-assisted development evidence
 
-Latest inventory, December 7: **23 genuine objective records**, including the combined route-controls/Home/confirmation request. Earlier count/status paragraphs below are historical checkpoints. Tool/lifecycle and team evaluation limits remain explicit; see [the current module report](MODULE_COMPLETION_REPORT.md) and [latest callback evidence](FLUTTER_CONFIRMATION_REDIRECTS.md).
+Latest inventory, December 7: **24 genuine objective records**, including the explicit final GitHub publication request. Earlier count/status paragraphs below are historical checkpoints. Tool/lifecycle and team evaluation limits remain explicit; see [the current module report](MODULE_COMPLETION_REPORT.md), [callback evidence](FLUTTER_CONFIRMATION_REDIRECTS.md) and [publication preflight](GITHUB_FINALIZATION_PREFLIGHT.md).
+
+## Record 24: finalize and publish existing completed work
+
+- **Actual prompt**: [Verbatim finalization/publication approval](ai-prompts/2026-12-07-finalize-commit-push-request.txt). December 7, 2026, Asia/Manila; OpenAI Codex. The user explicitly authorizes normal `origin/main` publication and requires stopping afterward.
+- **Purpose/work**: Inspect real status/history, preserve the seven genuine unpublished commits, avoid duplicating already published account work, run fresh checks and review source/history/privacy exclusions. No new feature implementation or artificial historical commits. Preserve the unused untracked root npm artifact locally.
+- **Observed preflight**: Flutter analysis/91 tests (4 expected skips), web lint/26 tests/build/types, four scanner regressions and the actual compiled Flutter synthetic callback browser check PASS. Full 37-commit history audit found no credential patterns, known local private password values or forbidden artifacts; 16 actual ignore/index probes PASS. Two new public-map images were visually reviewed. Corrected an unused hypothetical manifest probe to the real build receipt path; no source defect or ignore-rule gap was established.
+- **Evaluation/limits**: Existing feature commits and original assets/security are preserved. A real documentation commit records only this request and completed preflight, not a fabricated successful future push. Actual push and complete live/public history/tree/source comparison happen after this record is committed and are reported in the final handoff. Source publication does not verify hosted email/native behavior or publish an APK/site. Student-team evaluation/collaboration evidence remains separate.
+- **Evidence**: [Prepublication checkpoint and actual commit list](GITHUB_FINALIZATION_PREFLIGHT.md), genuine Git history and sanitized local execution receipts. No account/email operations, hosted SQL/configuration changes or deployment are part of this task.
 
 ## Record 23: route controls, Home row and platform confirmation callbacks
 
