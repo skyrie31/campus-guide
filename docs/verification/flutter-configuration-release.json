@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-06",
+  "timezone": "Asia/Manila",
+  "status": "PARTIALLY IMPLEMENTED: local fix/build verified; native production release blocked",
+  "rootCause": "Compile-time values previously defaulted to empty when a launch/build did not pass defines; an existing plain flutter run lacked them.",
+  "configuration": "Reviewed bundled public identity; optional paired overrides; technical diagnostics only in debug logs.",
+  "checks": {
+    "flutterAnalyze": "PASS",
+    "flutterTests": {
+      "passed": 76,
+      "skipped": 4
+    },
+    "explicitInvalidOverrideTests": {
+      "passed": 19,
+      "skipped": 2
+    },
+    "sdkInitialization": "PASS with no defines",
+    "hostedCatalog": "PASS: 25 original records via Flutter SDK",
+    "fullyRestartedDebugApp": "PASS: terminal web-server with no defines",
+    "releaseWebApp": "PASS: no defines",
+    "renderedSizes": [
+      "390x844",
+      "844x390",
+      "768x1024"
+    ],
+    "loginRegisterEnabledAndNoTechnicalMessages": "PASS",
+    "noGuestAndProtectedEntry": "PASS",
+    "actualIdeF5Menu": "NOT VERIFIED: profiles inspected only",
+    "webLint": "PASS",
+    "webTypecheck": "PASS",
+    "webBuild": "PASS",
+    "webUnitTests": 24,
+    "localDownloadE2e": 3,
+    "productionDownloadBlockedE2e": 3,
+    "pythonReleaseTests": 2,
+    "credentialGateTests": 4
+  },
+  "apk": {
+    "version": "1.1.1+3",
+    "bytes": 56245085,
+    "sha256": "f1cb6ff4576e2141a0cdd6eaf328b5630bec8ed49357006dac906a331a06671d",
+    "minSdk": 24,
+    "buildMode": "release",
+    "signing": "Debug-signed local evaluation build",
+    "productionSigned": false,
+    "verifiedAbis": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86_64"
+    ],
+    "configurationVerified": true,
+    "hostedConnectivityVerified": true,
+    "signatureVerified": true,
+    "nativeInstallationVerified": false,
+    "published": false
+  },
+  "hostedAuth": {
+    "oneSignupAttemptAuthorized": true,
+    "signupRepeated": false,
+    "actualFlutterLoginStatus": 400,
+    "actualFlutterLoginCode": "email_not_confirmed",
+    "successfulHostedLoginPersistenceSameAccount": "NOT VERIFIED",
+    "workflowStoppedOnUserScopeNarrowing": true,
+    "confirmationResent": false,
+    "accountDeleted": false,
+    "personalRecordWrites": 0,
+    "hostedSettingsChanged": false
+  },
+  "pushPerformed": false,
+  "apkPublished": false,
+  "modifiedFiles": [
+    ".vscode/launch.json",
+    "AGENTS.md",
+    "README.md",
+    "analysis_options.yaml",
+    "android/app/build.gradle.kts",
+    "lib/screens/account_screen.dart",
+    "lib/services/backend_configuration.dart",
+    "lib/services/backend_service.dart",
+    "lib/services/public_client_configuration.dart",
+    "lib/widgets/authentication_gate.dart",
+    "pubspec.yaml",
+    "scripts/build_flutter_release.py",
+    "scripts/flutter_release.py",
+    "scripts/prepare_android_download.py",
+    "scripts/validate_flutter_configuration.dart",
+    "scripts/check_flutter_configuration_ui.cjs",
+    "scripts/check_flutter_auth_ui.cjs",
+    "scripts/test_flutter_release.py",
+    "test/authentication_flow_test.dart",
+    "test/backend_initialization_test.dart",
+    "test/support/fake_backend.dart",
+    "test/widget_test.dart",
+    "next-app/src/lib/android-download.ts",
+    "next-app/src/lib/android-artifact.ts",
+    "next-app/tests/android-artifact.test.ts",
+    "next-app/e2e/android-download.spec.ts",
+    "next-app/e2e/redesign.spec.ts",
+    "docs/FLUTTER_CONFIGURATION_RELEASE_FIX.md",
+    "docs/AI_ASSISTED_DEVELOPMENT.md",
+    "docs/COMPLETION_ROADMAP.md",
+    "docs/ai-prompts/2026-12-06-permanent-flutter-configuration.txt",
+    "docs/ai-prompts/2026-12-06-configuration-auth-testing-followups.txt",
+    "docs/verification/flutter-configuration-release.json"
+  ],
+  "remaining": [
+    "Existing approved private production signing",
+    "Android installation and native Auth acceptance",
+    "Email confirmation before successful dedicated-account hosted Login",
+    "Separate push/APK publication approval"
+  ]
+}

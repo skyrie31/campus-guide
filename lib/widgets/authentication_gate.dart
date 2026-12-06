@@ -27,8 +27,7 @@ class _AuthenticationGateState extends State<AuthenticationGate> {
       _canRetry = false;
   String? _owner, _message;
   int _validation = 0;
-  static const _connectionError =
-      'Unable to connect to CampusGuide. Please check your internet connection and try again.';
+  static const _connectionError = BackendService.connectionMessage;
 
   @override
   void initState() {
@@ -65,8 +64,8 @@ class _AuthenticationGateState extends State<AuthenticationGate> {
         }
       }
       // Campus information is loaded only after authentication grants entry.
-    } on BackendConfigurationException catch (error) {
-      failure = error.diagnostic;
+    } on BackendConfigurationException {
+      failure = BackendConfiguration.productionMessage;
     } on AuthException catch (error) {
       canRetry = error is AuthRetryableFetchException;
       failure = canRetry

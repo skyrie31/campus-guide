@@ -38,6 +38,7 @@ class FakeBackend {
   Map<String, dynamic>? lastSecurityUpdate;
 
   int loginRequests = 0, signupRequests = 0;
+  bool connectionDown = false;
   bool rejectLogin = false, rejectUser = false;
   bool sessionConfirmed = true, sessionExpired = false;
   bool signupReturnsSession = false;
@@ -105,6 +106,12 @@ class FakeBackend {
   String _encode(Map<String, dynamic> value) =>
       base64Url.encode(utf8.encode(jsonEncode(value))).replaceAll('=', '');
   Future<http.Response> _request(http.Request request) async {
+    if (connectionDown &&
+        ['/auth/v1/token', '/auth/v1/signup'].contains(request.url.path)) {
+      throw AuthRetryableFetchException(
+        message: 'Synthetic connection unavailable',
+      );
+    }
     http.Response respond(Object body, [int status = 200]) => http.Response(
       jsonEncode(body),
       status,

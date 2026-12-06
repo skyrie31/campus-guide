@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:campus_guide/services/backend_configuration.dart';
 import 'package:campus_guide/services/backend_service.dart';
+import 'package:campus_guide/services/public_client_configuration.dart';
 
 void main() {
   const enabled = bool.fromEnvironment('RUN_SUPABASE_INITIALIZATION');
@@ -17,7 +18,7 @@ void main() {
   test('configuration distinguishes missing, invalid and safe public client values', () {
     expect(
       const BackendConfiguration('', '').diagnostic,
-      contains('--dart-define-from-file=.env.flutter.json'),
+      contains('Incomplete Flutter Supabase override'),
     );
     final publicKey = "sb_publishable_${List.filled(24, 'x').join()}";
     expect(
@@ -58,6 +59,33 @@ void main() {
       isFalse,
     );
   });
+  test(
+    'bundled identity is valid and release diagnostics are user friendly',
+    () {
+      const defaults = BackendConfiguration(
+        PublicClientConfiguration.url,
+        PublicClientConfiguration.publishableKey,
+      );
+      expect(defaults.valid, isTrue);
+      const invalid = BackendConfiguration('', '');
+      expect(invalid.userMessage, BackendConfiguration.productionMessage);
+      expect(invalid.userMessage, isNot(contains('SUPABASE')));
+      expect(defaults.userMessage, isNull);
+    },
+  );
+  test(
+    'omitting both defines selects bundled defaults',
+    () {
+      expect(BackendService.url, PublicClientConfiguration.url);
+      expect(
+        BackendService.publicKey,
+        PublicClientConfiguration.publishableKey,
+      );
+    },
+    skip:
+        const bool.hasEnvironment('SUPABASE_URL') ||
+        const bool.hasEnvironment('SUPABASE_PUBLISHABLE_KEY'),
+  );
   test('missing Dart definitions fail initialization explicitly', () async {
     await expectLater(
       BackendService.initialize(),
@@ -66,7 +94,7 @@ void main() {
     expect(BackendService.ready, isFalse);
   }, skip: BackendService.configured);
   test(
-    'actual Supabase Flutter SDK initializes from the ignored Dart definitions',
+    'actual Supabase Flutter SDK initializes with the resolved public configuration',
     () async {
       TestWidgetsFlutterBinding.ensureInitialized();
       SharedPreferences.setMockInitialValues({});
@@ -76,6 +104,6 @@ void main() {
       expect(BackendService.signedIn, isFalse);
       await Supabase.instance.dispose();
     },
-    skip: enabled ? false : 'Explicit SDK configuration check; provide ignored defines and RUN_SUPABASE_INITIALIZATION.',
+    skip: enabled ? false : 'Explicit SDK initialization check; enable RUN_SUPABASE_INITIALIZATION.',
   );
 }

@@ -6,12 +6,29 @@
       "request": "launch",
       "program": "lib/main.dart",
       "cwd": "${workspaceFolder}",
+      "name": "CampusGuide: debug (bundled public config)",
+      "flutterMode": "debug",
+      "templateFor": "lib"
+    },
+    {
+      "type": "dart",
+      "request": "launch",
+      "program": "lib/main.dart",
+      "cwd": "${workspaceFolder}",
+      "name": "CampusGuide: Edge (bundled public config)",
+      "flutterMode": "debug",
+      "deviceId": "edge"
+    },
+    {
+      "type": "dart",
+      "request": "launch",
+      "program": "lib/main.dart",
+      "cwd": "${workspaceFolder}",
       "toolArgs": [
         "--dart-define-from-file=${workspaceFolder}/.env.flutter.json"
       ],
       "name": "CampusGuide: debug (configured)",
-      "flutterMode": "debug",
-      "templateFor": "lib"
+      "flutterMode": "debug"
     },
     {
       "type": "dart",

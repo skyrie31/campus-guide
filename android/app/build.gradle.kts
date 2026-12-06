@@ -1,8 +1,20 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
+
+val releasePropertiesFile = rootProject.file("key.properties")
+val releaseProperties = Properties()
+if (releasePropertiesFile.exists()) {
+    releasePropertiesFile.inputStream().use { releaseProperties.load(it) }
+    require(listOf("storeFile", "storePassword", "keyAlias", "keyPassword").all {
+        !releaseProperties.getProperty(it).isNullOrBlank()
+    }) { "Incomplete local Android signing configuration." }
+}
+val allowEvaluationSigning = providers.gradleProperty("campusGuideAllowDebugSigning").orNull == "true"
 
 android {
     namespace = "com.example.campus_guide"
@@ -29,12 +41,34 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        if (releasePropertiesFile.exists()) {
+            create("campusRelease") {
+                storeFile = rootProject.file(releaseProperties.getProperty("storeFile"))
+                storePassword = releaseProperties.getProperty("storePassword")
+                keyAlias = releaseProperties.getProperty("keyAlias")
+                keyPassword = releaseProperties.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = when {
+                releasePropertiesFile.exists() -> signingConfigs.getByName("campusRelease")
+                allowEvaluationSigning -> signingConfigs.getByName("debug")
+                else -> null
+            }
         }
+    }
+}
+
+// Block accidental unsigned/debug-signed production artifacts. Debug runs remain
+// available; the release script requires explicit opt-in for evaluation signing.
+gradle.taskGraph.whenReady {
+    if (allTasks.any { it.name.contains("Release") } &&
+        !releasePropertiesFile.exists() && !allowEvaluationSigning) {
+        throw GradleException("Release signing is missing. Configure ignored android/key.properties, or use scripts/build_flutter_release.py --allow-debug-signing for local evaluation only.")
     }
 }
 

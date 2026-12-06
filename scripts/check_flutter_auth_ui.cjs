@@ -101,7 +101,7 @@ function session() {
         assert.equal(await page.getByRole('button', { name: 'Sign In', exact: true }).isEnabled(), true);
         assert.equal(await page.getByRole('button', { name: 'Continue as Guest', exact: true }).count(), 0);
         assert.equal(await page.getByRole('button', { name: 'Retry Connection', exact: true }).count(), 0);
-        assert.equal(await page.getByText(/Missing Flutter Supabase configuration|Unable to connect to CampusGuide/).count(), 0);
+        assert.equal(await page.getByText(/Missing Flutter Supabase configuration|Unable to connect\./).count(), 0);
         await page.waitForTimeout(350);
         await page.screenshot({ path: path.join(output, 'phone-login.png') });
         await page.getByRole('button', { name: "Don't have an account? Register", exact: true }).click();
@@ -120,7 +120,7 @@ function session() {
         await enter(page, 'Password', 'x'.repeat(12));
         phase = 'after login';
         await page.getByRole('button', { name: 'Sign In', exact: true }).click();
-        await page.getByText('Unable to connect to CampusGuide. Please check your internet connection and try again.', { exact: true }).last().waitFor();
+        await page.getByText('Unable to connect. Please try again.', { exact: true }).last().waitFor();
         await page.getByRole('button', { name: 'Retry Connection', exact: true }).click();
         phase = 'home after ' + (phase === 'after login' ? 'login' : phase);
         await page.getByText('What can we help you find today?', { exact: true }).waitFor();

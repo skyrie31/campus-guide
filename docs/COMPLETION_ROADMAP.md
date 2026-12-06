@@ -1,5 +1,11 @@
 # CampusGuide completion roadmap
 
+## December 6 Flutter configuration checkpoint
+
+The recurring missing-define fault is fixed locally: bundled reviewed public configuration, optional paired overrides, no technical instructions on Login/Register, debug-only safe diagnostics and exact simple connection errors. Flutter was fully restarted without defines; actual debug/release web forms were checked. Analysis, 76 Flutter tests, explicit invalid-configuration/SDK/catalog checks and release/download regressions passed. The configured release-mode APK `1.1.1+3` is rebuilt and verified across three ABIs; it remains explicitly debug-signed because no private distribution signer or Android target is available. Production website downloads are blocked until publication/signing/native/Auth acceptance. See [exact commands, APK receipt and limits](FLUTTER_CONFIGURATION_RELEASE_FIX.md).
+
+One authorized test account was registered; hosted Login still returns `email_not_confirmed` despite reported confirmation. Successful hosted Login/session/shared access remains NOT VERIFIED. The final user steering narrowed work back to configuration; no confirmation resend, account deletion, hosted settings/schema change, push or APK publication was performed. Twenty genuine AI objective records are retained. Native installation, approved production signing and publication remain separate gates.
+
 ## Latest GitHub/account/authentication checkpoint
 
 December 5, 2026: the user explicitly approved publication of completed reviewed work. An ordinary push published all 10 pending source commits through 858b05d; public GitHub history, the complete 479-file tree and 11 source contents matched locally (29 commits at that source checkpoint). This results-documentation follow-up is covered by the same approval and its final remote refs/history/tree are rechecked at handoff. See [publication evidence and exact commits](GITHUB_PUBLICATION_UPDATE.md). No history was rewritten or fabricated.

@@ -141,7 +141,7 @@ class _AuthenticationFormState extends State<_AuthenticationForm> {
         setState(() {
           _connectionFailed = error is AuthRetryableFetchException;
           _message = _connectionFailed
-              ? 'Unable to connect to CampusGuide. Please check your internet connection and try again.'
+              ? BackendService.connectionMessage
               : error.message;
         });
       }
@@ -149,7 +149,7 @@ class _AuthenticationFormState extends State<_AuthenticationForm> {
       if (mounted) {
         setState(() {
           _connectionFailed = true;
-          _message = 'Unable to connect to CampusGuide. Please check your internet connection and try again.';
+          _message = BackendService.connectionMessage;
         });
       }
     } finally {

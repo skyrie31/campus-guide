@@ -133,22 +133,33 @@ Open `http://127.0.0.1:3000`. Public preview pages work with blank variables. St
 | `.env.flutter.json` | `SUPABASE_URL` | Same public HTTPS project URL |
 | `.env.flutter.json` | `SUPABASE_PUBLISHABLE_KEY` | Same public publishable key |
 
-Flutter configuration uses JSON as a compile-time define input. Saving the file alone does not load it. Stop the old run before rebuilding/relaunching; hot reload cannot add missing defines. All supplied VS Code profiles (`CampusGuide: debug (configured)`, `CampusGuide: Edge (configured)`, `CampusGuide: release (configured)`) pass the file using Dart Code's documented [toolArgs](https://dartcode.org/docs/launch-configuration/). The default lib CodeLens profile also carries it. Select an available device, then use the intended profile/F5.
+Flutter now bundles the existing project's **public URL and publishable key** in `lib/services/public_client_configuration.dart`. Students never configure environment files. Default VS Code F5, Run Without Debugging and lib CodeLens use the bundled configuration; explicit `(configured)` profiles still pass the ignored JSON file. Plain terminal commands use the same defaults. If either Dart define is supplied, both are required and validated; a blank, incomplete or invalid override fails safely instead of silently falling back. Compile-time changes require a new build; hot reload cannot change them. [Dart compilation environments](https://dart.dev/libraries/core/environment-declarations), [Supabase public client keys and RLS](https://supabase.com/docs/guides/getting-started/api-keys).
 
 From the project root:
 
 ```powershell
-if (-not (Test-Path .env.flutter.json)) { Copy-Item .env.flutter.example .env.flutter.json }
-# Edit the public values locally.
+flutter run
+flutter run -d edge
+flutter build web --release
+flutter build apk --debug
+# Optional paired development overrides; never a runtime asset:
 flutter run --dart-define-from-file=.env.flutter.json
-# Explicit available browser target:
-flutter run -d edge --dart-define-from-file=.env.flutter.json
-# Keep the same definitions in optimized/debug builds:
-flutter build web --release --dart-define-from-file=.env.flutter.json
-flutter build apk --debug --dart-define-from-file=.env.flutter.json
+# Validate the bundled production identity without building:
+dart scripts/validate_flutter_configuration.dart --production
+# Production: requires private, ignored android/key.properties + existing keystore.
+python scripts/build_flutter_release.py
+# Optional production define file must match the approved project exactly:
+python scripts/build_flutter_release.py --config-file .env.flutter.json
+# Explicit LOCAL evaluation only when a private release signer is unavailable:
+python scripts/build_flutter_release.py --allow-debug-signing
+python scripts/prepare_android_download.py
 ```
 
-Local environment files are ignored; examples have no credentials. Public keys are intentionally compiled into clients. RLS enforces access control.
+The release script fails before compilation on invalid/mismatched configuration, missing production signing or unavailable hosted Auth/catalog. It snapshots only validated public fields into ignored `tmp/release/`, passes the snapshot explicitly, verifies the actual APK version/signature/Internet permission and public configuration in every compiled ABI, rechecks the hosted project, and writes checksum/source metadata only after success. A failed attempt invalidates download availability while preserving the older APK. Direct Gradle release tasks also reject missing signing unless evaluation signing is explicitly selected. Private `android/key.properties` uses `storeFile`, `storePassword`, `keyAlias`, `keyPassword`; use the existing approved distribution key, never commit it or invent a replacement signer for an installed release. [Flutter Android release signing](https://docs.flutter.dev/deployment/android).
+
+The local development website serves only the APK matching current verified metadata, source hashes and SHA-256. Production downloads additionally require approved publication, release signing, native installation and Auth acceptance; this phase publishes nothing. Missing artifacts/old manifests/stale source return no download. Environment/test credential files, signing files, browser sessions, APKs and populated manifests remain ignored. Public defaults are intentional client code; RLS and verified user sessions remain the authorization boundary.
+
+December 6 verification: actual `flutter run -d web-server` debug startup and release web startup passed **without defines** at phone/landscape/tablet sizes. SDK initialization and hosted 25-record reads passed. The release-mode APK `1.1.1+3` was built and verified with the explicit evaluation signer; private production signing and Android installation remain pending because no key/device/emulator is available. VS Code profile arguments are inspected; actual F5/Run Without Debugging clicks and native device behavior are not claimed. See [current configuration/build/Auth evidence](docs/FLUTTER_CONFIGURATION_RELEASE_FIX.md).
 
 The hosted report confirms `campus_content` **25**, `favorites` **0**, `personal_notes` **0**, RLS enabled on all three tables and intended owner policies/grants. Both client roles have read-only official-content access. Anonymous private reads were rejected. Auth settings enable email/signup and require email confirmation. The user confirmed Site URL `http://127.0.0.1:3000` and both local `/auth/callback` URLs above. Earlier user-reported Student A email/login observations are recorded in `docs/AUTHENTICATION_AUTHORIZATION_TESTING.md`; comprehensive real-session/callback and A/B acceptance remain pending.
 

@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter/foundation.dart';
 
 class BackendService {
+  static const connectionMessage = 'Unable to connect. Please try again.';
   static final logoutNotice = ValueNotifier<String?>(null);
   static Future<void> logout() async {
     logoutNotice.value = null;
@@ -19,19 +20,17 @@ class BackendService {
     }
   }
 
-  static const url = String.fromEnvironment('SUPABASE_URL');
-  static const publicKey = String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY');
+  static const configuration = BackendConfiguration.fromEnvironment();
+  static final url = configuration.url;
+  static final publicKey = configuration.publicKey;
   static SupabaseClient? _testClient;
   static bool _initialized = false;
   static Future<void>? _initialization;
   static bool _registering = false;
-  static const configuration = BackendConfiguration(url, publicKey);
   static bool get configured => _testClient != null || configuration.valid;
   static String? get setupDiagnostic => configured
-      ? (ready
-            ? null
-            : 'Unable to connect to CampusGuide. Please check your internet connection and try again.')
-      : configuration.diagnostic;
+      ? (ready ? null : connectionMessage)
+      : configuration.userMessage;
   static SupabaseClient get client => _testClient ?? Supabase.instance.client;
   static bool get ready => _testClient != null || _initialized;
   static User? get currentUser => ready ? client.auth.currentUser : null;
@@ -48,6 +47,9 @@ class BackendService {
   static Future<void> initialize() async {
     if (_testClient != null) return;
     if (!configured) {
+      if (kDebugMode) {
+        debugPrint('CampusGuide setup: ${configuration.diagnostic}');
+      }
       throw BackendConfigurationException(configuration.diagnostic!);
     }
     if (_initialized) return;

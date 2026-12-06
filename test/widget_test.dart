@@ -4,7 +4,12 @@ import 'package:campus_guide/main.dart';
 import 'package:campus_guide/services/sample_data_service.dart';
 import 'package:campus_guide/services/search_service.dart';
 
+import 'support/fake_backend.dart';
+
 void main() {
+  late FakeBackend backend;
+  setUp(() => backend = FakeBackend());
+  tearDown(() => backend.dispose());
   // ============================================================
   // TEST 1 — APPLICATION STARTUP
   // ============================================================
@@ -13,6 +18,8 @@ void main() {
     WidgetTester tester,
   ) async {
     await tester.pumpWidget(const CampusGuideApp());
+    await tester.pump(const Duration(milliseconds: 3201));
+    await tester.pumpAndSettle();
 
     expect(find.byType(CampusGuideApp), findsOneWidget);
   });

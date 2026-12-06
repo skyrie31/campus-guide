@@ -1,12 +1,32 @@
 import 'dart:convert';
 
-/// Validates client configuration without logging or bundling local file contents.
+import 'public_client_configuration.dart';
+
+/// Bundled public defaults work without machine-local files. If either define is
+/// supplied, require the complete pair; never mix projects or hide bad overrides.
 class BackendConfiguration {
   final String url, publicKey;
   const BackendConfiguration(this.url, this.publicKey);
+  const BackendConfiguration.fromEnvironment()
+    : url =
+          const bool.hasEnvironment('SUPABASE_URL') ||
+              const bool.hasEnvironment('SUPABASE_PUBLISHABLE_KEY')
+          ? const String.fromEnvironment('SUPABASE_URL')
+          : PublicClientConfiguration.url,
+      publicKey =
+          const bool.hasEnvironment('SUPABASE_URL') ||
+              const bool.hasEnvironment('SUPABASE_PUBLISHABLE_KEY')
+          ? const String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY')
+          : PublicClientConfiguration.publishableKey;
+
+  static const productionMessage =
+      'CampusGuide could not start. Please install the latest version from the official download page. If the problem continues, contact the CampusGuide team.';
+
+  // Technical instructions belong only in developer logs, in every build mode.
+  String? get userMessage => valid ? null : productionMessage;
   String? get diagnostic {
     if (url.isEmpty || publicKey.isEmpty) {
-      return 'Missing Flutter Supabase configuration. Stop the app and relaunch with --dart-define-from-file=.env.flutter.json. Hot reload cannot add Dart defines.';
+      return 'Incomplete Flutter Supabase override. Supply both SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY, or omit both to use the bundled public configuration. Rebuild after changing Dart defines.';
     }
     final uri = Uri.tryParse(url);
     if (uri == null ||
@@ -18,7 +38,7 @@ class BackendConfiguration {
         (uri.path.isNotEmpty && uri.path != '/')) {
       return 'Invalid SUPABASE_URL. Use the hosted project HTTPS URL in the ignored .env.flutter.json, then rebuild the app.';
     }
-    if (publicKey.startsWith('sb_publishable_') && publicKey.length > 20) {
+    if (RegExp(r'^sb_publishable_[A-Za-z0-9_-]{20,}$').hasMatch(publicKey)) {
       return null;
     }
     try {

@@ -1,0 +1,67 @@
+# CampusGuide — Permanent Flutter Configuration and Production Deployment Fix
+
+The Flutter application repeatedly displays:
+
+
+
+"Missing Flutter Supabase configuration. Stop the app and relaunch with --dart-define-from-file=.env.flutter.json. Hot reload cannot add Dart defines."
+
+
+
+I want this issue permanently resolved for both local development and production APK distribution.
+
+
+
+Students must be able to download, install, and use CampusGuide without manually configuring environment files or entering Supabase credentials.
+
+
+
+Focus exclusively on Flutter configuration, initialization, and production build reliability.
+
+## Requirements
+
+1. Inspect the existing Supabase initialization, .env.flutter.json, launch.json, build scripts, and environment variable declarations.
+2. Identify why the configuration error repeatedly occurs despite the existing configured VS Code launch profiles.
+3. Establish a reliable production configuration strategy using the existing Supabase project URL and public publishable key.
+4. Consider a centralized public-client configuration with Dart define overrides for development. Since the Supabase URL and publishable key are intended for client-side use, a safe public configuration fallback may be used if appropriate.
+5. Never embed service-role keys, secret API keys, database passwords, or access tokens.
+6. Ensure the application works when launched through:
+   - VS Code F5.
+   - Run Without Debugging.
+   - Flutter terminal commands.
+   - Android emulator.
+   - Physical Android devices.
+   - Flutter web preview.
+   - Release APK.
+7. Create a reliable release build script that validates the required configuration before building. Abort the build if the configuration is missing or invalid.
+8. Build the actual release APK with the correct hosted Supabase configuration.
+9. Verify that the generated APK contains the required public client configuration and connects to the existing hosted Supabase project.
+10. Install and test the release APK on an available Android device or emulator. If unavailable, explicitly report that native installation testing remains pending.
+11. Verify that Login, Register, session persistence, and hosted campus data retrieval work.
+12. Replace technical configuration messages in production with appropriate user-friendly error handling. Keep accurate developer diagnostics in debug mode. Do not simply hide initialization failures.
+13. Preserve mandatory authentication. Never restore guest mode or bypass authentication when initialization fails.
+14. Ensure the APK downloadable from the Next.js website is the latest successfully verified release build, not an outdated or unconfigured APK.
+15. Preserve all existing UI designs, campus navigation, account customization, favorites, personal notes, and other working modules.
+16. Keep sensitive configuration files and signing credentials excluded from Git.
+17. Run relevant Flutter analysis, tests, build verification, and actual launch testing.
+18. Update the README with the verified development and production build commands.
+
+Create a meaningful local Git commit for the completed fix. Request approval before pushing or publishing a new APK release.
+
+
+
+Do not modify unrelated modules or hosted database settings.
+
+
+
+Report only:
+
+- Confirmed root cause.
+- Permanent configuration solution.
+- Verified launch methods.
+- Release APK build status.
+- Actual installation and authentication test results.
+- Modified files.
+- Remaining blockers.
+
+Do not stop after providing another restart command. Implement and verify a reliable production-ready solution.

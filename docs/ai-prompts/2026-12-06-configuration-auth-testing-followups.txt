@@ -1,0 +1,42 @@
+Follow-up to the permanent Flutter configuration objective; one task record.
+
+I authorize creating one isolated test account for hosted registration, login, logout, and session-persistence testing.
+Guide me through creating an ignored local credential file without exposing credentials in chat, terminal logs, or GitHub.
+I will manually confirm the email if required by the current Supabase authentication settings.
+Test the actual Flutter application and Next.js website using the same account.
+Verify:
+- Successful registration.
+- Successful login.
+- Session persistence after restarting.
+- Logout confirmation.
+- Protected route enforcement.
+- Shared account access across both platforms.
+Do not disable RLS, restore guest access, or modify existing student accounts.
+Request approval before deleting the test account or its associated records.
+Report actual test results and remaining blockers concisely.
+
+Ready. I authorize registering one dedicated test account.
+
+Saved the exact file now—retry
+
+Confirmed—continue Login/persistence tests
+
+The link says the email was confirmed; retry
+
+Fix only the recurring red Supabase configuration message on the Flutter Login and Register screens.
+I do not want this technical error message to appear when running Flutter locally or when students install the deployed Android APK.
+Requirements:
+- Resolve the underlying missing Supabase configuration issue permanently.
+- Ensure normal Flutter launches automatically receive the required public Supabase configuration.
+- Ensure production APK builds contain the correct public Supabase URL and publishable key.
+- Remove technical configuration instructions from the user-facing Login and Register screens.
+- Keep technical diagnostics in development logs without exposing credentials.
+- If a genuine connection failure occurs, display a simple message: "Unable to connect. Please try again."
+- Ensure Login and Register remain fully functional.
+- Validate the required configuration before generating a production APK.
+- Never allow guest access or bypass authentication.
+- Never embed secret keys or service-role credentials.
+Preserve the current UI, layout, branding, database, and all existing functionality.
+Do not simply hide the error while leaving authentication broken.
+Completely restart Flutter and verify that the red configuration message no longer appears. Verify the production release build as well.
+Focus only on this issue. Do not modify unrelated modules. Keep the report concise.

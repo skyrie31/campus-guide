@@ -7,6 +7,7 @@ import 'package:campus_guide/screens/account_screen.dart';
 import 'package:campus_guide/screens/splash_screen.dart';
 import 'package:campus_guide/screens/personal_notes_screen.dart';
 import 'package:campus_guide/services/backend_service.dart';
+import 'package:campus_guide/services/backend_configuration.dart';
 
 import 'support/fake_backend.dart';
 
@@ -72,26 +73,44 @@ void main() {
   );
 
   testWidgets(
-    'missing configuration shows one accurate diagnostic and no fake connection retry',
+    'invalid configuration logs a safe diagnostic and shows no technical form instructions',
     (tester) async {
+      final messages = <String>[];
+      final originalDebugPrint = debugPrint;
+      debugPrint = (String? message, {int? wrapWidth}) {
+        if (message != null) messages.add(message);
+      };
       BackendService.clientForTesting = null;
-      await launch(tester);
+      try {
+        await launch(tester);
+      } finally {
+        debugPrint = originalDebugPrint;
+      }
       expect(find.byType(LoginScreen), findsOneWidget);
       expect(
         tester.widget<FilledButton>(find.byType(FilledButton)).onPressed,
         isNull,
       );
-      expect(
-        find.textContaining('Missing Flutter Supabase configuration.'),
-        findsOneWidget,
-      );
+      expect(find.text(BackendConfiguration.productionMessage), findsOneWidget);
       expect(find.text('Retry Connection'), findsNothing);
+      expect(find.textContaining('SUPABASE'), findsNothing);
+      expect(
+        messages.any(
+          (message) =>
+              message.contains('Incomplete Flutter Supabase override.'),
+        ),
+        isTrue,
+      );
       expect(find.text('Continue as Guest'), findsNothing);
       expect(find.byType(MainNavigationScreen), findsNothing);
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
       expect(find.byType(MainNavigationScreen), findsNothing);
+      await tap(tester, "Don't have an account? Register");
+      expect(find.text(BackendConfiguration.productionMessage), findsOneWidget);
+      expect(find.textContaining('SUPABASE'), findsNothing);
     },
+    skip: BackendService.configured,
   );
 
   testWidgets('a protected initial deep link cannot bypass Login', (
@@ -293,6 +312,36 @@ void main() {
         isNotNull,
       );
       expect(find.byType(LoginScreen), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'Login and Register show the simple connection message and recover without guest entry',
+    (tester) async {
+      backend.connectionDown = true;
+      await launch(tester);
+      await enter(tester);
+      await tap(tester, 'Sign In');
+      expect(find.text('Unable to connect. Please try again.'), findsOneWidget);
+      expect(find.text('Retry Connection'), findsOneWidget);
+      expect(find.byType(MainNavigationScreen), findsNothing);
+      await tap(tester, "Don't have an account? Register");
+      await enter(tester);
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Confirm password'),
+        'test-only-value',
+      );
+      await tap(tester, 'Create Account');
+      expect(find.text('Unable to connect. Please try again.'), findsOneWidget);
+      expect(find.textContaining('SUPABASE'), findsNothing);
+      expect(find.text('Continue as Guest'), findsNothing);
+      backend.connectionDown = false;
+      await tap(tester, 'Retry Connection');
+      expect(
+        find.text('Check your email to confirm your account, then sign in.'),
+        findsOneWidget,
+      );
+      expect(find.byType(MainNavigationScreen), findsNothing);
     },
   );
 
