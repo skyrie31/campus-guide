@@ -32,9 +32,17 @@ try {
     throw new Error(
       "Configure the public project URL and publishable key first.",
     );
-  const flutter = JSON.parse(
-    await readFile(resolve(root, "../.env.flutter.json"), "utf8"),
+  const flutterSource = await readFile(
+    resolve(root, "../lib/services/public_client_configuration.dart"),
+    "utf8",
   );
+  const flutter = {
+    SUPABASE_URL:
+      flutterSource.match(/static const url\s*=\s*'([^']+)'/)?.[1] ?? "",
+    SUPABASE_PUBLISHABLE_KEY:
+      flutterSource.match(/static const publishableKey\s*=\s*'([^']+)'/)?.[1] ??
+      "",
+  };
   if (
     url.replace(/\/$/, "") !== flutter.SUPABASE_URL.replace(/\/$/, "") ||
     key !== flutter.SUPABASE_PUBLISHABLE_KEY

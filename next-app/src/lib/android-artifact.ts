@@ -62,6 +62,7 @@ export async function verifiedAndroidDownload(
       verifiedFingerprint = fingerprint;
     }
     return {
+      kind: "local" as const,
       version: String(manifest.version),
       bytes: file.size,
       sha256: String(manifest.sha256),

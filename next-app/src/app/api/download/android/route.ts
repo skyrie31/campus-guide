@@ -9,6 +9,16 @@ export async function GET(request: Request) {
       "A verified local APK is not available. Public release is pending.",
       { status: 503 },
     );
+  if (info.kind === "github") {
+    return new Response(null, {
+      status: 307,
+      headers: {
+        Location: info.url,
+        "Cache-Control": "no-store",
+        "Referrer-Policy": "no-referrer",
+      },
+    });
+  }
   const headers = new Headers({
     "Content-Type": "application/vnd.android.package-archive",
     "Content-Disposition": `attachment; filename="CampusGuide-${info.version.replace("+", "-")}-evaluation.apk"`,

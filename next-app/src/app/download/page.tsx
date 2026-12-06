@@ -24,7 +24,9 @@ export default async function Download() {
             <>
               <a className="button" href="/api/download/android">
                 <Icon name="download" size={19} />
-                Download local evaluation APK
+                {apk.kind === "github"
+                  ? "Download Android APK"
+                  : "Download local evaluation APK"}
               </a>
               <dl className="download-facts">
                 <div>
@@ -48,18 +50,20 @@ export default async function Download() {
                 </div>
               </dl>
               <p className="fine-print hash">SHA-256: {apk.sha256}</p>
-              <p className="notice">
-                Local evaluation candidate only. A dedicated release key, native
-                device testing and publication approval are still required
-                before a public GitHub Release.
-              </p>
+              {apk.kind === "local" && (
+                <p className="notice">
+                  Local evaluation candidate only. A dedicated release key,
+                  native device testing and publication approval are still
+                  required before a public GitHub Release.
+                </p>
+              )}
             </>
           ) : (
             <div className="notice">
               <strong>Public Android download is not published yet.</strong>
               <p>
-                A verified release APK is not present on this server. Use the
-                web guide now; release signing and publication require approval.
+                Use the web guide now. The Android download will appear after
+                release signing, device testing and approved publication.
               </p>
             </div>
           )}
@@ -83,7 +87,10 @@ export default async function Download() {
         <section>
           <h2>Install on Android</h2>
           <ol>
-            <li>Download the evaluation APK on an Android device.</li>
+            <li>
+              Download the APK on an Android device when the verified release is
+              available.
+            </li>
             <li>
               Open the downloaded file. If Android asks, allow this trusted
               source to install the app, then restore that setting afterward.
