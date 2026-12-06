@@ -1,5 +1,33 @@
 # Hosted acceptance tests
 
+## Independent deployment acceptance — December 7
+
+Use [deployment preparation](INDEPENDENT_DEPLOYMENTS.md) for commands/approval gates.
+Local production public-read browser checks pass 9/9; compiled Flutter frame/
+callback checks pass with synthetic HTTP. Neither proves real confirmed accounts.
+Current mandatory-authentication policy supersedes historical guest instructions:
+Flutter always requires a valid confirmed session; Next.js `/dashboard` and
+`/favorites` redirect to `/auth` while public information remains accessible.
+
+After approval, record real public origins and test with no local servers in a
+fresh browser profile: public routes/static screenshots, protected access,
+desktop Flutter phone frame, touch/mobile full screen, assets, refresh, forms,
+scrolling, dialogs and map controls. Register/confirm in the same browser/profile
+and origin so persisted PKCE verification remains available.
+
+After exact production callback approval, test actual registration/confirmation,
+login, restart persistence, confirmed logout, invalid links and access denial.
+Use approved dedicated credentials locally; no additional account/private records
+without approval. Keep hosted CRUD/cross-client refresh/A-B ownership separate
+from mocks. Obtain approval before cleanup/deletion. Keep confirmation and RLS.
+
+Native: create/back up private signing, build through the release script, install
+on a real Android target and test foreground/background/cold confirmation plus
+modules/Auth. None is currently available. Before release approval, record actual
+version/signature/size/checksum/acceptance. After publication, download through
+Next.js and match the exact published bytes/hash. A 503 or evaluation artifact
+does not pass public download acceptance. Record PASS/FAIL/NOT VERIFIED honestly.
+
 ## Current Flutter mandatory-authentication checks
 
 Flutter now has no Guest Mode. Use the existing ignored `.env.flutter.json` through the configured VS Code profiles or `flutter run -d edge --dart-define-from-file=.env.flutter.json`; stop the old run first. The configuration omission and actual checks are documented in `FLUTTER_MANDATORY_AUTH_CONFIGURATION_REVIEW.md`. Next.js keeps its existing public behavior; do not change shared anonymous catalog RLS to enforce this Flutter-only UI policy.

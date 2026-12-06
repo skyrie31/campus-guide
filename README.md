@@ -2,6 +2,43 @@
 
 CampusGuide helps freshmen, transferees and new DNSC students find campus offices, understand procedures and access school information. The original Flutter app is retained alongside a new Next.js web frontend and shared Supabase integration.
 
+## Independent deployment preparation — December 7
+
+Previous source publication is verified at `4e8e78f`. See the
+[deployment guide and actual acceptance limits](docs/INDEPENDENT_DEPLOYMENTS.md).
+Neither public frontend URL nor a production APK download is verified yet.
+New deployment commits require fresh approval before push/public deployment.
+
+Next.js: Vercel project `campus-guide`, root `next-app`, Next.js preset, Node 24.x;
+Production/Preview need only `NEXT_PUBLIC_SUPABASE_URL` and
+`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, matching the reviewed public backend.
+The user is still on Import; the project has not been created. Local build,
+lint/types, 28 unit/security tests and nine production public-read browser checks pass.
+
+Flutter Web is packaged independently for proposed project `campus-guide-mobile`:
+
+```powershell
+python scripts/build_flutter_site.py
+python scripts/build_flutter_site.py --verify-only
+python scripts/serve_flutter_site.py
+```
+
+The builder validates hosted public configuration, compiles the actual Flutter
+app and prepares `build/flutter-site/.vercel/output`. Its responsive same-origin
+phone presentation is desktop decoration; touch/mobile browsers fill the screen.
+It is not embedded in Next.js or Android. Callback/restart/expired-link checks
+pass using isolated HTTP, not actual hosted account acceptance.
+
+For Android, run `python scripts/create_android_signing.py` yourself locally
+(hidden password prompts), securely back up ignored signing material, then use
+`python scripts/build_flutter_release.py`. The existing debug-signed evaluation
+APK is not a production release. Actual native/Auth acceptance and publication
+approval are required before release preparation/public download activation.
+The website accepts only verified versioned GitHub asset metadata; no placeholder
+download is enabled. Exact production origins/Supabase callbacks will be recorded
+after approved deployment. Keep email confirmation and RLS enabled. Original
+module acceptance remains 4/7; hosting does not resolve its remaining evidence/facts.
+
 ## Latest reviewed publication checkpoint
 
 December 5, 2026: the 10 completed local commits through `858b05d` were normally published to [the existing GitHub repository](https://github.com/skyrie31/campus-guide). The public 29-commit source history and complete 479-file tree matched locally; 11 public source files were compared byte-for-byte. This documentation follow-up records that result; see [publication review and remaining requirements](docs/GITHUB_PUBLICATION_UPDATE.md) and Git history for the current tip.

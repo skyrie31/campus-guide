@@ -1,0 +1,378 @@
+# CampusGuide — Final Independent Frontend Deployments and Android APK Distribution
+
+Act as a senior Flutter developer, Next.js developer, Supabase engineer, and deployment specialist.
+
+Prepare the existing CampusGuide project for final submission according to FINAL_TERM_PROJECTPROPOSAL.pdf and IT415-Final Project Guidelines.pdf.
+
+The latest GitHub publication is being completed separately. Do not repeat previous commits or GitHub publication tasks.
+
+Our instructor must be able to access and evaluate both applications through separate public links without installing development tools or running local servers.
+
+## 1. Inspect deployment readiness
+
+Review:
+- Existing Flutter application.
+- Existing Next.js application inside next-app/.
+- Hosted Supabase integration.
+- Authentication and email confirmation callbacks.
+- Flutter environment configuration.
+- Android release-signing configuration.
+- Existing APK builds.
+- AGENTS.md.
+- Latest module compliance report.
+- Project completion roadmap.
+- Existing deployment documentation.
+
+Verify that the latest GitHub publication is complete before proceeding.
+
+Do not rebuild or redesign either application.
+
+Preserve all existing functionality and professional minimalist interfaces.
+
+## 2. Deploy Next.js independently
+
+Prepare the existing Next.js website for public deployment through Vercel.
+
+Preserve:
+- Professional landing page.
+- Existing static Flutter screenshots.
+- Login and Register.
+- Student dashboard.
+- Campus Locator and walking directions.
+- Student Procedures.
+- Ask Campus / FAQ.
+- School Information.
+- Favorites and Personal Notes.
+- Account customization.
+- Logout confirmation.
+- Download App button.
+
+Configure:
+- Correct Vercel project root.
+- Production build settings.
+- Required environment variables.
+- Supabase connectivity.
+- Production authentication callbacks.
+- Protected routes.
+- Session persistence.
+
+Run the production build and relevant tests.
+
+Do not embed the interactive Flutter application inside Next.js.
+
+Do not create a mobile preview page within Next.js.
+
+The website must remain an independent, functional web application.
+
+## 3. Deploy Flutter Web independently
+
+Prepare a separate public Vercel deployment for the existing Flutter application.
+
+My instructor must be able to open its own public link and interact with the actual Flutter application without downloading an APK.
+
+Build Flutter Web using the correct hosted Supabase configuration.
+
+Use the appropriate verified command, such as:
+
+flutter build web --release --dart-define-from-file=.env.flutter.json
+
+Inspect the actual configuration before building.
+
+Establish a reliable Flutter Web build and static deployment workflow. Do not assume Vercel has the Flutter SDK installed by default.
+
+Configure:
+- Correct build output directory.
+- Flutter Web base URL.
+- Asset loading.
+- Browser routing.
+- Refresh behavior.
+- Production authentication callbacks.
+- Appropriate caching.
+
+The Flutter deployment must be independent of Next.js.
+
+## 4. Display Flutter Web inside a realistic smartphone frame
+
+Use my attached screenshot as the visual reference.
+
+When the instructor opens the independent Flutter deployment link on a desktop or laptop, the page should display only the actual Flutter application inside a realistic smartphone frame.
+
+Requirements:
+- Centered smartphone presentation.
+- Realistic dark phone bezel.
+- Rounded device corners.
+- Clean white or soft neutral background.
+- Appropriate mobile screen proportions.
+- Mobile-sized application viewport.
+- Responsive scaling.
+- No unnecessary headings or marketing sections.
+- No external navigation menus.
+- No duplicated website interface.
+
+The phone must contain the actual interactive Flutter application, not a static screenshot.
+
+Use an appropriate standalone HTML wrapper, same-origin iframe, or Flutter-compatible implementation.
+
+Do not recreate Flutter screens using React.
+
+Ensure the smartphone frame does not interfere with:
+- Mouse and touch interactions.
+- Scrolling.
+- Text input.
+- Keyboard behavior.
+- Dialogs.
+- Navigation.
+- Campus map zooming and panning.
+- Authentication.
+
+On actual mobile browsers, remove the decorative smartphone frame and allow Flutter to occupy the available screen.
+
+Do not introduce the smartphone frame into the native Android APK.
+
+Preserve the existing Flutter UI.
+
+## 5. Preserve all seven official system modules
+
+Verify that both independently deployed applications satisfy the approved modules:
+
+1. User Authentication Module — registration, login, logout, and secure access to personal saved information.
+
+2. Home and Navigation Module — quick access to major CampusGuide features.
+
+3. Campus Map and Location Module — interactive campus map, location search, category filters, and detailed location information.
+
+4. Student Procedures Module — step-by-step guides, requirements, and responsible offices.
+
+5. Ask Campus / FAQ Module — answers to common campus-related questions through keyword-based search.
+
+6. School Information Module — DNSC history, vision, mission, core values, institutes, and contact information.
+
+7. Favorites and Personal Notes Module — saving, viewing, updating, and removing personal notes and saved campus locations or procedures.
+
+Preserve existing enhancements such as walking directions, numbered markers, account customization, profile notifications, and logout confirmation.
+
+Do not introduce additional features beyond the existing scope.
+
+## 6. Maintain the shared Supabase backend
+
+Both applications must continue using the same hosted Supabase project.
+
+Preserve:
+- Student accounts.
+- Campus information.
+- Navigation data.
+- FAQ knowledge base.
+- Favorites.
+- Personal notes.
+- Profile information.
+- Database relationships.
+- Row Level Security.
+- Ownership restrictions.
+
+Verify that saved information can be accessed from both platforms using the same account.
+
+Do not create another Supabase project.
+
+Do not disable RLS or expose credentials.
+
+## 7. Configure production authentication redirects
+
+Ensure authentication redirects return users to the correct originating platform.
+
+For Next.js registration:
+Email confirmation must return to the deployed Next.js website.
+
+For Flutter Web registration:
+Email confirmation must return to the independent Flutter Web deployment.
+
+For installed Android registration:
+Email confirmation must reopen the installed CampusGuide application using the existing deep-link implementation.
+
+Preserve the current approved email confirmation settings.
+
+Verify:
+- Registration.
+- Email confirmation where required.
+- Login.
+- Session persistence.
+- Logout confirmation.
+- Protected route enforcement.
+- Expired or invalid confirmation link handling.
+
+Ensure the standalone smartphone frame does not interfere with authentication callbacks or browser session storage.
+
+Provide the exact production Site URL and Redirect URLs required by Supabase.
+
+Request approval before changing hosted authentication settings.
+
+## 8. Prevent missing Flutter configuration errors
+
+Ensure the recurring "Missing Flutter Supabase configuration" error does not appear in either the deployed Flutter Web application or the distributed Android APK.
+
+Validate the required public Supabase configuration before building.
+
+Include the correct public Supabase URL and publishable key in production builds.
+
+Never embed:
+- Service-role keys.
+- Secret API keys.
+- Database passwords.
+- Private access tokens.
+
+Students and instructors must not need to configure environment files.
+
+Do not simply hide configuration errors while leaving authentication broken.
+
+Preserve user-friendly connection error handling.
+
+## 9. Build the final Android APK
+
+Build the latest Flutter Android release APK using the correct Supabase configuration.
+
+Use the appropriate verified equivalent of:
+
+flutter build apk --release --dart-define-from-file=.env.flutter.json
+
+Inspect the existing release-signing configuration.
+
+Do not distribute a debug-signed APK as the intended final release.
+
+If a release-signing keystore is unavailable, guide me through creating one securely.
+
+Verify that the APK includes:
+- Latest Flutter UI.
+- Correct CampusGuide application icon.
+- Working authentication.
+- Correct Supabase configuration.
+- All seven official modules.
+- Walking directions.
+- Account customization.
+- Favorites and personal notes.
+- Logout confirmation.
+- Native email confirmation callbacks.
+
+Install and test the actual release APK on an available Android device or emulator.
+
+If native testing is unavailable, report it as pending.
+
+Never commit signing credentials or keystores.
+
+## 10. Publish the Android APK
+
+Prepare the verified APK as a versioned GitHub Release asset in:
+
+https://github.com/skyrie31/campus-guide
+
+Use the actual application version.
+
+Prepare:
+- APK filename.
+- Application version.
+- Actual file size.
+- Release notes.
+- Installation instructions.
+- SHA-256 checksum.
+
+Do not commit the APK into normal Git source history.
+
+Request approval before publishing the GitHub Release.
+
+After publication, connect the existing Next.js Download App button to the actual APK download URL.
+
+Verify that the button downloads the correct APK.
+
+Do not use placeholder download links.
+
+Explain that the APK is Android-only and that iPhone users can access the website or Flutter Web application.
+
+## 11. Verify public accessibility
+
+After receiving deployment approval, test both actual public deployment URLs using a separate browser session.
+
+Verify:
+- Both applications load without VS Code or local development servers.
+- Both connect to hosted Supabase.
+- Authentication works.
+- All seven official modules remain accessible.
+- Campus navigation works.
+- Favorites and personal notes CRUD works.
+- Responsive layouts work.
+- Browser refresh does not break routing.
+- Flutter Web displays the smartphone frame on desktop.
+- Flutter Web uses the available screen on mobile.
+- Android APK download works.
+
+Use approved dedicated test accounts.
+
+Do not create additional hosted accounts or private test records without approval.
+
+Distinguish actual hosted tests from simulated or local tests.
+
+## 12. Update deployment documentation
+
+Update the existing README, completion roadmap, module compliance report, manual test plan, and AI-assisted development documentation.
+
+Document:
+- Next.js deployment configuration.
+- Independent Flutter Web deployment configuration.
+- Required environment variable names.
+- Production authentication redirects.
+- Android APK build instructions.
+- APK release information.
+- Actual public deployment URLs.
+- Testing evidence.
+- Remaining limitations.
+
+Record this genuine AI prompt in the existing documentation.
+
+Only create new Git commits for actual deployment-related changes made during this task.
+
+Do not repeat the GitHub commits already completed in the previous task.
+
+Request approval before pushing new deployment-related commits.
+
+## 13. Final submission links
+
+Provide the actual verified links for:
+
+1. Next.js live website.
+2. Independent Flutter Web application with the smartphone frame.
+3. GitHub source repository.
+4. Android APK download.
+5. GitHub commit history.
+
+Do not invent deployment URLs.
+
+## 14. Final acceptance criteria
+
+The task is complete when:
+- Next.js is publicly accessible through its own URL.
+- Flutter Web is publicly accessible through a separate URL.
+- Flutter Web displays the actual interactive mobile interface inside a realistic smartphone frame on desktop.
+- The Android APK is correctly configured, signed, and tested.
+- The Next.js Download App button downloads the actual APK.
+- Both applications use the same Supabase backend.
+- All seven official modules are verified.
+- Production authentication works.
+- No missing Flutter configuration error occurs.
+- Actual public links are ready for instructor evaluation.
+
+## Final instructions
+
+Do not perform another major redesign.
+
+Do not embed Flutter inside Next.js.
+
+Do not repeat previously completed GitHub publication tasks.
+
+Focus exclusively on deployment, production configuration, smartphone presentation, APK distribution, and final verification.
+
+Guide me through required manual actions one step at a time.
+
+Request approval before public deployment, GitHub Release publication, or hosted Supabase configuration changes.
+
+Provide a concise final report containing actual deployment URLs, APK status, test results, remaining blockers, and submission readiness.
+
+Do not fabricate successful deployment or testing evidence.
+
+Our goal is to finish CampusGuide and make it ready for instructor evaluation.

@@ -1,5 +1,14 @@
 # Original module completion follow-up
 
+Deployment preparation, December 7: original module count remains **4/7 achieved**.
+No module was marked achieved from hosting configuration or synthetic Auth.
+Independent Flutter release-web/frame checks and Next.js production public-page,
+signed-out guard and invalid-callback checks pass locally; public deployment,
+email/confirmed personal CRUD and native acceptance remain NOT VERIFIED.
+[Deployment readiness](INDEPENDENT_DEPLOYMENTS.md) records exact limits. Procedure
+correction remains unapplied. No school fact, account, RLS policy, original module
+UI or hosted database record changed in this phase.
+
 December 6, 2026, Asia/Manila. Evaluated against Section IV of the preserved local signed proposal. **Before: 2/7 achieved. After: 4/7 achieved; 3 partially achieved.** All seven implementations exist. Achieved refers to the observed original functional scope in widget/browser environments; native Android acceptance and public deployment are separate.
 
 | Original module | Before | After | Exact reason / mandatory work remaining |

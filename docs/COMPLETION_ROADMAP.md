@@ -1,5 +1,29 @@
 # CampusGuide completion roadmap
 
+## December 7 independent deployment preparation
+
+Previous source publication independently matches `4e8e78f`. Local work packages
+the actual Flutter Web app in a responsive same-origin phone frame with source/
+output fingerprints and Vercel prebuilt static configuration. Next.js has public
+production-config validation, deployment exclusions and verified versioned GitHub
+APK download support; no placeholder is enabled. Private-signing and accepted-
+release preparation helpers are ready, unexecuted. See [deployment guide](INDEPENDENT_DEPLOYMENTS.md).
+
+Flutter release web build and isolated framed callback/restart/expired-link and
+five-view acceptance PASS. Next.js lint/types/build, 28 unit/security tests and
+nine production public-read browser checks PASS; hosted originals match and
+anonymous private reads are denied. No new hosted account/private writes, SQL/RLS
+changes, public deployment or APK publication occurred. Vercel CLI is signed in;
+user confirms `campus-guide` is still on Import. Independent Flutter project
+`campus-guide-mobile` is proposed; both public URLs remain unverified.
+
+Next gates: approve reviewed deployment source push and exact project creation/
+public deployments; verify actual origins, then approve exact Supabase callbacks;
+create/back up private Android signing; build and perform actual native/Auth tests
+before separate GitHub Release approval. No Android target is available. Original
+scope stays 4/7; procedure facts/correction and confirmed-account private-data
+evidence remain pending. This is one genuine deployment objective, record 25.
+
 ## December 7 approved source-publication handoff
 
 The user explicitly approved normal `origin/main` publication of completed, security-reviewed work and stopping afterward. [Prepublication checkpoint](GITHUB_FINALIZATION_PREFLIGHT.md) preserves the seven genuine pending commits and their existing messages; already published account customization is not duplicated. Fresh Flutter analysis/91 tests (4 expected skips), web lint/26 tests/build/types, scanner regressions and compiled Flutter synthetic callback checks PASS. Full source history, private-value exclusions, 16 ignore/index probes and new public-map image candidates were reviewed. This paragraph records the preflight; actual final push/ref/history/tree/source results are checked after its commit and reported in the handoff. Twenty-four genuine objective records are preserved. Hosted email/native acceptance, prepared SQL execution, release signing and deployment remain separate; none is resumed by this publication-only instruction.
